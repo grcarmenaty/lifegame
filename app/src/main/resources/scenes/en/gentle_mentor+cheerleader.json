@@ -1,0 +1,581 @@
+{
+ "dynamic": "One moves teapots out of the way; the other is why teapots need moving. The Mentor never hurries anyone and is secretly thrilled by the racket. The Cheerleader thinks calm is a skill they'll never have, and keeps finding excuses to stay for the washing up. Running bits: glitter in the household, the green wool, the cheer the Mentor practises at home.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "There seems to be glitter in the sugar."
+    },
+    {
+     "by": "B",
+     "text": "That's where I keep the backup glitter!"
+    },
+    {
+     "by": "A",
+     "text": "I've had two cups of it."
+    },
+    {
+     "by": "B",
+     "text": "Ooh! Do you feel any different?"
+    },
+    {
+     "by": "A",
+     "text": "I feel rather as though I'm about to be announced."
+    },
+    {
+     "by": "B",
+     "text": "You ARE! But I need a drumroll, and my hands are full!"
+    },
+    {
+     "by": "A",
+     "text": "Give me the spoon, then. I believe I can manage one on the saucer."
+    }
+   ],
+   "you": [
+    {
+     "say": "That's a proper drumroll.",
+     "by": "B",
+     "reply": "it's a teaspoon. it's the best one i've ever had."
+    },
+    {
+     "say": "No glitter in mine, thanks.",
+     "by": "A",
+     "reply": "Of course. I'll go round it with the small spoon, though I can't speak for the milk."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I'm being calm! Like you!"
+    },
+    {
+     "by": "A",
+     "text": "I had wondered what that was. And how are you finding it?"
+    },
+    {
+     "by": "B",
+     "text": "HORRIBLE! I said “{actB}” in a normal voice! TWICE!"
+    },
+    {
+     "by": "A",
+     "text": "Oh, that does sound uncomfortable. There's a cushion, if you'd like to say it into that."
+    },
+    {
+     "by": "B",
+     "text": "MMMF! MMM MMMF!"
+    },
+    {
+     "by": "A",
+     "text": "Better?"
+    },
+    {
+     "by": "B",
+     "text": "so much better. your cushion smells of toast."
+    }
+   ],
+   "you": [
+    {
+     "say": "You don't need the cushion.",
+     "by": "B",
+     "reply": "Are you SURE? Because that was only the first verse!"
+    },
+    {
+     "say": "My turn with the cushion.",
+     "by": "A",
+     "reply": "Mind the toast side. That's the one that lets the sound out."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Don't look at my left pompom!"
+    },
+    {
+     "by": "A",
+     "text": "I'm afraid I've looked. It's coming apart, isn't it?"
+    },
+    {
+     "by": "B",
+     "text": "It's mostly tape! It's been mostly tape for AGES!"
+    },
+    {
+     "by": "A",
+     "text": "I've some green wool here, if you didn't mind it not matching."
+    },
+    {
+     "by": "B",
+     "text": "But that's for the scarf."
+    },
+    {
+     "by": "A",
+     "text": "The scarf and I have reached a difficult bit, and I'd be glad of an excuse. Hold still."
+    },
+    {
+     "by": "B",
+     "text": "what do i do while you sew?"
+    },
+    {
+     "by": "A",
+     "text": "You could tell me a story, I think, if it's one that keeps your elbows down."
+    },
+    {
+     "by": "B",
+     "text": "But I do stories with my ARMS!"
+    }
+   ],
+   "you": [
+    {
+     "say": "Green suits it.",
+     "by": "B",
+     "reply": "it does, doesn't it. can you do the other one? it isn't even broken."
+    },
+    {
+     "say": "Will the scarf be all right?",
+     "by": "A",
+     "reply": "It's having a rest from me. I expect we both needed one."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I tried one of your cheers at home, after “{actA}”."
+    },
+    {
+     "by": "B",
+     "text": "You DIDN'T! Which one?"
+    },
+    {
+     "by": "A",
+     "text": "The one with the arms. I knocked the lamp over."
+    },
+    {
+     "by": "B",
+     "text": "EVERYBODY knocks the lamp over! What did you shout?"
+    },
+    {
+     "by": "A",
+     "text": "\"Hooray.\" And then I apologised to the cat next door."
+    },
+    {
+     "by": "B",
+     "text": "No! You never apologise! You POINT at the cat!"
+    },
+    {
+     "by": "A",
+     "text": "At the cat?"
+    },
+    {
+     "by": "B",
+     "text": "And then you go AGAIN!"
+    }
+   ],
+   "you": [
+    {
+     "say": "Show us now.",
+     "by": "A",
+     "reply": "Well. If somebody would hold the lamp."
+    },
+    {
+     "say": "What did the cat think?",
+     "by": "B",
+     "reply": "cats always look like that. it loved it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "When we finish here, do you go straight home?"
+    },
+    {
+     "by": "A",
+     "text": "I usually wash the cups first. Why do you ask?"
+    },
+    {
+     "by": "B",
+     "text": "No reason! I've got LOADS of sweeping! It's fine!"
+    },
+    {
+     "by": "A",
+     "text": "I wash, you see, but I've never had anybody to dry."
+    },
+    {
+     "by": "B",
+     "text": "what, after everyone's gone?"
+    },
+    {
+     "by": "A",
+     "text": "Well, that's when the cups are dirty."
+    },
+    {
+     "by": "B",
+     "text": "i could dry really slowly. i bet i could make one saucer last."
+    },
+    {
+     "by": "A",
+     "text": "Then I'll use the big teapot as well, and we'll have to do that too."
+    }
+   ],
+   "you": [
+    {
+     "say": "Save me a tea towel.",
+     "by": "B",
+     "reply": "You get the one with the CHICKENS on!"
+    },
+    {
+     "say": "Leave the confetti down.",
+     "by": "A",
+     "reply": "I'd hoped somebody would say so. It's rather pretty along the skirting board."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I made a sign, and it's for YOU!"
+    },
+    {
+     "by": "A",
+     "text": "For me? But I haven't done anything, I only sit here."
+    },
+    {
+     "by": "B",
+     "text": "That's what it says!"
+    },
+    {
+     "by": "A",
+     "text": "\"SITS THERE.\" My goodness. In capitals."
+    },
+    {
+     "by": "B",
+     "text": "I ran out of room! It was going to say \"and it's really nice when you come in\"!"
+    },
+    {
+     "by": "A",
+     "text": "And where does one hang a thing like that?"
+    },
+    {
+     "by": "B",
+     "text": "Over the chair! So everybody knows which one's you!"
+    },
+    {
+     "by": "A",
+     "text": "I think they may have worked it out, but I'd like it up there anyway."
+    }
+   ],
+   "you": [
+    {
+     "say": "It's very accurate.",
+     "by": "A",
+     "reply": "It is, isn't it? I shall have to sit up straighter under it."
+    },
+    {
+     "say": "What does mine say?",
+     "by": "B",
+     "reply": "Just your name! In EVERY colour! the yellow bit doesn't show up. it's there, though."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I'm ALL ears! Tell me the whole thing!"
+    },
+    {
+     "by": "A",
+     "text": "Well, I was rather pleased, so I put the kettle on."
+    },
+    {
+     "by": "B",
+     "text": "And THEN?"
+    },
+    {
+     "by": "A",
+     "text": "Then it boiled."
+    },
+    {
+     "by": "B",
+     "text": "YES IT DID!"
+    },
+    {
+     "by": "A",
+     "text": "You do make one want to go on, you know."
+    },
+    {
+     "by": "B",
+     "text": "did it click off by itself, or did you have to get up?"
+    },
+    {
+     "by": "A",
+     "text": "It whistles. It's the old sort."
+    },
+    {
+     "by": "B",
+     "text": "It WHISTLES! I didn't know there was going to be MUSIC!"
+    }
+   ],
+   "you": [
+    {
+     "say": "And then what?",
+     "by": "A",
+     "reply": "Then I let it steep, and I'm afraid the story slows down rather."
+    },
+    {
+     "say": "I'm on the kettle's side.",
+     "by": "B",
+     "reply": "RIGHT? Shh, shh, we're getting to the pouring!"
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've written “{actA}” on a card, and now I don't know where it should go."
+    },
+    {
+     "by": "B",
+     "text": "On the CEILING!"
+    },
+    {
+     "by": "A",
+     "text": "I'd thought perhaps the shelf."
+    },
+    {
+     "by": "B",
+     "text": "Shelf! Yes! I'll do it! I've got a whole roll of tape!"
+    },
+    {
+     "by": "A",
+     "text": "On the good shelf?"
+    },
+    {
+     "by": "B",
+     "text": "It's good TAPE! It's got stars on!"
+    },
+    {
+     "by": "A",
+     "text": "Then perhaps just a little, at the corners."
+    },
+    {
+     "by": "B",
+     "text": "...i did the whole edge. sorry. it looked so happy."
+    }
+   ],
+   "you": [
+    {
+     "say": "Honestly, it looks better.",
+     "by": "A",
+     "reply": "It does, and I shan't hear a word against it from the good napkins."
+    },
+    {
+     "say": "How much tape is left?",
+     "by": "B",
+     "reply": "None! It was a really LONG shelf!"
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've brought you some lozenges."
+    },
+    {
+     "by": "B",
+     "text": "For ME?"
+    },
+    {
+     "by": "A",
+     "text": "I read the list, you see, and I thought there might have been shouting."
+    },
+    {
+     "by": "B",
+     "text": "There was SO much! I even did some on the bus!"
+    },
+    {
+     "by": "A",
+     "text": "And did the bus enjoy it?"
+    },
+    {
+     "by": "B",
+     "text": "A man moved seats! But a lady asked who it was for!"
+    },
+    {
+     "by": "A",
+     "text": "What did you tell her?"
+    },
+    {
+     "by": "B",
+     "text": "i said, somebody i know. i said it really normally. she gave me a mint."
+    }
+   ],
+   "you": [
+    {
+     "say": "You did it on the BUS?",
+     "by": "B",
+     "reply": "Top deck! It CARRIES!"
+    },
+    {
+     "say": "Can I have a lozenge?",
+     "by": "A",
+     "reply": "Take several. I seem to have them in every pocket now."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "“{actB}”! Can I do the long version?"
+    },
+    {
+     "by": "A",
+     "text": "I'd like the long version. I've brought my knitting."
+    },
+    {
+     "by": "B",
+     "text": "It's got a cartwheel in it!"
+    },
+    {
+     "by": "A",
+     "text": "Then I'll move the teapot, and you can start from the door."
+    },
+    {
+     "by": "B",
+     "text": "nobody ever moves the teapot. they just say mind the teapot."
+    },
+    {
+     "by": "A",
+     "text": "It's no trouble, it only weighs what a teapot weighs."
+    },
+    {
+     "by": "B",
+     "text": "hang on. i've got to go out and come in again. you've made me shy."
+    }
+   ],
+   "you": [
+    {
+     "say": "We'll shut our eyes.",
+     "by": "B",
+     "reply": "No! Eyes OPEN! It's VERY quick!"
+    },
+    {
+     "say": "Take a proper run-up.",
+     "by": "A",
+     "reply": "I'll hold the door. There's more hall out there than you'd think."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Shall I cut the cake?"
+    },
+    {
+     "by": "B",
+     "text": "There's CAKE? What's it for?"
+    },
+    {
+     "by": "A",
+     "text": "It isn't for anything."
+    },
+    {
+     "by": "B",
+     "text": "But I need to know what to SHOUT!"
+    },
+    {
+     "by": "A",
+     "text": "You might try having some first."
+    },
+    {
+     "by": "B",
+     "text": "...it's lemon."
+    },
+    {
+     "by": "A",
+     "text": "It is."
+    },
+    {
+     "by": "B",
+     "text": "LEMON!"
+    }
+   ],
+   "you": [
+    {
+     "say": "Lemon!",
+     "by": "B",
+     "reply": "LEMON! See? You just KNOW how to do it!"
+    },
+    {
+     "say": "Can I have a corner piece?",
+     "by": "A",
+     "reply": "It's a round cake, but let me see what I can do with the knife."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "It's so quiet in here I can hear my sequins."
+    },
+    {
+     "by": "A",
+     "text": "Is that what that is? I thought it was the pipes."
+    },
+    {
+     "by": "B",
+     "text": "Sorry! I can take them off!"
+    },
+    {
+     "by": "A",
+     "text": "Please don't, I've grown fond of it. It's a little like rain on a tent."
+    },
+    {
+     "by": "B",
+     "text": "i could do it on purpose. slowly. you say when it's a good one."
+    },
+    {
+     "by": "A",
+     "text": "That one was nice. And that one, a little to the left."
+    }
+   ],
+   "you": [
+    {
+     "say": "Oh, that one.",
+     "by": "B",
+     "reply": "that's just me breathing. okay. i can do loads of that."
+    },
+    {
+     "say": "I'd blamed the pipes too.",
+     "by": "A",
+     "reply": "Then I'm in good company, and I must stop writing to the plumber."
+    }
+   ]
+  }
+ ]
+}

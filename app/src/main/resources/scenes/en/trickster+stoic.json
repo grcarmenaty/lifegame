@@ -1,0 +1,617 @@
+{
+ "dynamic": "The Trickster has made it a life's work to get a laugh out of the Stoic, who is the best straight man alive and may know it. The Trickster can't bear how calmly the Stoic says true things; the Stoic sees through every trick, says so, and turns up for the next one. Running bits: the rabbit that has quietly moved in with the Stoic, props that fail in full view, the Stoic beginning to enjoy show business.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Pick a card!"
+    },
+    {
+     "by": "B",
+     "text": "No."
+    },
+    {
+     "by": "A",
+     "text": "Any card!"
+    },
+    {
+     "by": "B",
+     "text": "I examined the offer. No."
+    },
+    {
+     "by": "A",
+     "text": "But your card will reveal your dearest wish!"
+    },
+    {
+     "by": "B",
+     "text": "I'd like a biscuit."
+    },
+    {
+     "by": "A",
+     "text": "...You're wrecking the reveal."
+    },
+    {
+     "by": "B",
+     "text": "The queen of hearts is sticking out of your sleeve."
+    },
+    {
+     "by": "A",
+     "text": "That's a decoy. It's also the trick."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll pick a card.",
+     "by": "A",
+     "reply": "At last, a professional! Not that one."
+    },
+    {
+     "say": "I saw the queen too.",
+     "by": "B",
+     "reply": "Good. I'd been polite about it for some time."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Have you seen my rabbit?"
+    },
+    {
+     "by": "B",
+     "text": "Describe it."
+    },
+    {
+     "by": "A",
+     "text": "White. Ears. Sitting on your foot!"
+    },
+    {
+     "by": "B",
+     "text": "Ah. Yes. It comes to mine now."
+    },
+    {
+     "by": "A",
+     "text": "Since when?"
+    },
+    {
+     "by": "B",
+     "text": "Autumn. It has the second cup."
+    },
+    {
+     "by": "A",
+     "text": "It gets a cup? I've been doing the ears myself, and you've been giving it tea!"
+    }
+   ],
+   "you": [
+    {
+     "say": "What's it called?",
+     "by": "B",
+     "reply": "Rabbit. It seemed enough."
+    },
+    {
+     "say": "Do the ears.",
+     "by": "A",
+     "reply": "With these hands? Fine. Once. Don't let the rabbit see."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I need a drum roll."
+    },
+    {
+     "by": "B",
+     "text": "For what purpose?"
+    },
+    {
+     "by": "A",
+     "text": "“{actA}”! You can't just say that. It needs a run-up."
+    },
+    {
+     "by": "B",
+     "text": "You have just said it."
+    },
+    {
+     "by": "A",
+     "text": "That was rehearsal. Drum roll!"
+    },
+    {
+     "by": "B",
+     "text": "I have a table. I'm tapping it."
+    },
+    {
+     "by": "A",
+     "text": "Faster. Wait. Are you enjoying this?"
+    },
+    {
+     "by": "B",
+     "text": "I'd like to go round again."
+    }
+   ],
+   "you": [
+    {
+     "say": "Keep tapping.",
+     "by": "B",
+     "reply": "If you insist. There is a second movement."
+    },
+    {
+     "say": "What comes after the drums?",
+     "by": "A",
+     "reply": "No idea! Nobody's ever let me get this far."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I have prepared a joke."
+    },
+    {
+     "by": "A",
+     "text": "You've what? Nobody move."
+    },
+    {
+     "by": "B",
+     "text": "A man buys a chair."
+    },
+    {
+     "by": "A",
+     "text": "Yes?"
+    },
+    {
+     "by": "B",
+     "text": "It is a good chair."
+    },
+    {
+     "by": "A",
+     "text": "...And?"
+    },
+    {
+     "by": "B",
+     "text": "He sits in it."
+    },
+    {
+     "by": "A",
+     "text": "That's the worst joke I ever heard. Can I have it?"
+    },
+    {
+     "by": "B",
+     "text": "No. I'm still working on the chair."
+    }
+   ],
+   "you": [
+    {
+     "say": "I liked the chair.",
+     "by": "B",
+     "reply": "Thank you. It's based on a chair."
+    },
+    {
+     "say": "When's the funny bit?",
+     "by": "A",
+     "reply": "That was it! It went right past you!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Here's a good one. I like it here."
+    },
+    {
+     "by": "B",
+     "text": "That isn't a joke."
+    },
+    {
+     "by": "A",
+     "text": "Give it a minute."
+    },
+    {
+     "by": "B",
+     "text": "I have. It's still only true."
+    },
+    {
+     "by": "A",
+     "text": "Not so loud! There are people here!"
+    },
+    {
+     "by": "B",
+     "text": "I like it here too. You see? Nothing fell down."
+    },
+    {
+     "by": "A",
+     "text": "You haven't even got a hat to hide in."
+    },
+    {
+     "by": "B",
+     "text": "No. I look at the wall."
+    },
+    {
+     "by": "A",
+     "text": "...Budge up. Which bit of the wall?"
+    }
+   ],
+   "you": [
+    {
+     "say": "I can still see you both.",
+     "by": "A",
+     "reply": "Not me. I'm wallpaper."
+    },
+    {
+     "say": "What's on the wall?",
+     "by": "B",
+     "reply": "A crack. It looks like a duck, if one is patient."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Stand there. Left a bit."
+    },
+    {
+     "by": "B",
+     "text": "This is the trapdoor."
+    },
+    {
+     "by": "A",
+     "text": "It's a floorboard."
+    },
+    {
+     "by": "B",
+     "text": "It has hinges, and a sign saying 'floorboard'."
+    },
+    {
+     "by": "A",
+     "text": "You won't fall down one little hole for a friend?"
+    },
+    {
+     "by": "B",
+     "text": "I'll use the ladder. I left a lamp down there for whoever has to wait underneath."
+    },
+    {
+     "by": "A",
+     "text": "That's me. I'm who waits underneath."
+    },
+    {
+     "by": "B",
+     "text": "Yes. It looked dark."
+    },
+    {
+     "by": "A",
+     "text": "...Anyway! Hats!"
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I see down there?",
+     "by": "B",
+     "reply": "There's a ladder, a lamp and a sandwich. Mind the third rung."
+    },
+    {
+     "say": "What about hats?",
+     "by": "A",
+     "reply": "I hadn't got that far. I panicked."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Be jealous of me."
+    },
+    {
+     "by": "B",
+     "text": "Of what?"
+    },
+    {
+     "by": "A",
+     "text": "Anything! Every great act needs a rival. Gnash your teeth!"
+    },
+    {
+     "by": "B",
+     "text": "I don't know how. Show me."
+    },
+    {
+     "by": "A",
+     "text": "It's a sort of 'grr'. From the back."
+    },
+    {
+     "by": "B",
+     "text": "Grr."
+    },
+    {
+     "by": "A",
+     "text": "That's terrible. That's how you'd ask for soup."
+    },
+    {
+     "by": "B",
+     "text": "I was thinking about soup."
+    }
+   ],
+   "you": [
+    {
+     "say": "That was a good grr.",
+     "by": "B",
+     "reply": "I put very little into it. There's more."
+    },
+    {
+     "say": "Is there soup?",
+     "by": "A",
+     "reply": "There's soup in one of these hats. Don't sit down yet."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Something has fallen out of your sleeve."
+    },
+    {
+     "by": "A",
+     "text": "Is it a dove?"
+    },
+    {
+     "by": "B",
+     "text": "It's a piece of paper. It says “{actA}”."
+    },
+    {
+     "by": "A",
+     "text": "That's a prop."
+    },
+    {
+     "by": "B",
+     "text": "It's been folded and unfolded a good deal, for a prop."
+    },
+    {
+     "by": "A",
+     "text": "Look! A dove!"
+    },
+    {
+     "by": "B",
+     "text": "That's a glove."
+    },
+    {
+     "by": "A",
+     "text": "Did you look, though?"
+    },
+    {
+     "by": "B",
+     "text": "I looked. Your paper's back in your sleeve. The left one."
+    }
+   ],
+   "you": [
+    {
+     "say": "I saw the dove.",
+     "by": "B",
+     "reply": "That's kind of you. It was a glove."
+    },
+    {
+     "say": "Is that paper about me?",
+     "by": "A",
+     "reply": "Never seen it before. Mind the corner, it's delicate."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "How do you say thank you? Fireworks? Cannon?"
+    },
+    {
+     "by": "B",
+     "text": "I nod."
+    },
+    {
+     "by": "A",
+     "text": "You nod?"
+    },
+    {
+     "by": "B",
+     "text": "It's a full nod."
+    },
+    {
+     "by": "A",
+     "text": "I'd come down from the ceiling on a wire!"
+    },
+    {
+     "by": "B",
+     "text": "I know. I found the hook."
+    },
+    {
+     "by": "A",
+     "text": "That's for a plant."
+    },
+    {
+     "by": "B",
+     "text": "Then where is the plant?"
+    },
+    {
+     "by": "A",
+     "text": "...I'll bring you a plant."
+    }
+   ],
+   "you": [
+    {
+     "say": "What's a full nod?",
+     "by": "B",
+     "reply": "Down, and then up again. Some people leave out the second half."
+    },
+    {
+     "say": "Come down on the wire.",
+     "by": "A",
+     "reply": "Can't. I've been spoken to about the plaster."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I haven't peeked at that list. I'll guess what's on it. Don't help."
+    },
+    {
+     "by": "B",
+     "text": "I won't."
+    },
+    {
+     "by": "A",
+     "text": "You looked left! It's something on the left!"
+    },
+    {
+     "by": "B",
+     "text": "It's “{actB}”."
+    },
+    {
+     "by": "A",
+     "text": "I was about to say that!"
+    },
+    {
+     "by": "B",
+     "text": "You had your eyes shut and were saying 'submarine'."
+    },
+    {
+     "by": "A",
+     "text": "Was I warm?"
+    },
+    {
+     "by": "B",
+     "text": "No. But I did hope, for a moment, that you were right."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'd have said submarine.",
+     "by": "A",
+     "reply": "See? See? Get this one a cape."
+    },
+    {
+     "say": "Do another one.",
+     "by": "B",
+     "reply": "Please don't encourage them. ...I'm thinking of an object."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "One night only! The kettle that isn't there!"
+    },
+    {
+     "by": "B",
+     "text": "It is there. You're holding it."
+    },
+    {
+     "by": "A",
+     "text": "I haven't started! In a moment, it vanishes."
+    },
+    {
+     "by": "B",
+     "text": "I'd like tea first."
+    },
+    {
+     "by": "A",
+     "text": "You've no sense of theatre, {b}. None. You've... is it the nice tea?"
+    },
+    {
+     "by": "B",
+     "text": "It is."
+    },
+    {
+     "by": "A",
+     "text": "Then we'll have a short interval."
+    },
+    {
+     "by": "B",
+     "text": "Milk?"
+    },
+    {
+     "by": "A",
+     "text": "Up my sleeve. It's open. I can't put my arm down."
+    }
+   ],
+   "you": [
+    {
+     "say": "Now vanish the kettle.",
+     "by": "B",
+     "reply": "After the second cup. I've agreed to nothing before that."
+    },
+    {
+     "say": "Any chance of a cup?",
+     "by": "A",
+     "reply": "It's behind your ear! ...It's on the shelf. Worth a try."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "What does that pebble do?"
+    },
+    {
+     "by": "B",
+     "text": "Nothing."
+    },
+    {
+     "by": "A",
+     "text": "Come on. It must do something."
+    },
+    {
+     "by": "B",
+     "text": "I've had it nine years. I'd have noticed."
+    },
+    {
+     "by": "A",
+     "text": "Give it here. I'll put it under a cup and swap them round."
+    },
+    {
+     "by": "B",
+     "text": "You'll lose it."
+    },
+    {
+     "by": "A",
+     "text": "I have never once lost a... where is it?"
+    },
+    {
+     "by": "B",
+     "text": "In your hand. You haven't put it down yet."
+    }
+   ],
+   "you": [
+    {
+     "say": "Let me hold it.",
+     "by": "B",
+     "reply": "Of course. You may find it's warm. That was {a}."
+    },
+    {
+     "say": "Try the middle cup.",
+     "by": "A",
+     "reply": "I've only got two! But I admire the thinking."
+    }
+   ]
+  }
+ ]
+}

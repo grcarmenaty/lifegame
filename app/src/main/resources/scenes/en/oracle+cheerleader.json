@@ -1,0 +1,609 @@
+{
+ "dynamic": "The Oracle claims to have read it all already and longs to be caught out; the Cheerleader cannot keep a surprise but occasionally is one. The Oracle finds the noise impossible and can no longer read without it. The Cheerleader finds the calm unnerving and keeps checking whether the Oracle is about to leave. Running bits: glitter in the binding of the book, the chant for the Oracle that needs a rhyme, very bad attempts at being surprised.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "There is glitter in my book."
+    },
+    {
+     "by": "B",
+     "text": "Which page?"
+    },
+    {
+     "by": "A",
+     "text": "All of them. It has worked its way into the spine."
+    },
+    {
+     "by": "B",
+     "text": "Ooh, the SPINE! Does it sparkle when you open it?"
+    },
+    {
+     "by": "A",
+     "text": "It falls in my tea when I open it."
+    },
+    {
+     "by": "B",
+     "text": "But it was an OCCASION! I needed glitter!"
+    },
+    {
+     "by": "A",
+     "text": "I had an occasion of my own. I got by with a ribbon."
+    },
+    {
+     "by": "B",
+     "text": "did you want some, though?"
+    },
+    {
+     "by": "A",
+     "text": "...Leave the jar. On the left."
+    }
+   ],
+   "you": [
+    {
+     "say": "I like the glitter.",
+     "by": "A",
+     "reply": "Good. Nobody is taking it out. Nobody could."
+    },
+    {
+     "say": "How much glitter was it?",
+     "by": "B",
+     "reply": "one jar! one. it was a big jar."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I'm writing you a chant! What rhymes with margin?"
+    },
+    {
+     "by": "A",
+     "text": "Barge in."
+    },
+    {
+     "by": "B",
+     "text": "I knocked!"
+    },
+    {
+     "by": "A",
+     "text": "That was the rhyme."
+    },
+    {
+     "by": "B",
+     "text": "Oh! Oh, that's GOOD! Mine doesn't even rhyme! Mine's just got a drum bit!"
+    },
+    {
+     "by": "A",
+     "text": "Has mine got a drum bit?"
+    },
+    {
+     "by": "B",
+     "text": "do you want one?"
+    },
+    {
+     "by": "A",
+     "text": "I had rather foreseen one."
+    }
+   ],
+   "you": [
+    {
+     "say": "Let's hear it, then.",
+     "by": "B",
+     "reply": "It's not ready! Okay, first line! ...no. it's not ready."
+    },
+    {
+     "say": "Please don't chant.",
+     "by": "A",
+     "reply": "Too late. I've seen the second verse. I'm in it twice."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Do the thing! What does the sign behind my back say?"
+    },
+    {
+     "by": "A",
+     "text": "“{actA}”."
+    },
+    {
+     "by": "B",
+     "text": "That's cheating! You weren't meant to know!"
+    },
+    {
+     "by": "A",
+     "text": "The marker has come through the card."
+    },
+    {
+     "by": "B",
+     "text": "Can you at least act surprised?"
+    },
+    {
+     "by": "A",
+     "text": "Oh. A sign."
+    },
+    {
+     "by": "B",
+     "text": "that was terrible."
+    },
+    {
+     "by": "A",
+     "text": "I get very little practice. Hold it up again."
+    }
+   ],
+   "you": [
+    {
+     "say": "I was surprised.",
+     "by": "A",
+     "reply": "Were you? Show me what you did with your eyebrows."
+    },
+    {
+     "say": "Can I hold the sign?",
+     "by": "B",
+     "reply": "YES! Mind the wet bit! ...it's all the wet bit."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You've stopped."
+    },
+    {
+     "by": "B",
+     "text": "I'm having a pause!"
+    },
+    {
+     "by": "A",
+     "text": "You cheered the lamp, you cheered the door, and then nothing. I've lost my place."
+    },
+    {
+     "by": "B",
+     "text": "You said I was the REASON you lose your place!"
+    },
+    {
+     "by": "A",
+     "text": "That was a different place."
+    },
+    {
+     "by": "B",
+     "text": "so should i..."
+    },
+    {
+     "by": "A",
+     "text": "Low. From over there. One pompom."
+    },
+    {
+     "by": "B",
+     "text": "which one?"
+    },
+    {
+     "by": "A",
+     "text": "There's a difference?"
+    }
+   ],
+   "you": [
+    {
+     "say": "I liked the pause.",
+     "by": "B",
+     "reply": "yeah? i could do a bit more of it. not loads."
+    },
+    {
+     "say": "Both pompoms.",
+     "by": "A",
+     "reply": "I had it down as one. I'm crossing that out."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What does it say about me in there? Is that a P for POMPOMS?"
+    },
+    {
+     "by": "A",
+     "text": "That is 'perhaps'. You're holding it upside down."
+    },
+    {
+     "by": "B",
+     "text": "Perhaps WHAT? Rub it out! Put yes!"
+    },
+    {
+     "by": "A",
+     "text": "I don't rub out a perhaps. They're hard to come by."
+    },
+    {
+     "by": "B",
+     "text": "Can I put the yes next to it? Small?"
+    },
+    {
+     "by": "A",
+     "text": "You have never written anything small."
+    },
+    {
+     "by": "B",
+     "text": "i've got the thin marker. i brought it specially."
+    },
+    {
+     "by": "A",
+     "text": "...Mind the crease."
+    }
+   ],
+   "you": [
+    {
+     "say": "What does it say about me?",
+     "by": "A",
+     "reply": "'Perhaps.' And now, I see, a very large yes."
+    },
+    {
+     "say": "Use the big marker.",
+     "by": "B",
+     "reply": "SEE? Somebody gets it! Hold the page flat!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I'm having a LOVELY time and I need to know how tonight ends!"
+    },
+    {
+     "by": "A",
+     "text": "You put the signs in the wrong cupboard."
+    },
+    {
+     "by": "B",
+     "text": "And then?"
+    },
+    {
+     "by": "A",
+     "text": "You ask if I'm leaving."
+    },
+    {
+     "by": "B",
+     "text": "are you?"
+    },
+    {
+     "by": "A",
+     "text": "I can't say. That page is stuck to the next one. Glitter, I believe."
+    },
+    {
+     "by": "B",
+     "text": "so i did that."
+    },
+    {
+     "by": "A",
+     "text": "You did. I haven't tried very hard to unstick it."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'm not off yet either.",
+     "by": "A",
+     "reply": "No. I hadn't got that in here at all."
+    },
+    {
+     "say": "Which cupboard's the right one?",
+     "by": "B",
+     "reply": "there's a RIGHT one?"
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Could you stop?"
+    },
+    {
+     "by": "B",
+     "text": "I haven't started!"
+    },
+    {
+     "by": "A",
+     "text": "You've breathed in."
+    },
+    {
+     "by": "B",
+     "text": "It's for YOU, though! It's going to be a really BIG one!"
+    },
+    {
+     "by": "A",
+     "text": "Yes. That's what the breath sounded like."
+    },
+    {
+     "by": "B",
+     "text": "One woo. An indoor one."
+    },
+    {
+     "by": "A",
+     "text": "Go on."
+    },
+    {
+     "by": "B",
+     "text": "woo."
+    },
+    {
+     "by": "A",
+     "text": "...Is that all of it?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Do the big one.",
+     "by": "B",
+     "reply": "WOOOO! sorry. WOOOO!"
+    },
+    {
+     "say": "Did you see it coming?",
+     "by": "A",
+     "reply": "The woo, yes. You, not at all."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's that sticking out of your book?"
+    },
+    {
+     "by": "A",
+     "text": "“{actA}”. I'm using it to keep my place."
+    },
+    {
+     "by": "B",
+     "text": "As a BOOKMARK? It should be on a POLE!"
+    },
+    {
+     "by": "A",
+     "text": "Then how would I find my page?"
+    },
+    {
+     "by": "B",
+     "text": "you'd look up. and there'd be a pole."
+    },
+    {
+     "by": "A",
+     "text": "You're only after a job, {b}. Hold this. Open. Both hands."
+    },
+    {
+     "by": "B",
+     "text": "Why's it so heavy?"
+    },
+    {
+     "by": "A",
+     "text": "Footnotes."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'd have gone for the pole.",
+     "by": "B",
+     "reply": "THANK you! One vote for pole! Write that in your footnotes!"
+    },
+    {
+     "say": "What page are you on?",
+     "by": "A",
+     "reply": "The one where you ask me that. I've been looking forward to it."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I have a blank page."
+    },
+    {
+     "by": "B",
+     "text": "oh no. is that bad? i was about to be really loud."
+    },
+    {
+     "by": "A",
+     "text": "Bad? Do you know how seldom I get one?"
+    },
+    {
+     "by": "B",
+     "text": "What are you going to DO with it?"
+    },
+    {
+     "by": "A",
+     "text": "I've been smelling it since we sat down."
+    },
+    {
+     "by": "B",
+     "text": "can i smell it?"
+    },
+    {
+     "by": "A",
+     "text": "...The corner."
+    },
+    {
+     "by": "B",
+     "text": "Ooh! It smells like a shop!"
+    },
+    {
+     "by": "A",
+     "text": "Which shop?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Let me smell it.",
+     "by": "A",
+     "reply": "That corner's taken. It has marker on it now. Try the other one."
+    },
+    {
+     "say": "You're allowed to be loud.",
+     "by": "B",
+     "reply": "WOO! okay. okay, back to smelling."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I made a sign! “{actB}”! It goes on round the back!"
+    },
+    {
+     "by": "A",
+     "text": "Why does it go round the back?"
+    },
+    {
+     "by": "B",
+     "text": "So people have to walk round!"
+    },
+    {
+     "by": "A",
+     "text": "Which people?"
+    },
+    {
+     "by": "B",
+     "text": "Well, YOU! Walk round!"
+    },
+    {
+     "by": "A",
+     "text": "I know what it's going to say."
+    },
+    {
+     "by": "B",
+     "text": "do you, though?"
+    },
+    {
+     "by": "A",
+     "text": "...There's a face on the back."
+    },
+    {
+     "by": "B",
+     "text": "it's you."
+    }
+   ],
+   "you": [
+    {
+     "say": "It's a good likeness.",
+     "by": "A",
+     "reply": "The eyebrows are generous. I shan't be correcting them."
+    },
+    {
+     "say": "Can I walk round it too?",
+     "by": "B",
+     "reply": "YES! There's a queue! It's you!"
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Look at that. A perfectly empty page."
+    },
+    {
+     "by": "B",
+     "text": "EMPTY empty?"
+    },
+    {
+     "by": "A",
+     "text": "Clean on both sides."
+    },
+    {
+     "by": "B",
+     "text": "Can I cheer it? I cheered a kettle on the way in!"
+    },
+    {
+     "by": "A",
+     "text": "What did the kettle do?"
+    },
+    {
+     "by": "B",
+     "text": "boiled. then it clicked off. they always click off."
+    },
+    {
+     "by": "A",
+     "text": "Put it on again. I'd like to see this."
+    }
+   ],
+   "you": [
+    {
+     "say": "Cheer the page.",
+     "by": "B",
+     "reply": "GO, PAGE! LOOK how clean it is!"
+    },
+    {
+     "say": "I'd have a tea.",
+     "by": "A",
+     "reply": "Three cups, then. I had us down for two. How nice."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Guess what number I'm thinking of!"
+    },
+    {
+     "by": "A",
+     "text": "Nine."
+    },
+    {
+     "by": "B",
+     "text": "HOW?"
+    },
+    {
+     "by": "A",
+     "text": "It's always nine. Think of something else."
+    },
+    {
+     "by": "B",
+     "text": "Okay! Okay. Got it!"
+    },
+    {
+     "by": "A",
+     "text": "You'd like to stay here a while and not do anything."
+    },
+    {
+     "by": "B",
+     "text": "i was going to say a horse."
+    },
+    {
+     "by": "A",
+     "text": "A horse. Oh, that's marvellous."
+    }
+   ],
+   "you": [
+    {
+     "say": "What's the horse called?",
+     "by": "B",
+     "reply": "Nine!"
+    },
+    {
+     "say": "I was thinking nine too.",
+     "by": "A",
+     "reply": "Everyone is. It's a very loud number."
+    }
+   ]
+  }
+ ]
+}

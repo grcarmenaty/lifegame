@@ -1,0 +1,601 @@
+{
+ "dynamic": "Neighbours over a wall. Coach has been trying to sign the Hermit for the team for as long as either can remember; the Hermit has been keeping Coach's ball. Coach can't fathom someone with no fixtures and suspects they know something. The Hermit thinks football is a lot of fuss and has begun to watch it from a distance. Running bits: the ball, the vacancy in goal, arrows that only go one way.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You've got my ball."
+    },
+    {
+     "by": "B",
+     "text": "Came over the wall. In autumn."
+    },
+    {
+     "by": "A",
+     "text": "I had the whole ground up looking for that. You could've thrown it back."
+    },
+    {
+     "by": "B",
+     "text": "It had settled."
+    },
+    {
+     "by": "A",
+     "text": "Settled. We've been training with a cabbage."
+    },
+    {
+     "by": "B",
+     "text": "Whose cabbage?"
+    },
+    {
+     "by": "A",
+     "text": "...How long have you been a cabbage short?"
+    },
+    {
+     "by": "B",
+     "text": "Since autumn."
+    }
+   ],
+   "you": [
+    {
+     "say": "Give it back.",
+     "by": "A",
+     "reply": "Thank you. ...No, leave it. Look at it. It's got a doily."
+    },
+    {
+     "say": "I'm saying nothing.",
+     "by": "B",
+     "reply": "Good. It's behind the jam, if anyone asks you. Don't let them ask you."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I'm a player short. What are you doing on Sunday?"
+    },
+    {
+     "by": "B",
+     "text": "This."
+    },
+    {
+     "by": "A",
+     "text": "You'd be a natural in goal. You just stand there."
+    },
+    {
+     "by": "B",
+     "text": "What if the ball comes?"
+    },
+    {
+     "by": "A",
+     "text": "You stop it."
+    },
+    {
+     "by": "B",
+     "text": "Why? It's not bothering me."
+    },
+    {
+     "by": "A",
+     "text": "...Calm under pressure. That's rare, that is. Ten o'clock, bring gloves."
+    },
+    {
+     "by": "B",
+     "text": "I'll do the oranges."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll go in goal.",
+     "by": "A",
+     "reply": "Signed. Don't listen to this one's views on the ball."
+    },
+    {
+     "say": "Oranges are important.",
+     "by": "B",
+     "reply": "Quarters. Not slices. I've thought about it."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Got here without falling in the ditch. Thought you'd like to know."
+    },
+    {
+     "by": "B",
+     "text": "Were you likely to?"
+    },
+    {
+     "by": "A",
+     "text": "I'm just saying I didn't."
+    },
+    {
+     "by": "B",
+     "text": "Hm."
+    },
+    {
+     "by": "A",
+     "text": "...That was the other night. What's in the washing-up bowl?"
+    },
+    {
+     "by": "B",
+     "text": "Frog."
+    },
+    {
+     "by": "A",
+     "text": "Since when have you had a frog?"
+    },
+    {
+     "by": "B",
+     "text": "Since somebody fell in its ditch."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is the frog all right?",
+     "by": "B",
+     "reply": "Shaken. Won't talk about it."
+    },
+    {
+     "say": "Which ditch?",
+     "by": "A",
+     "reply": "The one with the sign. There wasn't a sign. I am the reason for the sign."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's this?"
+    },
+    {
+     "by": "A",
+     "text": "It's a bib. It's so I can see you."
+    },
+    {
+     "by": "B",
+     "text": "It's orange."
+    },
+    {
+     "by": "A",
+     "text": "I said good night to a hedge the other day because I thought it was you."
+    },
+    {
+     "by": "B",
+     "text": "I heard. Nice of you."
+    },
+    {
+     "by": "A",
+     "text": "You were there? You could've answered!"
+    },
+    {
+     "by": "B",
+     "text": "You'd finished."
+    },
+    {
+     "by": "A",
+     "text": "I can't pick you out from ten yards. How does anybody manage it?"
+    },
+    {
+     "by": "B",
+     "text": "They look for the smoke."
+    }
+   ],
+   "you": [
+    {
+     "say": "Put the bib on.",
+     "by": "B",
+     "reply": "It's on. Under the coat."
+    },
+    {
+     "say": "Good night, hedge.",
+     "by": "A",
+     "reply": "Oh, very good. I'm never going to hear the end of that hedge."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Want half of this?"
+    },
+    {
+     "by": "A",
+     "text": "What is it?"
+    },
+    {
+     "by": "B",
+     "text": "Pear."
+    },
+    {
+     "by": "A",
+     "text": "Go on. ...Says up there “{actB}”. Were you going to mention it?"
+    },
+    {
+     "by": "B",
+     "text": "Good pear, this."
+    },
+    {
+     "by": "A",
+     "text": "Is that you being pleased?"
+    },
+    {
+     "by": "B",
+     "text": "I gave you the big half."
+    }
+   ],
+   "you": [
+    {
+     "say": "Yes, that's them pleased.",
+     "by": "A",
+     "reply": "Is it? All this time I thought it was toothache."
+    },
+    {
+     "say": "Any more pear?",
+     "by": "B",
+     "reply": "There's a tree. Round the back. Don't bring the squad."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've lost a team sheet. You haven't seen one about?"
+    },
+    {
+     "by": "B",
+     "text": "Wall. Covers a crack."
+    },
+    {
+     "by": "A",
+     "text": "It's upside down."
+    },
+    {
+     "by": "B",
+     "text": "Draught doesn't read."
+    },
+    {
+     "by": "A",
+     "text": "I do! It's got “{actA}” on it. I need that one."
+    },
+    {
+     "by": "B",
+     "text": "So does the crack."
+    },
+    {
+     "by": "A",
+     "text": "What if I drew you another? Same size. You'd be in goal on it."
+    },
+    {
+     "by": "B",
+     "text": "...Hang it upside down."
+    }
+   ],
+   "you": [
+    {
+     "say": "Leave the first one up.",
+     "by": "B",
+     "reply": "There's a second crack. We could use the pair."
+    },
+    {
+     "say": "It's better upside down.",
+     "by": "A",
+     "reply": "Don't. I've started reading it that way."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Right, then. What's the plan?"
+    },
+    {
+     "by": "B",
+     "text": "That was it."
+    },
+    {
+     "by": "A",
+     "text": "What was?"
+    },
+    {
+     "by": "B",
+     "text": "You came in. You sat down."
+    },
+    {
+     "by": "A",
+     "text": "I can't put that on a whiteboard."
+    },
+    {
+     "by": "B",
+     "text": "Has it not got an arrow in it?"
+    },
+    {
+     "by": "A",
+     "text": "...Door to chair. Well, I never."
+    }
+   ],
+   "you": [
+    {
+     "say": "I did that one too.",
+     "by": "A",
+     "reply": "So you did. Textbook."
+    },
+    {
+     "say": "What's after chair?",
+     "by": "B",
+     "reply": "Other chair. If this one gets dull."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You're wearing a groove in my floor."
+    },
+    {
+     "by": "A",
+     "text": "“{actA}”. It's up on the board and I can't work out where the arrow goes."
+    },
+    {
+     "by": "B",
+     "text": "Does it need one?"
+    },
+    {
+     "by": "A",
+     "text": "Everything needs one. From there, to there."
+    },
+    {
+     "by": "B",
+     "text": "And back?"
+    },
+    {
+     "by": "A",
+     "text": "What d'you mean, back?"
+    },
+    {
+     "by": "B",
+     "text": "Home. After."
+    },
+    {
+     "by": "A",
+     "text": "...I've never drawn one back."
+    },
+    {
+     "by": "B",
+     "text": "How many have you got out there?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Draw one back.",
+     "by": "A",
+     "reply": "Two arrows. The club'll think I've gone soft."
+    },
+    {
+     "say": "Leave the arrow off.",
+     "by": "B",
+     "reply": "There. Now sit down, {a}. Floor's had enough."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "What do you do when it's over?"
+    },
+    {
+     "by": "B",
+     "text": "When what's over?"
+    },
+    {
+     "by": "A",
+     "text": "The season. Lights off, everyone's gone home."
+    },
+    {
+     "by": "B",
+     "text": "That's a Tuesday."
+    },
+    {
+     "by": "A",
+     "text": "What, every Tuesday?"
+    },
+    {
+     "by": "B",
+     "text": "Most. You put the kettle on. Then it's Wednesday."
+    },
+    {
+     "by": "A",
+     "text": "Years I've been dreading that, and you've got it down to a kettle."
+    },
+    {
+     "by": "B",
+     "text": "It's a slow kettle."
+    },
+    {
+     "by": "A",
+     "text": "Could I come by? In the summer, say. If I'm passing."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'd come by in summer.",
+     "by": "B",
+     "reply": "That's three. I'll need to find a third thing to sit on."
+    },
+    {
+     "say": "You live next door.",
+     "by": "A",
+     "reply": "I know. I'd still like to be asked."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Sat in the dugout with a flask this morning. Nobody talking. Lovely, as it goes."
+    },
+    {
+     "by": "B",
+     "text": "That's what I do."
+    },
+    {
+     "by": "A",
+     "text": "No, you've got a hut. This was a dugout."
+    },
+    {
+     "by": "B",
+     "text": "Roof?"
+    },
+    {
+     "by": "A",
+     "text": "Bit of one."
+    },
+    {
+     "by": "B",
+     "text": "Something to sit on?"
+    },
+    {
+     "by": "A",
+     "text": "Well, there's the bench. ...Hang on. Is my dugout a hut?"
+    },
+    {
+     "by": "B",
+     "text": "Needs a shelf."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll bring a shelf.",
+     "by": "A",
+     "reply": "Bring a spirit level and all. Nothing's straight in there but me."
+    },
+    {
+     "say": "It needs a kettle.",
+     "by": "B",
+     "reply": "Shelf first. Then we'll see how they get on."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Bet you can't get a bit of orange peel in that bucket."
+    },
+    {
+     "by": "B",
+     "text": "Is it hard?"
+    },
+    {
+     "by": "A",
+     "text": "It's all in the wrist. Watch. ...That bucket's moved."
+    },
+    {
+     "by": "B",
+     "text": "Give me a bit."
+    },
+    {
+     "by": "A",
+     "text": "Right, plant your feet, eye on the... How did you do that?"
+    },
+    {
+     "by": "B",
+     "text": "Dropped it in."
+    },
+    {
+     "by": "A",
+     "text": "You walked up to it!"
+    },
+    {
+     "by": "B",
+     "text": "It's only over there."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is that allowed?",
+     "by": "A",
+     "reply": "I'm trying to think of the rule. There's no rule. There's genuinely no rule."
+    },
+    {
+     "say": "My turn.",
+     "by": "B",
+     "reply": "Stand close. That's the trick."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I saw you on Saturday. Top of the bank."
+    },
+    {
+     "by": "B",
+     "text": "Was passing."
+    },
+    {
+     "by": "A",
+     "text": "With a chair?"
+    },
+    {
+     "by": "B",
+     "text": "It's a long bank. How often do they all sit down like that?"
+    },
+    {
+     "by": "A",
+     "text": "That's half time."
+    },
+    {
+     "by": "B",
+     "text": "I liked that bit. You should do more of it."
+    },
+    {
+     "by": "A",
+     "text": "I'll have a word. You'll be wanting a peg, then, if you're a regular."
+    },
+    {
+     "by": "B",
+     "text": "I don't need a peg."
+    },
+    {
+     "by": "A",
+     "text": "It's up already. By the door, so you can leave early."
+    }
+   ],
+   "you": [
+    {
+     "say": "Who won?",
+     "by": "A",
+     "reply": "No idea. I was looking at the bank."
+    },
+    {
+     "say": "I'll bring a chair too.",
+     "by": "B",
+     "reply": "Not too near. ...Bit nearer than that."
+    }
+   ]
+  }
+ ]
+}

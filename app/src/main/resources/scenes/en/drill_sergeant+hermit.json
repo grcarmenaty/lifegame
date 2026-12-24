@@ -1,0 +1,589 @@
+{
+ "dynamic": "The Sergeant needs everybody counted; the Hermit won't say 'here'. The Sergeant finds the hut a disgrace and keeps leaving belongings in it. The Hermit finds the noise unbearable and leaves a lamp on the path. Running bits: the squeaky gate, the roll call, the whistle in the teapot, reports on bark, who the lamp is for.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Brought you some oil. For the gate."
+    },
+    {
+     "by": "B",
+     "text": "Leave it squeaking. It's how I know there's someone there."
+    },
+    {
+     "by": "A",
+     "text": "You could post a guard."
+    },
+    {
+     "by": "B",
+     "text": "I've got a gate."
+    },
+    {
+     "by": "A",
+     "text": "Fine. I like a quiet post, myself."
+    },
+    {
+     "by": "B",
+     "text": "You were telling a hill about your week."
+    },
+    {
+     "by": "A",
+     "text": "In confidence."
+    },
+    {
+     "by": "B",
+     "text": "I had the window shut."
+    }
+   ],
+   "you": [
+    {
+     "say": "What did the hill say?",
+     "by": "A",
+     "reply": "Nothing. Stood there. Good hill, actually."
+    },
+    {
+     "say": "I'd keep the squeak.",
+     "by": "B",
+     "reply": "That's two of us. Put the oil down, {a}."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Headcount. {b}."
+    },
+    {
+     "by": "B",
+     "text": "What?"
+    },
+    {
+     "by": "A",
+     "text": "You don't say 'what'. You say 'here'."
+    },
+    {
+     "by": "B",
+     "text": "You're looking straight at me."
+    },
+    {
+     "by": "A",
+     "text": "It has to be said. It's for the board."
+    },
+    {
+     "by": "B",
+     "text": "Where else would I be?"
+    },
+    {
+     "by": "A",
+     "text": "Everybody else has a tick. You're the only blank."
+    },
+    {
+     "by": "B",
+     "text": "I'm not blank. I'm sitting down."
+    }
+   ],
+   "you": [
+    {
+     "say": "Here.",
+     "by": "A",
+     "reply": "Thank you. One word. Nobody got hurt, {b}."
+    },
+    {
+     "say": "Put them down as furniture.",
+     "by": "B",
+     "reply": "I'd answer to that."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Bags on the table. Everyone's."
+    },
+    {
+     "by": "B",
+     "text": "Nothing in mine."
+    },
+    {
+     "by": "A",
+     "text": "It moved."
+    },
+    {
+     "by": "B",
+     "text": "It settled."
+    },
+    {
+     "by": "A",
+     "text": "Open it."
+    },
+    {
+     "by": "B",
+     "text": "Apples. For “{actB}”. Was going to be a nice surprise. Now it's an inspection."
+    },
+    {
+     "by": "A",
+     "text": "...I only brought a whistle."
+    },
+    {
+     "by": "B",
+     "text": "Have an apple, then."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I have the whistle?",
+     "by": "A",
+     "reply": "Nobody's ever asked. Here. Mind, it's got a bit of fluff in it."
+    },
+    {
+     "say": "Is there one without a worm?",
+     "by": "B",
+     "reply": "That one. He's moved out."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Your whistle's in my teapot."
+    },
+    {
+     "by": "A",
+     "text": "Is it. Does the tea taste of anything?"
+    },
+    {
+     "by": "B",
+     "text": "You."
+    },
+    {
+     "by": "A",
+     "text": "You could've sent it back."
+    },
+    {
+     "by": "B",
+     "text": "Thought you'd come up for it."
+    },
+    {
+     "by": "A",
+     "text": "I had the board to write up."
+    },
+    {
+     "by": "B",
+     "text": "Board's got no kettle."
+    },
+    {
+     "by": "A",
+     "text": "...I'll leave a hat next time."
+    }
+   ],
+   "you": [
+    {
+     "say": "You could just visit.",
+     "by": "A",
+     "reply": "With no reason? In front of people?"
+    },
+    {
+     "say": "Is the teapot all right?",
+     "by": "B",
+     "reply": "Whistles when it pours. I'm getting to like it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I asked you for a written report."
+    },
+    {
+     "by": "B",
+     "text": "You've got it there."
+    },
+    {
+     "by": "A",
+     "text": "This is a piece of bark."
+    },
+    {
+     "by": "B",
+     "text": "It's written on."
+    },
+    {
+     "by": "A",
+     "text": "It says 'yes'."
+    },
+    {
+     "by": "B",
+     "text": "You asked if there was news."
+    },
+    {
+     "by": "A",
+     "text": "I'd expected a signature. A margin. Mine runs to two sides."
+    },
+    {
+     "by": "B",
+     "text": "What does yours say?"
+    },
+    {
+     "by": "A",
+     "text": "...Yes. With headings."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I keep the bark?",
+     "by": "B",
+     "reply": "Go on. I've got a tree of it."
+    },
+    {
+     "say": "What are the headings?",
+     "by": "A",
+     "reply": "'Yes.' 'Confirmation of Yes.' 'Boots.'"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Who left a lamp in the middle of the path? I nearly saluted it."
+    },
+    {
+     "by": "B",
+     "text": "It's dark up there."
+    },
+    {
+     "by": "A",
+     "text": "I know the way."
+    },
+    {
+     "by": "B",
+     "text": "You fell in the stream."
+    },
+    {
+     "by": "A",
+     "text": "I inspected the stream."
+    },
+    {
+     "by": "B",
+     "text": "It wasn't for you, anyway. It was for them."
+    },
+    {
+     "by": "A",
+     "text": "Still lit when I came by. Gone midnight."
+    },
+    {
+     "by": "B",
+     "text": "...Forgot to put it out."
+    }
+   ],
+   "you": [
+    {
+     "say": "How was the stream?",
+     "by": "A",
+     "reply": "Badly organised. Things going past at all speeds."
+    },
+    {
+     "say": "You forgot, did you?",
+     "by": "B",
+     "reply": "I'll probably forget again on Sunday."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've prepared a statement."
+    },
+    {
+     "by": "B",
+     "text": "I'm chewing."
+    },
+    {
+     "by": "A",
+     "text": "Oh. Carry on."
+    },
+    {
+     "by": "B",
+     "text": "Is it long?"
+    },
+    {
+     "by": "A",
+     "text": "It has a pause in it. For effect. You'd be chewing in the pause."
+    },
+    {
+     "by": "B",
+     "text": "I can chew slowly."
+    }
+   ],
+   "you": [
+    {
+     "say": "Let's hear the statement.",
+     "by": "A",
+     "reply": "'It was done. I was pleased. I have since recovered.' Any questions, see the board."
+    },
+    {
+     "say": "What are you chewing?",
+     "by": "B",
+     "reply": "Not sure. It was in the pocket."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's that on your jacket?"
+    },
+    {
+     "by": "A",
+     "text": "It's a badge. It isn't mine. It's for “{actA}”."
+    },
+    {
+     "by": "B",
+     "text": "You're wearing it."
+    },
+    {
+     "by": "A",
+     "text": "I'm wearing it in. The pin was stiff."
+    },
+    {
+     "by": "B",
+     "text": "Suits you."
+    },
+    {
+     "by": "A",
+     "text": "I didn't make you one."
+    },
+    {
+     "by": "B",
+     "text": "I'd only lose it in the moss."
+    },
+    {
+     "by": "A",
+     "text": "...I've got the tin lid left over, if you want it."
+    },
+    {
+     "by": "B",
+     "text": "What sort of lid?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Keep it on a bit longer.",
+     "by": "A",
+     "reply": "Is that an order? Say it's an order."
+    },
+    {
+     "say": "The lid sounds better.",
+     "by": "B",
+     "reply": "It is better. Look, it's got a lip."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Why am I on your board?"
+    },
+    {
+     "by": "A",
+     "text": "You haven't got a board."
+    },
+    {
+     "by": "B",
+     "text": "I don't want a board."
+    },
+    {
+     "by": "A",
+     "text": "That's why you're on mine. I'd the space."
+    },
+    {
+     "by": "B",
+     "text": "What's that next to my name?"
+    },
+    {
+     "by": "A",
+     "text": "Your chimney. For identification."
+    },
+    {
+     "by": "B",
+     "text": "...The smoke goes the other way."
+    }
+   ],
+   "you": [
+    {
+     "say": "It's a lovely chimney.",
+     "by": "A",
+     "reply": "It's a technical drawing. I used two chalks."
+    },
+    {
+     "say": "Which way does it go?",
+     "by": "B",
+     "reply": "Into my eyes, mostly. But you'd draw that from the left."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I polished the bell."
+    },
+    {
+     "by": "B",
+     "text": "I heard."
+    },
+    {
+     "by": "A",
+     "text": "You can't hear polishing."
+    },
+    {
+     "by": "B",
+     "text": "You dropped it."
+    },
+    {
+     "by": "A",
+     "text": "...It slipped. What's in your log?"
+    },
+    {
+     "by": "B",
+     "text": "“{actB}”. Then I sat for a bit."
+    },
+    {
+     "by": "A",
+     "text": "You always sit for a bit."
+    },
+    {
+     "by": "B",
+     "text": "This was a different bit."
+    }
+   ],
+   "you": [
+    {
+     "say": "Different how?",
+     "by": "B",
+     "reply": "I'd moved the chair. Round to face the path."
+    },
+    {
+     "say": "Is the bell all right?",
+     "by": "A",
+     "reply": "The bell's fine. I've had a word with the floor."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Nothing to report."
+    },
+    {
+     "by": "B",
+     "text": "Good."
+    },
+    {
+     "by": "A",
+     "text": "No, you say it as well. 'Nothing to report.' One for each post."
+    },
+    {
+     "by": "B",
+     "text": "You've just said it."
+    },
+    {
+     "by": "A",
+     "text": "That was mine."
+    },
+    {
+     "by": "B",
+     "text": "Nothing to report."
+    },
+    {
+     "by": "A",
+     "text": "Thank you."
+    },
+    {
+     "by": "B",
+     "text": "There was a badger."
+    },
+    {
+     "by": "A",
+     "text": "That's a report, {b}. That is exactly what a report is."
+    }
+   ],
+   "you": [
+    {
+     "say": "What was the badger doing?",
+     "by": "B",
+     "reply": "Passing. Had a look at the woodpile. Thought better of it."
+    },
+    {
+     "say": "Is the badger on the roll?",
+     "by": "A",
+     "reply": "In pencil. I'll need to see its boots."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I'll stand. I'm on duty."
+    },
+    {
+     "by": "B",
+     "text": "What are you guarding?"
+    },
+    {
+     "by": "A",
+     "text": "The principle."
+    },
+    {
+     "by": "B",
+     "text": "There's a stool behind you. I put it there when you came in."
+    },
+    {
+     "by": "A",
+     "text": "I saw it. Is it level?"
+    },
+    {
+     "by": "B",
+     "text": "No."
+    },
+    {
+     "by": "A",
+     "text": "...I'd have to sit on it to find out which leg."
+    }
+   ],
+   "you": [
+    {
+     "say": "Sit down, I'll keep watch.",
+     "by": "A",
+     "reply": "Relieved of duty. It's the back left. I knew it was the back left."
+    },
+    {
+     "say": "What's wrong with the stool?",
+     "by": "B",
+     "reply": "Nothing. I shaved a bit off this morning. Gives them something to do."
+    }
+   ]
+  }
+ ]
+}

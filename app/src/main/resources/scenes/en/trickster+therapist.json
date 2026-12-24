@@ -1,0 +1,613 @@
+{
+ "dynamic": "The Trickster can get out of anything except being listened to. The Therapist is the only one who never falls for a trick and never spoils one either. Each suspects the other has the better job. Running bits: the stolen notebook, the rabbit that prefers the Therapist, props, very dry biscuits, hiccups whenever the Trickster tells the truth.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Have you seen my notebook?"
+    },
+    {
+     "by": "A",
+     "text": "What does it look like? Brown? Coffee ring? Drawing of a duck?"
+    },
+    {
+     "by": "B",
+     "text": "It hasn't got a duck."
+    },
+    {
+     "by": "A",
+     "text": "It does now."
+    },
+    {
+     "by": "B",
+     "text": "So you read it."
+    },
+    {
+     "by": "A",
+     "text": "One page! It just said \"good\", and you'd gone over it about six times!"
+    },
+    {
+     "by": "B",
+     "text": "I liked the pen. Did you write anything yourself?"
+    },
+    {
+     "by": "A",
+     "text": "On the duck. Under the wing. Don't look."
+    }
+   ],
+   "you": [
+    {
+     "say": "It's a good duck.",
+     "by": "B",
+     "reply": "It's the best thing in the book. I'm leaving it in."
+    },
+    {
+     "say": "What's under the wing?",
+     "by": "A",
+     "reply": "Feathers! And \"good\", very small. Next item!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "How was your week?"
+    },
+    {
+     "by": "A",
+     "text": "Oh no. No, no. You don't get me like that."
+    },
+    {
+     "by": "B",
+     "text": "It was small talk."
+    },
+    {
+     "by": "A",
+     "text": "You don't have small talk! You have traps with cushions on!"
+    },
+    {
+     "by": "B",
+     "text": "You have actual traps."
+    },
+    {
+     "by": "A",
+     "text": "And I LABEL them! Fine. This week I was... are you doing a pause? Is that a pause?"
+    },
+    {
+     "by": "B",
+     "text": "I was swallowing a biscuit."
+    },
+    {
+     "by": "A",
+     "text": "I was pleased, all right? You and your biscuit."
+    }
+   ],
+   "you": [
+    {
+     "say": "That's quite a technique.",
+     "by": "B",
+     "reply": "It's quite a dry biscuit. I was pleased too, for what it's worth."
+    },
+    {
+     "say": "Pleased, were you?",
+     "by": "A",
+     "reply": "Not you as well! Who gave you a biscuit?"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Give me back my rabbit."
+    },
+    {
+     "by": "B",
+     "text": "I didn't take it. It came and sat on me."
+    },
+    {
+     "by": "A",
+     "text": "It's working tonight! It comes out of the hat when I say “{actA}”!"
+    },
+    {
+     "by": "B",
+     "text": "You've just said it."
+    },
+    {
+     "by": "A",
+     "text": "Psst. Rabbit. That was your cue."
+    },
+    {
+     "by": "B",
+     "text": "I think it's asleep."
+    },
+    {
+     "by": "A",
+     "text": "It never sleeps on me. I'm all elbows."
+    },
+    {
+     "by": "B",
+     "text": "If you moved your chair up, it could have both of us."
+    },
+    {
+     "by": "A",
+     "text": "...For the rabbit. I'm doing it for the rabbit."
+    }
+   ],
+   "you": [
+    {
+     "say": "Don't wake it.",
+     "by": "A",
+     "reply": "Wake it? I'm not even blinking."
+    },
+    {
+     "say": "What's the rabbit called?",
+     "by": "B",
+     "reply": "I asked once, and got a card trick instead of an answer."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I'm going to say something true. Get ready."
+    },
+    {
+     "by": "B",
+     "text": "I'm ready."
+    },
+    {
+     "by": "A",
+     "text": "Not with that face! That's a listening face!"
+    },
+    {
+     "by": "B",
+     "text": "It's the only one I brought. Shall I look at the lamp?"
+    },
+    {
+     "by": "A",
+     "text": "Look at the lamp. I practised saying hello for tonight. In a mirror. Hic."
+    },
+    {
+     "by": "B",
+     "text": "I practised as well. I smiled at a curtain."
+    },
+    {
+     "by": "A",
+     "text": "Which curtain?"
+    },
+    {
+     "by": "B",
+     "text": "The red one, by the door."
+    },
+    {
+     "by": "A",
+     "text": "I was BEHIND that! Hic! I thought you were smiling at me!"
+    }
+   ],
+   "you": [
+    {
+     "say": "Want some water?",
+     "by": "A",
+     "reply": "No need! All gone! Completely g... hic. Drat."
+    },
+    {
+     "say": "Were you smiling at them?",
+     "by": "B",
+     "reply": "I'd noticed the shoes. So yes, I suppose I was."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Swap jobs with me. One minute. You do a trick."
+    },
+    {
+     "by": "B",
+     "text": "I have a handkerchief. It's only the one."
+    },
+    {
+     "by": "A",
+     "text": "Pull it slowly! Look surprised!"
+    },
+    {
+     "by": "B",
+     "text": "I am surprised. There's another one tied to it."
+    },
+    {
+     "by": "A",
+     "text": "I may have been in your coat."
+    },
+    {
+     "by": "B",
+     "text": "And there's a card on the end. It says 'Please return coat'."
+    },
+    {
+     "by": "A",
+     "text": "Mm. And how long have you been pulling handkerchiefs?"
+    },
+    {
+     "by": "B",
+     "text": "Is that supposed to be me?"
+    },
+    {
+     "by": "A",
+     "text": "I notice you're asking."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is there anything else in there?",
+     "by": "B",
+     "reply": "A spoon. It's one of mine. I'd wondered where they were going."
+    },
+    {
+     "say": "Uncanny.",
+     "by": "A",
+     "reply": "I trained for minutes! Say more. See? It's easy!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I've prepared a joke."
+    },
+    {
+     "by": "A",
+     "text": "You've WHAT? Nobody move. Go on."
+    },
+    {
+     "by": "B",
+     "text": "Two chairs are in a room. One of them says, \"You've gone very quiet.\""
+    },
+    {
+     "by": "A",
+     "text": "And?"
+    },
+    {
+     "by": "B",
+     "text": "I haven't got the other half. I just didn't want to come empty-handed."
+    },
+    {
+     "by": "A",
+     "text": "You walked on without an ENDING? I've never been so jealous!"
+    },
+    {
+     "by": "B",
+     "text": "I hoped one might come up."
+    },
+    {
+     "by": "A",
+     "text": "The other chair says, \"Sorry. I'm stuffed.\""
+    },
+    {
+     "by": "B",
+     "text": "...Oh, I do like that."
+    }
+   ],
+   "you": [
+    {
+     "say": "That's terrible.",
+     "by": "B",
+     "reply": "Is it? I've never had a groan before. I'd like another."
+    },
+    {
+     "say": "Again, from the top.",
+     "by": "A",
+     "reply": "From the top! And this time do one of your pauses! You've been wasting them!"
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I had a whole gloat planned, and you're being nice about it."
+    },
+    {
+     "by": "B",
+     "text": "I could do you some envy, if it helps."
+    },
+    {
+     "by": "A",
+     "text": "It would! How much have you got? Show me with your hands."
+    },
+    {
+     "by": "B",
+     "text": "About a loaf."
+    },
+    {
+     "by": "A",
+     "text": "A whole LOAF! For me?"
+    },
+    {
+     "by": "B",
+     "text": "A small one. Now you. Let's hear the gloat."
+    },
+    {
+     "by": "A",
+     "text": "Ha HA! It's real, and there's no trick in it. I checked for wires."
+    },
+    {
+     "by": "B",
+     "text": "That isn't a very good gloat."
+    },
+    {
+     "by": "A",
+     "text": "I KNOW! It's come out all sincere! Give me the loaf!"
+    }
+   ],
+   "you": [
+    {
+     "say": "You checked for wires?",
+     "by": "A",
+     "reply": "And mirrors! I'd know, I own all the mirrors!"
+    },
+    {
+     "say": "What kind of loaf?",
+     "by": "B",
+     "reply": "Rye, I think. There's some chewing in it."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You're very quiet, for someone with something to show."
+    },
+    {
+     "by": "A",
+     "text": "I'm not showing it. I've got “{actA}” in this pocket and it's staying there."
+    },
+    {
+     "by": "B",
+     "text": "You usually bring out the trumpet."
+    },
+    {
+     "by": "A",
+     "text": "The trumpet's for the fakes."
+    },
+    {
+     "by": "B",
+     "text": "Ah."
+    },
+    {
+     "by": "A",
+     "text": "Don't you \"ah\" me! Where do you even get them?"
+    },
+    {
+     "by": "B",
+     "text": "I keep a few in the drawer."
+    }
+   ],
+   "you": [
+    {
+     "say": "Ah.",
+     "by": "A",
+     "reply": "Now there's TWO of them!"
+    },
+    {
+     "say": "Can I hear the trumpet?",
+     "by": "A",
+     "reply": "For you? Parp. That's your lot. There's a sock in it."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "“{actB}”. I'm trying very hard not to ask them about it."
+    },
+    {
+     "by": "A",
+     "text": "How's that going?"
+    },
+    {
+     "by": "B",
+     "text": "I have eleven questions. One of them has a second page."
+    },
+    {
+     "by": "A",
+     "text": "Hand them over. Watch closely. Nothing in my sleeve..."
+    },
+    {
+     "by": "B",
+     "text": "There's a sandwich in your sleeve."
+    },
+    {
+     "by": "A",
+     "text": "Nothing RELEVANT in my sleeve. And gone! All eleven!"
+    },
+    {
+     "by": "B",
+     "text": "They're behind your back."
+    },
+    {
+     "by": "A",
+     "text": "That's where gone IS. Where did you think it was?"
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll answer one.",
+     "by": "B",
+     "reply": "Then: would you like half of that sandwich? It's been bothering me."
+    },
+    {
+     "say": "Thanks for that.",
+     "by": "A",
+     "reply": "Don't thank me, keep moving! There's a pencil coming out!"
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I'm your assistant today. Look! Clipboard!"
+    },
+    {
+     "by": "B",
+     "text": "That's a chopping board."
+    },
+    {
+     "by": "A",
+     "text": "It's a clipboard with ambitions. Read me your notes. I'll nod."
+    },
+    {
+     "by": "B",
+     "text": "There's only one line."
+    },
+    {
+     "by": "A",
+     "text": "Then I'll nod once. Go."
+    },
+    {
+     "by": "B",
+     "text": "\"I sat down, so as not to miss it.\""
+    },
+    {
+     "by": "A",
+     "text": "Nodding. Still nodding."
+    },
+    {
+     "by": "B",
+     "text": "You've stopped."
+    },
+    {
+     "by": "A",
+     "text": "Onion. It's off the board."
+    }
+   ],
+   "you": [
+    {
+     "say": "You're hired.",
+     "by": "A",
+     "reply": "Hear that? PERMANENT! I want a hook and a hat for the hook!"
+    },
+    {
+     "say": "Read that again?",
+     "by": "B",
+     "reply": "I'd rather not. My assistant has only just got over it."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What did you bring?"
+    },
+    {
+     "by": "A",
+     "text": "Empty hat. Look. You can see right down to the label."
+    },
+    {
+     "by": "B",
+     "text": "What does it say?"
+    },
+    {
+     "by": "A",
+     "text": "\"Dry clean only.\""
+    },
+    {
+     "by": "B",
+     "text": "And how do you find that?"
+    },
+    {
+     "by": "A",
+     "text": "It's a HAT! Not everything's a door!"
+    },
+    {
+     "by": "B",
+     "text": "I meant the dry cleaning."
+    },
+    {
+     "by": "A",
+     "text": "Oh. Expensive."
+    }
+   ],
+   "you": [
+    {
+     "say": "{b} should try it on.",
+     "by": "B",
+     "reply": "It's warm. Is something breathing in here?"
+    },
+    {
+     "say": "What's normally in there?",
+     "by": "A",
+     "reply": "Rabbit, sandwich, spare rabbit. It's more of a cupboard."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Did you sit on my whoopee cushion?"
+    },
+    {
+     "by": "B",
+     "text": "Yes, some time ago."
+    },
+    {
+     "by": "A",
+     "text": "It didn't go off!"
+    },
+    {
+     "by": "B",
+     "text": "I sat down very slowly."
+    },
+    {
+     "by": "A",
+     "text": "You KNEW?"
+    },
+    {
+     "by": "B",
+     "text": "I did. I've been waiting for a good moment to get up."
+    },
+    {
+     "by": "A",
+     "text": "You've been sitting there holding it in? For ME?"
+    },
+    {
+     "by": "B",
+     "text": "My leg's gone to sleep, if I'm honest."
+    }
+   ],
+   "you": [
+    {
+     "say": "Get up! Go on!",
+     "by": "B",
+     "reply": "Very well. ...Oh. That's much ruder than I'd hoped."
+    },
+    {
+     "say": "That's friendship, that is.",
+     "by": "A",
+     "reply": "It's sabotage! It's the kindest sabotage I've ever had!"
+    }
+   ]
+  }
+ ]
+}

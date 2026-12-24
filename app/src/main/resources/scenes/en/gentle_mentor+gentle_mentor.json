@@ -1,0 +1,491 @@
+{
+ "dynamic": "Two people so considerate that nothing can begin. Neither will sit first, finish the other's sentence, or say they are cold. Under the courtesy there is a quiet rivalry over who is the better host, and real relief at being looked after in return. Running bits: things done twice out of kindness (the fern, the tea), old small remarks never forgotten, the book neither has read.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Do sit down."
+    },
+    {
+     "by": "B",
+     "text": "After you, please."
+    },
+    {
+     "by": "A",
+     "text": "No, no, I've only just got up."
+    },
+    {
+     "by": "B",
+     "text": "You haven't sat since I arrived."
+    },
+    {
+     "by": "A",
+     "text": "I was waiting for you to. Shall we both go at once?"
+    },
+    {
+     "by": "B",
+     "text": "On three, then. ...You didn't sit."
+    },
+    {
+     "by": "A",
+     "text": "Nor did you."
+    },
+    {
+     "by": "B",
+     "text": "I was watching to see that you managed."
+    },
+    {
+     "by": "A",
+     "text": "I'd plumped that cushion for you, and now it's gone flat waiting."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll sit first, then.",
+     "by": "A",
+     "reply": "Oh, would you? That does help."
+    },
+    {
+     "say": "There are three chairs.",
+     "by": "B",
+     "reply": "Yes, and we've been rather worried about the third."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've been watering your fern for you."
+    },
+    {
+     "by": "B",
+     "text": "Have you? How kind. So have I."
+    },
+    {
+     "by": "A",
+     "text": "Not every morning?"
+    },
+    {
+     "by": "B",
+     "text": "Every morning, and then I sit and give it all the news."
+    },
+    {
+     "by": "A",
+     "text": "Oh dear. I'd given it the news already."
+    },
+    {
+     "by": "B",
+     "text": "It did seem to droop a little."
+    },
+    {
+     "by": "A",
+     "text": "I thought it was moved."
+    },
+    {
+     "by": "B",
+     "text": "I expect it was full."
+    }
+   ],
+   "you": [
+    {
+     "say": "Poor fern.",
+     "by": "B",
+     "reply": "It's on the sill now, having some peace from us."
+    },
+    {
+     "say": "Is it still alive?",
+     "by": "A",
+     "reply": "It's more of a pond plant these days, but yes."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You've written something. I can see you covering it."
+    },
+    {
+     "by": "A",
+     "text": "It's only a line. I'd a pencil in my hand, and one thing led to another."
+    },
+    {
+     "by": "B",
+     "text": "I've only a line as well. Shall we exchange?"
+    },
+    {
+     "by": "A",
+     "text": "“{actB}”. Oh, and you've done it in ink."
+    },
+    {
+     "by": "B",
+     "text": "And yours says... is that a cup?"
+    },
+    {
+     "by": "A",
+     "text": "It's the word 'they'."
+    },
+    {
+     "by": "B",
+     "text": "It has a handle."
+    },
+    {
+     "by": "A",
+     "text": "I was rather pleased at the time, and it went sideways."
+    }
+   ],
+   "you": [
+    {
+     "say": "Looks like a cup to me.",
+     "by": "A",
+     "reply": "Then I'll put a saucer under it and say no more."
+    },
+    {
+     "say": "What does the rest say?",
+     "by": "B",
+     "reply": "Something about a window. Or possibly a widow."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've made a pot."
+    },
+    {
+     "by": "B",
+     "text": "Ah. I've made a pot as well."
+    },
+    {
+     "by": "A",
+     "text": "Then we'll have yours. A guest ought to get the good one."
+    },
+    {
+     "by": "B",
+     "text": "But yours is the good one."
+    },
+    {
+     "by": "A",
+     "text": "Yours has the cosy."
+    },
+    {
+     "by": "B",
+     "text": "You once called it a busy cosy."
+    },
+    {
+     "by": "A",
+     "text": "I said it was lively."
+    },
+    {
+     "by": "B",
+     "text": "I took the bobble off because of that."
+    },
+    {
+     "by": "A",
+     "text": "Oh, no. I loved the bobble."
+    }
+   ],
+   "you": [
+    {
+     "say": "Bring back the bobble.",
+     "by": "B",
+     "reply": "It's in my pocket. I couldn't quite part with it."
+    },
+    {
+     "say": "I'll have some of each.",
+     "by": "A",
+     "reply": "In the one cup? Well. We'll all find out together."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I was going to say, about the week, that it was..."
+    },
+    {
+     "by": "A",
+     "text": "Yes?"
+    },
+    {
+     "by": "B",
+     "text": "No, you go on."
+    },
+    {
+     "by": "A",
+     "text": "I wasn't going to finish it for you."
+    },
+    {
+     "by": "B",
+     "text": "I know, but you had the look."
+    },
+    {
+     "by": "A",
+     "text": "I did have a word. I was sitting on it."
+    },
+    {
+     "by": "B",
+     "text": "What was it?"
+    },
+    {
+     "by": "A",
+     "text": "'Nice.' I've had it ready since the stairs."
+    },
+    {
+     "by": "B",
+     "text": "Mine was 'nice' too. I'd been holding out for something better."
+    }
+   ],
+   "you": [
+    {
+     "say": "Nice is fine.",
+     "by": "A",
+     "reply": "There. We might have been here until supper."
+    },
+    {
+     "say": "Were there any other words?",
+     "by": "B",
+     "reply": "'Pleasant.' We'd have got to 'pleasant' by about ten."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I do like to read by the window of an evening."
+    },
+    {
+     "by": "B",
+     "text": "The green book?"
+    },
+    {
+     "by": "A",
+     "text": "The green book, yes."
+    },
+    {
+     "by": "B",
+     "text": "You've been at that a long while. What happens in it?"
+    },
+    {
+     "by": "A",
+     "text": "There's a man. He goes to a place."
+    },
+    {
+     "by": "B",
+     "text": "I have the same one. I hold it up, so as not to seem to be looking out."
+    },
+    {
+     "by": "A",
+     "text": "That's very tactful. Does it work?"
+    },
+    {
+     "by": "B",
+     "text": "I thought so, until I noticed the man was upside down."
+    }
+   ],
+   "you": [
+    {
+     "say": "What's the place called?",
+     "by": "A",
+     "reply": "I've always assumed Harrogate."
+    },
+    {
+     "say": "You can just look out.",
+     "by": "B",
+     "reply": "Can one? Openly?"
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You've been drying that cup for some time."
+    },
+    {
+     "by": "A",
+     "text": "I was wondering how to put something, so that you shouldn't feel left out."
+    },
+    {
+     "by": "B",
+     "text": "My dear, I'm eating your shortbread. I feel very well."
+    },
+    {
+     "by": "A",
+     "text": "You would say, though?"
+    },
+    {
+     "by": "B",
+     "text": "I'd say. I'm saying now that there's no more shortbread."
+    }
+   ],
+   "you": [
+    {
+     "say": "Shall I get some more?",
+     "by": "A",
+     "reply": "Second shelf, behind the lentils. We hide it from each other."
+    },
+    {
+     "say": "Was it good shortbread?",
+     "by": "B",
+     "reply": "A little dry. I had several, to be certain."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You've put the good napkins out. Is it an occasion?"
+    },
+    {
+     "by": "A",
+     "text": "Well, “{actA}”. I read it over, and I thought, napkins."
+    },
+    {
+     "by": "B",
+     "text": "Quite right. May I have one, or are they only for your side?"
+    },
+    {
+     "by": "A",
+     "text": "Have one. But you're not to take it home and iron it."
+    },
+    {
+     "by": "B",
+     "text": "I iron everything you lend me."
+    },
+    {
+     "by": "A",
+     "text": "I know. They come back smaller."
+    },
+    {
+     "by": "B",
+     "text": "Then I ought to mention that I've done your curtains."
+    },
+    {
+     "by": "A",
+     "text": "I did wonder where the draught was coming from."
+    }
+   ],
+   "you": [
+    {
+     "say": "The curtains look nice.",
+     "by": "B",
+     "reply": "Shorter, I think, but very crisp."
+    },
+    {
+     "say": "What are the napkins for?",
+     "by": "A",
+     "reply": "Looking at, mostly. Do use one. I'll be brave."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I cleared out the drawer, as it was quiet."
+    },
+    {
+     "by": "A",
+     "text": "Did you throw anything away?"
+    },
+    {
+     "by": "B",
+     "text": "No, I took it all out, and looked at it, and put it back."
+    },
+    {
+     "by": "A",
+     "text": "Was my thimble in there?"
+    },
+    {
+     "by": "B",
+     "text": "Is that yours? I'd wondered."
+    },
+    {
+     "by": "A",
+     "text": "You could have asked me."
+    },
+    {
+     "by": "B",
+     "text": "I was afraid you'd say yes. It's got a snowdrop in it now."
+    }
+   ],
+   "you": [
+    {
+     "say": "Leave the snowdrop there.",
+     "by": "A",
+     "reply": "Oh, I shall. I never cared for sewing."
+    },
+    {
+     "say": "What else is in there?",
+     "by": "B",
+     "reply": "String, mostly, and a key neither of us will admit to."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Are you cold?"
+    },
+    {
+     "by": "A",
+     "text": "Not at all. Are you?"
+    },
+    {
+     "by": "B",
+     "text": "No, no. Only you've looked at the window twice."
+    },
+    {
+     "by": "A",
+     "text": "I thought you might like it shut."
+    },
+    {
+     "by": "B",
+     "text": "I opened it because I thought you were warm."
+    },
+    {
+     "by": "A",
+     "text": "I've been frozen since I got here."
+    },
+    {
+     "by": "B",
+     "text": "So have I! Why ever didn't you say?"
+    },
+    {
+     "by": "A",
+     "text": "You looked so comfortable."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll shut it.",
+     "by": "B",
+     "reply": "Oh, thank you. We'd have been here till spring."
+    },
+    {
+     "say": "Here, share this blanket.",
+     "by": "A",
+     "reply": "You have it, {b}. No, you. No, really."
+    }
+   ]
+  }
+ ]
+}

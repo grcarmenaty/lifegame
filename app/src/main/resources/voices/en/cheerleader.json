@@ -155,21 +155,6 @@
       "It's coming out of the tunnel! The crowd goes wild! I AM the crowd! I'm going wild!",
       "you called it back. i'd kept its little sign flat under a book, just in case. look, hardly a crease."
     ],
-    "councilSelf": [
-      "My report! Ahem! “{act}”! That's the report! I'd like to read it again, but louder!",
-      "For the minutes, please: this week there was “{act}”! Underline it! Now do the underline in GOLD!",
-      "out of the whole week, the bit i kept was “{act}”. i was there. well, i was in the stands, but still."
-    ],
-    "councilQuiet": [
-      "Nothing on my side of the board this week, so I've decorated it! There are stars on it now!",
-      "quiet week in my row. that's allowed. i got to sit down, and it turns out these seats are comfy."
-    ],
-    "councilOther": [
-      "Can we get some noise for {other}? You did “{act}” for them this week! NOISE! Thank you!",
-      "I made {other} a rosette for “{act}”! You did the work, so there's one for you as well!",
-      "“{act}” was for {other}, i know. i cheered from the next stand over. i hope that's all right.",
-      "Point of order! You did “{act}” for {other} this week, and nobody has done a cartwheel yet! Stand back!"
-    ],
     "councilLead": [
       "ME?! I'm captain?! I need a whistle! I can't use a whistle! I'll just say the word whistle!",
       "you picked me. okay. big breath. i'll go first and i'll keep it fun, i promise."

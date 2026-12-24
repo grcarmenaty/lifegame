@@ -1,0 +1,527 @@
+{
+ "dynamic": "A spills and can't stop; B crosses out until there's a hole in the paper. Each is sure the other is the real poet and expresses this through petty theft of nouns. They squabble over words as neighbours do over tools. Running bits: the borrowed 'dusk', accidental rhymes, unfinished endings, the bottom drawer, the rhyme for silver.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You've still got my word."
+    },
+    {
+     "by": "B",
+     "text": "Which word?"
+    },
+    {
+     "by": "A",
+     "text": "'Dusk'. I lent it to you."
+    },
+    {
+     "by": "B",
+     "text": "I gave it back."
+    },
+    {
+     "by": "A",
+     "text": "You gave me back 'evening'. I can't end a poem on 'evening'."
+    },
+    {
+     "by": "B",
+     "text": "Well, mine's already ended on 'dusk'."
+    },
+    {
+     "by": "A",
+     "text": "Then slide it out. Gently."
+    },
+    {
+     "by": "B",
+     "text": "I tried. The whole verse leaned."
+    }
+   ],
+   "you": [
+    {
+     "say": "Just use 'evening'.",
+     "by": "A",
+     "reply": "I tried. It came in and sat down like an aunt."
+    },
+    {
+     "say": "Can't you share it?",
+     "by": "B",
+     "reply": "We did, once. We got two letters each."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Read me yours."
+    },
+    {
+     "by": "A",
+     "text": "\"The evening was quiet, and quiet indeed, and I sat like a heron, alone in the reed.\""
+    },
+    {
+     "by": "B",
+     "text": "That rhymes."
+    },
+    {
+     "by": "A",
+     "text": "It doesn't."
+    },
+    {
+     "by": "B",
+     "text": "Indeed. Reed."
+    },
+    {
+     "by": "A",
+     "text": "Oh no."
+    },
+    {
+     "by": "B",
+     "text": "Were you anywhere near a reed?"
+    },
+    {
+     "by": "A",
+     "text": "I was in the kitchen. What's yours?"
+    },
+    {
+     "by": "B",
+     "text": "I rubbed it out so often there's a hole. I'm reading out the hole."
+    }
+   ],
+   "you": [
+    {
+     "say": "Read us the hole.",
+     "by": "B",
+     "reply": "...That's it. You can see the table through the second verse."
+    },
+    {
+     "say": "I liked the reed.",
+     "by": "A",
+     "reply": "Did you? It rhymed its way in. I never meant to have reeds."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Say that one again."
+    },
+    {
+     "by": "B",
+     "text": "“{actB}”."
+    },
+    {
+     "by": "A",
+     "text": "There's a little step in the middle."
+    },
+    {
+     "by": "B",
+     "text": "That was me breathing."
+    },
+    {
+     "by": "A",
+     "text": "Leave it in."
+    },
+    {
+     "by": "B",
+     "text": "What about yours?"
+    },
+    {
+     "by": "A",
+     "text": "I haven't said it aloud yet. I'm still walking round it."
+    },
+    {
+     "by": "B",
+     "text": "In your socks?"
+    },
+    {
+     "by": "A",
+     "text": "Well, of course in my socks."
+    }
+   ],
+   "you": [
+    {
+     "say": "Say it aloud now.",
+     "by": "A",
+     "reply": "...No. It looked up when you said that."
+    },
+    {
+     "say": "Why socks?",
+     "by": "B",
+     "reply": "In shoes it can hear you coming, and it tidies itself up."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Be honest about it. Don't be kind."
+    },
+    {
+     "by": "A",
+     "text": "It stops at 'the'."
+    },
+    {
+     "by": "B",
+     "text": "That's deliberate."
+    },
+    {
+     "by": "A",
+     "text": "Is it?"
+    },
+    {
+     "by": "B",
+     "text": "No. I looked out of the window and forgot I had a pen."
+    },
+    {
+     "by": "A",
+     "text": "Mine stops at 'and'. Same window."
+    },
+    {
+     "by": "B",
+     "text": "Put them side by side."
+    },
+    {
+     "by": "A",
+     "text": "\"The and.\""
+    },
+    {
+     "by": "B",
+     "text": "Don't change a thing."
+    }
+   ],
+   "you": [
+    {
+     "say": "I don't get it.",
+     "by": "A",
+     "reply": "No, nor do we. Isn't it wonderful? It's got my half in it."
+    },
+    {
+     "say": "What's it called?",
+     "by": "B",
+     "reply": "'Untitled'. We argued for an hour, and {a} sulked."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I'm having 'lantern'."
+    },
+    {
+     "by": "B",
+     "text": "You can't have 'lantern'. I've got 'lamp'."
+    },
+    {
+     "by": "A",
+     "text": "Since when?"
+    },
+    {
+     "by": "B",
+     "text": "Since my second verse got dark and I walked into the third."
+    },
+    {
+     "by": "A",
+     "text": "And what about me? I've a whole page sitting there without a light."
+    },
+    {
+     "by": "B",
+     "text": "Have 'candle'."
+    },
+    {
+     "by": "A",
+     "text": "That's the one that goes out."
+    },
+    {
+     "by": "B",
+     "text": "You like the ones that go out."
+    },
+    {
+     "by": "A",
+     "text": "...Give me 'candle'."
+    }
+   ],
+   "you": [
+    {
+     "say": "I've got a torch.",
+     "by": "A",
+     "reply": "A torch! {b}, theirs has got a click in it!"
+    },
+    {
+     "say": "Just put the light on.",
+     "by": "B",
+     "reply": "Wait. Say that again, slower. I want that."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I read yours while you were out."
+    },
+    {
+     "by": "A",
+     "text": "It was in the bottom drawer!"
+    },
+    {
+     "by": "B",
+     "text": "I was putting mine in on top of it."
+    },
+    {
+     "by": "A",
+     "text": "...And?"
+    },
+    {
+     "by": "B",
+     "text": "I put mine back in my coat."
+    },
+    {
+     "by": "A",
+     "text": "Was it that bad?"
+    },
+    {
+     "by": "B",
+     "text": "It was that good. It was also six pages."
+    },
+    {
+     "by": "A",
+     "text": "I couldn't find the way out. What does yours say?"
+    },
+    {
+     "by": "B",
+     "text": "It says 'they', and then there's a blot."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I read the six pages?",
+     "by": "A",
+     "reply": "Yes. No. Yes, but look at the window afterwards, not at me."
+    },
+    {
+     "say": "I'd like to see the blot.",
+     "by": "B",
+     "reply": "It's the best bit. I've crossed out everything round it."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You're not writing."
+    },
+    {
+     "by": "B",
+     "text": "I'm looking out of the window."
+    },
+    {
+     "by": "A",
+     "text": "What's in it?"
+    },
+    {
+     "by": "B",
+     "text": "A van."
+    },
+    {
+     "by": "A",
+     "text": "I've got “{actA}”, and I can't make the line sit down."
+    },
+    {
+     "by": "B",
+     "text": "Try it with a van."
+    },
+    {
+     "by": "A",
+     "text": "...Oh, that's annoying."
+    },
+    {
+     "by": "B",
+     "text": "Did it sit?"
+    },
+    {
+     "by": "A",
+     "text": "It parked."
+    }
+   ],
+   "you": [
+    {
+     "say": "What colour's the van?",
+     "by": "B",
+     "reply": "I was hoping nobody would ask. Beige."
+    },
+    {
+     "say": "Leave the van in.",
+     "by": "A",
+     "reply": "I'll have to. It's holding up the second half."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Is that a new pen?"
+    },
+    {
+     "by": "A",
+     "text": "Same pen. I'm holding it differently. I've gone formal."
+    },
+    {
+     "by": "B",
+     "text": "It's doing nothing for your handwriting."
+    },
+    {
+     "by": "A",
+     "text": "I know, I can't read a word. What have you got?"
+    },
+    {
+     "by": "B",
+     "text": "Blank sheets. I keep stroking them."
+    },
+    {
+     "by": "A",
+     "text": "Could I have one?"
+    },
+    {
+     "by": "B",
+     "text": "Which one?"
+    },
+    {
+     "by": "A",
+     "text": "They're all blank."
+    },
+    {
+     "by": "B",
+     "text": "They're not all the same blank."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I have one too?",
+     "by": "B",
+     "reply": "That one. It's got a bit of afternoon on it. Mind the corner."
+    },
+    {
+     "say": "How did you hold it before?",
+     "by": "A",
+     "reply": "Like a spoon. It explains most of the early work."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "What rhymes with silver?"
+    },
+    {
+     "by": "B",
+     "text": "We said we wouldn't."
+    },
+    {
+     "by": "A",
+     "text": "We've got all evening."
+    },
+    {
+     "by": "B",
+     "text": "...Chilver."
+    },
+    {
+     "by": "A",
+     "text": "That isn't a word."
+    },
+    {
+     "by": "B",
+     "text": "It's a ewe lamb."
+    },
+    {
+     "by": "A",
+     "text": "How long have you known that?"
+    },
+    {
+     "by": "B",
+     "text": "Ages. You were so happy looking."
+    },
+    {
+     "by": "A",
+     "text": "I'll have to start on 'orange'."
+    }
+   ],
+   "you": [
+    {
+     "say": "Nothing rhymes with orange.",
+     "by": "A",
+     "reply": "Good. Don't let {b} tell me otherwise."
+    },
+    {
+     "say": "You kept that very quiet.",
+     "by": "B",
+     "reply": "I nearly said it once, at breakfast. I had to put toast in my mouth."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's that? There's something in the air."
+    },
+    {
+     "by": "A",
+     "text": "Toast."
+    },
+    {
+     "by": "B",
+     "text": "How would you describe it?"
+    },
+    {
+     "by": "A",
+     "text": "I wouldn't. It's just toast."
+    },
+    {
+     "by": "B",
+     "text": "'It's just toast.' That's very good."
+    },
+    {
+     "by": "A",
+     "text": "It isn't a line. Do you want a slice?"
+    },
+    {
+     "by": "B",
+     "text": "Say it the way you said it before."
+    },
+    {
+     "by": "A",
+     "text": "I'm eating yours."
+    }
+   ],
+   "you": [
+    {
+     "say": "I think it's burning.",
+     "by": "A",
+     "reply": "Leave it a second. I've been after that brown for years."
+    },
+    {
+     "say": "Is there any jam?",
+     "by": "B",
+     "reply": "There's a jar that says so. I've learnt not to trust the label, it's in {a}'s writing."
+    }
+   ]
+  }
+ ]
+}

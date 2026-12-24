@@ -31,12 +31,11 @@ class VoiceBookTest {
     /** A question without its subject, or a memory of nothing, would confuse. */
     @Test fun lines_name_what_they_are_about() = each { voice, slot, line ->
         val needed = when (slot) {
-            Slot.STILL_BELONGS, Slot.RECALL_FIRST, Slot.COUNCIL_SELF -> listOf("act")
+            Slot.STILL_BELONGS, Slot.RECALL_FIRST -> listOf("act")
             Slot.RECALL_ACT -> listOf("act", "when")
             Slot.PACT_READY, Slot.RECALL_PACT -> listOf("pact")
             Slot.WISH_EARNED, Slot.CLAIM, Slot.BOON_ASK, Slot.RECALL_BOON -> listOf("boon")
             Slot.RECALL_DAYS, Slot.RETURN_DISTANT -> listOf("days")
-            Slot.COUNCIL_OTHER -> listOf("other", "act")
             Slot.GOSSIP, Slot.COUNCIL_YIELD -> listOf("other")
             else -> emptyList()
         }

@@ -1,0 +1,593 @@
+{
+ "dynamic": "The Mentor fusses, hedges and leaves long gaps for people; the Stoic says four words, means them all, and insists on needing nothing. The Mentor finds that maddening and can't stop slipping comforts under the Stoic; the Stoic finds the fussing excessive and would be lost without it. Running bits: the cushion (accepted under protest, later taken home), the chipped cup they both want, and the Mentor's struggle not to finish the Stoic's sentences.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've put a cushion on your chair."
+    },
+    {
+     "by": "B",
+     "text": "The chair was enough."
+    },
+    {
+     "by": "A",
+     "text": "I know it was, and now it's enough with a cushion on it."
+    },
+    {
+     "by": "B",
+     "text": "I will sit on the edge."
+    },
+    {
+     "by": "A",
+     "text": "As you like. Only I've a story about a jug, so we may be here a little while."
+    },
+    {
+     "by": "B",
+     "text": "How long can a jug take?"
+    },
+    {
+     "by": "A",
+     "text": "There are two jugs. And you've just leaned back, my dear."
+    },
+    {
+     "by": "B",
+     "text": "That was the second jug. Not the cushion."
+    }
+   ],
+   "you": [
+    {
+     "say": "How's the cushion?",
+     "by": "B",
+     "reply": "Present."
+    },
+    {
+     "say": "I'd like a cushion too.",
+     "by": "A",
+     "reply": "There's one behind you. I was hoping you'd find it in your own time."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "That is a good lamp."
+    },
+    {
+     "by": "A",
+     "text": "Yes?"
+    },
+    {
+     "by": "B",
+     "text": "That was the sentence."
+    },
+    {
+     "by": "A",
+     "text": "Oh, I see. I was leaving you some room, in case there was more of it."
+    },
+    {
+     "by": "B",
+     "text": "You do that often. I thought you were falling asleep."
+    },
+    {
+     "by": "A",
+     "text": "Now and then I am. I've also been wanting to offer you the lamp since we sat down."
+    },
+    {
+     "by": "B",
+     "text": "Why didn't you?"
+    },
+    {
+     "by": "A",
+     "text": "I thought you were in the middle of a sentence."
+    }
+   ],
+   "you": [
+    {
+     "say": "There was more, wasn't there?",
+     "by": "B",
+     "reply": "Yes. I would like the lamp. That is the rest of it."
+    },
+    {
+     "say": "I thought you were asleep too.",
+     "by": "A",
+     "reply": "Only the left eye, I believe. The right one heard everything."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've copied out “{actB}”, and I wondered if you'd check my spelling."
+    },
+    {
+     "by": "B",
+     "text": "That one is mine. Why is it in your notebook?"
+    },
+    {
+     "by": "A",
+     "text": "Because you haven't got one, and I didn't like to think of it lying about loose."
+    },
+    {
+     "by": "B",
+     "text": "I would have remembered it."
+    },
+    {
+     "by": "A",
+     "text": "I'm sure you would. Mine's on the page opposite, look."
+    },
+    {
+     "by": "B",
+     "text": "So they touch. When it's shut."
+    },
+    {
+     "by": "A",
+     "text": "I hadn't thought of that. I suppose they do."
+    },
+    {
+     "by": "B",
+     "text": "The spelling is correct."
+    }
+   ],
+   "you": [
+    {
+     "say": "Do I get to read it?",
+     "by": "A",
+     "reply": "Whenever it suits. You'll have to forgive the shopping list in the middle."
+    },
+    {
+     "say": "You should have your own notebook.",
+     "by": "B",
+     "reply": "Then I'd have to put it somewhere. It's better off next door."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Your kettle lid rattles."
+    },
+    {
+     "by": "A",
+     "text": "It always has. I'm rather fond of it."
+    },
+    {
+     "by": "B",
+     "text": "I could file the rim. It is within my power."
+    },
+    {
+     "by": "A",
+     "text": "I'm sure it is, only then I'd never hear it boiling."
+    },
+    {
+     "by": "B",
+     "text": "You would see the steam."
+    },
+    {
+     "by": "A",
+     "text": "Not if I'm talking, and I'm nearly always talking."
+    },
+    {
+     "by": "B",
+     "text": "Then let it rattle."
+    },
+    {
+     "by": "A",
+     "text": "Thank you. Only, is that a file in your pocket? Did you bring it for my lid?"
+    },
+    {
+     "by": "B",
+     "text": "I carry one in general."
+    }
+   ],
+   "you": [
+    {
+     "say": "Nobody carries a file in general.",
+     "by": "B",
+     "reply": "No. I thought of the lid this morning. For the record."
+    },
+    {
+     "say": "Leave the lid alone.",
+     "by": "A",
+     "reply": "There, it's been spoken for. Listen to it. It's delighted."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I moved your jug."
+    },
+    {
+     "by": "A",
+     "text": "Oh, but I'd hidden the chipped cup behind it, so you'd have a good one for once."
+    },
+    {
+     "by": "B",
+     "text": "I found it. It has a place for the thumb."
+    },
+    {
+     "by": "A",
+     "text": "That's what I always say, and nobody has ever agreed with me. What's come over you?"
+    },
+    {
+     "by": "B",
+     "text": "I examined that. I believe I'm in a good mood."
+    },
+    {
+     "by": "A",
+     "text": "Then I'll take the good one, and I shan't ask how the thumb is."
+    },
+    {
+     "by": "B",
+     "text": "The thumb is well."
+    }
+   ],
+   "you": [
+    {
+     "say": "I want the chipped one.",
+     "by": "B",
+     "reply": "There is a queue. It is me."
+    },
+    {
+     "say": "How did it get chipped?",
+     "by": "A",
+     "reply": "I was waving at somebody with it. It turned out to be a coat."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I took the cushion home. It had a loose seam."
+    },
+    {
+     "by": "A",
+     "text": "To mend it?"
+    },
+    {
+     "by": "B",
+     "text": "To examine it."
+    },
+    {
+     "by": "A",
+     "text": "And how did you find it?"
+    },
+    {
+     "by": "B",
+     "text": "I examined it for several nights. With my head."
+    },
+    {
+     "by": "A",
+     "text": "Oh. And I'd been wondering what I could bring you next."
+    },
+    {
+     "by": "B",
+     "text": "I need nothing."
+    },
+    {
+     "by": "A",
+     "text": "Then I'll bring you nothing, and a pillowcase to put it in."
+    }
+   ],
+   "you": [
+    {
+     "say": "Did you fix the seam?",
+     "by": "B",
+     "reply": "The seam is fine. The seam was always fine."
+    },
+    {
+     "say": "You'll need a second cushion.",
+     "by": "A",
+     "reply": "It's in the bag by my feet. I've been pretending it's knitting."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've a nice thing to tell, and I find I've told everyone but you."
+    },
+    {
+     "by": "B",
+     "text": "Who is everyone?"
+    },
+    {
+     "by": "A",
+     "text": "The plant, and the milk jug, and a very patient pigeon."
+    },
+    {
+     "by": "B",
+     "text": "What did the pigeon say?"
+    },
+    {
+     "by": "A",
+     "text": "Nothing at all. It put me in mind of you."
+    },
+    {
+     "by": "B",
+     "text": "I have the evening. You could tell me."
+    },
+    {
+     "by": "A",
+     "text": "Would you mind? From the beginning?"
+    },
+    {
+     "by": "B",
+     "text": "Sit down first. I expect the pigeon had you standing."
+    }
+   ],
+   "you": [
+    {
+     "say": "What did the plant think?",
+     "by": "A",
+     "reply": "It leaned. I took that as interest."
+    },
+    {
+     "say": "I think I know this one.",
+     "by": "B",
+     "reply": "Then you may correct the details. Quietly."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You keep saying “{actA}” under your breath."
+    },
+    {
+     "by": "A",
+     "text": "Do I? Out loud?"
+    },
+    {
+     "by": "B",
+     "text": "To the sugar bowl, chiefly."
+    },
+    {
+     "by": "A",
+     "text": "Well, I like the sound of it. You try."
+    },
+    {
+     "by": "B",
+     "text": "It isn't mine to say."
+    },
+    {
+     "by": "A",
+     "text": "You needn't own it, you can just borrow it for a moment."
+    },
+    {
+     "by": "B",
+     "text": "...I said it. Inwardly."
+    },
+    {
+     "by": "A",
+     "text": "And?"
+    },
+    {
+     "by": "B",
+     "text": "I see why you told the sugar bowl."
+    }
+   ],
+   "you": [
+    {
+     "say": "Say it out loud.",
+     "by": "B",
+     "reply": "I'd need my own sugar bowl."
+    },
+    {
+     "say": "Is there any sugar left?",
+     "by": "A",
+     "reply": "Plenty, and it's very well informed."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Can a creak be put back?"
+    },
+    {
+     "by": "A",
+     "text": "A creak? What have you done?"
+    },
+    {
+     "by": "B",
+     "text": "I oiled my chair."
+    },
+    {
+     "by": "A",
+     "text": "But it has creaked as long as I've known you. Whatever possessed you?"
+    },
+    {
+     "by": "B",
+     "text": "I was in good spirits. I looked for somewhere to put them, and there was the chair."
+    },
+    {
+     "by": "A",
+     "text": "And now it's beautifully quiet, I suppose."
+    },
+    {
+     "by": "B",
+     "text": "Yes. I can't stand it."
+    }
+   ],
+   "you": [
+    {
+     "say": "Will the creak come back?",
+     "by": "B",
+     "reply": "By itself, in time. I listen for it."
+    },
+    {
+     "say": "It's a very nice chair.",
+     "by": "A",
+     "reply": "You see? You're allowed to nod, you know. Just a small one."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You're looking at me."
+    },
+    {
+     "by": "A",
+     "text": "I'm waiting for you to finish, and I've promised myself I won't help."
+    },
+    {
+     "by": "B",
+     "text": "Finish what?"
+    },
+    {
+     "by": "A",
+     "text": "You said your week was rather, and then you picked up your cup."
+    },
+    {
+     "by": "B",
+     "text": "So I did."
+    },
+    {
+     "by": "A",
+     "text": "I've very nearly bitten through this spoon."
+    },
+    {
+     "by": "B",
+     "text": "Pleasant. The word was pleasant."
+    },
+    {
+     "by": "A",
+     "text": "Oh, thank you. I'd got as far as 'windy'."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is the spoon all right?",
+     "by": "A",
+     "reply": "It has a little dent now. It'll go nicely with the cup."
+    },
+    {
+     "say": "You were pushing with your eyes.",
+     "by": "B",
+     "reply": "They were. It was like sitting in a draught."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've opened the notebook at an empty page, and now I don't like to turn it."
+    },
+    {
+     "by": "B",
+     "text": "Read it to me."
+    },
+    {
+     "by": "A",
+     "text": "The empty page?"
+    },
+    {
+     "by": "B",
+     "text": "You read well. I've not said so before."
+    },
+    {
+     "by": "A",
+     "text": "No, you haven't. Well. There's a line, and under it another line, and then a tea stain about the size of a button."
+    },
+    {
+     "by": "B",
+     "text": "Slower at the stain."
+    },
+    {
+     "by": "A",
+     "text": "You're enjoying this."
+    },
+    {
+     "by": "B",
+     "text": "I want to know what happens."
+    }
+   ],
+   "you": [
+    {
+     "say": "What comes after the stain?",
+     "by": "A",
+     "reply": "More lines, and then the cover. I shan't spoil the cover."
+    },
+    {
+     "say": "Do the next page.",
+     "by": "B",
+     "reply": "Seconded. I hope the button comes back."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "It rained on my way here."
+    },
+    {
+     "by": "A",
+     "text": "You don't care for rain, do you?"
+    },
+    {
+     "by": "B",
+     "text": "I have no quarrel with rain."
+    },
+    {
+     "by": "A",
+     "text": "You said that rather loudly."
+    },
+    {
+     "by": "B",
+     "text": "It went down my neck once. It had the whole sky to fall in."
+    },
+    {
+     "by": "A",
+     "text": "Come nearer the lamp, then."
+    },
+    {
+     "by": "B",
+     "text": "I am not wet."
+    },
+    {
+     "by": "A",
+     "text": "No, but you're still cross, and it's warmer here for that as well."
+    }
+   ],
+   "you": [
+    {
+     "say": "It was only rain.",
+     "by": "B",
+     "reply": "That is what it wants you to think."
+    },
+    {
+     "say": "Want to borrow a hood?",
+     "by": "A",
+     "reply": "They'll say no, and then they'll wear it home."
+    }
+   ]
+  }
+ ]
+}

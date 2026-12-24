@@ -155,21 +155,6 @@
       "You've come back for this one. What did it look like from a distance?",
       "It's awake. I'll let the two of you say hello before I ask anything."
     ],
-    "councilSelf": [
-      "My part of the week had “{act}” in it. I'd like to say thank you before I say anything curious.",
-      "You did “{act}” this week. If that were our whole chapter, I'd still want to turn the page.",
-      "What stays with me from our week is “{act}”. What stays with you? It needn't be the same thing."
-    ],
-    "councilQuiet": [
-      "Nothing from my corner got done this week. I checked myself for a feeling about it, and what I found was patience.",
-      "A quiet week, yours and mine. I've no theory about it, which is unusual for me, and rather restful."
-    ],
-    "councilOther": [
-      "I'd like {other} to hear this out loud: you did “{act}” for them this week. Shall we let that land?",
-      "A question for the table: what was “{act}” like, from where {other} sits? It happened this week. I can wait.",
-      "When you did “{act}” this week, it was {other} you were listening to. I'd love to know what you heard.",
-      "{other} got “{act}” from you this week. I'm noticing a small envy, and letting it sit beside me."
-    ],
     "councilLead": [
       "Me? Normally I'd ask you to say more about that. I'll just say yes, and go gently.",
       "You'd like me to go first for a week. Then I'll begin by asking less than I'm tempted to."

@@ -1,0 +1,629 @@
+{
+ "dynamic": "A showman who cannot sit still and a recluse who cannot be impressed. The Trickster keeps trying to recruit the Hermit as a straight man without noticing it has already worked; the Hermit pretends not to know who is hiding in the woodpile, and leaves cake out. Running bits: the rabbit that has moved into the hut, the unasked-for trapdoor, the double act.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Have you seen my rabbit?"
+    },
+    {
+     "by": "B",
+     "text": "No."
+    },
+    {
+     "by": "A",
+     "text": "White! Ears!"
+    },
+    {
+     "by": "B",
+     "text": "There's one in my woodpile. That's a different one."
+    },
+    {
+     "by": "A",
+     "text": "Is it wearing a bow tie?"
+    },
+    {
+     "by": "B",
+     "text": "...Not now."
+    },
+    {
+     "by": "A",
+     "text": "Traitor! I took one long bow, and when I came up it had gone!"
+    },
+    {
+     "by": "B",
+     "text": "It likes my hat."
+    },
+    {
+     "by": "A",
+     "text": "I've got nine hats! It never slept in any of them."
+    }
+   ],
+   "you": [
+    {
+     "say": "Does it look happy?",
+     "by": "B",
+     "reply": "It's snoring. Didn't like to ask."
+    },
+    {
+     "say": "So whose rabbit is it?",
+     "by": "A",
+     "reply": "We share! It winters there and does matinees with me!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Knock knock!"
+    },
+    {
+     "by": "B",
+     "text": "It's open."
+    },
+    {
+     "by": "A",
+     "text": "No, you say 'who's there'."
+    },
+    {
+     "by": "B",
+     "text": "I can see who's there."
+    },
+    {
+     "by": "A",
+     "text": "Is that your whole welcome? Just 'it's open'?"
+    },
+    {
+     "by": "B",
+     "text": "It is open. What do you do?"
+    },
+    {
+     "by": "A",
+     "text": "A grand entrance! With a curtain!"
+    },
+    {
+     "by": "B",
+     "text": "How does it go?"
+    },
+    {
+     "by": "A",
+     "text": "I get stuck in the curtain."
+    }
+   ],
+   "you": [
+    {
+     "say": "Knock knock.",
+     "by": "B",
+     "reply": "It's open."
+    },
+    {
+     "say": "All right, who's there?",
+     "by": "A",
+     "reply": "At last! ...I haven't got the rest. Nobody's ever let me get this far."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "There's a hole in my floor."
+    },
+    {
+     "by": "A",
+     "text": "That's a trapdoor!"
+    },
+    {
+     "by": "B",
+     "text": "It's where I stand."
+    },
+    {
+     "by": "A",
+     "text": "You found it, then! How was it?"
+    },
+    {
+     "by": "B",
+     "text": "Quick. I had soup."
+    },
+    {
+     "by": "A",
+     "text": "I was in a marvellous mood, and I happened to be holding a saw!"
+    },
+    {
+     "by": "B",
+     "text": "Mm."
+    },
+    {
+     "by": "A",
+     "text": "...I can put it back."
+    },
+    {
+     "by": "B",
+     "text": "Leave it. I keep potatoes down there now."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I have a go?",
+     "by": "B",
+     "reply": "Take a spoon. Some of the soup's still down there."
+    },
+    {
+     "say": "You sawed through the floor?",
+     "by": "A",
+     "reply": "I measured first! With a carrot!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "What's in the jar?"
+    },
+    {
+     "by": "B",
+     "text": "Bit of paper. Says “{actB}”."
+    },
+    {
+     "by": "A",
+     "text": "You've pickled it!"
+    },
+    {
+     "by": "B",
+     "text": "I've not pickled it. The shelf had a gap."
+    },
+    {
+     "by": "A",
+     "text": "You put a label in a jar and nothing else, and you call me theatrical."
+    },
+    {
+     "by": "B",
+     "text": "Lid keeps the damp off."
+    },
+    {
+     "by": "A",
+     "text": "...Have you got a spare jar?"
+    },
+    {
+     "by": "B",
+     "text": "What for?"
+    },
+    {
+     "by": "A",
+     "text": "Nothing! The rabbit! The rabbit's very sentimental!"
+    }
+   ],
+   "you": [
+    {
+     "say": "You kept it in a jar?",
+     "by": "B",
+     "reply": "It was that or the biscuit tin. Biscuits were in it."
+    },
+    {
+     "say": "What's going in yours?",
+     "by": "A",
+     "reply": "Smoke! Secrets! ...A bit of paper. Don't look."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Be my straight man."
+    },
+    {
+     "by": "B",
+     "text": "No."
+    },
+    {
+     "by": "A",
+     "text": "You'd only have to stand there."
+    },
+    {
+     "by": "B",
+     "text": "I do that now."
+    },
+    {
+     "by": "A",
+     "text": "Exactly! Half the work's done! We could open tonight!"
+    },
+    {
+     "by": "B",
+     "text": "What would I have to say?"
+    },
+    {
+     "by": "A",
+     "text": "'No', mostly."
+    },
+    {
+     "by": "B",
+     "text": "No."
+    },
+    {
+     "by": "A",
+     "text": "See, that's timing. I've practised for years and I haven't got that."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'd buy a ticket.",
+     "by": "B",
+     "reply": "There's no ticket. It's a hill."
+    },
+    {
+     "say": "Go on, {b}, do it.",
+     "by": "B",
+     "reply": "One night. I'm not wearing the hat."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "No props! See? I came up the hill with nothing."
+    },
+    {
+     "by": "B",
+     "text": "What's that in your sleeve?"
+    },
+    {
+     "by": "A",
+     "text": "A scarf. One scarf. It's attached to some others."
+    },
+    {
+     "by": "B",
+     "text": "Sit down."
+    },
+    {
+     "by": "A",
+     "text": "I wanted to see what you've got up here that I haven't."
+    },
+    {
+     "by": "B",
+     "text": "Chair."
+    },
+    {
+     "by": "A",
+     "text": "I've got a trombone!"
+    },
+    {
+     "by": "B",
+     "text": "Rabbit's on your foot."
+    },
+    {
+     "by": "A",
+     "text": "I know. Shh. I'm not moving."
+    }
+   ],
+   "you": [
+    {
+     "say": "Nice up here, isn't it?",
+     "by": "A",
+     "reply": "Tell no one. I've a reputation, and it's only cardboard."
+    },
+    {
+     "say": "You've got a trombone?",
+     "by": "B",
+     "reply": "They have. Carries for miles. I leave the window open."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's that on your forehead?"
+    },
+    {
+     "by": "A",
+     "text": "My moustache! I dressed for the occasion!"
+    },
+    {
+     "by": "B",
+     "text": "It's on your forehead."
+    },
+    {
+     "by": "A",
+     "text": "I took a very deep bow."
+    },
+    {
+     "by": "B",
+     "text": "Hold still."
+    },
+    {
+     "by": "A",
+     "text": "Ow! Is it straight?"
+    },
+    {
+     "by": "B",
+     "text": "No."
+    },
+    {
+     "by": "A",
+     "text": "...Is it straighter?"
+    },
+    {
+     "by": "B",
+     "text": "It's under your nose. I'd stop there."
+    }
+   ],
+   "you": [
+    {
+     "say": "I preferred the forehead.",
+     "by": "A",
+     "reply": "The people have spoken! Up it goes!"
+    },
+    {
+     "say": "Have you got a spare?",
+     "by": "B",
+     "reply": "Rabbit's wearing it."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Pick a card!"
+    },
+    {
+     "by": "B",
+     "text": "No."
+    },
+    {
+     "by": "A",
+     "text": "Any card!"
+    },
+    {
+     "by": "B",
+     "text": "...That one."
+    },
+    {
+     "by": "A",
+     "text": "And is your card... “{actA}”?"
+    },
+    {
+     "by": "B",
+     "text": "It's the four of clubs."
+    },
+    {
+     "by": "A",
+     "text": "Drat. Wrong pocket. That's not a card, that's from them."
+    },
+    {
+     "by": "B",
+     "text": "It's gone soft at the corners."
+    },
+    {
+     "by": "A",
+     "text": "I get it out now and then. Give me back the four."
+    }
+   ],
+   "you": [
+    {
+     "say": "You carry that around?",
+     "by": "A",
+     "reply": "Only on days with pockets! Look, a pigeon!"
+    },
+    {
+     "say": "Do the trick again.",
+     "by": "B",
+     "reply": "Don't. They're all the four of clubs."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You had two cups out. I saw."
+    },
+    {
+     "by": "B",
+     "text": "You were in the woodpile again."
+    },
+    {
+     "by": "A",
+     "text": "I was a log! I was extremely convincing!"
+    },
+    {
+     "by": "B",
+     "text": "You sneezed."
+    },
+    {
+     "by": "A",
+     "text": "You knew? And you never said a word?"
+    },
+    {
+     "by": "B",
+     "text": "Didn't want to upset the log. Put cake on the stump."
+    },
+    {
+     "by": "A",
+     "text": "I thought that was for the crow."
+    },
+    {
+     "by": "B",
+     "text": "Crow doesn't use a fork."
+    }
+   ],
+   "you": [
+    {
+     "say": "You were a log?",
+     "by": "A",
+     "reply": "For two hours! A beetle asked me for directions!"
+    },
+    {
+     "say": "Is there any cake left?",
+     "by": "B",
+     "reply": "Tin's behind you. Check it's a tin."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Ta-da!"
+    },
+    {
+     "by": "B",
+     "text": "Shh. I'm looking at the step."
+    },
+    {
+     "by": "A",
+     "text": "Why? What does it do?"
+    },
+    {
+     "by": "B",
+     "text": "Nothing. Gave it a sweep. Came up nice."
+    },
+    {
+     "by": "A",
+     "text": "I could come out of it in a puff of smoke."
+    },
+    {
+     "by": "B",
+     "text": "You could sit on it."
+    },
+    {
+     "by": "A",
+     "text": "And then what?"
+    },
+    {
+     "by": "B",
+     "text": "That's it. That's the whole thing."
+    },
+    {
+     "by": "A",
+     "text": "...It's warm. You never said it was warm."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is there room for three?",
+     "by": "B",
+     "reply": "If that one keeps their elbows in."
+    },
+    {
+     "say": "One small puff of smoke.",
+     "by": "A",
+     "reply": "You heard them! One! It's mostly flour!"
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've written a speech for tonight!"
+    },
+    {
+     "by": "B",
+     "text": "There's nothing on tonight."
+    },
+    {
+     "by": "A",
+     "text": "That's what it's about! It has a middle and everything!"
+    },
+    {
+     "by": "B",
+     "text": "Skip to the end."
+    },
+    {
+     "by": "A",
+     "text": "'Thank you, and goodnight.'"
+    },
+    {
+     "by": "B",
+     "text": "That was good."
+    },
+    {
+     "by": "A",
+     "text": "It's better with the middle."
+    },
+    {
+     "by": "B",
+     "text": "I doubt that."
+    }
+   ],
+   "you": [
+    {
+     "say": "Let's hear the middle.",
+     "by": "A",
+     "reply": "It's forty minutes and there's a ladder. Hold this."
+    },
+    {
+     "say": "Goodnight, then!",
+     "by": "B",
+     "reply": "See? They liked it. Sit down, there's tea."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Your go."
+    },
+    {
+     "by": "A",
+     "text": "I've got six aces."
+    },
+    {
+     "by": "B",
+     "text": "I've got a leaf."
+    },
+    {
+     "by": "A",
+     "text": "A leaf! Where did you get a leaf?"
+    },
+    {
+     "by": "B",
+     "text": "You dealt it."
+    },
+    {
+     "by": "A",
+     "text": "...A leaf beats aces."
+    },
+    {
+     "by": "B",
+     "text": "Does it?"
+    },
+    {
+     "by": "A",
+     "text": "It must do. You've won every hand and I've been cheating."
+    }
+   ],
+   "you": [
+    {
+     "say": "Deal me in.",
+     "by": "B",
+     "reply": "You'll want a leaf. Door's there."
+    },
+    {
+     "say": "Six aces?",
+     "by": "A",
+     "reply": "Seven, if you check behind your ear!"
+    }
+   ]
+  }
+ ]
+}

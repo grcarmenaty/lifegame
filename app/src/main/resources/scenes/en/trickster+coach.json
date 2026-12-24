@@ -1,0 +1,617 @@
+{
+ "dynamic": "The Trickster turns every bit of club equipment into a prop; the Coach treats every prop as equipment and files it. The Trickster has never met anyone so hard to fool, or so unbothered about it. The Coach likes that this one always turns up, under whatever name. Running bits: the donkey on the whiteboard, cones and bibs, a peg with a leak over it, being properly picked for something.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Where's my cone?"
+    },
+    {
+     "by": "A",
+     "text": "What cone?"
+    },
+    {
+     "by": "B",
+     "text": "You're wearing it."
+    },
+    {
+     "by": "A",
+     "text": "This is a wizard's hat!"
+    },
+    {
+     "by": "B",
+     "text": "It says 'property of the club' round the brim."
+    },
+    {
+     "by": "A",
+     "text": "I'm a sponsored wizard!"
+    },
+    {
+     "by": "B",
+     "text": "It's wanted for the ceremony. Put it down there. Stand near it."
+    },
+    {
+     "by": "A",
+     "text": "That's the whole ceremony? ...Budge over, then."
+    }
+   ],
+   "you": [
+    {
+     "say": "Keep the hat on.",
+     "by": "A",
+     "reply": "The crowd has spoken! Tiny crowd! Superb taste!"
+    },
+    {
+     "say": "Where do I stand?",
+     "by": "B",
+     "reply": "By the cone. There isn't a wrong side."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Somebody's been at my whiteboard."
+    },
+    {
+     "by": "A",
+     "text": "Improving it!"
+    },
+    {
+     "by": "B",
+     "text": "I had one arrow. There's nine now, and a donkey."
+    },
+    {
+     "by": "A",
+     "text": "The donkey's the getaway!"
+    },
+    {
+     "by": "B",
+     "text": "From what?"
+    },
+    {
+     "by": "A",
+     "text": "The one arrow! It was so sensible!"
+    },
+    {
+     "by": "B",
+     "text": "I'd left a gap there. For a tick."
+    },
+    {
+     "by": "A",
+     "text": "Put it on the donkey! Donkeys love a tick!"
+    },
+    {
+     "by": "B",
+     "text": "...Which end's the front?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Keep the donkey.",
+     "by": "B",
+     "reply": "Donkey stays. Starts on the bench, mind."
+    },
+    {
+     "say": "I'd follow that donkey.",
+     "by": "A",
+     "reply": "But the donkey's following you! Oh, we'll be at this for hours!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Pick a card!"
+    },
+    {
+     "by": "B",
+     "text": "I'm writing."
+    },
+    {
+     "by": "A",
+     "text": "Any card!"
+    },
+    {
+     "by": "B",
+     "text": "This one. “{actB}”. That's off my clipboard."
+    },
+    {
+     "by": "A",
+     "text": "But was it your card?"
+    },
+    {
+     "by": "B",
+     "text": "It's my clipboard. Where's yours?"
+    },
+    {
+     "by": "A",
+     "text": "Behind your ear!"
+    },
+    {
+     "by": "B",
+     "text": "That's a biscuit."
+    },
+    {
+     "by": "A",
+     "text": "Drat. No, I've got one, honestly! It's in the other sleeve!"
+    }
+   ],
+   "you": [
+    {
+     "say": "Check the other sleeve.",
+     "by": "A",
+     "reply": "Hanky. Hanky. Spoon! We're getting closer!"
+    },
+    {
+     "say": "Who gets the biscuit?",
+     "by": "B",
+     "reply": "Club rules. Thirds."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I'm not on the team sheet!"
+    },
+    {
+     "by": "B",
+     "text": "You're at the bottom."
+    },
+    {
+     "by": "A",
+     "text": "That says 'misc'."
+    },
+    {
+     "by": "B",
+     "text": "You've a new name every fixture. I ran out of sheet."
+    },
+    {
+     "by": "A",
+     "text": "It's called range! Which of them did you like?"
+    },
+    {
+     "by": "B",
+     "text": "The Great Baldini."
+    },
+    {
+     "by": "A",
+     "text": "I've a full head of hair!"
+    },
+    {
+     "by": "B",
+     "text": "That's what made it good."
+    }
+   ],
+   "you": [
+    {
+     "say": "Put them down as Baldini.",
+     "by": "B",
+     "reply": "Going in now. In pen. That's binding."
+    },
+    {
+     "say": "I liked 'misc'.",
+     "by": "A",
+     "reply": "Did you? The Great Misc! Oh, that's got legs!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Do the team talk for me!"
+    },
+    {
+     "by": "B",
+     "text": "It's not ready. I'm still practising on the coat pegs."
+    },
+    {
+     "by": "A",
+     "text": "I'm a marvellous peg!"
+    },
+    {
+     "by": "B",
+     "text": "Right. Well. I had a look at the sheet. And I thought, that's decent."
+    },
+    {
+     "by": "A",
+     "text": "And?"
+    },
+    {
+     "by": "B",
+     "text": "That's the talk."
+    },
+    {
+     "by": "A",
+     "text": "You practised that?"
+    },
+    {
+     "by": "B",
+     "text": "There was more. I cut the bit where my voice went."
+    },
+    {
+     "by": "A",
+     "text": "Oh. ...Do it with that in. I'll look at the wall."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'd like the rest too.",
+     "by": "B",
+     "reply": "It's mostly coughing. Ask me when I've got my coat on."
+    },
+    {
+     "say": "Decent?",
+     "by": "A",
+     "reply": "From that one? People have retired on less!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "What's this page? The one after all the others?"
+    },
+    {
+     "by": "B",
+     "text": "Give me that."
+    },
+    {
+     "by": "A",
+     "text": "It's blank."
+    },
+    {
+     "by": "B",
+     "text": "It's not finished."
+    },
+    {
+     "by": "A",
+     "text": "I could draw on it."
+    },
+    {
+     "by": "B",
+     "text": "You'd draw a donkey."
+    },
+    {
+     "by": "A",
+     "text": "I'd draw two. So the first one's got somebody."
+    },
+    {
+     "by": "B",
+     "text": "...Give one of them a whistle."
+    }
+   ],
+   "you": [
+    {
+     "say": "Draw me in too.",
+     "by": "A",
+     "reply": "You're already in! You're holding the ladder!"
+    },
+    {
+     "say": "What comes after that page?",
+     "by": "B",
+     "reply": "No idea. Donkeys, apparently."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I want it in writing! Which column's mine?"
+    },
+    {
+     "by": "B",
+     "text": "You haven't got a column."
+    },
+    {
+     "by": "A",
+     "text": "What's that one?"
+    },
+    {
+     "by": "B",
+     "text": "Weather. Have mine. It's wider."
+    },
+    {
+     "by": "A",
+     "text": "You're giving me your column?"
+    },
+    {
+     "by": "B",
+     "text": "Lending."
+    },
+    {
+     "by": "A",
+     "text": "People usually check their pockets around now."
+    },
+    {
+     "by": "B",
+     "text": "Did that on the way in."
+    }
+   ],
+   "you": [
+    {
+     "say": "What goes in the column?",
+     "by": "A",
+     "reply": "A tick, and a sketch of me looking modest! The sketch isn't going well!"
+    },
+    {
+     "say": "I'd have taken weather.",
+     "by": "B",
+     "reply": "Everyone wants weather. It's mostly drizzle."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Roll up! Roll up! “{actA}”!"
+    },
+    {
+     "by": "B",
+     "text": "We're already sat down."
+    },
+    {
+     "by": "A",
+     "text": "It's real, {b}! No wires! And I haven't got a trick to go with it!"
+    },
+    {
+     "by": "B",
+     "text": "Don't need one."
+    },
+    {
+     "by": "A",
+     "text": "Of course I need one! What do I do with my hands?"
+    },
+    {
+     "by": "B",
+     "text": "Hold these."
+    },
+    {
+     "by": "A",
+     "text": "What are these?"
+    },
+    {
+     "by": "B",
+     "text": "Bibs. They want folding."
+    },
+    {
+     "by": "A",
+     "text": "...Is there a knack to it?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Just fold them in half.",
+     "by": "A",
+     "reply": "In half! Why does nobody write these things down?"
+    },
+    {
+     "say": "Ta-da.",
+     "by": "B",
+     "reply": "There you go. That's that covered. Next bib."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Right, then. That's my report."
+    },
+    {
+     "by": "A",
+     "text": "Where's the drumroll?"
+    },
+    {
+     "by": "B",
+     "text": "Haven't got a drum."
+    },
+    {
+     "by": "A",
+     "text": "You've got material like that, and no drum?"
+    },
+    {
+     "by": "B",
+     "text": "There's a bucket."
+    },
+    {
+     "by": "A",
+     "text": "There's a bucket! Say it again! Leave a gap after!"
+    },
+    {
+     "by": "B",
+     "text": "Right, then."
+    },
+    {
+     "by": "A",
+     "text": "Bdum."
+    },
+    {
+     "by": "B",
+     "text": "...Go again."
+    }
+   ],
+   "you": [
+    {
+     "say": "Encore.",
+     "by": "A",
+     "reply": "Bdum! That's all the bucket knows! I'll see if it does weddings!"
+    },
+    {
+     "say": "What's the bucket for?",
+     "by": "B",
+     "reply": "Leak over the third peg. I'll want it back."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You need a mascot, and I own a bear suit! It's practically a contract!"
+    },
+    {
+     "by": "B",
+     "text": "What does a mascot do?"
+    },
+    {
+     "by": "A",
+     "text": "Waves! Falls over!"
+    },
+    {
+     "by": "B",
+     "text": "You do that anyway."
+    },
+    {
+     "by": "A",
+     "text": "But with a big head on!"
+    },
+    {
+     "by": "B",
+     "text": "Then nobody'd know it was you."
+    },
+    {
+     "by": "A",
+     "text": "Well, no. That's rather the good bit of a head."
+    },
+    {
+     "by": "B",
+     "text": "Come as you are. There's a peg."
+    }
+   ],
+   "you": [
+    {
+     "say": "I want to see the bear.",
+     "by": "A",
+     "reply": "Half a bear! The moths and I came to an arrangement!"
+    },
+    {
+     "say": "Which peg?",
+     "by": "B",
+     "reply": "Third along. It's under the leak, but it's theirs."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Teach me the offside rule!"
+    },
+    {
+     "by": "B",
+     "text": "You don't want that."
+    },
+    {
+     "by": "A",
+     "text": "I collect loopholes!"
+    },
+    {
+     "by": "B",
+     "text": "Right. You're the salt. The pepper's the last defender."
+    },
+    {
+     "by": "A",
+     "text": "Who's the mustard?"
+    },
+    {
+     "by": "B",
+     "text": "Leave the mustard."
+    },
+    {
+     "by": "A",
+     "text": "I've gone behind the mustard. Am I offside?"
+    },
+    {
+     "by": "B",
+     "text": "...I'll have to look that up."
+    }
+   ],
+   "you": [
+    {
+     "say": "The mustard's offside.",
+     "by": "B",
+     "reply": "That's how I see it. Nobody tell the mustard."
+    },
+    {
+     "say": "Can I be the ketchup?",
+     "by": "A",
+     "reply": "Ketchup's a free role! Go anywhere! Get on someone's shirt!"
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Look at us! Empty stage, empty pitch!"
+    },
+    {
+     "by": "B",
+     "text": "Does the grass good."
+    },
+    {
+     "by": "A",
+     "text": "What does grass do on its day off?"
+    },
+    {
+     "by": "B",
+     "text": "Grows."
+    },
+    {
+     "by": "A",
+     "text": "That's its job!"
+    },
+    {
+     "by": "B",
+     "text": "Must like it, then."
+    },
+    {
+     "by": "A",
+     "text": "I came in with eleven jokes, and now I'm thinking about grass."
+    },
+    {
+     "by": "B",
+     "text": "Happens to me most evenings."
+    },
+    {
+     "by": "A",
+     "text": "Shove up. Which bit are we looking at?"
+    }
+   ],
+   "you": [
+    {
+     "say": "That bit there.",
+     "by": "B",
+     "reply": "Good spot. That's the bit I'd have picked."
+    },
+    {
+     "say": "Tell one of the jokes.",
+     "by": "A",
+     "reply": "A rabbit walks into a... no. It's gone. The grass got it."
+    }
+   ]
+  }
+ ]
+}

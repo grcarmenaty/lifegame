@@ -1,0 +1,605 @@
+{
+ "dynamic": "The Cheerleader makes a noise about everything; the Coach says 'right, then' and believes that was a noise. The Coach finds the volume impossible and has quietly kept every sign. The Cheerleader finds the understatement impossible and writes each 'not bad' down with the date. Running bits: the signs in the shed, the megaphone, the list of 'not bad's, the peg.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Do your noise!"
+    },
+    {
+     "by": "B",
+     "text": "Did it. Earlier."
+    },
+    {
+     "by": "A",
+     "text": "I didn't hear ANYTHING! What was it?"
+    },
+    {
+     "by": "B",
+     "text": "'Right, then.'"
+    },
+    {
+     "by": "A",
+     "text": "That's not a noise! That's what you say to a door!"
+    },
+    {
+     "by": "B",
+     "text": "Said it out loud."
+    },
+    {
+     "by": "A",
+     "text": "...out loud? with nobody there?"
+    },
+    {
+     "by": "B",
+     "text": "Cones were there."
+    }
+   ],
+   "you": [
+    {
+     "say": "Say it again.",
+     "by": "B",
+     "reply": "Right, then. ...That's your lot."
+    },
+    {
+     "say": "What did the cones do?",
+     "by": "A",
+     "reply": "They went WILD! I'm assuming! I know those cones!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "What rhymes with “{actB}”?"
+    },
+    {
+     "by": "B",
+     "text": "Couldn't tell you."
+    },
+    {
+     "by": "A",
+     "text": "But it needs a CHANT!"
+    },
+    {
+     "by": "B",
+     "text": "Could just read it out."
+    },
+    {
+     "by": "A",
+     "text": "Read it OUT? Like a bus timetable?"
+    },
+    {
+     "by": "B",
+     "text": "I like a timetable. What's yours got?"
+    },
+    {
+     "by": "A",
+     "text": "Eleven verses! And a kick!"
+    },
+    {
+     "by": "B",
+     "text": "How'd the kick go?"
+    },
+    {
+     "by": "A",
+     "text": "...i need a new lampshade."
+    }
+   ],
+   "you": [
+    {
+     "say": "Read it like a timetable.",
+     "by": "B",
+     "reply": "Stand behind the line, please."
+    },
+    {
+     "say": "All eleven verses, please.",
+     "by": "A",
+     "reply": "You SAID it! You can't unsay it! VERSE ONE!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What happens to your signs? After, I mean."
+    },
+    {
+     "by": "A",
+     "text": "They go in the BIN! The felt runs!"
+    },
+    {
+     "by": "B",
+     "text": "They're not in the bin."
+    },
+    {
+     "by": "A",
+     "text": "I put them there MYSELF!"
+    },
+    {
+     "by": "B",
+     "text": "They're in the kit shed. Roof leaks. It's good card."
+    },
+    {
+     "by": "A",
+     "text": "...which way round?"
+    },
+    {
+     "by": "B",
+     "text": "Writing side in. So I can see it."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I see the shed?",
+     "by": "B",
+     "reply": "Mind your head. It's all a bit yellow in there."
+    },
+    {
+     "say": "All of them?",
+     "by": "A",
+     "reply": "i really did think they went in the bin."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "TESTING! TESTING!"
+    },
+    {
+     "by": "B",
+     "text": "That's off."
+    },
+    {
+     "by": "A",
+     "text": "It's ON! I can hear me!"
+    },
+    {
+     "by": "B",
+     "text": "That's just you. Battery's in my pocket."
+    },
+    {
+     "by": "A",
+     "text": "Since WHEN?"
+    },
+    {
+     "by": "B",
+     "text": "Breakfast."
+    },
+    {
+     "by": "A",
+     "text": "But I did the whole STREET! Both sides! With your name in!"
+    },
+    {
+     "by": "B",
+     "text": "I know. Heard it from the far goal."
+    },
+    {
+     "by": "A",
+     "text": "...huh. that was only me?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Give the battery back.",
+     "by": "B",
+     "reply": "Here. I'll be at the far goal if anyone wants me."
+    },
+    {
+     "say": "You don't need it.",
+     "by": "A",
+     "reply": "DON'T I? ...i'm keeping it for the look."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Say the thing."
+    },
+    {
+     "by": "B",
+     "text": "What thing?"
+    },
+    {
+     "by": "A",
+     "text": "The thing you SAY! With the nod!"
+    },
+    {
+     "by": "B",
+     "text": "...Not bad."
+    },
+    {
+     "by": "A",
+     "text": "THERE it is! Hang on, where's my pen!"
+    },
+    {
+     "by": "B",
+     "text": "You write them down?"
+    },
+    {
+     "by": "A",
+     "text": "With the date! There was a 'decent' in the spring!"
+    },
+    {
+     "by": "B",
+     "text": "That was about a sandwich."
+    },
+    {
+     "by": "A",
+     "text": "I know! I was so happy for it!"
+    }
+   ],
+   "you": [
+    {
+     "say": "Was it a good sandwich?",
+     "by": "B",
+     "reply": "Decent."
+    },
+    {
+     "say": "Ever get a 'good'?",
+     "by": "A",
+     "reply": "Once! To a GATE! I've got it framed!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I'm not flat! I'm RESTING!"
+    },
+    {
+     "by": "B",
+     "text": "Didn't ask. Sit down, though."
+    },
+    {
+     "by": "A",
+     "text": "it's just the bit after. i never know where to put the pompoms."
+    },
+    {
+     "by": "B",
+     "text": "There's a peg."
+    },
+    {
+     "by": "A",
+     "text": "That's YOUR peg."
+    },
+    {
+     "by": "B",
+     "text": "One next to it."
+    },
+    {
+     "by": "A",
+     "text": "...was that always there?"
+    },
+    {
+     "by": "B",
+     "text": "Had a spare screw."
+    }
+   ],
+   "you": [
+    {
+     "say": "Hang them up, then.",
+     "by": "A",
+     "reply": "look at that. they just stay there."
+    },
+    {
+     "say": "It's a bit wonky.",
+     "by": "B",
+     "reply": "Wall's wonky. Peg's fine."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I made a sign and I ran out of sign!"
+    },
+    {
+     "by": "B",
+     "text": "It says “{actA}” and then there's a thumb."
+    },
+    {
+     "by": "A",
+     "text": "That's an exclamation mark!"
+    },
+    {
+     "by": "B",
+     "text": "It's got a nail on it."
+    },
+    {
+     "by": "A",
+     "text": "I drew round my own hand! I got excited!"
+    },
+    {
+     "by": "B",
+     "text": "You could've had the back of my sheet."
+    },
+    {
+     "by": "A",
+     "text": "Can I? For the dot?"
+    },
+    {
+     "by": "B",
+     "text": "That's a lot of card for a dot."
+    },
+    {
+     "by": "A",
+     "text": "It's going to be a BIG dot!"
+    }
+   ],
+   "you": [
+    {
+     "say": "Keep the thumb.",
+     "by": "A",
+     "reply": "The thumb STAYS! i like the thumb."
+    },
+    {
+     "say": "Give them the card.",
+     "by": "B",
+     "reply": "Already cutting it out. It's not that round."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Did you need to do all your laps round my shed?"
+    },
+    {
+     "by": "A",
+     "text": "It's a good CORNER!"
+    },
+    {
+     "by": "B",
+     "text": "You waved every time."
+    },
+    {
+     "by": "A",
+     "text": "You were THERE every time!"
+    },
+    {
+     "by": "B",
+     "text": "I was doing the nets. Wasn't expecting traffic."
+    },
+    {
+     "by": "A",
+     "text": "...should i use a different shed?"
+    },
+    {
+     "by": "B",
+     "text": "Didn't say that."
+    }
+   ],
+   "you": [
+    {
+     "say": "Did you wave back?",
+     "by": "B",
+     "reply": "Had a net in each hand. I nodded."
+    },
+    {
+     "say": "Go on, one more lap.",
+     "by": "A",
+     "reply": "SHED! Here I COME!"
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've got a pan and a spoon and I'm ready when YOU are!"
+    },
+    {
+     "by": "B",
+     "text": "Put the pan down."
+    },
+    {
+     "by": "A",
+     "text": "But it's YOUR list! You're allowed a bang!"
+    },
+    {
+     "by": "B",
+     "text": "I was pleased. It's on the sheet."
+    },
+    {
+     "by": "A",
+     "text": "You were PLEASED?"
+    },
+    {
+     "by": "B",
+     "text": "Don't write that down."
+    },
+    {
+     "by": "A",
+     "text": "Can I hit the pan outside?"
+    },
+    {
+     "by": "B",
+     "text": "...How far outside?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Let them hit the pan.",
+     "by": "B",
+     "reply": "One. Behind the shed. With a sock on the spoon."
+    },
+    {
+     "say": "Write 'pleased' down.",
+     "by": "A",
+     "reply": "In CAPITALS! With the DATE!"
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Got something for your wall."
+    },
+    {
+     "by": "A",
+     "text": "For MY wall?"
+    },
+    {
+     "by": "B",
+     "text": "“{actB}”. My wall's all arrows. It'll get lost."
+    },
+    {
+     "by": "A",
+     "text": "You're GIVING me one?"
+    },
+    {
+     "by": "B",
+     "text": "Lending."
+    },
+    {
+     "by": "A",
+     "text": "I've got a gap right in the middle! I was about to do glitter!"
+    },
+    {
+     "by": "B",
+     "text": "No glitter on it."
+    },
+    {
+     "by": "A",
+     "text": "AROUND it?"
+    }
+   ],
+   "you": [
+    {
+     "say": "A bit of glitter.",
+     "by": "B",
+     "reply": "A bit. I'll be finding it in the bibs till spring."
+    },
+    {
+     "say": "No glitter.",
+     "by": "A",
+     "reply": "okay. i'll just stand next to it."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I only wanted to LOOK at the confetti and now it's all out!"
+    },
+    {
+     "by": "B",
+     "text": "Put it back in the bag."
+    },
+    {
+     "by": "A",
+     "text": "It doesn't GO back in the bag! Have you ever tried?"
+    },
+    {
+     "by": "B",
+     "text": "I've bagged nets in a gale. Give it here."
+    },
+    {
+     "by": "A",
+     "text": "Go on, then!"
+    },
+    {
+     "by": "B",
+     "text": "Pinch the corner. Fold. ...It's up my sleeve."
+    },
+    {
+     "by": "A",
+     "text": "HA!"
+    },
+    {
+     "by": "B",
+     "text": "It's in my tea."
+    }
+   ],
+   "you": [
+    {
+     "say": "Drink it anyway.",
+     "by": "B",
+     "reply": "...Tastes blue."
+    },
+    {
+     "say": "Just throw it.",
+     "by": "A",
+     "reply": "For no REASON? you have no idea how long i've wanted to."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Nothing on. Bench is free."
+    },
+    {
+     "by": "A",
+     "text": "I don't do benches! I do in FRONT of benches!"
+    },
+    {
+     "by": "B",
+     "text": "Try it."
+    },
+    {
+     "by": "A",
+     "text": "...It's cold! What do you do here?"
+    },
+    {
+     "by": "B",
+     "text": "Look at the grass."
+    },
+    {
+     "by": "A",
+     "text": "And then what?"
+    },
+    {
+     "by": "B",
+     "text": "That's the lot."
+    },
+    {
+     "by": "A",
+     "text": "...that bit's a different green."
+    },
+    {
+     "by": "B",
+     "text": "Took me two years to spot that."
+    }
+   ],
+   "you": [
+    {
+     "say": "Which bit?",
+     "by": "A",
+     "reply": "by the post. don't point, it'll know."
+    },
+    {
+     "say": "Budge up.",
+     "by": "B",
+     "reply": "Room for three. Always put the long one out."
+    }
+   ]
+  }
+ ]
+}

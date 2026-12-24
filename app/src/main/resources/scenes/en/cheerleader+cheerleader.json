@@ -1,0 +1,495 @@
+{
+ "dynamic": "Two professional crowds with nobody in the middle. A plans, pencils and pretends to be busy; B improvises, borrows and starts every sign too big. Each thought they were the only one who stays behind after the lights go off. Running bits: the wave that needs a third person, the shared whistle, trying to do it quietly.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Okay! The wave! You start!"
+    },
+    {
+     "by": "B",
+     "text": "I always start! YOU start!"
+    },
+    {
+     "by": "A",
+     "text": "If I start, there's nobody to pass it to!"
+    },
+    {
+     "by": "B",
+     "text": "There's ME!"
+    },
+    {
+     "by": "A",
+     "text": "And who do YOU pass it to?"
+    },
+    {
+     "by": "B",
+     "text": "...Back to you?"
+    },
+    {
+     "by": "A",
+     "text": "That's not a wave! That's two people getting up and sitting down!"
+    },
+    {
+     "by": "B",
+     "text": "Then it's a SMALL wave! I'll get up and sit down as much as I like!"
+    }
+   ],
+   "you": [
+    {
+     "say": "Pass it to me.",
+     "by": "A",
+     "reply": "THREE! We've got THREE! It's practically a stadium!"
+    },
+    {
+     "say": "My arms are staying down.",
+     "by": "B",
+     "reply": "That's fine! You can be the pitch!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've made a sign!"
+    },
+    {
+     "by": "B",
+     "text": "I'VE made a sign!"
+    },
+    {
+     "by": "A",
+     "text": "Mine says “{actA}”! What does yours say?"
+    },
+    {
+     "by": "B",
+     "text": "\"HOORAY FOR THE THI\"!"
+    },
+    {
+     "by": "A",
+     "text": "The thigh?"
+    },
+    {
+     "by": "B",
+     "text": "The THING! I ran out of sign!"
+    },
+    {
+     "by": "A",
+     "text": "You started too big again."
+    },
+    {
+     "by": "B",
+     "text": "I ALWAYS start too big! How do you know when to stop?"
+    },
+    {
+     "by": "A",
+     "text": "i do it in pencil first. don't tell anyone."
+    }
+   ],
+   "you": [
+    {
+     "say": "Hooray for the thi!",
+     "by": "B",
+     "reply": "HOORAY FOR THE THI! Oh, it SCANS!"
+    },
+    {
+     "say": "You use pencil?",
+     "by": "A",
+     "reply": "Only the edges! The middle is PURE NERVE!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I've lost my whistle!"
+    },
+    {
+     "by": "A",
+     "text": "It's round your neck!"
+    },
+    {
+     "by": "B",
+     "text": "No, that's YOURS! I borrowed it!"
+    },
+    {
+     "by": "A",
+     "text": "When?"
+    },
+    {
+     "by": "B",
+     "text": "When you were up the ladder! It was a whistle EMERGENCY!"
+    },
+    {
+     "by": "A",
+     "text": "So was MINE! I looked everywhere! I had to go \"peep\" with my MOUTH!"
+    },
+    {
+     "by": "B",
+     "text": "Oh no. Was it a good peep?"
+    },
+    {
+     "by": "A",
+     "text": "...it was a bit thin."
+    }
+   ],
+   "you": [
+    {
+     "say": "Let's hear the peep.",
+     "by": "A",
+     "reply": "...peep. see? thin."
+    },
+    {
+     "say": "Can't you two share?",
+     "by": "B",
+     "reply": "We can! I'll do the breathing in!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "i did my whole routine on the roof. there was only a pigeon there."
+    },
+    {
+     "by": "B",
+     "text": "Did the pigeon like it?"
+    },
+    {
+     "by": "A",
+     "text": "It left before the LEG!"
+    },
+    {
+     "by": "B",
+     "text": "There's a LEG? Do it now! I'll watch! I won't join in!"
+    },
+    {
+     "by": "A",
+     "text": "You won't last."
+    },
+    {
+     "by": "B",
+     "text": "I WILL last! Go!"
+    },
+    {
+     "by": "A",
+     "text": "Gimme an H!"
+    },
+    {
+     "by": "B",
+     "text": "H! ...Sorry! But you did say gimme!"
+    }
+   ],
+   "you": [
+    {
+     "say": "Skip to the leg.",
+     "by": "A",
+     "reply": "okay. it's this one. the other one just holds me up."
+    },
+    {
+     "say": "H!",
+     "by": "A",
+     "reply": "That's TWO Hs! I only need the one! I'll TAKE it!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "you know after, when they've gone, and the lights do the clunk?"
+    },
+    {
+     "by": "A",
+     "text": "I've always left by then! Busy busy!"
+    },
+    {
+     "by": "B",
+     "text": "you haven't. i can see your feet under the bunting."
+    },
+    {
+     "by": "A",
+     "text": "...where are you?"
+    },
+    {
+     "by": "B",
+     "text": "behind the big drum."
+    },
+    {
+     "by": "A",
+     "text": "i thought that drum had feet."
+    },
+    {
+     "by": "B",
+     "text": "We could both sit out front! In the actual SEATS!"
+    },
+    {
+     "by": "A",
+     "text": "With the lights off?"
+    },
+    {
+     "by": "B",
+     "text": "i'll bring the crisps."
+    }
+   ],
+   "you": [
+    {
+     "say": "What's the clunk like?",
+     "by": "A",
+     "reply": "big. then it's just you and a crisp packet. two crisp packets, now."
+    },
+    {
+     "say": "Budge up, then.",
+     "by": "B",
+     "reply": "You get the MIDDLE! It's the only one without gum!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Let's try doing it quietly! Just to see!"
+    },
+    {
+     "by": "B",
+     "text": "okay. “{actB}”. yay."
+    },
+    {
+     "by": "A",
+     "text": "ooh. that was nice."
+    },
+    {
+     "by": "B",
+     "text": "was it? it felt like going out without shoes. now you."
+    },
+    {
+     "by": "A",
+     "text": "okay. here goes. y... y..."
+    },
+    {
+     "by": "B",
+     "text": "breathe."
+    },
+    {
+     "by": "A",
+     "text": "I can't! It's coming UP! HOORAY!"
+    },
+    {
+     "by": "B",
+     "text": "Oh thank GOODNESS! HOORAY!"
+    }
+   ],
+   "you": [
+    {
+     "say": "So close.",
+     "by": "A",
+     "reply": "i got as far as the y! did you hear the y?"
+    },
+    {
+     "say": "I liked the quiet one.",
+     "by": "B",
+     "reply": "me too. i'll do you one on the way out."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I want to try being WATCHED! YOU be the crowd!"
+    },
+    {
+     "by": "B",
+     "text": "I've never been the crowd! What do I do?"
+    },
+    {
+     "by": "A",
+     "text": "You sit there and go \"ooooh\"!"
+    },
+    {
+     "by": "B",
+     "text": "Ooooh! Is there a snack?"
+    },
+    {
+     "by": "A",
+     "text": "There's ALWAYS a snack!"
+    },
+    {
+     "by": "B",
+     "text": "Why has nobody TOLD me about this? What are you doing now?"
+    },
+    {
+     "by": "A",
+     "text": "Running up and down! Is this what we look like?"
+    },
+    {
+     "by": "B",
+     "text": "yes. it's a lot. it's so good. don't stop."
+    }
+   ],
+   "you": [
+    {
+     "say": "Any room in the crowd?",
+     "by": "B",
+     "reply": "HERE! You hold the snack, I'll do the ooooh!"
+    },
+    {
+     "say": "Do a spin.",
+     "by": "A",
+     "reply": "SPIN! ...Ow. Chair. It still COUNTS!"
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I painted “{actA}” on a bedsheet!"
+    },
+    {
+     "by": "A",
+     "text": "That's MY bedsheet!"
+    },
+    {
+     "by": "B",
+     "text": "It was the right SIZE!"
+    },
+    {
+     "by": "A",
+     "text": "I was going to sleep on that!"
+    },
+    {
+     "by": "B",
+     "text": "You still can! It's just a bit LOUD now!"
+    },
+    {
+     "by": "A",
+     "text": "...did you do the glitter round the edge by hand?"
+    },
+    {
+     "by": "B",
+     "text": "one bit at a time. it's what i'd want on mine."
+    },
+    {
+     "by": "A",
+     "text": "Right. Lift that end. It's going UP."
+    }
+   ],
+   "you": [
+    {
+     "say": "I can help lift.",
+     "by": "B",
+     "reply": "Take the corner! No, the DRY corner! ...oh well! You're in it now!"
+    },
+    {
+     "say": "Isn't that going to itch?",
+     "by": "A",
+     "reply": "it's my only sheet. i'm going to sparkle for months."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "What do we do with our arms when we're not waving them?"
+    },
+    {
+     "by": "B",
+     "text": "I've been holding mine like this!"
+    },
+    {
+     "by": "A",
+     "text": "That's a teapot."
+    },
+    {
+     "by": "B",
+     "text": "I don't know where they GO! Where do other people put them?"
+    },
+    {
+     "by": "A",
+     "text": "Pockets?"
+    },
+    {
+     "by": "B",
+     "text": "My pockets are full of confetti! I'd never get them out again!"
+    }
+   ],
+   "you": [
+    {
+     "say": "Just let them hang.",
+     "by": "B",
+     "reply": "whoa. they're so heavy. have they always been this heavy?"
+    },
+    {
+     "say": "Teapot's fine.",
+     "by": "A",
+     "reply": "Teapot it IS! TWO teapots! Spouts to the middle!"
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "We've got nothing on! Can we cheer for the radiator?"
+    },
+    {
+     "by": "A",
+     "text": "What's it done?"
+    },
+    {
+     "by": "B",
+     "text": "It came ON!"
+    },
+    {
+     "by": "A",
+     "text": "RADIATOR! RADIATOR! Oh, it's clanking! It's joining IN!"
+    },
+    {
+     "by": "B",
+     "text": "Now the lamp!"
+    },
+    {
+     "by": "A",
+     "text": "The lamp hasn't done anything!"
+    },
+    {
+     "by": "B",
+     "text": "It's been on the whole TIME! Nobody ever says!"
+    },
+    {
+     "by": "A",
+     "text": "oh no. you're right. sorry, lamp."
+    }
+   ],
+   "you": [
+    {
+     "say": "Well done, lamp.",
+     "by": "A",
+     "reply": "look at it. it's gone all warm."
+    },
+    {
+     "say": "The door looks left out.",
+     "by": "B",
+     "reply": "DOOR! You OPEN! And you SHUT! You do BOTH!"
+    }
+   ]
+  }
+ ]
+}

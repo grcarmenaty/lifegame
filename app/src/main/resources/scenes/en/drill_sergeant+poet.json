@@ -1,0 +1,621 @@
+{
+ "dynamic": "The Sergeant wants a report; the Poet supplies weather and a semicolon. The Sergeant can't believe anyone lives with their laces undone, and quietly keeps the Poet upright. The Poet can't bear the word 'satisfactory' and suspects the Sergeant is the better writer. Running bits: the log the Poet keeps getting into, the laces, the Sergeant's hidden rhymes, the mugs in the shed.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Report."
+    },
+    {
+     "by": "B",
+     "text": "The light was on the step; then it wasn't."
+    },
+    {
+     "by": "A",
+     "text": "That's not a report."
+    },
+    {
+     "by": "B",
+     "text": "It's what happened."
+    },
+    {
+     "by": "A",
+     "text": "Did you shut the gate. Yes or no."
+    },
+    {
+     "by": "B",
+     "text": "Yes. Although 'shut' is a funny sort of word, when you..."
+    },
+    {
+     "by": "A",
+     "text": "'Yes.' That's going in the log. And the shed?"
+    },
+    {
+     "by": "B",
+     "text": "Also yes. Oh, look, one on top of the other. That's nearly a couplet."
+    },
+    {
+     "by": "A",
+     "text": "It's a list."
+    }
+   ],
+   "you": [
+    {
+     "say": "It's a bit of a couplet.",
+     "by": "A",
+     "reply": "Stand easy, the pair of you. ...Which bit?"
+    },
+    {
+     "say": "No, that's a list.",
+     "by": "B",
+     "reply": "Outvoted. I'll change it back when you're both asleep."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Your laces."
+    },
+    {
+     "by": "B",
+     "text": "They're resting."
+    },
+    {
+     "by": "A",
+     "text": "You'll go over on the step."
+    },
+    {
+     "by": "B",
+     "text": "I did. That's how I found out what's under it."
+    },
+    {
+     "by": "A",
+     "text": "Foot. Up here."
+    },
+    {
+     "by": "B",
+     "text": "You can't kneel down in front of them."
+    },
+    {
+     "by": "A",
+     "text": "I'm inspecting the floor. Who taught you to tie these?"
+    },
+    {
+     "by": "B",
+     "text": "Nobody. I read about it."
+    },
+    {
+     "by": "A",
+     "text": "It shows. Other foot."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is that a double knot?",
+     "by": "A",
+     "reply": "It's regulation. ...It's a bow. Don't look at it."
+    },
+    {
+     "say": "What was under the step?",
+     "by": "B",
+     "reply": "A teaspoon. I've been wondering about it since."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Somebody's been in my log."
+    },
+    {
+     "by": "B",
+     "text": "It was open."
+    },
+    {
+     "by": "A",
+     "text": "It says “{actB}”. Then it says 'a window'. What window?"
+    },
+    {
+     "by": "B",
+     "text": "The first part's theirs. The window's mine."
+    },
+    {
+     "by": "A",
+     "text": "There's no window in the log."
+    },
+    {
+     "by": "B",
+     "text": "There is now."
+    },
+    {
+     "by": "A",
+     "text": "...Which way does it face?"
+    },
+    {
+     "by": "B",
+     "text": "The gate."
+    },
+    {
+     "by": "A",
+     "text": "Leave it in, then."
+    }
+   ],
+   "you": [
+    {
+     "say": "What can you see from it?",
+     "by": "B",
+     "reply": "Somebody going out to check the lamp. They think nobody's looking."
+    },
+    {
+     "say": "Can I write in it too?",
+     "by": "A",
+     "reply": "Block capitals. No windows. ...One window."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's this under the blotter?"
+    },
+    {
+     "by": "A",
+     "text": "Stores list."
+    },
+    {
+     "by": "B",
+     "text": "It rhymes."
+    },
+    {
+     "by": "A",
+     "text": "Some stores do."
+    },
+    {
+     "by": "B",
+     "text": "'Boots in a line, and one pair thine.'"
+    },
+    {
+     "by": "A",
+     "text": "Put it down."
+    },
+    {
+     "by": "B",
+     "text": "Thine!"
+    },
+    {
+     "by": "A",
+     "text": "Ran out of words. Used an old one."
+    },
+    {
+     "by": "B",
+     "text": "I've been at my desk for days, and all I got was a blot. Can I keep this?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Whose boots are they?",
+     "by": "A",
+     "reply": "There's a hook with your name on it. Work it out."
+    },
+    {
+     "say": "I like 'thine'.",
+     "by": "A",
+     "reply": "It's struck out. ...It was struck out. Who's rubbed that?"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Say something nice about the week."
+    },
+    {
+     "by": "A",
+     "text": "Satisfactory."
+    },
+    {
+     "by": "B",
+     "text": "Nicer."
+    },
+    {
+     "by": "A",
+     "text": "Very satisfactory."
+    },
+    {
+     "by": "B",
+     "text": "I saw you smile at that list, and that's the best you can do?"
+    },
+    {
+     "by": "A",
+     "text": "What have you got, then?"
+    },
+    {
+     "by": "B",
+     "text": "A page of words. 'Fine' is crossed out. 'Glad' is crossed out."
+    },
+    {
+     "by": "A",
+     "text": "What's that at the bottom?"
+    },
+    {
+     "by": "B",
+     "text": "...It's in pencil. It says 'satisfactory'."
+    }
+   ],
+   "you": [
+    {
+     "say": "Satisfactory's fine by me.",
+     "by": "A",
+     "reply": "Two votes. Underline it, {b}. ...Twice."
+    },
+    {
+     "say": "What was wrong with 'glad'?",
+     "by": "B",
+     "reply": "Nothing. I got shy."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You're on lamp duty."
+    },
+    {
+     "by": "B",
+     "text": "Me? Why?"
+    },
+    {
+     "by": "A",
+     "text": "You're up all night regardless."
+    },
+    {
+     "by": "B",
+     "text": "I'm up looking at the dark. A lamp would ruin it."
+    },
+    {
+     "by": "A",
+     "text": "People use that step. I want it lit."
+    },
+    {
+     "by": "B",
+     "text": "I'd end up writing down where the light gets to."
+    },
+    {
+     "by": "A",
+     "text": "You'd end up trimming the wick."
+    },
+    {
+     "by": "B",
+     "text": "Could I do both?"
+    },
+    {
+     "by": "A",
+     "text": "Wick first."
+    }
+   ],
+   "you": [
+    {
+     "say": "I can manage in the dark.",
+     "by": "A",
+     "reply": "Course you can. Lamp stays."
+    },
+    {
+     "say": "Let them off, {a}.",
+     "by": "A",
+     "reply": "Already have. I trimmed it on the way in."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What are the words to that?"
+    },
+    {
+     "by": "A",
+     "text": "To what?"
+    },
+    {
+     "by": "B",
+     "text": "The thing you've been whistling."
+    },
+    {
+     "by": "A",
+     "text": "It's a march. Hasn't got any."
+    },
+    {
+     "by": "B",
+     "text": "It's a bit flat."
+    },
+    {
+     "by": "A",
+     "text": "It's meant to be flat. ...You could put some words in."
+    },
+    {
+     "by": "B",
+     "text": "To a march?"
+    },
+    {
+     "by": "A",
+     "text": "Short ones."
+    }
+   ],
+   "you": [
+    {
+     "say": "Put my name in it.",
+     "by": "B",
+     "reply": "I tried. The boots kept landing on the wrong bit."
+    },
+    {
+     "say": "No words. Just whistle.",
+     "by": "A",
+     "reply": "Sound judgement. From the top, then."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Read that entry back."
+    },
+    {
+     "by": "B",
+     "text": "“{actA}”. Full stop."
+    },
+    {
+     "by": "A",
+     "text": "There's no full stop."
+    },
+    {
+     "by": "B",
+     "text": "I could feel one."
+    },
+    {
+     "by": "A",
+     "text": "That's theirs. It goes in the way they had it."
+    },
+    {
+     "by": "B",
+     "text": "Bare like that?"
+    },
+    {
+     "by": "A",
+     "text": "It's not bare. It's right."
+    },
+    {
+     "by": "B",
+     "text": "...That's what I've been trying to say about writing for years."
+    },
+    {
+     "by": "A",
+     "text": "Should've used fewer words."
+    }
+   ],
+   "you": [
+    {
+     "say": "The full stop can stay.",
+     "by": "A",
+     "reply": "Overruled in my own log. One full stop, signed for."
+    },
+    {
+     "say": "What's on your page, {b}?",
+     "by": "B",
+     "reply": "White space. I've been round the edges twice; it's very well made."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I stood in the doorway for a good while this week."
+    },
+    {
+     "by": "A",
+     "text": "Doing what?"
+    },
+    {
+     "by": "B",
+     "text": "Looking at the doorway."
+    },
+    {
+     "by": "A",
+     "text": "See anything?"
+    },
+    {
+     "by": "B",
+     "text": "The latch was still moving."
+    },
+    {
+     "by": "A",
+     "text": "Did you have your boots on?"
+    },
+    {
+     "by": "B",
+     "text": "...No."
+    },
+    {
+     "by": "A",
+     "text": "I'll find you some socks."
+    }
+   ],
+   "you": [
+    {
+     "say": "Get them the thick ones.",
+     "by": "A",
+     "reply": "Grey, thick, two pairs. They'll say it's the wrong grey."
+    },
+    {
+     "say": "What's so good about a latch?",
+     "by": "B",
+     "reply": "It knows before I do. I'm quite jealous of it."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You've put them down as 'visitor'."
+    },
+    {
+     "by": "A",
+     "text": "They came in by the gate."
+    },
+    {
+     "by": "B",
+     "text": "They've got their own hook! Can I change it?"
+    },
+    {
+     "by": "A",
+     "text": "What to?"
+    },
+    {
+     "by": "B",
+     "text": "I don't know yet. I've been hunting for it since the clocks changed."
+    },
+    {
+     "by": "A",
+     "text": "Log shuts at ten."
+    },
+    {
+     "by": "B",
+     "text": "Could it shut slowly?"
+    },
+    {
+     "by": "A",
+     "text": "...I could look for the key for a bit."
+    }
+   ],
+   "you": [
+    {
+     "say": "'Visitor' will do for now.",
+     "by": "B",
+     "reply": "'For now.' Oh, that's better than mine. Budge over, I'm adding it."
+    },
+    {
+     "say": "Leave it open, {a}.",
+     "by": "A",
+     "reply": "It's open. I've wedged a boot in it."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Is anybody using this page?"
+    },
+    {
+     "by": "A",
+     "text": "It's got lines on."
+    },
+    {
+     "by": "B",
+     "text": "I'll write in the gaps."
+    },
+    {
+     "by": "A",
+     "text": "Nobody writes in the gaps."
+    },
+    {
+     "by": "B",
+     "text": "What do you think they're for?"
+    },
+    {
+     "by": "A",
+     "text": "Air."
+    },
+    {
+     "by": "B",
+     "text": "Oh, that's good. Can I use that?"
+    },
+    {
+     "by": "A",
+     "text": "No. Give me the page back."
+    }
+   ],
+   "you": [
+    {
+     "say": "Leave it blank, I like it.",
+     "by": "A",
+     "reply": "Blank it is. I'll initial it."
+    },
+    {
+     "say": "'Air' was good, though.",
+     "by": "A",
+     "reply": "It was a remark about paper. As you were."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What sort of quiet would you say this is?"
+    },
+    {
+     "by": "A",
+     "text": "The quiet sort."
+    },
+    {
+     "by": "B",
+     "text": "Boots-off quiet, or something-behind-the-shed quiet?"
+    },
+    {
+     "by": "A",
+     "text": "Boots off. I've checked the shed."
+    },
+    {
+     "by": "B",
+     "text": "What's in the shed?"
+    },
+    {
+     "by": "A",
+     "text": "Mugs."
+    },
+    {
+     "by": "B",
+     "text": "How many?"
+    },
+    {
+     "by": "A",
+     "text": "Enough. We don't discuss the mugs."
+    }
+   ],
+   "you": [
+    {
+     "say": "How many is enough?",
+     "by": "A",
+     "reply": "One each, and some over for whoever turns up. ...Forty."
+    },
+    {
+     "say": "Boots off, then.",
+     "by": "B",
+     "reply": "There goes the first one. Now we all wait for the other."
+    }
+   ]
+  }
+ ]
+}

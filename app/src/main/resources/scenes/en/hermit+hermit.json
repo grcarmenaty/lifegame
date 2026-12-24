@@ -1,0 +1,519 @@
+{
+ "dynamic": "Each climbed the same hill to be alone and found the other one already there. Neither has forgiven it and neither would move. They communicate through smoke, spades and denial. A is slightly fussier and sweeps; B is the borrower and the one who notices. Running bits: the spade and the unbuilt fence, whose kettle is better, the accidental wave, the path between the huts that nobody made, the goat.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You've still got my spade."
+    },
+    {
+     "by": "B",
+     "text": "Hm."
+    },
+    {
+     "by": "A",
+     "text": "That's not an answer."
+    },
+    {
+     "by": "B",
+     "text": "It's in the ground. I was digging a hole. For a post."
+    },
+    {
+     "by": "A",
+     "text": "What post?"
+    },
+    {
+     "by": "B",
+     "text": "Fence. Between yours and mine."
+    },
+    {
+     "by": "A",
+     "text": "...How far did you get?"
+    },
+    {
+     "by": "B",
+     "text": "One hole. Then I sat on the edge of it. Nice view of yours."
+    },
+    {
+     "by": "A",
+     "text": "Leave it at the one hole."
+    }
+   ],
+   "you": [
+    {
+     "say": "What'll you do with the hole?",
+     "by": "B",
+     "reply": "It's got water in. Something's moved in already. Can't fill it now."
+    },
+    {
+     "say": "What was the fence for?",
+     "by": "A",
+     "reply": "Sheep, I expect. We haven't got sheep."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Saw your smoke."
+    },
+    {
+     "by": "A",
+     "text": "Saw yours."
+    },
+    {
+     "by": "B",
+     "text": "Thought, that's a bit much."
+    },
+    {
+     "by": "A",
+     "text": "The wood was damp."
+    },
+    {
+     "by": "B",
+     "text": "Looked like a party."
+    },
+    {
+     "by": "A",
+     "text": "It was a second log."
+    },
+    {
+     "by": "B",
+     "text": "...I put on three, after that."
+    },
+    {
+     "by": "A",
+     "text": "I know. I could see to read."
+    }
+   ],
+   "you": [
+    {
+     "say": "Some party.",
+     "by": "A",
+     "reply": "There was a biscuit. It got out of hand."
+    },
+    {
+     "say": "Can I come to the next one?",
+     "by": "B",
+     "reply": "You were the last one."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Go on, then."
+    },
+    {
+     "by": "B",
+     "text": "You go on."
+    },
+    {
+     "by": "A",
+     "text": "I went first last time."
+    },
+    {
+     "by": "B",
+     "text": "You said 'hm'."
+    },
+    {
+     "by": "A",
+     "text": "That was going first."
+    },
+    {
+     "by": "B",
+     "text": "Fine. “{actB}”."
+    },
+    {
+     "by": "A",
+     "text": "Steady on. All at once?"
+    },
+    {
+     "by": "B",
+     "text": "Your turn."
+    },
+    {
+     "by": "A",
+     "text": "Pleased. There. I'll want tomorrow off."
+    }
+   ],
+   "you": [
+    {
+     "say": "Hm.",
+     "by": "B",
+     "reply": "Well put."
+    },
+    {
+     "say": "That was quite a speech.",
+     "by": "A",
+     "reply": "I practised on the kettle. It walked out."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Tea?"
+    },
+    {
+     "by": "B",
+     "text": "Haven't got all night. I've seen your kettle work."
+    },
+    {
+     "by": "A",
+     "text": "It's thorough."
+    },
+    {
+     "by": "B",
+     "text": "Mine's done in half the time."
+    },
+    {
+     "by": "A",
+     "text": "Yours screams."
+    },
+    {
+     "by": "B",
+     "text": "It's letting me know. Then I have to say something back."
+    },
+    {
+     "by": "A",
+     "text": "What do you say?"
+    },
+    {
+     "by": "B",
+     "text": "'That's the kettle.'"
+    }
+   ],
+   "you": [
+    {
+     "say": "I like the scream.",
+     "by": "B",
+     "reply": "Somebody has to. The owls have moved."
+    },
+    {
+     "say": "Is it ready yet?",
+     "by": "A",
+     "reply": "No. Good, isn't it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You waved at me."
+    },
+    {
+     "by": "B",
+     "text": "When?"
+    },
+    {
+     "by": "A",
+     "text": "From your step. With a cloth."
+    },
+    {
+     "by": "B",
+     "text": "I was shaking out a cloth."
+    },
+    {
+     "by": "A",
+     "text": "...I waved back."
+    },
+    {
+     "by": "B",
+     "text": "I saw. I thought you had a wasp."
+    },
+    {
+     "by": "A",
+     "text": "Both arms, I did."
+    },
+    {
+     "by": "B",
+     "text": "Thought it was a big wasp."
+    },
+    {
+     "by": "A",
+     "text": "It looked like a wave."
+    }
+   ],
+   "you": [
+    {
+     "say": "Wave properly, then.",
+     "by": "B",
+     "reply": "What, now? With the whole arm?"
+    },
+    {
+     "say": "I expect it was a wasp.",
+     "by": "A",
+     "reply": "Thank you. Yes. We'll say wasp."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Do you get deer, up your side?"
+    },
+    {
+     "by": "B",
+     "text": "Why?"
+    },
+    {
+     "by": "A",
+     "text": "No reason. In case anybody asked about the path."
+    },
+    {
+     "by": "B",
+     "text": "The one from your step to mine."
+    },
+    {
+     "by": "A",
+     "text": "Deer."
+    },
+    {
+     "by": "B",
+     "text": "In boots?"
+    },
+    {
+     "by": "A",
+     "text": "Some are particular."
+    },
+    {
+     "by": "B",
+     "text": "It goes round the hole and stops at my other chair."
+    },
+    {
+     "by": "A",
+     "text": "Deer get tired."
+    }
+   ],
+   "you": [
+    {
+     "say": "I blame the deer.",
+     "by": "A",
+     "reply": "Good. Somebody talk to it about its boots."
+    },
+    {
+     "say": "Whose boots are those?",
+     "by": "B",
+     "reply": "Same size as the path. I wasn't going to say."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Come and sit in here."
+    },
+    {
+     "by": "B",
+     "text": "I've got a chair."
+    },
+    {
+     "by": "A",
+     "text": "It's out in the rain."
+    },
+    {
+     "by": "B",
+     "text": "So was I. It was nice. Nobody about."
+    },
+    {
+     "by": "A",
+     "text": "I've swept."
+    },
+    {
+     "by": "B",
+     "text": "You want me to look at your floor."
+    },
+    {
+     "by": "A",
+     "text": "I never said that."
+    },
+    {
+     "by": "B",
+     "text": "...It's a good floor."
+    }
+   ],
+   "you": [
+    {
+     "say": "Where did the dust go?",
+     "by": "A",
+     "reply": "Under that chair. Don't look, {b}'s being polite."
+    },
+    {
+     "say": "What do you do in the rain?",
+     "by": "B",
+     "reply": "Drip. You get to know which bit's next."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's that on your shelf?"
+    },
+    {
+     "by": "A",
+     "text": "Jar."
+    },
+    {
+     "by": "B",
+     "text": "What's it say on the label?"
+    },
+    {
+     "by": "A",
+     "text": "“{actA}”."
+    },
+    {
+     "by": "B",
+     "text": "You've drawn a border on it."
+    },
+    {
+     "by": "A",
+     "text": "The pen slipped."
+    },
+    {
+     "by": "B",
+     "text": "All the way round?"
+    },
+    {
+     "by": "A",
+     "text": "...What have you got on yours?"
+    },
+    {
+     "by": "B",
+     "text": "A spoon. We keep each other company."
+    }
+   ],
+   "you": [
+    {
+     "say": "It's a nice border.",
+     "by": "A",
+     "reply": "It was a long slip. Took most of the evening."
+    },
+    {
+     "say": "How's the spoon?",
+     "by": "B",
+     "reply": "Easy to live with. Bit of a dent."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Quiet."
+    },
+    {
+     "by": "B",
+     "text": "I didn't say anything."
+    },
+    {
+     "by": "A",
+     "text": "No. I mean it is. Nothing on at mine."
+    },
+    {
+     "by": "B",
+     "text": "Nor mine."
+    },
+    {
+     "by": "A",
+     "text": "Nice."
+    },
+    {
+     "by": "B",
+     "text": "It was."
+    },
+    {
+     "by": "A",
+     "text": "What does that mean?"
+    },
+    {
+     "by": "B",
+     "text": "You keep telling me about it."
+    }
+   ],
+   "you": [
+    {
+     "say": "Shh.",
+     "by": "B",
+     "reply": "There. Been trying to say that for years."
+    },
+    {
+     "say": "Shall I leave you to it?",
+     "by": "A",
+     "reply": "No. You're all right. You sit there and be on my side."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Your goat's on my roof."
+    },
+    {
+     "by": "A",
+     "text": "I haven't got a goat."
+    },
+    {
+     "by": "B",
+     "text": "I've been feeding it. I thought it was yours."
+    },
+    {
+     "by": "A",
+     "text": "...I've been feeding it. I thought it was yours."
+    },
+    {
+     "by": "B",
+     "text": "No wonder it stayed."
+    },
+    {
+     "by": "A",
+     "text": "Nothing on at yours? We could get it down."
+    },
+    {
+     "by": "B",
+     "text": "Nothing on. You?"
+    },
+    {
+     "by": "A",
+     "text": "No. ...It looks settled, though."
+    },
+    {
+     "by": "B",
+     "text": "It's eating the roof."
+    }
+   ],
+   "you": [
+    {
+     "say": "What's its name?",
+     "by": "B",
+     "reply": "I've been calling it {a}'s."
+    },
+    {
+     "say": "Maybe it's my goat.",
+     "by": "A",
+     "reply": "Is it? Then you'd better come up and see where it lives."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,601 @@
+{
+ "dynamic": "The Mentor once finished somebody's sentence and will never do it again; the Poet never finishes one and would quite like help. The Mentor finds the fuss over words impossible and is wicked about it, very politely. The Poet finds the calm maddening and keeps sitting in the Mentor's chair to see how it's done. Running bits: the sentence nobody will finish, plain words that turn out better than the poem, the notebook and its margin.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "The kettle is... no. Wait."
+    },
+    {
+     "by": "A",
+     "text": "I'm waiting."
+    },
+    {
+     "by": "B",
+     "text": "The kettle is a small... you could help, you know."
+    },
+    {
+     "by": "A",
+     "text": "I'd rather not. I know how I'd end it, and it would be wrong."
+    },
+    {
+     "by": "B",
+     "text": "How would you end it?"
+    },
+    {
+     "by": "A",
+     "text": "'The kettle is on.'"
+    },
+    {
+     "by": "B",
+     "text": "That's annoyingly good."
+    },
+    {
+     "by": "A",
+     "text": "It's also boiled twice while you looked at it."
+    }
+   ],
+   "you": [
+    {
+     "say": "The kettle is loud.",
+     "by": "B",
+     "reply": "Loud. Yes. Nobody move, I'm writing that down."
+    },
+    {
+     "say": "I'd love a cup.",
+     "by": "A",
+     "reply": "Of course, and you'll have it before the poem, I think."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You've been writing in my notebook."
+    },
+    {
+     "by": "B",
+     "text": "Only in the margin."
+    },
+    {
+     "by": "A",
+     "text": "I'd put “{actA}”, quite neatly, and after it you've put a comma."
+    },
+    {
+     "by": "B",
+     "text": "It wanted one."
+    },
+    {
+     "by": "A",
+     "text": "At the end?"
+    },
+    {
+     "by": "B",
+     "text": "So it isn't over."
+    },
+    {
+     "by": "A",
+     "text": "I see. And do you put them in your own?"
+    },
+    {
+     "by": "B",
+     "text": "No, I leave mine bare. I'm showing off."
+    },
+    {
+     "by": "A",
+     "text": "Then I'll keep the comma, but I'm putting the pen somewhere higher."
+    }
+   ],
+   "you": [
+    {
+     "say": "I like the comma.",
+     "by": "B",
+     "reply": "It took me all afternoon. I tried a semicolon first. Awful scenes."
+    },
+    {
+     "say": "How high is higher?",
+     "by": "A",
+     "reply": "The top of the dresser, my dear. I can't reach it either."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "That's my chair."
+    },
+    {
+     "by": "B",
+     "text": "I know. I'm finding out what you see from it."
+    },
+    {
+     "by": "A",
+     "text": "The street, mostly, and next door's cat."
+    },
+    {
+     "by": "B",
+     "text": "You tell that window things. I've heard you."
+    },
+    {
+     "by": "A",
+     "text": "And you tell the teapot."
+    },
+    {
+     "by": "B",
+     "text": "The teapot never asks what I mean."
+    },
+    {
+     "by": "A",
+     "text": "No, it only drips. What can you see, then?"
+    },
+    {
+     "by": "B",
+     "text": "The gate. The whole gate. You'd see anybody coming."
+    },
+    {
+     "by": "A",
+     "text": "Would you? I hadn't noticed."
+    }
+   ],
+   "you": [
+    {
+     "say": "Budge up, I want a look.",
+     "by": "B",
+     "reply": "Left a bit. There. Now you know as well."
+    },
+    {
+     "say": "So you watch the gate.",
+     "by": "A",
+     "reply": "I watch the cat, my dear, and the gate happens to be behind it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I've written a very short poem. Shall I?"
+    },
+    {
+     "by": "A",
+     "text": "Please."
+    },
+    {
+     "by": "B",
+     "text": "'Two cups.'"
+    },
+    {
+     "by": "A",
+     "text": "Yes?"
+    },
+    {
+     "by": "B",
+     "text": "That's the poem."
+    },
+    {
+     "by": "A",
+     "text": "Ah. I was being careful not to interrupt."
+    },
+    {
+     "by": "B",
+     "text": "You left an enormous pause. It was rather nice. Can I put it in?"
+    },
+    {
+     "by": "A",
+     "text": "Do. I've plenty of those."
+    }
+   ],
+   "you": [
+    {
+     "say": "Shouldn't it be three cups?",
+     "by": "B",
+     "reply": "Three. Oh, that's what was wrong with it."
+    },
+    {
+     "say": "Read it again.",
+     "by": "A",
+     "reply": "Yes, do, and I'll try to be quicker at the end."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's the word for the bit of tea you leave in the cup?"
+    },
+    {
+     "by": "A",
+     "text": "Cold."
+    },
+    {
+     "by": "B",
+     "text": "No, for the leaving of it."
+    },
+    {
+     "by": "A",
+     "text": "Washing up."
+    },
+    {
+     "by": "B",
+     "text": "You're doing this on purpose."
+    },
+    {
+     "by": "A",
+     "text": "A little. I'm in good spirits, and this is how it comes out."
+    },
+    {
+     "by": "B",
+     "text": "I thought I was the difficult one."
+    },
+    {
+     "by": "A",
+     "text": "You can be difficult next. What do you call that, at the bottom?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Dregs.",
+     "by": "B",
+     "reply": "Dregs. It was sitting there the whole time. I'm furious."
+    },
+    {
+     "say": "Are you always like this?",
+     "by": "A",
+     "reply": "Only in company. On our own we're dreadful."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I started a line this morning. I got as far as 'and'."
+    },
+    {
+     "by": "A",
+     "text": "And?"
+    },
+    {
+     "by": "B",
+     "text": "Yes. That's where it stops."
+    },
+    {
+     "by": "A",
+     "text": "I see. Mine says 'fine, some cloud', and then there's a bit about the sill."
+    },
+    {
+     "by": "B",
+     "text": "You just put the thing down and walk away from it?"
+    },
+    {
+     "by": "A",
+     "text": "I do, and then I fill the kettle."
+    },
+    {
+     "by": "B",
+     "text": "Would you finish mine?"
+    },
+    {
+     "by": "A",
+     "text": "No, I shan't. Keep your 'and'. I like it there."
+    }
+   ],
+   "you": [
+    {
+     "say": "And then what?",
+     "by": "B",
+     "reply": "Don't rush me. ...No, do. Ask me again."
+    },
+    {
+     "say": "I like the 'and' too.",
+     "by": "A",
+     "reply": "Then that's settled, and I'll fetch the good paper."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've a tune I can't get rid of, and it hasn't any words."
+    },
+    {
+     "by": "B",
+     "text": "How does it go?"
+    },
+    {
+     "by": "A",
+     "text": "Four notes, and then the same four. It got into the washing up."
+    },
+    {
+     "by": "B",
+     "text": "I could write you something. My desk's clear."
+    },
+    {
+     "by": "A",
+     "text": "Words might frighten it off."
+    },
+    {
+     "by": "B",
+     "text": "One, then. A short one."
+    },
+    {
+     "by": "A",
+     "text": "Which?"
+    },
+    {
+     "by": "B",
+     "text": "'Mm.'"
+    },
+    {
+     "by": "A",
+     "text": "Oh, that's very good. That fits all four."
+    }
+   ],
+   "you": [
+    {
+     "say": "Mm.",
+     "by": "A",
+     "reply": "There, now, that's practically a choir."
+    },
+    {
+     "say": "Hum it for us.",
+     "by": "B",
+     "reply": "They have been. I've listened twice. Don't fix it."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've written “{actA}” on a card, and now I can't think where to put it."
+    },
+    {
+     "by": "B",
+     "text": "Not the mantelpiece. That's where cards go to be dusted."
+    },
+    {
+     "by": "A",
+     "text": "I thought the sill."
+    },
+    {
+     "by": "B",
+     "text": "Your plant'll lean on it."
+    },
+    {
+     "by": "A",
+     "text": "I don't believe it would mind. Where do you keep things?"
+    },
+    {
+     "by": "B",
+     "text": "Bottom drawer, under something. Then I keep getting up to look."
+    },
+    {
+     "by": "A",
+     "text": "That doesn't sound restful."
+    },
+    {
+     "by": "B",
+     "text": "It's awful. Put it on the sill."
+    }
+   ],
+   "you": [
+    {
+     "say": "The sill's good.",
+     "by": "A",
+     "reply": "I thought so, and the plant has already leaned over to read it."
+    },
+    {
+     "say": "What's in the drawer now?",
+     "by": "B",
+     "reply": "Spoons. I was as surprised as you are."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I've used up all your paper. I was writing a thank-you."
+    },
+    {
+     "by": "A",
+     "text": "All of it? And how does it go?"
+    },
+    {
+     "by": "B",
+     "text": "'Thanks.'"
+    },
+    {
+     "by": "A",
+     "text": "On all that paper?"
+    },
+    {
+     "by": "B",
+     "text": "The rest is how I got there. At one point there was an 'eternally'."
+    },
+    {
+     "by": "A",
+     "text": "Oh dear."
+    },
+    {
+     "by": "B",
+     "text": "I know. Would you like it? I can't have it in the house."
+    },
+    {
+     "by": "A",
+     "text": "I would, rather. There's a draught it might do for."
+    }
+   ],
+   "you": [
+    {
+     "say": "'Thanks' is plenty.",
+     "by": "B",
+     "reply": "It is now. When I started, it was wearing a hat."
+    },
+    {
+     "say": "Is there really no paper?",
+     "by": "A",
+     "reply": "There's the drawer lining, my dear, but do keep your voice down."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You've gone very quiet, and I poured that a while ago."
+    },
+    {
+     "by": "B",
+     "text": "I'm happy. I don't know what to do with my hands."
+    },
+    {
+     "by": "A",
+     "text": "You might hold the cup."
+    },
+    {
+     "by": "B",
+     "text": "Could you tell? Before I said?"
+    },
+    {
+     "by": "A",
+     "text": "Your ears are pink, my dear."
+    },
+    {
+     "by": "B",
+     "text": "Both of them?"
+    },
+    {
+     "by": "A",
+     "text": "Both, and they're a good deal warmer than that tea."
+    }
+   ],
+   "you": [
+    {
+     "say": "Drink your tea.",
+     "by": "B",
+     "reply": "It's stone cold and I don't mind at all. Somebody write that down."
+    },
+    {
+     "say": "They are quite pink.",
+     "by": "B",
+     "reply": "Pink. Not 'rose'. Thank you, I'd have said 'rose' and regretted it."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've nothing on my side of the table. Have you?"
+    },
+    {
+     "by": "B",
+     "text": "An elastic band."
+    },
+    {
+     "by": "A",
+     "text": "Oh, well, if we're counting that, I've a button."
+    },
+    {
+     "by": "B",
+     "text": "Whose?"
+    },
+    {
+     "by": "A",
+     "text": "I've never known. I keep it in case somebody comes back for it."
+    },
+    {
+     "by": "B",
+     "text": "Is that true, or are you being me?"
+    },
+    {
+     "by": "A",
+     "text": "It's true. It's blue."
+    },
+    {
+     "by": "B",
+     "text": "Don't say any more, that's perfect. What sort of blue?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Let me see the button.",
+     "by": "A",
+     "reply": "Here, and mind, it rolls. It's been under every chair in the house."
+    },
+    {
+     "say": "Swap you the elastic band.",
+     "by": "B",
+     "reply": "Done. No, wait. I've grown attached."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You're good with words. Would you look at this crossword?"
+    },
+    {
+     "by": "B",
+     "text": "I'm slow with words. It's not the same. Go on."
+    },
+    {
+     "by": "A",
+     "text": "Seven letters, 'easily broken', and it ends in E."
+    },
+    {
+     "by": "B",
+     "text": "Promise."
+    },
+    {
+     "by": "A",
+     "text": "I'd put 'fragile'."
+    },
+    {
+     "by": "B",
+     "text": "Does that fit?"
+    },
+    {
+     "by": "A",
+     "text": "They both fit, that's what's so tiresome about it."
+    },
+    {
+     "by": "B",
+     "text": "Put them both in. Write small."
+    }
+   ],
+   "you": [
+    {
+     "say": "It's 'fragile'.",
+     "by": "B",
+     "reply": "It is. I'll go down with 'promise', if it's all the same."
+    },
+    {
+     "say": "What's four across?",
+     "by": "A",
+     "reply": "A river, and I've been stuck in it since lunch."
+    }
+   ]
+  }
+ ]
+}

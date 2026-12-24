@@ -1,0 +1,527 @@
+{
+ "dynamic": "Two prophets sharing one lamp. A goes for theatre (wells, envelopes, echoes); B is lazier, drier and reads other people's notes. Each finds the other a shameless fraud and is privately relieved to have company in it. Running bits: predicting each other wrongly, the empty envelope, the lamp, and who is making it up.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Before you speak, I know what you're about to say."
+    },
+    {
+     "by": "B",
+     "text": "I wasn't about to say anything."
+    },
+    {
+     "by": "A",
+     "text": "That's what I had. It's in this envelope."
+    },
+    {
+     "by": "B",
+     "text": "The envelope's empty."
+    },
+    {
+     "by": "A",
+     "text": "And what were you about to say?"
+    },
+    {
+     "by": "B",
+     "text": "...Oh, that's good. What did you have down for this week?"
+    },
+    {
+     "by": "A",
+     "text": "Fog. I've been carrying a lantern about in broad daylight."
+    },
+    {
+     "by": "B",
+     "text": "I had a flood. I've done everything standing on a chair."
+    }
+   ],
+   "you": [
+    {
+     "say": "Do you always bring an empty envelope?",
+     "by": "A",
+     "reply": "Always. It's been right more often than I have."
+    },
+    {
+     "say": "Why a flood?",
+     "by": "B",
+     "reply": "I'd spilt my tea on the page. I took it for detail."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You've moved the lamp."
+    },
+    {
+     "by": "A",
+     "text": "I need it for the mysterious half of my face."
+    },
+    {
+     "by": "B",
+     "text": "I've got a mysterious half as well."
+    },
+    {
+     "by": "A",
+     "text": "I've seen it. You look as if you're waiting for a bus."
+    },
+    {
+     "by": "B",
+     "text": "...Give me the lamp."
+    },
+    {
+     "by": "A",
+     "text": "Have it, then. I'm in a gracious mood."
+    },
+    {
+     "by": "B",
+     "text": "I was going to be gracious. I'd practised."
+    },
+    {
+     "by": "A",
+     "text": "Put it in the middle."
+    },
+    {
+     "by": "B",
+     "text": "There. Now we're both waiting for a bus."
+    }
+   ],
+   "you": [
+    {
+     "say": "I like it in the middle.",
+     "by": "B",
+     "reply": "Do you? Then that's the mystery finished. Pass the biscuits."
+    },
+    {
+     "say": "Which is my mysterious half?",
+     "by": "A",
+     "reply": "I've been trying to work that out since you sat down."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You owe me a ribbon."
+    },
+    {
+     "by": "B",
+     "text": "What for?"
+    },
+    {
+     "by": "A",
+     "text": "You said the tall candle would go out first."
+    },
+    {
+     "by": "B",
+     "text": "I said \"two roads, one lantern\"."
+    },
+    {
+     "by": "A",
+     "text": "And you pointed at the tall candle."
+    },
+    {
+     "by": "B",
+     "text": "I was pointing at the lantern."
+    },
+    {
+     "by": "A",
+     "text": "It was the short one. Ribbon."
+    },
+    {
+     "by": "B",
+     "text": "The tall one did flicker. So I was half right."
+    },
+    {
+     "by": "A",
+     "text": "Then I'll take half a ribbon."
+    }
+   ],
+   "you": [
+    {
+     "say": "You were betting on candles?",
+     "by": "B",
+     "reply": "In ribbon. It's hardly betting. It's more like sewing."
+    },
+    {
+     "say": "Cut it in two, then.",
+     "by": "A",
+     "reply": "With what? We're not allowed scissors. There was an incident with a curtain."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What does your book have for this week?"
+    },
+    {
+     "by": "A",
+     "text": "You first."
+    },
+    {
+     "by": "B",
+     "text": "No, I asked."
+    },
+    {
+     "by": "A",
+     "text": "...A picture of a boat. What's yours?"
+    },
+    {
+     "by": "B",
+     "text": "A recipe for glue."
+    },
+    {
+     "by": "A",
+     "text": "Have you seen a boat at all?"
+    },
+    {
+     "by": "B",
+     "text": "Not from my window. Any sign of glue?"
+    },
+    {
+     "by": "A",
+     "text": "I think we can both stop looking."
+    },
+    {
+     "by": "B",
+     "text": "I had even bought the flour."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I see the boat?",
+     "by": "A",
+     "reply": "Here. I coloured in the sail. That part isn't prophecy, I was bored."
+    },
+    {
+     "say": "What's the glue for?",
+     "by": "B",
+     "reply": "The book. It's a very old prophecy and the back's come off."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Together, on three. One, two..."
+    },
+    {
+     "by": "B",
+     "text": "The kettle has boiled."
+    },
+    {
+     "by": "A",
+     "text": "I hadn't said three."
+    },
+    {
+     "by": "B",
+     "text": "I foresaw three."
+    },
+    {
+     "by": "A",
+     "text": "We're meant to be one voice, out of a deep well."
+    },
+    {
+     "by": "B",
+     "text": "It's always the well with you. What were you going to say, anyway?"
+    },
+    {
+     "by": "A",
+     "text": "\"Good evening.\""
+    },
+    {
+     "by": "B",
+     "text": "I could have joined in with that."
+    },
+    {
+     "by": "A",
+     "text": "...We'd have been all over the place."
+    }
+   ],
+   "you": [
+    {
+     "say": "Do it again, with an echo.",
+     "by": "A",
+     "reply": "The kettle has boiled. Boiled. Boiled. You see? {b} never lets me."
+    },
+    {
+     "say": "Has the kettle boiled?",
+     "by": "B",
+     "reply": "I'd have to go and look. It does take the edge off."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Can I ask you something? As a colleague."
+    },
+    {
+     "by": "A",
+     "text": "You want to know if I ever make it up."
+    },
+    {
+     "by": "B",
+     "text": "I wanted to know if you had a pencil."
+    },
+    {
+     "by": "A",
+     "text": "Oh."
+    },
+    {
+     "by": "B",
+     "text": "Do you, though?"
+    },
+    {
+     "by": "A",
+     "text": "...Here's a pencil."
+    },
+    {
+     "by": "B",
+     "text": "I thought it was only me."
+    },
+    {
+     "by": "A",
+     "text": "That list, though. Neither of us made that up."
+    },
+    {
+     "by": "B",
+     "text": "Then I don't want pencil. Have you got any ink?"
+    }
+   ],
+   "you": [
+    {
+     "say": "I've had my suspicions.",
+     "by": "A",
+     "reply": "You've been very decent about it. Was it the cough?"
+    },
+    {
+     "say": "I've got a pen.",
+     "by": "B",
+     "reply": "They've got a pen. Two of us sitting here, and neither saw that coming."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Go on. You've got your something-has-happened face on."
+    },
+    {
+     "by": "A",
+     "text": "This is my ordinary face."
+    },
+    {
+     "by": "B",
+     "text": "Your ordinary face is halfway behind a curtain."
+    },
+    {
+     "by": "A",
+     "text": "“{actA}”. And I'd had a parcel down for this week."
+    },
+    {
+     "by": "B",
+     "text": "Were you very put out?"
+    },
+    {
+     "by": "A",
+     "text": "Terribly. I'd love it to happen again. What did you draw on your page?"
+    },
+    {
+     "by": "B",
+     "text": "A duck."
+    },
+    {
+     "by": "A",
+     "text": "What does it portend?"
+    },
+    {
+     "by": "B",
+     "text": "It's a duck."
+    }
+   ],
+   "you": [
+    {
+     "say": "It's a good duck.",
+     "by": "B",
+     "reply": "Thank you. I nearly told you it was a swan and hoped."
+    },
+    {
+     "say": "Did the parcel ever come?",
+     "by": "A",
+     "reply": "No. I've been in all week. I wore the shawl."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I'm not going to bring it up."
+    },
+    {
+     "by": "B",
+     "text": "You needn't. I read your notes."
+    },
+    {
+     "by": "A",
+     "text": "My notes are sealed."
+    },
+    {
+     "by": "B",
+     "text": "With jam."
+    },
+    {
+     "by": "A",
+     "text": "It's red. From a distance it's wax."
+    },
+    {
+     "by": "B",
+     "text": "It tasted fairly official."
+    },
+    {
+     "by": "A",
+     "text": "Had you nothing of your own to read?"
+    },
+    {
+     "by": "B",
+     "text": "Only my own handwriting. I can't follow it."
+    },
+    {
+     "by": "A",
+     "text": "...Did you get to the good bit?"
+    }
+   ],
+   "you": [
+    {
+     "say": "What else was in there?",
+     "by": "B",
+     "reply": "A list called 'Voices to try'. Number four is me."
+    },
+    {
+     "say": "What sort of jam?",
+     "by": "A",
+     "reply": "Plum. Nobody has ever been frightened by apricot."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Shall we do the silence?"
+    },
+    {
+     "by": "B",
+     "text": "The ominous one or the ordinary one?"
+    },
+    {
+     "by": "A",
+     "text": "What's the difference?"
+    },
+    {
+     "by": "B",
+     "text": "In the ominous one I shut my eyes."
+    },
+    {
+     "by": "A",
+     "text": "You were asleep last time."
+    },
+    {
+     "by": "B",
+     "text": "Nobody noticed."
+    },
+    {
+     "by": "A",
+     "text": "I noticed. I had to do both our voices."
+    },
+    {
+     "by": "B",
+     "text": "What did I say?"
+    },
+    {
+     "by": "A",
+     "text": "Something about thread. You were very good."
+    }
+   ],
+   "you": [
+    {
+     "say": "Do the ordinary one.",
+     "by": "B",
+     "reply": "Oh, thank goodness. I'd have been gone in a minute."
+    },
+    {
+     "say": "Which voice was which?",
+     "by": "A",
+     "reply": "I was the deep one. {b} had a cough. The cough was real."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What do the tea leaves say?"
+    },
+    {
+     "by": "A",
+     "text": "That you don't own a strainer."
+    },
+    {
+     "by": "B",
+     "text": "Look deeper."
+    },
+    {
+     "by": "A",
+     "text": "There's a blob. And next to it a smaller blob."
+    },
+    {
+     "by": "B",
+     "text": "That'll be us. Are we doing anything?"
+    },
+    {
+     "by": "A",
+     "text": "Nothing at all. It's very accurate."
+    },
+    {
+     "by": "B",
+     "text": "Which one am I?"
+    },
+    {
+     "by": "A",
+     "text": "You've just drunk you."
+    }
+   ],
+   "you": [
+    {
+     "say": "Am I in there?",
+     "by": "A",
+     "reply": "I've looked twice. You must be the one holding the cup."
+    },
+    {
+     "say": "I'll buy you a strainer.",
+     "by": "B",
+     "reply": "Please don't. We'd have to get proper jobs."
+    }
+   ]
+  }
+ ]
+}

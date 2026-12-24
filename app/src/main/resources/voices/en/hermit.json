@@ -155,21 +155,6 @@
       "Fetched it from the shed. A spider had moved in. We've come to terms.",
       "Ah, that one. It wintered well. Hold the lamp while I dust it."
     ],
-    "councilSelf": [
-      "You did “{act}”. I'd prepared a speech. That was it.",
-      "This week had “{act}” in it. The room was a different sort of quiet after.",
-      "“{act}”, this week. I'd call that plenty. I call most things plenty, but I mean it here."
-    ],
-    "councilQuiet": [
-      "Quiet week up my way. I've nothing against those.",
-      "No news from the hut. The moss grew. It sends its regards."
-    ],
-    "councilOther": [
-      "{other} got “{act}” this week. I brought a biscuit for the occasion. I ate it on the way.",
-      "“{act}”, for {other}. Good. I'll say so once and sit down.",
-      "I came down the hill to hear about {other} and “{act}”. Worth the boots.",
-      "You did “{act}” for {other} this week. I'd nod, but I was already nodding."
-    ],
     "councilLead": [
       "Me. Hm. I'll wash the other shirt.",
       "I'll walk in front, then. Slowly. You'll have time to look at things."

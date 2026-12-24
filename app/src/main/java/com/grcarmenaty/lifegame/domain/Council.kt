@@ -1,8 +1,9 @@
 package com.grcarmenaty.lifegame.domain
 
 import com.grcarmenaty.lifegame.data.entities.ActLog
-import com.grcarmenaty.lifegame.domain.dialogue.VoiceBook
-import com.grcarmenaty.lifegame.domain.dialogue.VoiceBook.Slot
+import com.grcarmenaty.lifegame.domain.dialogue.Scenes
+import com.grcarmenaty.lifegame.domain.dialogue.Scenes.Part
+import com.grcarmenaty.lifegame.domain.dialogue.Scenes.Situation
 import java.time.DayOfWeek
 import java.time.temporal.TemporalAdjusters
 
@@ -14,9 +15,25 @@ object Council {
 
     data class Seat(val daemonId: Long, val name: String, val voice: VoicePreset, val acts: List<ActLog>) {
         fun daysInCompany(): Set<Long> = acts.map { it.day }.toSet()
+
+        /** What was done and how often, most first. */
+        fun tally(): List<Pair<String, Int>> =
+            acts.groupingBy { it.title.trim() }.eachCount().toList().sortedByDescending { it.second }
     }
 
     data class Said(val daemonId: Long, val text: String)
+
+    /** Something the user may say once the two have finished. */
+    data class Aside(val say: String, val reply: Said)
+
+    /** Two daemons and the conversation they have this week. */
+    data class Meeting(
+        val sceneId: String,
+        val left: Seat,
+        val right: Seat,
+        val talk: List<Said>,
+        val asides: List<Aside>,
+    )
 
     /** The Sunday whose council is open on [today], or null midweek. */
     fun openOn(today: Long): Long? {
@@ -28,37 +45,50 @@ object Council {
     fun week(sunday: Long): LongRange = sunday - 6..sunday
 
     /**
-     * Two daemons talk, about things that really happened. The one with
-     * most days opens; who answers changes from week to week. Every third
-     * week a daemon at rest looks in, if there is something to praise.
+     * Who talks, and which conversation they have. The daemon with most
+     * days is always there; who joins changes from week to week, and
+     * every third week it is one at rest, looking in.
+     *
+     * [heard] says how often each scene has played, so a pair works
+     * through all it has to say before repeating itself.
      */
-    fun talk(seats: List<Seat>, atRest: List<Seat>, sunday: Long): List<Said> {
-        if (seats.size < 2) return emptyList()
+    fun meet(seats: List<Seat>, atRest: List<Seat>, sunday: Long, heard: Map<String, Int>): Meeting? {
+        if (seats.size < 2) return null
         val week = Math.floorDiv(sunday, 7L)
         val first = seats.sortedBy { it.daemonId }.maxBy { it.daysInCompany().size }
-        val rest = seats.filter { it !== first }
-        val second = rest[Math.floorMod(week, rest.size.toLong()).toInt()]
-        fun speak(by: Seat, slot: Slot, vararg values: Pair<String, String>) =
-            Said(by.daemonId, VoiceBook.say(by.voice, slot, week + by.daemonId, *values))
-        fun aboutSelf(s: Seat) = s.act(0)?.let { speak(s, Slot.COUNCIL_SELF, "act" to it) } ?: speak(s, Slot.COUNCIL_QUIET)
-        fun aboutOther(by: Seat, of: Seat) =
-            of.act(1)?.let { speak(by, Slot.COUNCIL_OTHER, "other" to of.name, "act" to it) }
+        val others = atRest.takeIf { it.isNotEmpty() && Math.floorMod(week, 3L) == 0L }
+            ?: seats.filter { it !== first }
+        val second = others[Math.floorMod(week, others.size.toLong()).toInt()]
 
-        return listOfNotNull(
-            aboutSelf(first),
-            aboutOther(second, first),
-            aboutSelf(second),
-            aboutOther(first, second),
-            atRest.takeIf { it.isNotEmpty() && Math.floorMod(week, 3L) == 0L }
-                ?.let { aboutOther(it[Math.floorMod(week, it.size.toLong()).toInt()], first) },
+        val (a, b) = listOf(first, second).sortedWith(compareBy({ it.voice }, { it.daemonId }))
+        val scenes = Scenes.between(a.voice, b.voice).withIndex().toList()
+        // Two of the same voice share their lines, so either can be A.
+        val swap = a.voice == b.voice && a.acts.isEmpty() && b.acts.isNotEmpty()
+        val (one, two) = if (swap) b to a else a to b
+        val situation = when {
+            one.acts.isNotEmpty() && two.acts.isNotEmpty() -> Situation.BOTH
+            one.acts.isNotEmpty() -> Situation.ONLY_A
+            two.acts.isNotEmpty() -> Situation.ONLY_B
+            else -> Situation.NONE
+        }
+        fun id(index: Int) = "scene:${Scenes.key(a.voice, b.voice)}:$index"
+        val (index, scene) = scenes.filter { it.value.situation == situation }.minBy { heard[id(it.index)] ?: 0 }
+
+        fun fill(text: String): String = listOf(
+            "{a}" to one.name.trim(), "{b}" to two.name.trim(),
+            "{actA}" to one.mostDone(), "{actB}" to two.mostDone(),
+        ).fold(text) { line, (key, value) -> if (value == null) line else line.replace(key, value) }
+        fun said(by: Part, text: String) = Said((if (by == Part.A) one else two).daemonId, fill(text))
+        return Meeting(
+            sceneId = id(index),
+            left = one,
+            right = two,
+            talk = scene.turns.map { said(it.by, it.text) },
+            asides = scene.you.map { Aside(fill(it.say), said(it.by, it.reply)) },
         )
     }
 
-    /** The act done most this week, or the runner-up if there is one. */
-    private fun Seat.act(rank: Int): String? {
-        val titles = acts.groupingBy { it.title.trim() }.eachCount()
-            .entries.sortedByDescending { it.value }.map { it.key }
-        val title = titles.getOrNull(rank) ?: titles.lastOrNull() ?: return null
-        return if (title.length <= 60) title else title.take(57).trimEnd() + "…"
-    }
+    /** The act done most this week. */
+    private fun Seat.mostDone(): String? = tally().firstOrNull()?.first
+        ?.let { if (it.length <= 60) it else it.take(57).trimEnd() + "…" }
 }

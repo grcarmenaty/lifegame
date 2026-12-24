@@ -155,21 +155,6 @@
       "I'd kept it warm, as it happens, wrapped in a tea towel. Here, both hands.",
       "Hello again to this one. It's been resting, so let's open its curtains a little at a time."
     ],
-    "councilSelf": [
-      "What I'll keep from this week is “{act}”. It might easily have gone by without remark, so I'm remarking on it.",
-      "You did “{act}” this week, and I'd only like it written down somewhere that I saw.",
-      "My report is a short one. There was “{act}”, there was tea, and I thought it a very good week to have a window."
-    ],
-    "councilQuiet": [
-      "You and I had a quiet week, and I've no complaint to bring. I brought biscuits instead.",
-      "I spent our week on the green scarf and got as far as the difficult bit. You're welcome to hold the wool while the others talk."
-    ],
-    "councilOther": [
-      "I'd like to put in a word about “{act}”, which you did for {other} this week. It was a pleasure to see from across the room.",
-      "“{act}” was for {other}, I know, but it was in view of my window this week, and it brightened this side of the street too.",
-      "Before we go on, might we stop a moment at “{act}”? You did that for {other} this week, and such things go by so quickly.",
-      "In case {other} hasn't said it yet, thank you for “{act}” this week. I'm told I thank people too much, and I intend to go on."
-    ],
     "councilLead": [
       "Me? Well, then we'll take the week at walking pace, and I'll go ahead and hold the gates open.",
       "I'm touched. I shall speak first and keep it gentle, and the others have kindly agreed to lower their voices."

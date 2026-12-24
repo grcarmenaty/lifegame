@@ -1,0 +1,523 @@
+{
+ "dynamic": "Two of them, both in charge, both convinced they're the last one out. Each accuses the other of going soft and each is caught at it within the minute. What neither can stand is someone else taking the count; what they like is that, for once, somebody is waiting up with them. Running bits: the lamp and the coat stand, denied tenderness filed as stores, things that turn out to have been done twice.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Who put you in charge of the lamp?"
+    },
+    {
+     "by": "B",
+     "text": "Last one out does the lamp. I'm last out."
+    },
+    {
+     "by": "A",
+     "text": "I'm last out. Stood by that door till midnight, seeing everything was shut."
+    },
+    {
+     "by": "B",
+     "text": "So did I."
+    },
+    {
+     "by": "A",
+     "text": "Where?"
+    },
+    {
+     "by": "B",
+     "text": "Opposite you. I thought you were a coat stand."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll do the lamp.",
+     "by": "A",
+     "reply": "You will not. You go first, where we can see you."
+    },
+    {
+     "say": "Till midnight?",
+     "by": "B",
+     "reply": "Half past. I wasn't leaving before the coat stand did."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Nobody sits back until there's been a proper count."
+    },
+    {
+     "by": "B",
+     "text": "Agreed. Sound off."
+    },
+    {
+     "by": "A",
+     "text": "You sound off. I'm counting."
+    },
+    {
+     "by": "B",
+     "text": "I'm counting. What have you got?"
+    },
+    {
+     "by": "A",
+     "text": "Two. You and them."
+    },
+    {
+     "by": "B",
+     "text": "Same here. You and them."
+    },
+    {
+     "by": "A",
+     "text": "There's three chairs taken."
+    },
+    {
+     "by": "B",
+     "text": "You've left yourself out."
+    },
+    {
+     "by": "A",
+     "text": "So have you."
+    }
+   ],
+   "you": [
+    {
+     "say": "I make it three.",
+     "by": "A",
+     "reply": "Three. Good. Somebody write that down."
+    },
+    {
+     "say": "Start again from the left.",
+     "by": "B",
+     "reply": "Whose left?"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Read me your entry."
+    },
+    {
+     "by": "B",
+     "text": "“{actB}”. Signed for."
+    },
+    {
+     "by": "A",
+     "text": "You've put a line under it. With a ruler."
+    },
+    {
+     "by": "B",
+     "text": "I underline everything."
+    },
+    {
+     "by": "A",
+     "text": "You didn't underline the fire drill."
+    },
+    {
+     "by": "B",
+     "text": "...Let's see yours, then."
+    },
+    {
+     "by": "A",
+     "text": "Can't. It's not ready."
+    },
+    {
+     "by": "B",
+     "text": "What do you mean, not ready?"
+    },
+    {
+     "by": "A",
+     "text": "The laminate's still warm."
+    }
+   ],
+   "you": [
+    {
+     "say": "You laminated it?",
+     "by": "A",
+     "reply": "It's a damp hut. That's all that is."
+    },
+    {
+     "say": "I like the ruler line.",
+     "by": "B",
+     "reply": "It's just a ruler. ...It's my good ruler."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You've gone soft."
+    },
+    {
+     "by": "B",
+     "text": "Take that back."
+    },
+    {
+     "by": "A",
+     "text": "There's a cushion on their chair."
+    },
+    {
+     "by": "B",
+     "text": "That's padding. It's regulation."
+    },
+    {
+     "by": "A",
+     "text": "Which regulation?"
+    },
+    {
+     "by": "B",
+     "text": "It's a hard chair. That regulation."
+    },
+    {
+     "by": "A",
+     "text": "You don't see me fussing with the chair."
+    },
+    {
+     "by": "B",
+     "text": "Whose is the blanket, then?"
+    },
+    {
+     "by": "A",
+     "text": "...What blanket?"
+    }
+   ],
+   "you": [
+    {
+     "say": "It's a good cushion.",
+     "by": "B",
+     "reply": "Don't get used to it. It's yours, mind."
+    },
+    {
+     "say": "This blanket?",
+     "by": "A",
+     "reply": "Must've come with the chair. Mind the fringe."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You saluted them. On the way in."
+    },
+    {
+     "by": "A",
+     "text": "There was a fly."
+    },
+    {
+     "by": "B",
+     "text": "There was no fly."
+    },
+    {
+     "by": "A",
+     "text": "Then what was your hand doing up?"
+    },
+    {
+     "by": "B",
+     "text": "Keeping the sun off."
+    },
+    {
+     "by": "A",
+     "text": "We're indoors."
+    },
+    {
+     "by": "B",
+     "text": "...It just went up."
+    },
+    {
+     "by": "A",
+     "text": "Mine does that."
+    },
+    {
+     "by": "B",
+     "text": "Not a word to the others."
+    }
+   ],
+   "you": [
+    {
+     "say": "I saw that.",
+     "by": "A",
+     "reply": "You saw a fly."
+    },
+    {
+     "say": "At ease, both of you.",
+     "by": "B",
+     "reply": "That's our line. ...Standing easy."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "After you."
+    },
+    {
+     "by": "B",
+     "text": "No. After you. I've got the door."
+    },
+    {
+     "by": "A",
+     "text": "I've got the door."
+    },
+    {
+     "by": "B",
+     "text": "Then we've both got it. That's why nobody can get in."
+    },
+    {
+     "by": "A",
+     "text": "They got in."
+    },
+    {
+     "by": "B",
+     "text": "When?"
+    },
+    {
+     "by": "A",
+     "text": "While you were telling me about “{actB}”."
+    },
+    {
+     "by": "B",
+     "text": "You asked. And then you started on yours."
+    },
+    {
+     "by": "A",
+     "text": "Well, I'd had to wait."
+    }
+   ],
+   "you": [
+    {
+     "say": "You can let go now.",
+     "by": "A",
+     "reply": "On three. {b} first."
+    },
+    {
+     "say": "It's a nice door.",
+     "by": "B",
+     "reply": "Solid. Hinges want a drop of oil. Thank you."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Want to swap logs?"
+    },
+    {
+     "by": "B",
+     "text": "What for? Mine's all boiler."
+    },
+    {
+     "by": "A",
+     "text": "I've read mine. What did the boiler do?"
+    },
+    {
+     "by": "B",
+     "text": "Made a noise. I wrote down the noise."
+    },
+    {
+     "by": "A",
+     "text": "'Donk.'"
+    },
+    {
+     "by": "B",
+     "text": "It's rounder than that. More of a 'dunk'."
+    },
+    {
+     "by": "A",
+     "text": "Dunk."
+    },
+    {
+     "by": "B",
+     "text": "That's it. That's the boiler."
+    },
+    {
+     "by": "A",
+     "text": "Good entry, that."
+    }
+   ],
+   "you": [
+    {
+     "say": "Do the noise again.",
+     "by": "B",
+     "reply": "Dunk. No. Hang on. I need to be lower down."
+    },
+    {
+     "say": "What does yours say?",
+     "by": "A",
+     "reply": "It's got you in it. The corner folded over by itself."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What are you hiding?"
+    },
+    {
+     "by": "A",
+     "text": "Paperwork."
+    },
+    {
+     "by": "B",
+     "text": "That's a biscuit tin."
+    },
+    {
+     "by": "A",
+     "text": "“{actA}”, on a card. The card goes in the tin."
+    },
+    {
+     "by": "B",
+     "text": "With the biscuits?"
+    },
+    {
+     "by": "A",
+     "text": "Under the biscuits. It's a system."
+    },
+    {
+     "by": "B",
+     "text": "I've got a tin."
+    },
+    {
+     "by": "A",
+     "text": "What's in yours?"
+    },
+    {
+     "by": "B",
+     "text": "Biscuits. No system. Want one?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I have one?",
+     "by": "B",
+     "reply": "Take two. One's for the walk."
+    },
+    {
+     "say": "That's not a filing system.",
+     "by": "A",
+     "reply": "Never lost a card yet. Lost a lot of biscuits."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Quiet one. I polished the bell."
+    },
+    {
+     "by": "A",
+     "text": "I polished the bell."
+    },
+    {
+     "by": "B",
+     "text": "When?"
+    },
+    {
+     "by": "A",
+     "text": "Tuesday."
+    },
+    {
+     "by": "B",
+     "text": "I did it Wednesday. I thought, that's coming up quick."
+    },
+    {
+     "by": "A",
+     "text": "You're welcome."
+    },
+    {
+     "by": "B",
+     "text": "I told people that was me."
+    },
+    {
+     "by": "A",
+     "text": "What people?"
+    },
+    {
+     "by": "B",
+     "text": "...The boiler."
+    }
+   ],
+   "you": [
+    {
+     "say": "It's a very shiny bell.",
+     "by": "A",
+     "reply": "Two goes, that's had. One of them was needed."
+    },
+    {
+     "say": "Can I ring it?",
+     "by": "B",
+     "reply": "Not indoors. ...Once."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Board's clear. Cards?"
+    },
+    {
+     "by": "B",
+     "text": "Let me count them first."
+    },
+    {
+     "by": "A",
+     "text": "You always count them first."
+    },
+    {
+     "by": "B",
+     "text": "Fifty-one. There. I knew it."
+    },
+    {
+     "by": "A",
+     "text": "The other one's under the table leg. For the wobble."
+    },
+    {
+     "by": "B",
+     "text": "How long's it been down there?"
+    },
+    {
+     "by": "A",
+     "text": "Since we got the table."
+    },
+    {
+     "by": "B",
+     "text": "On its own?"
+    },
+    {
+     "by": "A",
+     "text": "...I'll lift. You get it out."
+    }
+   ],
+   "you": [
+    {
+     "say": "Deal me in.",
+     "by": "B",
+     "reply": "Already have. You were in the count."
+    },
+    {
+     "say": "Fold up some paper instead.",
+     "by": "A",
+     "reply": "Good thinking. Not the log. Anything but the log."
+    }
+   ]
+  }
+ ]
+}

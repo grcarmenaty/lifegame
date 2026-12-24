@@ -1,0 +1,625 @@
+{
+ "dynamic": "The Trickster has never met a worse audience: the Mentor names the card, claps at the coat and is grateful for the trapdoor. The Mentor has never had a guest who steals so many spoons and polishes them before putting them back. Each act of mischief is received as a kindness, which drives the Trickster wild and is the reason for coming back. Running bits: spoons up the sleeve, the rabbit who prefers the easy chair, applause in the wrong place.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Pick a card!"
+    },
+    {
+     "by": "A",
+     "text": "Oh, thank you. It's the four of clubs."
+    },
+    {
+     "by": "B",
+     "text": "You don't TELL me!"
+    },
+    {
+     "by": "A",
+     "text": "I thought you'd want to know."
+    },
+    {
+     "by": "B",
+     "text": "I'm meant to find it!"
+    },
+    {
+     "by": "A",
+     "text": "But it isn't lost, I have it here."
+    },
+    {
+     "by": "B",
+     "text": "Fine! New trick! Somebody at this table has a coin behind their ear. But who?"
+    },
+    {
+     "by": "A",
+     "text": "Oh, I know this one."
+    },
+    {
+     "by": "B",
+     "text": "DON'T point!"
+    }
+   ],
+   "you": [
+    {
+     "say": "Is it me?",
+     "by": "B",
+     "reply": "I was building UP to that! There was going to be a drumroll!"
+    },
+    {
+     "say": "Can I pick a card?",
+     "by": "A",
+     "reply": "Do have mine. It's the four of clubs, and it's been very good company."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I'm a teaspoon short."
+    },
+    {
+     "by": "B",
+     "text": "How mysterious! Where did you last see it?"
+    },
+    {
+     "by": "A",
+     "text": "Going up your sleeve."
+    },
+    {
+     "by": "B",
+     "text": "Before that."
+    },
+    {
+     "by": "A",
+     "text": "In the drawer, next to the one you brought back."
+    },
+    {
+     "by": "B",
+     "text": "I've never brought one back in my life."
+    },
+    {
+     "by": "A",
+     "text": "You'd polished it."
+    },
+    {
+     "by": "B",
+     "text": "Slander! New subject! Look, a cloud! Marvellous!"
+    },
+    {
+     "by": "A",
+     "text": "It is marvellous. You're rattling, though."
+    }
+   ],
+   "you": [
+    {
+     "say": "How many are in there?",
+     "by": "B",
+     "reply": "It isn't a number, it's a percussion section."
+    },
+    {
+     "say": "Check the other sleeve.",
+     "by": "B",
+     "reply": "Traitor! That's where I keep the forks!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Has anyone seen a rabbit?"
+    },
+    {
+     "by": "A",
+     "text": "He's in the easy chair."
+    },
+    {
+     "by": "B",
+     "text": "He's due in the hat!"
+    },
+    {
+     "by": "A",
+     "text": "He was tired, and it's a small hat."
+    },
+    {
+     "by": "B",
+     "text": "He was my finale! I've one line to read, and he was the big finish!"
+    },
+    {
+     "by": "A",
+     "text": "You could just read it. He'll hear you from there."
+    },
+    {
+     "by": "B",
+     "text": "With no drumroll? Fine. “{actB}”. Oh! He moved an ear! Did you see the ear?"
+    },
+    {
+     "by": "A",
+     "text": "I did. He didn't do that for mine."
+    }
+   ],
+   "you": [
+    {
+     "say": "I saw the ear.",
+     "by": "B",
+     "reply": "A witness! Nobody leave until this is signed!"
+    },
+    {
+     "say": "Let him sleep.",
+     "by": "A",
+     "reply": "I'll turn the lamp down. {b}, you may bow quietly."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I've been working on my impression of you."
+    },
+    {
+     "by": "A",
+     "text": "Have you? How nice."
+    },
+    {
+     "by": "B",
+     "text": "'Have you? How nice.' That's it! That's the act!"
+    },
+    {
+     "by": "A",
+     "text": "I don't sound like that, do I?"
+    },
+    {
+     "by": "B",
+     "text": "'I've put the good napkins out, and isn't the window pleasant.'"
+    },
+    {
+     "by": "A",
+     "text": "Well, I have, and it is."
+    },
+    {
+     "by": "B",
+     "text": "You're supposed to be INSULTED."
+    },
+    {
+     "by": "A",
+     "text": "I thought it was very like. Do you do the kettle?"
+    },
+    {
+     "by": "B",
+     "text": "I do a superb kettle."
+    }
+   ],
+   "you": [
+    {
+     "say": "Let's hear the kettle.",
+     "by": "B",
+     "reply": "Wheeeeee! And that's just it warming up!"
+    },
+    {
+     "say": "Which of you is talking?",
+     "by": "A",
+     "reply": "I've lost track, and I'm rather enjoying it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "There's a draught coming up through this rug."
+    },
+    {
+     "by": "B",
+     "text": "Don't look into it! I mean that literally!"
+    },
+    {
+     "by": "A",
+     "text": "Have you put a trapdoor in my sitting room?"
+    },
+    {
+     "by": "B",
+     "text": "A small one! For them! Anybody can leave by a door! I thought, grand exit, whoosh!"
+    },
+    {
+     "by": "A",
+     "text": "Where does it come out?"
+    },
+    {
+     "by": "B",
+     "text": "Your pantry."
+    },
+    {
+     "by": "A",
+     "text": "Oh, by the jam."
+    },
+    {
+     "by": "B",
+     "text": "You're not cross?"
+    },
+    {
+     "by": "A",
+     "text": "I've been going round by the passage all these years."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll use the door.",
+     "by": "B",
+     "reply": "The door! In this day and age!"
+    },
+    {
+     "say": "Whoosh?",
+     "by": "A",
+     "reply": "Give me a moment first, I'd like to put a cushion at the bottom."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Right, I've got a bit about the week. Ready?"
+    },
+    {
+     "by": "A",
+     "text": "I'm ready."
+    },
+    {
+     "by": "B",
+     "text": "So I walk in, I read the list, and I was... hang on, there's a punchline."
+    },
+    {
+     "by": "A",
+     "text": "Take your time."
+    },
+    {
+     "by": "B",
+     "text": "Don't say that, it makes it worse! I had it in the corridor!"
+    },
+    {
+     "by": "A",
+     "text": "You'd got as far as 'I was'."
+    },
+    {
+     "by": "B",
+     "text": "Pleased. I was pleased. And then there's a ladder."
+    },
+    {
+     "by": "A",
+     "text": "What does the ladder do?"
+    },
+    {
+     "by": "B",
+     "text": "Forget the ladder."
+    }
+   ],
+   "you": [
+    {
+     "say": "Tell me the ladder bit.",
+     "by": "B",
+     "reply": "Man goes up it. That's all there is. It's all in the legs."
+    },
+    {
+     "say": "I liked the first half.",
+     "by": "B",
+     "reply": "Nobody likes the first half! Which part?"
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "And what have you been doing with yourself?"
+    },
+    {
+     "by": "B",
+     "text": "Me? Mobbed! Crowds! Autographs! No. I juggled."
+    },
+    {
+     "by": "A",
+     "text": "What did you juggle?"
+    },
+    {
+     "by": "B",
+     "text": "Eggs."
+    },
+    {
+     "by": "A",
+     "text": "My eggs?"
+    },
+    {
+     "by": "B",
+     "text": "Can anyone really own an egg, {a}?"
+    },
+    {
+     "by": "A",
+     "text": "How many are there now?"
+    },
+    {
+     "by": "B",
+     "text": "There's an omelette now."
+    },
+    {
+     "by": "A",
+     "text": "Oh, lovely. Is there any left?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Was it any good?",
+     "by": "B",
+     "reply": "Crunchy! I'm calling it rustic!"
+    },
+    {
+     "say": "How long did you last?",
+     "by": "A",
+     "reply": "I heard one splat, a silence, and then a good many together."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "“{actA}”, it says here! In your notebook! In that handwriting!"
+    },
+    {
+     "by": "A",
+     "text": "It's only my ordinary hand."
+    },
+    {
+     "by": "B",
+     "text": "I could do you a grander one. I'm a master forger."
+    },
+    {
+     "by": "A",
+     "text": "I know. You've been signing my birthday cards for years."
+    },
+    {
+     "by": "B",
+     "text": "You KNEW?"
+    },
+    {
+     "by": "A",
+     "text": "I've never met an admiral, and three of them wrote."
+    },
+    {
+     "by": "B",
+     "text": "The admirals were sincere."
+    },
+    {
+     "by": "A",
+     "text": "I thought so too. I kept them."
+    }
+   ],
+   "you": [
+    {
+     "say": "What did the admirals say?",
+     "by": "A",
+     "reply": "That I was a credit to the fleet. I've never been on a boat."
+    },
+    {
+     "say": "Forge me something.",
+     "by": "B",
+     "reply": "Already have! You'll be hearing from a duchess!"
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What have you got to look at in here?"
+    },
+    {
+     "by": "A",
+     "text": "Just the plant."
+    },
+    {
+     "by": "B",
+     "text": "Don't say it like that, I'll have to do something about it."
+    },
+    {
+     "by": "A",
+     "text": "I didn't say it like anything. I'm fond of the plant."
+    },
+    {
+     "by": "B",
+     "text": "Too late! Nothing in this hand, nothing in this hand..."
+    },
+    {
+     "by": "A",
+     "text": "That's my spoon."
+    },
+    {
+     "by": "B",
+     "text": "It's a BOUQUET. Use your imagination!"
+    },
+    {
+     "by": "A",
+     "text": "Then I'd better put it in water."
+    }
+   ],
+   "you": [
+    {
+     "say": "It's a lovely spoon.",
+     "by": "B",
+     "reply": "BOUQUET!"
+    },
+    {
+     "say": "What do they smell of?",
+     "by": "A",
+     "reply": "Marmalade, mostly. It's the season for it."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Was that you I heard bowing in the hall?"
+    },
+    {
+     "by": "B",
+     "text": "An enormous one! To the coats! Alone!"
+    },
+    {
+     "by": "A",
+     "text": "I would have come and clapped."
+    },
+    {
+     "by": "B",
+     "text": "You clap in the wrong places! You clapped when I took my coat off!"
+    },
+    {
+     "by": "A",
+     "text": "It was a good coat."
+    },
+    {
+     "by": "B",
+     "text": "You clapped the INTERVAL!"
+    },
+    {
+     "by": "A",
+     "text": "Show me again, then. I'll be careful."
+    },
+    {
+     "by": "B",
+     "text": "I come in. You do nothing. Nothing. The hat comes off, and... now!"
+    },
+    {
+     "by": "A",
+     "text": "Oh, was that it? I was looking at your shoes."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll clap for the hat.",
+     "by": "B",
+     "reply": "A trained audience! Sit by {a}! Hold their hands down!"
+    },
+    {
+     "say": "They are good shoes.",
+     "by": "A",
+     "reply": "Aren't they? One of them's a slightly different brown."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Not a sound! Not a fingerprint! The perfect crime!"
+    },
+    {
+     "by": "A",
+     "text": "I don't believe there's been a crime."
+    },
+    {
+     "by": "B",
+     "text": "Then why are we all sitting so still?"
+    },
+    {
+     "by": "A",
+     "text": "That's just sitting."
+    },
+    {
+     "by": "B",
+     "text": "People do this on purpose?"
+    },
+    {
+     "by": "A",
+     "text": "You lean back, that's it, and you leave your sleeves alone."
+    },
+    {
+     "by": "B",
+     "text": "There's a pigeon in the left one."
+    },
+    {
+     "by": "A",
+     "text": "I know. We've been looking at each other."
+    }
+   ],
+   "you": [
+    {
+     "say": "Hello, pigeon.",
+     "by": "B",
+     "reply": "She's off duty. She might nod."
+    },
+    {
+     "say": "You're good at sitting.",
+     "by": "B",
+     "reply": "I'm dreadful! My foot's been tapping since the start!"
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I think the rabbit's winning."
+    },
+    {
+     "by": "B",
+     "text": "He cheats."
+    },
+    {
+     "by": "A",
+     "text": "You taught him."
+    },
+    {
+     "by": "B",
+     "text": "I taught him to LOSE. Charmingly! It's an art!"
+    },
+    {
+     "by": "A",
+     "text": "Well, he does like a long game, so I've lent him my spectacles."
+    },
+    {
+     "by": "B",
+     "text": "You're helping him?"
+    },
+    {
+     "by": "A",
+     "text": "He can't make out the small numbers."
+    },
+    {
+     "by": "B",
+     "text": "He's got an ace behind his ear, {a}!"
+    },
+    {
+     "by": "A",
+     "text": "I wasn't going to mention it in front of him."
+    }
+   ],
+   "you": [
+    {
+     "say": "Deal me in.",
+     "by": "B",
+     "reply": "Good! Sit there and block his view."
+    },
+    {
+     "say": "My money's on the rabbit.",
+     "by": "A",
+     "reply": "So is mine, I'm afraid. It's two teaspoons."
+    }
+   ]
+  }
+ ]
+}

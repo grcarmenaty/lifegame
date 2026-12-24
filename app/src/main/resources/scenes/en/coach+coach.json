@@ -1,0 +1,519 @@
+{
+ "dynamic": "Two coaches on one touchline, each sure the other is in charge. They agree on absolutely everything and argue about it. Each is embarrassed by a habit the other turns out to share. Running bits: one arrow, a chewed cone called Gerald, who carries whose bibs, looking after the ground when nobody's there.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Right. Plan's drawn up."
+    },
+    {
+     "by": "B",
+     "text": "So's mine."
+    },
+    {
+     "by": "A",
+     "text": "What've you got?"
+    },
+    {
+     "by": "B",
+     "text": "One arrow."
+    },
+    {
+     "by": "A",
+     "text": "Which way?"
+    },
+    {
+     "by": "B",
+     "text": "That way."
+    },
+    {
+     "by": "A",
+     "text": "Mine goes the other way. We'll have to talk about that."
+    },
+    {
+     "by": "B",
+     "text": "You're stood opposite me."
+    },
+    {
+     "by": "A",
+     "text": "...So I am."
+    }
+   ],
+   "you": [
+    {
+     "say": "Which way do I go?",
+     "by": "A",
+     "reply": "Wherever you like. It's only a small arrow."
+    },
+    {
+     "say": "They're both good arrows.",
+     "by": "B",
+     "reply": "Mine's got a straighter back. Not that I looked."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You're the gaffer. You start."
+    },
+    {
+     "by": "A",
+     "text": "I'm not the gaffer. You are."
+    },
+    {
+     "by": "B",
+     "text": "I've been washing your bibs."
+    },
+    {
+     "by": "A",
+     "text": "I thought those were yours. I've been folding them."
+    },
+    {
+     "by": "B",
+     "text": "Hang on. Not you, not me. Who's been running this?"
+    },
+    {
+     "by": "A",
+     "text": "...Might be them."
+    },
+    {
+     "by": "B",
+     "text": "Don't let on. We'll lose the office."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'm in charge?",
+     "by": "A",
+     "reply": "Keep it down. Kettle's through there, boss."
+    },
+    {
+     "say": "Keep the office.",
+     "by": "B",
+     "reply": "Good. It's a chair and a mop, but it's ours."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "“{actA}”. Top of my team sheet."
+    },
+    {
+     "by": "B",
+     "text": "Spelt right?"
+    },
+    {
+     "by": "A",
+     "text": "Checked it."
+    },
+    {
+     "by": "B",
+     "text": "You never check."
+    },
+    {
+     "by": "A",
+     "text": "Checked that one."
+    },
+    {
+     "by": "B",
+     "text": "...I laminated mine."
+    },
+    {
+     "by": "A",
+     "text": "You laminated it?"
+    },
+    {
+     "by": "B",
+     "text": "Machine was warm."
+    },
+    {
+     "by": "A",
+     "text": "Is it still warm?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Laminate that one too.",
+     "by": "B",
+     "reply": "Stand back. Smells a bit, this."
+    },
+    {
+     "say": "You own a laminator?",
+     "by": "A",
+     "reply": "Bottom shelf, behind the iron. Yes, we iron the bibs."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "One of these cones is yours."
+    },
+    {
+     "by": "A",
+     "text": "Don't think so. ...Is it chewed?"
+    },
+    {
+     "by": "B",
+     "text": "Down one side."
+    },
+    {
+     "by": "A",
+     "text": "That's Gerald."
+    },
+    {
+     "by": "B",
+     "text": "You name them?"
+    },
+    {
+     "by": "A",
+     "text": "Just him. A dog had him. He came back."
+    },
+    {
+     "by": "B",
+     "text": "We're meant to be having a meeting, you know."
+    },
+    {
+     "by": "A",
+     "text": "This is item one. Has he been all right?"
+    },
+    {
+     "by": "B",
+     "text": "Stands up lovely."
+    }
+   ],
+   "you": [
+    {
+     "say": "Give Gerald back.",
+     "by": "B",
+     "reply": "Course. I'll just say cheerio."
+    },
+    {
+     "say": "Let him stay there.",
+     "by": "A",
+     "reply": "Loan deal, then. I'll want to visit."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I had a talk ready for this."
+    },
+    {
+     "by": "B",
+     "text": "So did I. How's yours go?"
+    },
+    {
+     "by": "A",
+     "text": "'Right. Well. There we are, then.' Then I look at my boots."
+    },
+    {
+     "by": "B",
+     "text": "Oh, that's good."
+    },
+    {
+     "by": "A",
+     "text": "What's yours?"
+    },
+    {
+     "by": "B",
+     "text": "'Right. Well. There we are, then.' Then I point at the door."
+    },
+    {
+     "by": "A",
+     "text": "Why the door?"
+    },
+    {
+     "by": "B",
+     "text": "Had to point at something. I like the boots better."
+    },
+    {
+     "by": "A",
+     "text": "...Took me ages, the boots."
+    }
+   ],
+   "you": [
+    {
+     "say": "Do them both together.",
+     "by": "B",
+     "reply": "Right. ...I've pointed at the boots."
+    },
+    {
+     "say": "I like the door.",
+     "by": "A",
+     "reply": "Bold, the door. I'd never have had the nerve."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's on your last page?"
+    },
+    {
+     "by": "A",
+     "text": "What last page?"
+    },
+    {
+     "by": "B",
+     "text": "Back of the planner. After the last fixture."
+    },
+    {
+     "by": "A",
+     "text": "Coffee ring."
+    },
+    {
+     "by": "B",
+     "text": "Same here. Accident?"
+    },
+    {
+     "by": "A",
+     "text": "...I held the cup down a bit."
+    },
+    {
+     "by": "B",
+     "text": "Yeah. So did I. Still a lot of white in the middle."
+    },
+    {
+     "by": "A",
+     "text": "Could put tonight in there."
+    },
+    {
+     "by": "B",
+     "text": "Inside the ring? ...It'd fit."
+    }
+   ],
+   "you": [
+    {
+     "say": "Write it small.",
+     "by": "A",
+     "reply": "Only way I know. Who's got the pen?"
+    },
+    {
+     "say": "I'd leave the ring.",
+     "by": "B",
+     "reply": "Ring's staying. Just giving it some company."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Anything on yours?"
+    },
+    {
+     "by": "A",
+     "text": "“{actA}”."
+    },
+    {
+     "by": "B",
+     "text": "Nice."
+    },
+    {
+     "by": "A",
+     "text": "What've you been up to?"
+    },
+    {
+     "by": "B",
+     "text": "Oiled a gate."
+    },
+    {
+     "by": "A",
+     "text": "Which gate?"
+    },
+    {
+     "by": "B",
+     "text": "Yours. It squeaked."
+    },
+    {
+     "by": "A",
+     "text": "I liked the squeak. Told me when someone was coming."
+    },
+    {
+     "by": "B",
+     "text": "...I can un-oil it."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll knock.",
+     "by": "A",
+     "reply": "No need. I'll just look up more."
+    },
+    {
+     "say": "Can you un-oil a gate?",
+     "by": "B",
+     "reply": "Bit of sand. Bit of rain. Leave it with me."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Straight faces, please. This is a meeting."
+    },
+    {
+     "by": "B",
+     "text": "Mine is straight."
+    },
+    {
+     "by": "A",
+     "text": "It's doing something at the side."
+    },
+    {
+     "by": "B",
+     "text": "That's pleased. I'm being pleased for you. What does yours do?"
+    },
+    {
+     "by": "A",
+     "text": "That, I should think. What have you been up to?"
+    },
+    {
+     "by": "B",
+     "text": "Had the pitch to myself. Mowed it in circles."
+    },
+    {
+     "by": "A",
+     "text": "Circles? You can't do circles."
+    },
+    {
+     "by": "B",
+     "text": "Nobody was there to say so."
+    },
+    {
+     "by": "A",
+     "text": "...How did they come out?"
+    }
+   ],
+   "you": [
+    {
+     "say": "I want to see them.",
+     "by": "B",
+     "reply": "Best from the roof. I've left the ladder out."
+    },
+    {
+     "say": "Stripes are better.",
+     "by": "A",
+     "reply": "Thank you. I wasn't going to say anything."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Blank sheet."
+    },
+    {
+     "by": "B",
+     "text": "Blank sheet here."
+    },
+    {
+     "by": "A",
+     "text": "Yours is bigger."
+    },
+    {
+     "by": "B",
+     "text": "Bought the big pad."
+    },
+    {
+     "by": "A",
+     "text": "What for? You only do one arrow."
+    },
+    {
+     "by": "B",
+     "text": "Wanted to see how long it'd go."
+    },
+    {
+     "by": "A",
+     "text": "...How long did it go?"
+    },
+    {
+     "by": "B",
+     "text": "Ended up on the table."
+    }
+   ],
+   "you": [
+    {
+     "say": "Make a paper plane.",
+     "by": "A",
+     "reply": "Fold it long. I've got views on the tail."
+    },
+    {
+     "say": "Keep going, onto the floor.",
+     "by": "B",
+     "reply": "Lift your feet, then."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Do you ever go down there when nothing's on?"
+    },
+    {
+     "by": "A",
+     "text": "Just to look at the pitch. I sit in the van."
+    },
+    {
+     "by": "B",
+     "text": "White van? By the far goal?"
+    },
+    {
+     "by": "A",
+     "text": "That's the one."
+    },
+    {
+     "by": "B",
+     "text": "That's you? I've been waving at that van."
+    },
+    {
+     "by": "A",
+     "text": "I flash the lights back. I thought you were the groundsman."
+    },
+    {
+     "by": "B",
+     "text": "I thought you were lost."
+    },
+    {
+     "by": "A",
+     "text": "...I've got a flask in there, you know. Two cups."
+    }
+   ],
+   "you": [
+    {
+     "say": "Make it three cups.",
+     "by": "A",
+     "reply": "Lid's a cup, if you're not fussy."
+    },
+    {
+     "say": "You both need a hobby.",
+     "by": "B",
+     "reply": "This is the hobby."
+    }
+   ]
+  }
+ ]
+}

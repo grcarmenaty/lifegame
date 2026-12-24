@@ -1,0 +1,605 @@
+{
+ "dynamic": "The Oracle claims to have read everything in advance and longs to be surprised; the Trickster lives to surprise people and longs to be seen through by somebody kind. The Oracle can't bear the noise, the Trickster can't bear the pauses, and each has worked out that the other is mostly bluffing. Running bits: the Oracle always guesses the seven of clubs and is always wrong (until the Trickster quietly fixes the pack), and the Trickster keeps borrowing the Oracle's things.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Pick a card. Any card!"
+    },
+    {
+     "by": "A",
+     "text": "Seven of clubs."
+    },
+    {
+     "by": "B",
+     "text": "You're meant to pick it first!"
+    },
+    {
+     "by": "A",
+     "text": "I was saving us time."
+    },
+    {
+     "by": "B",
+     "text": "Queen of hearts. Look. Wrong by a mile!"
+    },
+    {
+     "by": "A",
+     "text": "There was a smudge on the page. I took it for a club."
+    },
+    {
+     "by": "B",
+     "text": "It was jam. I borrowed your book at breakfast."
+    },
+    {
+     "by": "A",
+     "text": "You read it?"
+    },
+    {
+     "by": "B",
+     "text": "Only the bits with me in! You've drawn the hat too small!"
+    }
+   ],
+   "you": [
+    {
+     "say": "What did the smudge look like?",
+     "by": "A",
+     "reply": "Strawberry, in hindsight. I really should have known."
+    },
+    {
+     "say": "Can I pick a card?",
+     "by": "B",
+     "reply": "Yes! At last! ...Oh. You've picked the instructions."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Can I keep your lamp another night?"
+    },
+    {
+     "by": "A",
+     "text": "You have my lamp?"
+    },
+    {
+     "by": "B",
+     "text": "Borrowed! I had a bow to take! You can't bow in the dark."
+    },
+    {
+     "by": "A",
+     "text": "I was in the dark at the time."
+    },
+    {
+     "by": "B",
+     "text": "You said you liked the dark!"
+    },
+    {
+     "by": "A",
+     "text": "I said I liked mystery. I couldn't find my chair."
+    },
+    {
+     "by": "B",
+     "text": "So that's what the thump was."
+    },
+    {
+     "by": "A",
+     "text": "That was an omen."
+    }
+   ],
+   "you": [
+    {
+     "say": "Where's the lamp now?",
+     "by": "B",
+     "reply": "On its way back! It's doing a small tour first."
+    },
+    {
+     "say": "Are you all right?",
+     "by": "A",
+     "reply": "Perfectly. The chair hadn't foreseen it either."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Read that out for me. My eyes are tired."
+    },
+    {
+     "by": "B",
+     "text": "“{actA}”. In ink. You know perfectly well what it says!"
+    },
+    {
+     "by": "A",
+     "text": "I wanted to hear somebody else say it."
+    },
+    {
+     "by": "B",
+     "text": "Why? Did you think you'd made it up?"
+    },
+    {
+     "by": "A",
+     "text": "I often do. It's most of the trade."
+    },
+    {
+     "by": "B",
+     "text": "Well, that one's real. I checked behind it for wires."
+    },
+    {
+     "by": "A",
+     "text": "And behind yours?"
+    },
+    {
+     "by": "B",
+     "text": "Twice. Real as well. Very unsettling, in my line of work."
+    }
+   ],
+   "you": [
+    {
+     "say": "Are you checking up on me?",
+     "by": "A",
+     "reply": "On ourselves. You're the only one here nobody suspects."
+    },
+    {
+     "say": "Read it out again.",
+     "by": "B",
+     "reply": "With a drum roll! I've only got a saucepan. Hold on."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "How do you do the pause?"
+    },
+    {
+     "by": "A",
+     "text": "...What pause?"
+    },
+    {
+     "by": "B",
+     "text": "That one! Right before the big line. I've tried it. I can't get past two seconds."
+    },
+    {
+     "by": "A",
+     "text": "I'm not pausing. I'm trying to remember what comes next."
+    },
+    {
+     "by": "B",
+     "text": "All this time?"
+    },
+    {
+     "by": "A",
+     "text": "You're not to tell them."
+    },
+    {
+     "by": "B",
+     "text": "They're sitting right there. You've told them!"
+    },
+    {
+     "by": "A",
+     "text": "...Did I at least pause first?"
+    },
+    {
+     "by": "B",
+     "text": "Beautifully! I got goosebumps, and I knew it was nothing!"
+    }
+   ],
+   "you": [
+    {
+     "say": "I won't tell anyone.",
+     "by": "A",
+     "reply": "I know. I've just read it. ...I haven't. But I know."
+    },
+    {
+     "say": "I'd already guessed.",
+     "by": "A",
+     "reply": "You might have said. I've been doing the voice and everything."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "There's a rabbit in my book."
+    },
+    {
+     "by": "B",
+     "text": "Is it a good bit? The bit it's in?"
+    },
+    {
+     "by": "A",
+     "text": "It's sitting on this week. I can't read a word past the ears."
+    },
+    {
+     "by": "B",
+     "text": "Oh, I've read that page! Shall I tell you how it comes out?"
+    },
+    {
+     "by": "A",
+     "text": "I know how it comes out. I wanted to read it slowly."
+    },
+    {
+     "by": "B",
+     "text": "Oh. You do that? With the good ones?"
+    },
+    {
+     "by": "A",
+     "text": "Lift the rabbit, please."
+    },
+    {
+     "by": "B",
+     "text": "It won't move for anyone who's been stern with it."
+    },
+    {
+     "by": "A",
+     "text": "...Tell it I like the ears."
+    }
+   ],
+   "you": [
+    {
+     "say": "Let the rabbit stay.",
+     "by": "B",
+     "reply": "You heard! It's a bookmark now. Bookmarks get carrots."
+    },
+    {
+     "say": "What's the rabbit called?",
+     "by": "A",
+     "reply": "Chapter Nine. As of just now."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Guess a card. Any card. No particular reason."
+    },
+    {
+     "by": "A",
+     "text": "Seven of clubs."
+    },
+    {
+     "by": "B",
+     "text": "...Yes. It is."
+    },
+    {
+     "by": "A",
+     "text": "It's never the seven of clubs."
+    },
+    {
+     "by": "B",
+     "text": "Well, it is tonight! Somebody's been practising!"
+    },
+    {
+     "by": "A",
+     "text": "Show me the rest of the pack."
+    },
+    {
+     "by": "B",
+     "text": "No."
+    },
+    {
+     "by": "A",
+     "text": "{b}. What have you done?"
+    }
+   ],
+   "you": [
+    {
+     "say": "They're all sevens, aren't they?",
+     "by": "B",
+     "reply": "All fifty-two. It took me ages. Don't make a thing of it."
+    },
+    {
+     "say": "I saw nothing.",
+     "by": "A",
+     "reply": "Nor did I. I was right for once, and that's how I'm writing it down."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Nothing in this hat! Go on, have a look!"
+    },
+    {
+     "by": "A",
+     "text": "There's a sandwich."
+    },
+    {
+     "by": "B",
+     "text": "Apart from the sandwich!"
+    },
+    {
+     "by": "A",
+     "text": "It's my sandwich."
+    },
+    {
+     "by": "B",
+     "text": "...Is it? Why are you whispering?"
+    },
+    {
+     "by": "A",
+     "text": "I've a page I'm rather pleased with. I don't want to startle it."
+    },
+    {
+     "by": "B",
+     "text": "Startle it! I'll do the trumpet!"
+    },
+    {
+     "by": "A",
+     "text": "You don't own a trumpet."
+    },
+    {
+     "by": "B",
+     "text": "I own a hand and a mouth. Stand back!"
+    }
+   ],
+   "you": [
+    {
+     "say": "Please don't do the trumpet.",
+     "by": "B",
+     "reply": "A quiet one, then. Parp."
+    },
+    {
+     "say": "Can I have the sandwich?",
+     "by": "A",
+     "reply": "Have half. I foresaw sharing it. I'd rather hoped to be wrong."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's that you keep folding and unfolding?"
+    },
+    {
+     "by": "A",
+     "text": "Nothing. A scrap. “{actA}”."
+    },
+    {
+     "by": "B",
+     "text": "Why's it up your sleeve? Sleeves are my department!"
+    },
+    {
+     "by": "A",
+     "text": "I was on my way to file it."
+    },
+    {
+     "by": "B",
+     "text": "You were going to look at it on the stairs."
+    },
+    {
+     "by": "A",
+     "text": "There's a draught on the stairs. One needs something."
+    },
+    {
+     "by": "B",
+     "text": "I'm not judging. I keep a sock up mine."
+    },
+    {
+     "by": "A",
+     "text": "So that's what that is."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I see the sock?",
+     "by": "B",
+     "reply": "You've met. It was the dove."
+    },
+    {
+     "say": "Keep the scrap.",
+     "by": "A",
+     "reply": "I had you saying that, in pencil. I'll go over it in ink."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Have I been insufferable?"
+    },
+    {
+     "by": "A",
+     "text": "You bowed to the coat stand."
+    },
+    {
+     "by": "B",
+     "text": "It bowed first!"
+    },
+    {
+     "by": "A",
+     "text": "And then you introduced us."
+    },
+    {
+     "by": "B",
+     "text": "You shook its sleeve!"
+    },
+    {
+     "by": "A",
+     "text": "I'd been told to expect a tall stranger."
+    },
+    {
+     "by": "B",
+     "text": "Who by?"
+    },
+    {
+     "by": "A",
+     "text": "...Me."
+    }
+   ],
+   "you": [
+    {
+     "say": "The coat stand did bow first.",
+     "by": "B",
+     "reply": "Thank you! A witness!"
+    },
+    {
+     "say": "What's the coat stand like?",
+     "by": "A",
+     "reply": "Reserved. It's wearing my scarf, though, so I think it went well."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Go on, admit it. You saw my week coming."
+    },
+    {
+     "by": "A",
+     "text": "I hadn't the faintest idea."
+    },
+    {
+     "by": "B",
+     "text": "Not a flicker? Not one tea leaf?"
+    },
+    {
+     "by": "A",
+     "text": "I fell asleep with the book on my face."
+    },
+    {
+     "by": "B",
+     "text": "Ah. That explains the ink on your nose."
+    },
+    {
+     "by": "A",
+     "text": "I've been sitting here all evening. You're only telling me now?"
+    },
+    {
+     "by": "B",
+     "text": "I was waiting for you to foresee it!"
+    }
+   ],
+   "you": [
+    {
+     "say": "It suits you.",
+     "by": "A",
+     "reply": "Does it say anything? It'll be backwards."
+    },
+    {
+     "say": "I saw it too.",
+     "by": "A",
+     "reply": "So the whole council has been sitting here, knowing."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Quick, say something mysterious. It's gone quiet."
+    },
+    {
+     "by": "A",
+     "text": "I like it quiet."
+    },
+    {
+     "by": "B",
+     "text": "That wasn't mysterious at all!"
+    },
+    {
+     "by": "A",
+     "text": "I could read you the page number."
+    },
+    {
+     "by": "B",
+     "text": "Go on, then."
+    },
+    {
+     "by": "A",
+     "text": "Forty-one."
+    },
+    {
+     "by": "B",
+     "text": "...Ooh. Do it lower."
+    },
+    {
+     "by": "A",
+     "text": "Forty-one."
+    }
+   ],
+   "you": [
+    {
+     "say": "Forty-two.",
+     "by": "A",
+     "reply": "Now that, I hadn't foreseen."
+    },
+    {
+     "say": "What happens on forty-one?",
+     "by": "B",
+     "reply": "Shh! Don't ruin it! There might be a picture!"
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You're sitting on the trapdoor."
+    },
+    {
+     "by": "B",
+     "text": "It's the only warm bit. The boiler's under there."
+    },
+    {
+     "by": "A",
+     "text": "I thought the abyss was under there."
+    },
+    {
+     "by": "B",
+     "text": "It's a boiler and some folding chairs. Have you been telling people it's the abyss?"
+    },
+    {
+     "by": "A",
+     "text": "I may have implied it."
+    },
+    {
+     "by": "B",
+     "text": "Want to come down and meet it?"
+    },
+    {
+     "by": "A",
+     "text": "Does it make a noise?"
+    },
+    {
+     "by": "B",
+     "text": "It drips."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is there room for three?",
+     "by": "B",
+     "reply": "If nobody breathes in at the same time. Come on!"
+    },
+    {
+     "say": "I liked the abyss.",
+     "by": "A",
+     "reply": "So did I. We'll say it's further down."
+    }
+   ]
+  }
+ ]
+}

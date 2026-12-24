@@ -1,0 +1,605 @@
+{
+ "dynamic": "Two people sharing one set of stationery. The Oracle claims to have read everything before the Poet writes it, which the Poet finds insufferable; the Poet pinches the Oracle's pencil and never gives it back. Each secretly relies on the other as a first reader. Running bits: the pencil that keeps getting shorter, the word the Poet is hunting for the user and the Oracle pretends to have foreseen, and the private bottom drawer that isn't.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "That's my pencil."
+    },
+    {
+     "by": "B",
+     "text": "It was lying about."
+    },
+    {
+     "by": "A",
+     "text": "In my drawer."
+    },
+    {
+     "by": "B",
+     "text": "Lying about in your drawer. What did you want it for?"
+    },
+    {
+     "by": "A",
+     "text": "Something handsome, in the margin."
+    },
+    {
+     "by": "B",
+     "text": "What have you put so far?"
+    },
+    {
+     "by": "A",
+     "text": "Nothing. You have my pencil."
+    }
+   ],
+   "you": [
+    {
+     "say": "Do you need another pencil?",
+     "by": "A",
+     "reply": "No. Then we'd have nothing to talk about."
+    },
+    {
+     "say": "Right, I'm confiscating it.",
+     "by": "B",
+     "reply": "I'd only just sharpened it. ...Go on, then. Mind the point."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Tell me the word."
+    },
+    {
+     "by": "A",
+     "text": "Which word?"
+    },
+    {
+     "by": "B",
+     "text": "The one for them. You said you'd seen it."
+    },
+    {
+     "by": "A",
+     "text": "I did say that."
+    },
+    {
+     "by": "B",
+     "text": "I need it. I keep opening my mouth and leaving it there."
+    },
+    {
+     "by": "A",
+     "text": "I generally say 'ah'."
+    },
+    {
+     "by": "B",
+     "text": "'Ah' isn't bad."
+    },
+    {
+     "by": "A",
+     "text": "It isn't the word, though."
+    },
+    {
+     "by": "B",
+     "text": "You haven't seen it at all, have you?"
+    }
+   ],
+   "you": [
+    {
+     "say": "What's wrong with my name?",
+     "by": "B",
+     "reply": "...Nobody tell anyone I hadn't thought of that."
+    },
+    {
+     "say": "Well? Have you seen it?",
+     "by": "A",
+     "reply": "The page was rather faint. And shut."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's the ribbon for?"
+    },
+    {
+     "by": "A",
+     "text": "Keeping my place."
+    },
+    {
+     "by": "B",
+     "text": "In what? That's one sheet of paper."
+    },
+    {
+     "by": "A",
+     "text": "It has “{actA}” on it."
+    },
+    {
+     "by": "B",
+     "text": "Oh, that's nice. Did you see it coming?"
+    },
+    {
+     "by": "A",
+     "text": "I had it down as a smudge."
+    },
+    {
+     "by": "B",
+     "text": "You looked into the mists and got a smudge."
+    },
+    {
+     "by": "A",
+     "text": "I was delighted. I've told everyone."
+    },
+    {
+     "by": "B",
+     "text": "You've told me. There's only me."
+    }
+   ],
+   "you": [
+    {
+     "say": "A smudge?",
+     "by": "A",
+     "reply": "A promising smudge. It had a sort of lean to it."
+    },
+    {
+     "say": "Who else would you tell?",
+     "by": "A",
+     "reply": "There's a moth. It was very polite about it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Page nine is good."
+    },
+    {
+     "by": "B",
+     "text": "You've been in my bottom drawer."
+    },
+    {
+     "by": "A",
+     "text": "It was written that I would."
+    },
+    {
+     "by": "B",
+     "text": "It was written 'private'."
+    },
+    {
+     "by": "A",
+     "text": "In pencil. One can't be sure, with pencil."
+    },
+    {
+     "by": "B",
+     "text": "Then you'll know what I say about you on page ten."
+    },
+    {
+     "by": "A",
+     "text": "...There's a page ten?"
+    },
+    {
+     "by": "B",
+     "text": "You stopped at nine and started humming. I heard you from the stairs."
+    },
+    {
+     "by": "A",
+     "text": "You hum when you write. I hum when I read."
+    }
+   ],
+   "you": [
+    {
+     "say": "What's on page nine?",
+     "by": "B",
+     "reply": "A draft. Leave it. ...You, if you must know."
+    },
+    {
+     "say": "You both hum?",
+     "by": "A",
+     "reply": "Never the same tune. It's been raised."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've sealed what they're going to say in this envelope."
+    },
+    {
+     "by": "B",
+     "text": "What are they going to say?"
+    },
+    {
+     "by": "A",
+     "text": "It's sealed."
+    },
+    {
+     "by": "B",
+     "text": "When did you write it?"
+    },
+    {
+     "by": "A",
+     "text": "Oh, ages ago. By lamplight."
+    },
+    {
+     "by": "B",
+     "text": "With what? I've had the pencil."
+    },
+    {
+     "by": "A",
+     "text": "...I pressed very hard with my finger."
+    },
+    {
+     "by": "B",
+     "text": "And did your finger happen to mention me?"
+    },
+    {
+     "by": "A",
+     "text": "It could do. Lend me the pencil."
+    }
+   ],
+   "you": [
+    {
+     "say": "And if I say nothing?",
+     "by": "A",
+     "reply": "Then I'm right. It's completely empty."
+    },
+    {
+     "say": "What was I going to say?",
+     "by": "B",
+     "reply": "That, by the look of it. Quick, {a}, get it down."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Hold out your hand. I'm returning your pencil."
+    },
+    {
+     "by": "A",
+     "text": "This isn't mine. Mine had my teeth in it."
+    },
+    {
+     "by": "B",
+     "text": "Yours is about an inch long now. I had “{actB}” to copy out and I wanted it right."
+    },
+    {
+     "by": "A",
+     "text": "That doesn't use up a pencil."
+    },
+    {
+     "by": "B",
+     "text": "There was some crossing out."
+    },
+    {
+     "by": "A",
+     "text": "What did you change?"
+    },
+    {
+     "by": "B",
+     "text": "Nothing, in the end. I put it back how they had it."
+    },
+    {
+     "by": "A",
+     "text": "I'll have the inch as well, please."
+    }
+   ],
+   "you": [
+    {
+     "say": "That's a lot of pencil.",
+     "by": "A",
+     "reply": "It is. I've been taking my own notes with a spoon."
+    },
+    {
+     "say": "Can I see the page?",
+     "by": "B",
+     "reply": "It's mostly rubbing out. You're the bit that's left."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Do the voice. The bottom-of-a-well one."
+    },
+    {
+     "by": "A",
+     "text": "It's resting. I had it out earlier, with the second lamp lit."
+    },
+    {
+     "by": "B",
+     "text": "Both lamps! Did you do the long pause?"
+    },
+    {
+     "by": "A",
+     "text": "I did. It got away from me a little."
+    },
+    {
+     "by": "B",
+     "text": "You forgot what came next."
+    },
+    {
+     "by": "A",
+     "text": "I forgot what came next."
+    }
+   ],
+   "you": [
+    {
+     "say": "I like the pause.",
+     "by": "B",
+     "reply": "Don't. It'll be twice as long now."
+    },
+    {
+     "say": "What did come next?",
+     "by": "A",
+     "reply": "There was going to be an owl."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Read me this. My lamp's low."
+    },
+    {
+     "by": "B",
+     "text": "It says “{actA}”."
+    },
+    {
+     "by": "A",
+     "text": "Again."
+    },
+    {
+     "by": "B",
+     "text": "You know what it says. It's your page."
+    },
+    {
+     "by": "A",
+     "text": "I like it in your voice."
+    },
+    {
+     "by": "B",
+     "text": "I've got a page of my own to look at, you know."
+    },
+    {
+     "by": "A",
+     "text": "Yours is blank."
+    },
+    {
+     "by": "B",
+     "text": "It's got the window on it. Look, there, all down one side."
+    },
+    {
+     "by": "A",
+     "text": "...Budge up."
+    }
+   ],
+   "you": [
+    {
+     "say": "You do have a nice voice.",
+     "by": "B",
+     "reply": "It's the ceiling. ...Is it? Nobody's ever said."
+    },
+    {
+     "say": "Is there room for me?",
+     "by": "A",
+     "reply": "I'd foreseen two. Hand me that cushion."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I foresaw that you'd be insufferable."
+    },
+    {
+     "by": "B",
+     "text": "I haven't said anything."
+    },
+    {
+     "by": "A",
+     "text": "You've combed your hair."
+    },
+    {
+     "by": "B",
+     "text": "A person may own a comb."
+    },
+    {
+     "by": "A",
+     "text": "And are we to hear the poem?"
+    },
+    {
+     "by": "B",
+     "text": "What poem?"
+    },
+    {
+     "by": "A",
+     "text": "The one sticking out of your sleeve."
+    },
+    {
+     "by": "B",
+     "text": "It's four words. I'd rather nobody asked."
+    },
+    {
+     "by": "A",
+     "text": "They're sitting right there. They can hear you."
+    }
+   ],
+   "you": [
+    {
+     "say": "Go on. Which four?",
+     "by": "B",
+     "reply": "'You were here. Good.' ...It's a draft."
+    },
+    {
+     "say": "I won't ask.",
+     "by": "B",
+     "reply": "Thank you. ...It really is very short, though."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I've lost a poem in the wash."
+    },
+    {
+     "by": "A",
+     "text": "What was it doing in the wash?"
+    },
+    {
+     "by": "B",
+     "text": "It was on my cuff. I'd no paper, and I had to get it down."
+    },
+    {
+     "by": "A",
+     "text": "And then you washed the shirt."
+    },
+    {
+     "by": "B",
+     "text": "I know."
+    },
+    {
+     "by": "A",
+     "text": "Hold it up to the lamp. There. I can get a 'the'."
+    },
+    {
+     "by": "B",
+     "text": "It was a very good 'the'."
+    }
+   ],
+   "you": [
+    {
+     "say": "Was it about me?",
+     "by": "B",
+     "reply": "All of it except the 'the'."
+    },
+    {
+     "say": "You could write it again.",
+     "by": "A",
+     "reply": "I've hidden the soap. We're ready."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "A white page."
+    },
+    {
+     "by": "B",
+     "text": "Mine as well. Did you look on the back?"
+    },
+    {
+     "by": "A",
+     "text": "Twice. There's a watermark. It's a duck."
+    },
+    {
+     "by": "B",
+     "text": "Shall we fold it into something?"
+    },
+    {
+     "by": "A",
+     "text": "I foresee a hat."
+    },
+    {
+     "by": "B",
+     "text": "I was making a boat."
+    },
+    {
+     "by": "A",
+     "text": "It looks very like a hat."
+    },
+    {
+     "by": "B",
+     "text": "You're holding it upside down."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I have the hat?",
+     "by": "A",
+     "reply": "It was always going to be yours. I decided that just now."
+    },
+    {
+     "say": "That's clearly a boat.",
+     "by": "B",
+     "reply": "Thank you. One of us can read."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Ask me something."
+    },
+    {
+     "by": "A",
+     "text": "I'm supposed to know already."
+    },
+    {
+     "by": "B",
+     "text": "Pretend you don't."
+    },
+    {
+     "by": "A",
+     "text": "...What's that on your sleeve?"
+    },
+    {
+     "by": "B",
+     "text": "Jam."
+    },
+    {
+     "by": "A",
+     "text": "Oh. I had it down as ink. I'd built rather a lot on it."
+    },
+    {
+     "by": "B",
+     "text": "What did it mean?"
+    },
+    {
+     "by": "A",
+     "text": "A tall stranger."
+    },
+    {
+     "by": "B",
+     "text": "It's plum."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is there any jam left?",
+     "by": "A",
+     "reply": "There is. That one I do know. I hid it."
+    },
+    {
+     "say": "I could be the stranger.",
+     "by": "B",
+     "reply": "You can't. I crossed 'stranger' out ages ago."
+    }
+   ]
+  }
+ ]
+}

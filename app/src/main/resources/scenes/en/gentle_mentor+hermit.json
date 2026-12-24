@@ -1,0 +1,597 @@
+{
+ "dynamic": "One talks to fill the pot, the other has to be read like weather. The Mentor finds it impossible that the Hermit never says whether anything is nice; the Hermit finds the fussing excessive and has started to rely on it. Running bits: the tea war, the jumper with one sleeve, and the jam that has been saved for three winters.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I brought a cushion, because I remember that chair."
+    },
+    {
+     "by": "B",
+     "text": "Chair's fine."
+    },
+    {
+     "by": "A",
+     "text": "There's a nail in it."
+    },
+    {
+     "by": "B",
+     "text": "I know where the nail is."
+    },
+    {
+     "by": "A",
+     "text": "You do, but a visitor mightn't."
+    },
+    {
+     "by": "B",
+     "text": "You've a chipped cup."
+    },
+    {
+     "by": "A",
+     "text": "Yes, but I always know where the chip is."
+    },
+    {
+     "by": "B",
+     "text": "Hm."
+    },
+    {
+     "by": "A",
+     "text": "...Would you please just take the cushion."
+    }
+   ],
+   "you": [
+    {
+     "say": "I found the nail.",
+     "by": "B",
+     "reply": "Everyone does. Once."
+    },
+    {
+     "say": "I'll have the cushion.",
+     "by": "A",
+     "reply": "There, you see. It's embroidered on the other side, though nobody's asked."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You've drowned it."
+    },
+    {
+     "by": "A",
+     "text": "It's steeping. It wants four minutes and a little trust."
+    },
+    {
+     "by": "B",
+     "text": "Wants a spoon and a fright."
+    },
+    {
+     "by": "A",
+     "text": "I've had your tea. One could creosote a fence with it."
+    },
+    {
+     "by": "B",
+     "text": "Did. Good fence."
+    },
+    {
+     "by": "A",
+     "text": "And is that really what you give a guest?"
+    },
+    {
+     "by": "B",
+     "text": "Guests get the blue cup."
+    },
+    {
+     "by": "A",
+     "text": "That isn't what I asked, my dear."
+    },
+    {
+     "by": "B",
+     "text": "...I put some water in it."
+    }
+   ],
+   "you": [
+    {
+     "say": "I've had worse tea.",
+     "by": "B",
+     "reply": "Where? I'd like to shake their hand."
+    },
+    {
+     "say": "Four minutes sounds right.",
+     "by": "A",
+     "reply": "Thank you. I shan't look at anybody in particular."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I heard voices as I came up the path, and I very nearly went home again."
+    },
+    {
+     "by": "B",
+     "text": "Crow."
+    },
+    {
+     "by": "A",
+     "text": "You were talking to a crow?"
+    },
+    {
+     "by": "B",
+     "text": "Crow was talking to me."
+    },
+    {
+     "by": "A",
+     "text": "You never let me go on like that."
+    },
+    {
+     "by": "B",
+     "text": "I do. About the same length."
+    },
+    {
+     "by": "A",
+     "text": "Oh. And what did it say?"
+    },
+    {
+     "by": "B",
+     "text": "That you'd ask. And then fuss."
+    }
+   ],
+   "you": [
+    {
+     "say": "Tell the crow hello.",
+     "by": "B",
+     "reply": "It'll want to know what you meant by it."
+    },
+    {
+     "say": "Fuss away, I don't mind.",
+     "by": "A",
+     "reply": "In that case, are you warm enough? I've a shawl. I've two shawls."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Fog."
+    },
+    {
+     "by": "A",
+     "text": "Yes, I found your gate with my knee."
+    },
+    {
+     "by": "B",
+     "text": "Gate all right?"
+    },
+    {
+     "by": "A",
+     "text": "The gate is very well, thank you. I ought to start back before it thickens."
+    },
+    {
+     "by": "B",
+     "text": "There's soup."
+    },
+    {
+     "by": "A",
+     "text": "Are you asking me to stay to supper?"
+    },
+    {
+     "by": "B",
+     "text": "I'm saying there's soup."
+    }
+   ],
+   "you": [
+    {
+     "say": "That was an invitation.",
+     "by": "A",
+     "reply": "Do you think so? I've been trying to tell for years."
+    },
+    {
+     "say": "Is there soup for three?",
+     "by": "B",
+     "reply": "There's three spoons. Work it out."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You haven't said anything for quite some time."
+    },
+    {
+     "by": "B",
+     "text": "No."
+    },
+    {
+     "by": "A",
+     "text": "I've knitted most of a sleeve."
+    },
+    {
+     "by": "B",
+     "text": "Nice sleeve."
+    },
+    {
+     "by": "A",
+     "text": "Only I read you the list, in my good voice, and I'd rather hoped for a remark."
+    },
+    {
+     "by": "B",
+     "text": "I nodded."
+    },
+    {
+     "by": "A",
+     "text": "Did you? I took that for the draught."
+    },
+    {
+     "by": "B",
+     "text": "Draught doesn't nod twice."
+    }
+   ],
+   "you": [
+    {
+     "say": "I saw the nod.",
+     "by": "B",
+     "reply": "Good eyes. It was a small one."
+    },
+    {
+     "say": "Who's the sleeve for?",
+     "by": "A",
+     "reply": "I haven't decided, so I'm making it rather long."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I spent the whole afternoon reading. Well, I held the book."
+    },
+    {
+     "by": "B",
+     "text": "Upside down."
+    },
+    {
+     "by": "A",
+     "text": "You can't possibly know that."
+    },
+    {
+     "by": "B",
+     "text": "Walked past your window. You were watching the cat."
+    },
+    {
+     "by": "A",
+     "text": "You came all that way, and you didn't knock?"
+    },
+    {
+     "by": "B",
+     "text": "Was putting a cup back on the shelf."
+    },
+    {
+     "by": "A",
+     "text": "Your shelf is in entirely the other direction."
+    },
+    {
+     "by": "B",
+     "text": "Hm."
+    },
+    {
+     "by": "A",
+     "text": "Do knock, and I'll turn the book the right way up."
+    }
+   ],
+   "you": [
+    {
+     "say": "You went on purpose.",
+     "by": "B",
+     "reply": "Don't help."
+    },
+    {
+     "say": "How was the cat?",
+     "by": "A",
+     "reply": "Magnificent, and entirely unaware of me."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "There. “{actA}”, with the date and what the light was doing."
+    },
+    {
+     "by": "B",
+     "text": "Small writing."
+    },
+    {
+     "by": "A",
+     "text": "It's a small notebook. Do you not keep anything yourself?"
+    },
+    {
+     "by": "B",
+     "text": "Pebbles. On the sill."
+    },
+    {
+     "by": "A",
+     "text": "But with nothing written on them, how do you know which is which?"
+    },
+    {
+     "by": "B",
+     "text": "I don't. They do."
+    },
+    {
+     "by": "A",
+     "text": "And whatever will you do when the sill is full?"
+    },
+    {
+     "by": "B",
+     "text": "Longer sill."
+    }
+   ],
+   "you": [
+    {
+     "say": "Which pebble's mine?",
+     "by": "B",
+     "reply": "The one that wobbles. I turned it. Still wobbles."
+    },
+    {
+     "say": "What was the light doing?",
+     "by": "A",
+     "reply": "Leaning on the table, I believe. I wrote “like an uncle” and crossed it out."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You're wearing it."
+    },
+    {
+     "by": "B",
+     "text": "Cold."
+    },
+    {
+     "by": "A",
+     "text": "But I haven't finished, it's only got the one sleeve."
+    },
+    {
+     "by": "B",
+     "text": "Kept the other arm by the stove."
+    },
+    {
+     "by": "A",
+     "text": "Please tell me you haven't answered the door in it."
+    },
+    {
+     "by": "B",
+     "text": "Stood sideways."
+    },
+    {
+     "by": "A",
+     "text": "Oh, good heavens. Do give it here, and I'll finish it tonight."
+    },
+    {
+     "by": "B",
+     "text": "No. It's warm. The one side."
+    }
+   ],
+   "you": [
+    {
+     "say": "One sleeve suits you.",
+     "by": "B",
+     "reply": "Half of me thanks you."
+    },
+    {
+     "say": "Will it get another sleeve?",
+     "by": "A",
+     "reply": "It would, my dear, but somebody would have to take it off, and I've asked."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Do stop me if I hum. “{actA}” seems to have come with a tune."
+    },
+    {
+     "by": "B",
+     "text": "I know. Heard it from the roof."
+    },
+    {
+     "by": "A",
+     "text": "Whatever were you doing on the roof?"
+    },
+    {
+     "by": "B",
+     "text": "Sweeping it."
+    },
+    {
+     "by": "A",
+     "text": "One doesn't sweep a roof, surely."
+    },
+    {
+     "by": "B",
+     "text": "Moss likes a visit."
+    },
+    {
+     "by": "A",
+     "text": "Well, I'll be quiet now, if it's a bother."
+    },
+    {
+     "by": "B",
+     "text": "Didn't say stop."
+    }
+   ],
+   "you": [
+    {
+     "say": "I know that tune.",
+     "by": "A",
+     "reply": "Do you? Then please tell me how it ends, because I can never find the way out."
+    },
+    {
+     "say": "How is the moss?",
+     "by": "B",
+     "reply": "Green."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Shall we talk, or shall we simply sit?"
+    },
+    {
+     "by": "B",
+     "text": "Sit."
+    },
+    {
+     "by": "A",
+     "text": "Very well. Only I never know when the sitting has properly begun."
+    },
+    {
+     "by": "B",
+     "text": "It had."
+    },
+    {
+     "by": "A",
+     "text": "Oh. I do beg its pardon."
+    },
+    {
+     "by": "B",
+     "text": "Biscuit?"
+    },
+    {
+     "by": "A",
+     "text": "Is that the one from the spring?"
+    },
+    {
+     "by": "B",
+     "text": "Its brother."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll risk the biscuit.",
+     "by": "B",
+     "reply": "Dip it first. Count to ten."
+    },
+    {
+     "say": "Sitting suits me fine.",
+     "by": "B",
+     "reply": "See? A natural."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "When somebody sits with you, do you talk, or do you let them wonder?"
+    },
+    {
+     "by": "B",
+     "text": "Kettle talks."
+    },
+    {
+     "by": "A",
+     "text": "I ask a dozen questions, and then I lie awake because I asked them."
+    },
+    {
+     "by": "B",
+     "text": "Ask fewer."
+    },
+    {
+     "by": "A",
+     "text": "I've been practising on the geranium."
+    },
+    {
+     "by": "B",
+     "text": "What's it say?"
+    },
+    {
+     "by": "A",
+     "text": "It's leaning the other way now. I'm trying not to read into it."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'd talk to a geranium.",
+     "by": "A",
+     "reply": "It would like you. It only turns its back on me."
+    },
+    {
+     "say": "The kettle makes good points.",
+     "by": "B",
+     "reply": "It repeats itself."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Got a knife? Lid's stuck."
+    },
+    {
+     "by": "A",
+     "text": "I've a butter knife, my dear. What lid?"
+    },
+    {
+     "by": "B",
+     "text": "Jam."
+    },
+    {
+     "by": "A",
+     "text": "Not the jam. Not the three winters jam? {b}, what's the occasion?"
+    },
+    {
+     "by": "B",
+     "text": "“{actB}”. Also the shelf needed dusting."
+    },
+    {
+     "by": "A",
+     "text": "But you might have warned me, I'd have put out the good napkins."
+    },
+    {
+     "by": "B",
+     "text": "They're in your bag. You carry them about."
+    },
+    {
+     "by": "A",
+     "text": "...Well, yes. In case of jam."
+    }
+   ],
+   "you": [
+    {
+     "say": "What flavour is it?",
+     "by": "B",
+     "reply": "Red."
+    },
+    {
+     "say": "Pass it here, I'll open it.",
+     "by": "B",
+     "reply": "Careful. It's got used to being shut."
+    }
+   ]
+  }
+ ]
+}
