@@ -46,18 +46,19 @@ interface QuestDao {
     /**
      * Daily minors of open majors that went undone for all of
      * yesterday. "Not done yet today" is not a lapse, and habits under
-     * a closed major can't lapse. Drives `AfterLapse`.
+     * a closed or resting major can't lapse, and "not today" is an answer. Drives `AfterLapse`.
      */
     @Query(
         """
         SELECT COUNT(*) FROM minor_quests
-        WHERE majorQuestId IN (SELECT id FROM major_quests WHERE daemonId = :daemonId AND completed = 0)
+        WHERE majorQuestId IN (SELECT id FROM major_quests WHERE daemonId = :daemonId AND completed = 0 AND pausedAt IS NULL)
           AND cadence = 'DAILY'
           AND lastCompletedAt IS NOT NULL
           AND lastCompletedAt < :startOfYesterdayMillis
+          AND (declinedOn IS NULL OR declinedOn < :yesterday)
         """
     )
-    suspend fun countDailyMinorsLapsed(daemonId: Long, startOfYesterdayMillis: Long): Int
+    suspend fun countDailyMinorsLapsed(daemonId: Long, startOfYesterdayMillis: Long, yesterday: Long): Int
 
     @Query("SELECT COUNT(*) FROM minor_quests WHERE majorQuestId = :majorId")
     suspend fun countMinorsForMajor(majorId: Long): Int
@@ -78,6 +79,10 @@ interface QuestDao {
 
     @Query("UPDATE major_quests SET progressCount = MAX(0, progressCount + :delta) WHERE id = :id")
     suspend fun addProgress(id: Long, delta: Int)
+
+    /** Acts follow their pact into its next round. */
+    @Query("UPDATE minor_quests SET majorQuestId = :toMajor WHERE majorQuestId = :fromMajor AND (cadence != 'ONE_OFF' OR completed = 0)")
+    suspend fun moveUnfinishedMinors(fromMajor: Long, toMajor: Long)
 
     @Query("DELETE FROM major_quests WHERE id = :id")
     suspend fun deleteMajorById(id: Long)

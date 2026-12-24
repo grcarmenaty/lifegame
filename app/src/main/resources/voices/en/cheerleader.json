@@ -1,0 +1,201 @@
+{
+  "voice": "CHEERLEADER",
+  "moments": {
+    "smaller": [
+      "“{act}”! Fun-size! Full-size cheer! I don't own a smaller one!",
+      "The little version gets the WHOLE marching band! They've already unpacked the tuba!",
+      "I'm crossing out the big sign and writing “{act}” on it! Same sign! Same glitter!",
+      "small counts. all of it. okay, back to volume: WOOOO!"
+    ],
+    "notToday": [
+      "“{act}” is off today's programme! I'm crossing it out with the GOOD marker!",
+      "Okay! Folding that sign up nice and small! It was mostly glitter anyway!",
+      "Sitting this one out? Ooh, me too! I've got a cushion! It's got tassels!",
+      "heard. no big voice for this one. you said no and i'm still on your side."
+    ],
+    "stillBelongs": [
+      "Tiny huddle! Is “{act}” still on our team, or shall we give it a lovely send-off?",
+      "i've still got the “{act}” sign here. do you want me to keep holding it, or can it come down?"
+    ],
+    "allLetGo": [
+      "Show's over, everybody home! The standing ovation was already booked, so it's yours anyway!",
+      "pompoms down. that's the day, then, and i like you exactly as much as i did before it."
+    ],
+    "pactReady": [
+      "Drumroll! Actual drumroll! “{pact}” is ready for its big finish! Come and close it with me?",
+      "I've swept the stage, I've hung the bunting, and “{pact}” is waiting in the wings! Shall we?",
+      "um. so. “{pact}” looks finished from where i'm sitting. could we go and end it properly, you and me?"
+    ],
+    "audienceQuestion": [
+      "Quick, before the confetti lands! Which bit goes on the big banner?",
+      "what was the tiniest moment in all of it, the one that only you saw?",
+      "If a whole stadium could shout one sentence back to you on day one, what would you have them shout?"
+    ],
+    "renew": [
+      "ENCORE! Same song! I know all the words now! Well, most of the words!",
+      "Again?! I hadn't even taken the bunting down! I had a feeling about that bunting!"
+    ],
+    "deepen": [
+      "Ooh, the BIG version! Let me get the ladder, this sign's going higher!",
+      "further in, then. i'll be right there. i'll also be extremely LOUD right there!"
+    ],
+    "begin": [
+      "Brand new one! Blank sign! Fresh marker! That SMELL! Let's go!",
+      "New pact, new chant! So far it's just your name and clapping! It's already my best work!"
+    ],
+    "rest": [
+      "Half-time! With no second half booked! I've brought orange slices and I've got nowhere to be!",
+      "okay. nothing to cheer for, so i'll just sit in the next seat. it's a good seat."
+    ],
+    "wishEarned": [
+      "Special delivery! “{boon}”! It's got your name on it and I went a bit wild with the ribbon!",
+      "you earned this one, so i wrote it down carefully, no glitter: “{boon}”. it's yours whenever you say."
+    ],
+    "claim": [
+      "“{boon}”! Go go go! I'm holding the door AND the crowd!",
+      "This is your lap of honour and it's called “{boon}”! Take it slowly, I'll hold the applause!",
+      "“{boon}”, all yours. enjoy every bit. i'll cheer very quietly from over here. (woo.)"
+    ],
+    "boonAsk": [
+      "Post-match interview! “{boon}”! How was it? Speak into the pompom!",
+      "so, “{boon}”. i've been dying to ask. was it lovely?"
+    ],
+    "boonGood": [
+      "YES! That's the headline! Front page! Nothing else happened in the world!",
+      "oh, good. good good good. i'm going to be smiling at a wall about this."
+    ],
+    "boonNotYet": [
+      "Ooh, it's still WRAPPED! I love that bit! It's yours and it doesn't go off!",
+      "No hurry at all! I'm keeping your seat warm and your confetti dry!"
+    ],
+    "boonMeh": [
+      "Boo to that! Not to you! To THAT! We can pick a better treat, I've got the marker right here!",
+      "ah. well, thanks for telling me the real answer. you never have to do the big smile for me."
+    ],
+    "stageAcquaintance": [
+      "I've made you your own sign! I measured the letters this time and EVERYTHING!",
+      "Okay, it's official, I know your walk-on music! I made it up! It's mostly me going da-da-DAAA!"
+    ],
+    "stageConfidant": [
+      "A whole pact! You get a backstage pass! Backstage is a cupboard, but it's OUR cupboard!",
+      "can i say something without the megaphone? i cheer for everybody. i look for you, though."
+    ],
+    "stageCompanion": [
+      "I've worn a dent in the front row! There's a second dent next to it! That's YOURS!",
+      "a month of you. i've stopped practising before you come in. you just get whatever i sound like now."
+    ],
+    "stageKin": [
+      "I had a speech and a cannon! i've put them both down. hi. it's just really good, this.",
+      "i used to think i was the crowd and you were the show. i think we're just two people in the good seats."
+    ],
+    "admitConfidant": [
+      "True fact! I rehearse being spontaneous! There are NOTES!",
+      "One of my pompoms is mostly tape! Please don't tell the other pompom!",
+      "i can't whistle. all these years in cheering and it just comes out as air. anyway! HI!"
+    ],
+    "admitCompanion": [
+      "The megaphone's broken, by the way. it has been for ages. i've just been yelling through a cone.",
+      "after a big finish you can hear the lights go off, one click at a time. i've never liked the clicks.",
+      "this is what i sound like when nobody's clapping. bit ordinary, isn't it? i thought you could have it."
+    ],
+    "secret": [
+      "the loudest i ever cheered was in an empty stadium. everyone had gone home, and i kept going, because if i stopped i'd hear that nobody was cheering back. then there was you, so one day i tried stopping, and it was only quiet, and you were still in it."
+    ],
+    "recallAct": [
+      "Remember “{act}”? You did that {when} and I STILL have confetti in my shoes!",
+      "I've put “{act}” in the highlights reel! You did it {when}! The reel is mostly me acting it out!",
+      "just thinking about “{act}”. you did it {when}, and nobody threw a parade, so consider this a late one.",
+      "Trivia time! Who did “{act}” {when}? It was YOU! You win! The prize is this wave!"
+    ],
+    "recallFirst": [
+      "“{act}”! That was the very first thing you ever did with me! I was so excited I cheered at the wrong bit!",
+      "i kept the first sign i ever made for you. it says “{act}”. the tape's gone yellow and i'm never taking it down."
+    ],
+    "recallPact": [
+      "I found the bunting from “{pact}”! You closed that! I'm wearing it as a scarf now!",
+      "sometimes i hum the chant from “{pact}”. it never did rhyme. you finished it anyway."
+    ],
+    "recallBoon": [
+      "Flashback! “{boon}”! You claimed it and I did a cartwheel! Into a table! Worth it!",
+      "i still think about you claiming “{boon}”. i cheer for the doing all the time, but that one was my favourite."
+    ],
+    "recallDays": [
+      "{days} days since we met! I'd have baked something, but I put sprinkles on the sign instead!",
+      "it's been {days} days since you first walked in. i remember because i dropped a pompom."
+    ],
+    "gossip": [
+      "I heard what you did for {other}! I started the wave! It was just me, so it was more of a stand-up-sit-down!",
+      "Big news from the next stand over! You and {other}! I'd have brought a sign if anyone had TOLD me!",
+      "psst. you did a nice thing for {other} lately. i clapped. i wasn't even on duty.",
+      "Don't mind me, I'm learning to spell {other} in pompoms! You did something for them lately, and that needs a routine!"
+    ],
+    "returnQuiet": [
+      "There you ARE! I saved your seat! I put a pompom on it so nobody would sit there!",
+      "Hiii! {days} days! I've got the same sign, the same row, and a slightly better chant!",
+      "oh, it's you. hang on, i had a whole entrance planned. never mind. i'm just happy."
+    ],
+    "returnDistant": [
+      "{days} days, and look who's in the doorway! Somebody hit the lights! It's me! I'll hit the lights!",
+      "It's been {days} days and your sign is still up! I went over the letters so they'd stay bright!",
+      "hi. {days} days. the seat next to mine has started to squeak and i won't let anyone fix it. it's still yours."
+    ],
+    "returnPickUp": [
+      "And we're BACK! Same page! I'd put a sequin in it as a bookmark!",
+      "From right here, then! One, two, a-one-two-three... I forgot what comes after three! GO!"
+    ],
+    "returnSmaller": [
+      "Travel size! I love travel size! I've got tiny pompoms for exactly this!",
+      "smaller is a real plan. i'm trimming the sign to fit, and it's honestly cuter."
+    ],
+    "returnRest": [
+      "That one gets a blanket and a nice lie-down! I'll cheer in a whisper! (rest! rest! rest!)",
+      "okay. it can sleep. you didn't lose anything by saying so, least of all me."
+    ],
+    "resume": [
+      "It's coming out of the tunnel! The crowd goes wild! I AM the crowd! I'm going wild!",
+      "you called it back. i'd kept its little sign flat under a book, just in case. look, hardly a crease."
+    ],
+    "councilSelf": [
+      "My report! Ahem! “{act}”! That's the report! I'd like to read it again, but louder!",
+      "For the minutes, please: this week there was “{act}”! Underline it! Now do the underline in GOLD!",
+      "out of the whole week, the bit i kept was “{act}”. i was there. well, i was in the stands, but still."
+    ],
+    "councilQuiet": [
+      "Nothing on my side of the board this week, so I've decorated it! There are stars on it now!",
+      "quiet week in my row. that's allowed. i got to sit down, and it turns out these seats are comfy."
+    ],
+    "councilOther": [
+      "Can we get some noise for {other}? You did “{act}” for them this week! NOISE! Thank you!",
+      "I made {other} a rosette for “{act}”! You did the work, so there's one for you as well!",
+      "“{act}” was for {other}, i know. i cheered from the next stand over. i hope that's all right.",
+      "Point of order! You did “{act}” for {other} this week, and nobody has done a cartwheel yet! Stand back!"
+    ],
+    "councilLead": [
+      "ME?! I'm captain?! I need a whistle! I can't use a whistle! I'll just say the word whistle!",
+      "you picked me. okay. big breath. i'll go first and i'll keep it fun, i promise."
+    ],
+    "councilYield": [
+      "{other} is captain! I'm on pompoms! Honestly, this is my natural position!",
+      "Everybody up for {other}! I'll be in the second row next week, whisper-cheering! It's an art!"
+    ],
+    "letter": [
+      "I repainted your sign. The old one had faded a bit on the H, and the H is most of HI. It's hanging where you'd see it first!",
+      "the stands are quiet and i've been learning to sit in them. there's a nice echo if you hum. your seat's still next to mine, no ticket needed."
+    ],
+    "farewell": [
+      "We did it, so this is my last cheer for this one, and I'm making it a BIG one! thank you for letting me be the loud one in your corner.",
+      "take the sign with you; it always was about you. i'll be the one still clapping after the lights go off, and i won't mind the quiet this time."
+    ],
+    "callBack": [
+      "You called?! I've still got the pompoms ON! I never worked out how to take them off!",
+      "oh. you came back in. hang on, let me find my big voice. HI! HI HI HI!"
+    ],
+    "nudge": [
+      "Knock knock! It's a tiny parade! It stopped at your door because something's open!",
+      "Free cheer inside! Goes with anything still on today's list!",
+      "This is a very small message holding a very big sign. The sign says HI!",
+      "Something's still open, and I've got a chant that rhymes with absolutely nothing. Want it?",
+      "just me, in the front row, saving you a seat. something's on the list if you fancy it."
+    ]
+  }
+}

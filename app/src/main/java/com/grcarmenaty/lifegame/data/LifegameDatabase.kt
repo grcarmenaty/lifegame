@@ -7,6 +7,7 @@ import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.grcarmenaty.lifegame.data.dao.ActLogDao
+import com.grcarmenaty.lifegame.data.dao.BoonClaimDao
 import com.grcarmenaty.lifegame.data.dao.BoonDao
 import com.grcarmenaty.lifegame.data.dao.DaemonDao
 import com.grcarmenaty.lifegame.data.dao.DialogueDao
@@ -15,6 +16,7 @@ import com.grcarmenaty.lifegame.data.dao.PersonalDateDao
 import com.grcarmenaty.lifegame.data.dao.QuestDao
 import com.grcarmenaty.lifegame.data.entities.ActLog
 import com.grcarmenaty.lifegame.data.entities.Boon
+import com.grcarmenaty.lifegame.data.entities.BoonClaim
 import com.grcarmenaty.lifegame.data.entities.CooldownPlay
 import com.grcarmenaty.lifegame.data.entities.Daemon
 import com.grcarmenaty.lifegame.data.entities.DaemonState
@@ -28,9 +30,9 @@ import com.grcarmenaty.lifegame.data.entities.PersonalDate
     entities = [
         Daemon::class, MajorQuest::class, MinorQuest::class, Boon::class,
         LineSeen::class, CooldownPlay::class, DaemonState::class,
-        EpicChapter::class, PersonalDate::class, ActLog::class,
+        EpicChapter::class, PersonalDate::class, ActLog::class, BoonClaim::class,
     ],
-    version = 12,
+    version = 13,
     exportSchema = true,
 )
 abstract class LifegameDatabase : RoomDatabase() {
@@ -41,6 +43,7 @@ abstract class LifegameDatabase : RoomDatabase() {
     abstract fun epicChapterDao(): EpicChapterDao
     abstract fun personalDateDao(): PersonalDateDao
     abstract fun actLogDao(): ActLogDao
+    abstract fun boonClaimDao(): BoonClaimDao
 
     companion object {
         @Volatile private var instance: LifegameDatabase? = null
@@ -530,8 +533,55 @@ internal val MIGRATION_11_12 = object : Migration(11, 12) {
     }
 }
 
+/**
+ * v12 → v13: negotiation and pacts (v0.0.20).
+ *
+ * Majors used to be ready at `progress >= threshold`. Days weren't
+ * recorded then, so what an open major had is carried over as
+ * `companyBase` in proportion; one that was ready stays ready.
+ */
+internal val MIGRATION_12_13 = object : Migration(12, 13) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `minor_quests` ADD COLUMN `smallerTitle` TEXT")
+        db.execSQL("ALTER TABLE `minor_quests` ADD COLUMN `smallerOn` INTEGER")
+        db.execSQL("ALTER TABLE `minor_quests` ADD COLUMN `declinedOn` INTEGER")
+        db.execSQL("ALTER TABLE `minor_quests` ADD COLUMN `declinesInRow` INTEGER NOT NULL DEFAULT 0")
+
+        db.execSQL("ALTER TABLE `major_quests` ADD COLUMN `ripenDays` INTEGER NOT NULL DEFAULT 12")
+        db.execSQL("ALTER TABLE `major_quests` ADD COLUMN `milestoneMinorId` INTEGER")
+        db.execSQL("ALTER TABLE `major_quests` ADD COLUMN `companyBase` INTEGER NOT NULL DEFAULT 0")
+        db.execSQL("ALTER TABLE `major_quests` ADD COLUMN `pausedAt` INTEGER")
+        db.execSQL("UPDATE `major_quests` SET `companyBase` = MIN(12, 12 * `progressCount` / MAX(1, `thresholdCount`))")
+
+        db.execSQL("ALTER TABLE `act_log` ADD COLUMN `day` INTEGER NOT NULL DEFAULT 0")
+        db.execSQL("ALTER TABLE `act_log` ADD COLUMN `company` INTEGER NOT NULL DEFAULT 1")
+        db.execSQL("ALTER TABLE `act_log` ADD COLUMN `previousDeclines` INTEGER NOT NULL DEFAULT 0")
+        // Their progress is already inside companyBase; dating them keeps
+        // history right, and worth 0 keeps them from counting twice.
+        val offset = java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis())
+        db.execSQL("UPDATE `act_log` SET `day` = (`completedAt` + $offset) / 86400000, `company` = 0")
+
+        db.execSQL("ALTER TABLE `epic_chapter` ADD COLUMN `heading` TEXT")
+
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS `boon_claim` (
+              `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+              `daemonId` INTEGER NOT NULL,
+              `text` TEXT NOT NULL,
+              `day` INTEGER NOT NULL,
+              `askFrom` INTEGER,
+              `answer` TEXT,
+              FOREIGN KEY(`daemonId`) REFERENCES `daemons`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+            )
+            """.trimIndent()
+        )
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_boon_claim_daemonId` ON `boon_claim` (`daemonId`)")
+    }
+}
+
 internal val ALL_MIGRATIONS = arrayOf(
     MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6,
     MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11,
-    MIGRATION_11_12,
+    MIGRATION_11_12, MIGRATION_12_13,
 )

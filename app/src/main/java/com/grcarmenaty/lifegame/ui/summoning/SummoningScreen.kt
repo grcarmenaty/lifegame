@@ -253,21 +253,22 @@ fun SummoningScreen(
                     )
                 }
                 3 -> Prompt(
-                    question = "What will it ask of you?",
-                    helper = "One is plenty to begin with. You can add more once you know " +
-                        "each other.",
+                    question = "What does it want for you?",
+                    helper = "This is your first pact: something to work towards together " +
+                        "over the next few weeks.",
                 ) {
                     MajorPickStep(
                         theme = LifeTheme.fromKey(themeKey),
                         selection = selection,
                         onChange = { selection = it },
+                        single = true,
                     )
                 }
                 4 -> Prompt(
-                    question = "What small acts will feed those?",
+                    question = "What small acts will feed it?",
                     helper = if (selection.majors.all { it.templateId == null })
-                        "Write at least one small act. Three or four is a good start."
-                    else "Three or four is a good start. They're ticked already; " +
+                        "Write at least one small act. Three is a good start."
+                    else "Three is a good start. They're ticked already; " +
                         "swap any that don't fit.",
                 ) {
                     MinorPickStep(
@@ -277,7 +278,7 @@ fun SummoningScreen(
                 }
                 5 -> Prompt(
                     question = "What favor will it grant you for the work?",
-                    helper = "This is the boon — what you receive each time you spend a wish.",
+                    helper = "This is a boon. You earn one each time you see a pact through.",
                 ) {
                     // Per-archetype "stay small" advice in the daemon's
                     // own voice, not product tone. Council outcome:

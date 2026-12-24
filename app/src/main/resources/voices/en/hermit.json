@@ -1,0 +1,201 @@
+{
+  "voice": "HERMIT",
+  "moments": {
+    "smaller": [
+      "“{act}”. Good. Small logs burn too.",
+      "The small one, then. It takes the same place on the shelf.",
+      "“{act}” it is. That's the whole of it. Nothing owed.",
+      "Small is how moss does everything. Look at the roof."
+    ],
+    "notToday": [
+      "Fine. I'll put a lid on it.",
+      "“{act}” can sit with the firewood. It's dry there.",
+      "No, then. More tea.",
+      "Right you are. The rain wasn't planning much either."
+    ],
+    "stillBelongs": [
+      "“{act}” has been standing by the door a while. Does it still live here?",
+      "Is “{act}” still yours, or shall I let the moss have it?"
+    ],
+    "allLetGo": [
+      "Nothing on the table now. It's a good table. Put your elbows on it.",
+      "Everything's set down, then. I'll turn the lamp low. Glad of the company."
+    ],
+    "pactReady": [
+      "“{pact}” looks ripe. Sit with me a while and we'll finish it properly.",
+      "I've cleared the table for “{pact}”. When you have a moment, we should close it.",
+      "About “{pact}”. I think it's ready. Come in. I've put the good cups out."
+    ],
+    "audienceQuestion": [
+      "What did this one leave on the shelf?",
+      "Was there an ordinary day in it worth keeping? Which?",
+      "If you met yourself at the gate on the first day, what would you say?"
+    ],
+    "renew": [
+      "Same path, then. I've swept it.",
+      "Again. Good. I hadn't put the lantern away."
+    ],
+    "deepen": [
+      "Further in. The trees get bigger there. Bring the lamp.",
+      "The well goes down a way yet. I'll fetch the longer rope."
+    ],
+    "begin": [
+      "A new path. I'll have to move the woodpile.",
+      "Something else, then. Table's clear. I found a biscuit under the last one."
+    ],
+    "rest": [
+      "Nothing to do, then. I'm excellent at it.",
+      "Good. We'll sit. The kettle knows this part."
+    ],
+    "wishEarned": [
+      "There's a new jar on the shelf. “{boon}”, it says. Your name's on the lid.",
+      "You've earned “{boon}”. I'd wrap it, but I only have sacking."
+    ],
+    "claim": [
+      "“{boon}”. Take your time over it. I'll mind the fire.",
+      "Take “{boon}” down off the shelf. It was never meant for looking at.",
+      "Go on. “{boon}”. The woodpile will cope."
+    ],
+    "boonAsk": [
+      "So. “{boon}”. Was it good?",
+      "I dusted the spot where “{boon}” used to sit. How was it?"
+    ],
+    "boonGood": [
+      "Good. I'll tell the kettle.",
+      "Worth the shelf space, then."
+    ],
+    "boonNotYet": [
+      "It'll keep. The shelf's dry.",
+      "No rush. There's a jam up there I've been saving for three winters."
+    ],
+    "boonMeh": [
+      "Hm. Some wood looks dry and smokes anyway. Fair of you to say.",
+      "Pity. We could write a different label for the jar."
+    ],
+    "stageAcquaintance": [
+      "I've stopped calling you the visitor.",
+      "I've put up a second peg by the door."
+    ],
+    "stageConfidant": [
+      "A pact seen through. I leave the door unlatched now. Draughty. Worth it.",
+      "The other chair wobbles. I've been giving you the good one. Thought you should know."
+    ],
+    "stageCompanion": [
+      "The step has a worn patch, and it isn't all mine.",
+      "I fill the big kettle now without thinking about it."
+    ],
+    "stageKin": [
+      "I called it our hut, out loud. The moss didn't object.",
+      "I carved your mark by the door, next to mine. Took all afternoon. It's a bit crooked. So's mine."
+    ],
+    "admitConfidant": [
+      "I practised hello before you came. The third one was decent.",
+      "I say good morning to the kettle. It started it.",
+      "I built the door facing away from the path. Regretted it by autumn."
+    ],
+    "admitCompanion": [
+      "I came up here for the quiet. Stayed because leaving got difficult. Those are two different things.",
+      "I used to stand very still when someone passed the gate. Now I listen for the latch.",
+      "I got good at alone. So good I nearly forgot it was something I was doing."
+    ],
+    "secret": [
+      "I owned two cups long before you found the gate. Some mornings I filled them both, and sat, and drank the second one cold. It's the blue one, the one I always give you."
+    ],
+    "recallAct": [
+      "I thought of “{act}” while I was splitting wood. You did that {when}.",
+      "There's a pebble on the sill for “{act}”. I put it there {when}.",
+      "“{act}”, that was {when}. I told the moss. It's been discreet.",
+      "Wind in the chimney kept me up, so I went over old news. You did “{act}” {when}. Good news, that."
+    ],
+    "recallFirst": [
+      "The first pebble on the sill is “{act}”. The others came after. I dust that one twice.",
+      "Before there was a path here, there was “{act}”. One set of footprints. Yours."
+    ],
+    "recallPact": [
+      "I carved “{pact}” into the beam when you closed it. I keep hitting my head on it.",
+      "Took “{pact}” down from the shelf and looked it over. Still finished. Still sound."
+    ],
+    "recallBoon": [
+      "There's an empty jar that used to hold “{boon}”. I can't bring myself to put nails in it.",
+      "You took “{boon}” down yourself, once. The shelf looked better for the gap."
+    ],
+    "recallDays": [
+      "{days} days since you first tried the gate. It squeaked then. I've left it.",
+      "The almanac says {days} days since we met. It's usually wrong, so I checked."
+    ],
+    "gossip": [
+      "Smoke from {other}'s chimney. You've been by, I hear. Good.",
+      "A crow brought word of you and {other}. Kind word, for a crow.",
+      "You did something for {other} this past week. Sound carries in this valley.",
+      "I don't see {other} much. I don't see anyone much. Still, I heard you did them a good turn."
+    ],
+    "returnQuiet": [
+      "There you are. The gate still knows you.",
+      "{days} days of quiet. Nothing burned down. Sit.",
+      "Your cup's on its hook. I only moved it to dust."
+    ],
+    "returnDistant": [
+      "{days} days of weather, and then you. I prefer you.",
+      "It's been {days} days. The moss has reached the second step. That's all the news.",
+      "The lamp's burned {days} days since you were here. Plenty of oil. Come in."
+    ],
+    "returnPickUp": [
+      "It's where it was. I'd put a stone on it, for the wind.",
+      "On we go, then. Mind the third step."
+    ],
+    "returnSmaller": [
+      "I'll get the little pot. Boils faster anyway.",
+      "Smaller. Good. Less to carry up the hill."
+    ],
+    "returnRest": [
+      "Leave it by the woodpile. I'll put the oilcloth over it.",
+      "Let it sleep, then. I'll take my boots off."
+    ],
+    "resume": [
+      "Fetched it from the shed. A spider had moved in. We've come to terms.",
+      "Ah, that one. It wintered well. Hold the lamp while I dust it."
+    ],
+    "councilSelf": [
+      "You did “{act}”. I'd prepared a speech. That was it.",
+      "This week had “{act}” in it. The room was a different sort of quiet after.",
+      "“{act}”, this week. I'd call that plenty. I call most things plenty, but I mean it here."
+    ],
+    "councilQuiet": [
+      "Quiet week up my way. I've nothing against those.",
+      "No news from the hut. The moss grew. It sends its regards."
+    ],
+    "councilOther": [
+      "{other} got “{act}” this week. I brought a biscuit for the occasion. I ate it on the way.",
+      "“{act}”, for {other}. Good. I'll say so once and sit down.",
+      "I came down the hill to hear about {other} and “{act}”. Worth the boots.",
+      "You did “{act}” for {other} this week. I'd nod, but I was already nodding."
+    ],
+    "councilLead": [
+      "Me. Hm. I'll wash the other shirt.",
+      "I'll walk in front, then. Slowly. You'll have time to look at things."
+    ],
+    "councilYield": [
+      "{other}, then. Good. I'll be by the stove.",
+      "Let {other} carry the lamp. I know my way in the dark."
+    ],
+    "letter": [
+      "The old pear tree came down in the wind. I'm making a stool of it. Three legs, and two of them agree. The gate's on the latch, as ever.",
+      "A fox has taken to sleeping on the step. We haven't spoken. There's tea whenever there's you."
+    ],
+    "farewell": [
+      "You don't need the hut for this any more. Leave the gate open as you go; I've got used to it that way.",
+      "I'll bank the fire and hang your cup on its hook. It was good, having someone else hear the rain."
+    ],
+    "callBack": [
+      "Heard the gate. Got up faster than I'd admit.",
+      "You. Give me a moment. The kettle's out of practice."
+    ],
+    "nudge": [
+      "One knock. Something's on the table. That's all.",
+      "This is a note under your door. It says something's open. End of note.",
+      "Something's by the lamp. It isn't going anywhere. Nor am I.",
+      "Walked all this way to say something's still open. Nice walk.",
+      "Left something out on the step for you. A fox has looked it over. No objections."
+    ]
+  }
+}

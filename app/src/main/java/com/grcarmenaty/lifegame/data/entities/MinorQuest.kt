@@ -77,7 +77,40 @@ data class MinorQuest(
      * (templateId), or the generic per-archetype line for custom minors.
      */
     val fragmentOverride: String? = null,
+    // v0.0.20 — negotiation:
+    /** The smallest version that still counts, in the user's words. */
+    val smallerTitle: String? = null,
+    /** Local day on which the smaller version was chosen, if ever. */
+    val smallerOn: Long? = null,
+    /** Local day of the latest "not today". */
+    val declinedOn: Long? = null,
+    /** Refusals since it was last done; at three the daemon asks. */
+    val declinesInRow: Int = 0,
 ) {
+    fun isSmallOn(day: Long): Boolean = smallerOn == day && !smallerTitle.isNullOrBlank()
+
+    /** What the act is called on [day]: its small name if that was chosen. */
+    fun titleOn(day: Long): String = if (isSmallOn(day)) smallerTitle!! else title
+
+    /**
+     * Days of company one completion is worth. A daily act is worth the
+     * day it happens on. An act that is only asked for once a week or a
+     * month stands for more of them, or a daemon with a slow rhythm
+     * could never grow close to anyone.
+     */
+    fun companyWorth(): Int {
+        val timesAsked =
+            if (cadence == CADENCE_WEEKLY && !cadenceDays.isNullOrBlank()) parsedCadenceDays().size
+            else cadenceCount.coerceAtLeast(1)
+        return when (cadence) {
+            CADENCE_WEEKLY -> ceilDiv(WEEKLY_COMPANY, timesAsked)
+            CADENCE_MONTHLY -> ceilDiv(MONTHLY_COMPANY, timesAsked)
+            else -> 1
+        }
+    }
+
+    private fun ceilDiv(a: Int, b: Int) = ((a + b - 1) / b).coerceAtLeast(1)
+
     /** Parsed view of [cadenceDays]. Empty when null/blank. */
     fun parsedCadenceDays(): Set<Int> = parseDaysCsv(cadenceDays)
 
@@ -97,6 +130,11 @@ data class MinorQuest(
         const val CADENCE_DAILY = "DAILY"
         const val CADENCE_WEEKLY = "WEEKLY"
         const val CADENCE_MONTHLY = "MONTHLY"
+
+        private const val WEEKLY_COMPANY = 3
+        private const val MONTHLY_COMPANY = 12
+        /** Refusals in a row before the daemon asks if an act still belongs. */
+        const val DECLINES_BEFORE_ASKING = 3
 
         /** Display order in pickers. One-off first; repeatable cadences ascending. */
         val ALL_CADENCES = listOf(CADENCE_ONE_OFF, CADENCE_DAILY, CADENCE_WEEKLY, CADENCE_MONTHLY)

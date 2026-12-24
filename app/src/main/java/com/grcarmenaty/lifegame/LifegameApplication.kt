@@ -48,6 +48,7 @@ class LifegameApplication : Application() {
             database.personalDateDao(),
             userPrefs,
             database.actLogDao(),
+            database.boonClaimDao(),
             RoomTransactor(database),
         )
     }

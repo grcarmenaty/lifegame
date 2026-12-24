@@ -58,4 +58,22 @@ data class MajorQuest(
      * close → reopen → close can't be farmed for attention.
      */
     val closureRewarded: Boolean = false,
-)
+    // v0.0.20 — a major is a pact. It ripens with days of company (from
+    // `act_log`) or when its milestone is done; `thresholdCount` and
+    // `progressCount` are kept only for older backups.
+    val ripenDays: Int = DEFAULT_RIPEN_DAYS,
+    /** A one-off act whose completion ripens the pact on its own. */
+    val milestoneMinorId: Long? = null,
+    /** Company carried over from before v13, when it wasn't recorded. */
+    val companyBase: Int = 0,
+    /** Set while the user lets the pact rest; it asks for nothing. */
+    val pausedAt: Long? = null,
+) {
+    /** Open and asking. */
+    val isActive: Boolean get() = !completed && pausedAt == null
+
+    companion object {
+        const val DEFAULT_RIPEN_DAYS = 12
+        val RIPEN_CHOICES = listOf(6, 12, 20)
+    }
+}

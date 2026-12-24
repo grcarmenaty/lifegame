@@ -1,6 +1,7 @@
 package com.grcarmenaty.lifegame.ui.common
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -61,5 +62,18 @@ fun ChoiceCard(
             Column(Modifier.weight(1f)) { content() }
             if (isSelected) Icon(Icons.Default.Check, contentDescription = null)
         }
+    }
+}
+
+/** A card that does something at once, as opposed to a [ChoiceCard]. */
+@Composable
+fun ActionCard(onClick: () -> Unit, content: @Composable () -> Unit) {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.clickable(role = Role.Button, onClick = onClick).padding(14.dp)) { content() }
     }
 }

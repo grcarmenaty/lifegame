@@ -39,6 +39,8 @@ import com.grcarmenaty.lifegame.domain.LifeTheme
 import com.grcarmenaty.lifegame.domain.catalog.CatalogMinor
 import com.grcarmenaty.lifegame.domain.catalog.QuestCatalog
 import com.grcarmenaty.lifegame.ui.common.CadencePicker
+import com.grcarmenaty.lifegame.ui.common.ChoiceCard
+import com.grcarmenaty.lifegame.ui.common.DurationPicker
 
 /** Step 3: choose major quests for the theme (+ custom). */
 @Composable
@@ -46,12 +48,18 @@ fun MajorPickStep(
     theme: LifeTheme?,
     selection: SummonSelection,
     onChange: (SummonSelection) -> Unit,
+    /** One pact only: picking another replaces the first. */
+    single: Boolean = false,
 ) {
     val catalog = QuestCatalog.majorsFor(theme)
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (catalog.isNotEmpty()) {
             catalog.forEach { major ->
-                CheckRow(
+                if (single) ChoiceCard(
+                    isSelected = selection.has(major.templateId),
+                    onClick = { onChange(selection.chooseOnly(major)) },
+                ) { Text(major.title, style = MaterialTheme.typography.bodyLarge) }
+                else CheckRow(
                     checked = selection.has(major.templateId),
                     title = major.title,
                     subtitle = null,
@@ -62,7 +70,7 @@ fun MajorPickStep(
         }
 
         Text(
-            if (catalog.isEmpty()) "Name a quest it will ask of you."
+            if (catalog.isEmpty()) "Name what it wants for you."
             else "Or write your own:",
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -74,13 +82,14 @@ fun MajorPickStep(
                 onValueChange = { customTitle = it },
                 modifier = Modifier.weight(1f),
                 placeholder = { Text("e.g. Run a 10k") },
-                label = { Text("Custom quest") },
+                label = { Text("Your own pact") },
             )
             Spacer(Modifier.width(8.dp))
             OutlinedButton(
                 onClick = {
                     if (customTitle.isNotBlank()) {
-                        onChange(selection.addCustomMajor(customTitle.trim()))
+                        val title = customTitle.trim()
+                        onChange(if (single) selection.chooseOnly(title) else selection.addCustomMajor(title))
                         customTitle = ""
                     }
                 },
@@ -109,7 +118,7 @@ fun MinorPickStep(
 ) {
     if (selection.majors.isEmpty()) {
         Text(
-            "Go back and choose at least one quest first.",
+            "Go back and choose a pact first.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -123,6 +132,7 @@ fun MinorPickStep(
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
+                DurationPicker(sm.ripenDays) { onChange(selection.withRipenDays(sm.key, it)) }
                 val catalogMajor = QuestCatalog.major(sm.templateId)
                 if (catalogMajor != null) {
                     var showAll by rememberSaveable(sm.key) { mutableStateOf(false) }
@@ -194,7 +204,7 @@ private fun cadenceText(cm: CatalogMinor): String =
     MinorQuest.cadenceLongLabel(cm.cadence, cm.cadenceCount, cm.cadenceDays)
 
 @Composable
-private fun CheckRow(
+internal fun CheckRow(
     checked: Boolean,
     title: String,
     subtitle: String?,
@@ -238,7 +248,7 @@ private fun CheckRow(
 /** Compact expandable to author a custom act under a major. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun CustomMinorAdder(onAdd: (SelMinor) -> Unit) {
+internal fun CustomMinorAdder(onAdd: (SelMinor) -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     if (!expanded) {
         TextButton(onClick = { expanded = true }) { Text("+ Add your own act") }

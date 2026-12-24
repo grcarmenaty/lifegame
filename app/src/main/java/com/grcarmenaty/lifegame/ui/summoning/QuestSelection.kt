@@ -1,6 +1,7 @@
 package com.grcarmenaty.lifegame.ui.summoning
 
 import androidx.compose.runtime.saveable.Saver
+import com.grcarmenaty.lifegame.data.entities.MajorQuest
 import com.grcarmenaty.lifegame.data.entities.MinorQuest
 import com.grcarmenaty.lifegame.domain.PantheonRepository
 import com.grcarmenaty.lifegame.domain.catalog.CatalogMajor
@@ -32,6 +33,7 @@ data class SelMajor(
     /** Selected catalog-minor templateIds under this major. */
     val minorTemplateIds: List<String> = emptyList(),
     val customMinors: List<SelMinor> = emptyList(),
+    val ripenDays: Int = MajorQuest.DEFAULT_RIPEN_DAYS,
 ) {
     val minorCount: Int get() = minorTemplateIds.size + customMinors.size
 }
@@ -50,9 +52,17 @@ val SummonSelectionSaver: Saver<SummonSelection, String> = Saver(
     restore = { selectionJson.decodeFromString(SummonSelection.serializer(), it) },
 )
 
-/** Council recommendation: pre-tick the first 3 repeating + first 1 one-off. */
-fun defaultSelectedMinors(major: CatalogMajor): List<String> =
-    major.repeating.take(3).map { it.templateId } + major.oneOff.take(1).map { it.templateId }
+/**
+ * Three repeating acts to start with. If none of the first three is
+ * daily, the first daily one takes the last place, so that a new daemon
+ * has something to ask on most days.
+ */
+fun defaultSelectedMinors(major: CatalogMajor): List<String> {
+    val first = major.repeating.take(3)
+    val daily = major.repeating.firstOrNull { it.cadence == MinorQuest.CADENCE_DAILY }
+    val picks = if (daily == null || daily in first) first else first.take(2) + daily
+    return picks.map { it.templateId }
+}
 
 fun SummonSelection.toggleCatalogMajor(major: CatalogMajor): SummonSelection =
     if (has(major.templateId)) copy(majors = majors.filterNot { it.key == major.templateId })
@@ -73,6 +83,16 @@ fun SummonSelection.addCustomMajor(title: String): SummonSelection {
 /** Drops library majors (and their acts); hand-written ones stay. */
 fun SummonSelection.withoutCatalogMajors(): SummonSelection =
     copy(majors = majors.filter { it.templateId == null })
+
+/** One pact at a time: picking another replaces it. */
+fun SummonSelection.chooseOnly(major: CatalogMajor): SummonSelection =
+    if (has(major.templateId)) this else SummonSelection().toggleCatalogMajor(major)
+
+fun SummonSelection.chooseOnly(customTitle: String): SummonSelection =
+    SummonSelection().addCustomMajor(customTitle)
+
+fun SummonSelection.withRipenDays(majorKey: String, days: Int): SummonSelection =
+    copy(majors = majors.map { if (it.key == majorKey) it.copy(ripenDays = days) else it })
 
 fun SummonSelection.removeMajor(key: String): SummonSelection =
     copy(majors = majors.filterNot { it.key == key })
@@ -130,5 +150,6 @@ fun SummonSelection.toMajorSpecs(): List<PantheonRepository.NewMajorSpec> =
             title = sm.title,
             templateId = sm.templateId,
             minors = catalogMinors + customMinors,
+            ripenDays = sm.ripenDays,
         )
     }

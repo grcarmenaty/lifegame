@@ -56,9 +56,9 @@ class MigrationTest {
         .build()
 
     @Test fun every_exported_version_migrates_to_the_current_schema() {
-        for (version in 5..11) {
+        for (version in 5..12) {
             open(create(version)).use { db ->
-                assertEquals("from v$version", 12, db.openHelper.writableDatabase.version)
+                assertEquals("from v$version", 13, db.openHelper.writableDatabase.version)
             }
         }
     }
@@ -82,6 +82,8 @@ class MigrationTest {
             assertTrue(closed.single().closureRewarded)
             assertNull(closed.single().closedAt)
             assertTrue(!open.single().closureRewarded)
+            assertEquals("a third of the way stays a third", 4, open.single().companyBase)
+            assertEquals("what was ready stays ready", 12, closed.single().companyBase)
         }
     }
 

@@ -15,6 +15,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -22,8 +23,11 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.grcarmenaty.lifegame.domain.PantheonRepository
+import com.grcarmenaty.lifegame.ui.audience.AudienceScreen
+import com.grcarmenaty.lifegame.ui.daemon.DaemonEditScreen
+import com.grcarmenaty.lifegame.ui.daemon.DaemonScreen
+import com.grcarmenaty.lifegame.ui.daemon.NewPactScreen
 import com.grcarmenaty.lifegame.ui.daily.DailyScreen
-import com.grcarmenaty.lifegame.ui.detail.DaemonDetailScreen
 import com.grcarmenaty.lifegame.ui.settings.SettingsScreen
 import com.grcarmenaty.lifegame.ui.summoning.SummoningScreen
 
@@ -31,10 +35,19 @@ private object Routes {
     const val LOADING = "loading"
     const val SUMMONING = "summoning"
     const val DAILY = "daily"
-    const val DETAIL = "daemon/{id}"
+    const val DAEMON = "daemon/{id}"
+    const val EDIT = "daemon/{id}/edit"
+    const val NEW_PACT = "daemon/{id}/pact"
+    const val AUDIENCE = "audience/{id}"
     const val SETTINGS = "settings"
 
-    fun detail(id: Long) = "daemon/$id"
+    fun daemon(id: Long) = "daemon/$id"
+    fun edit(id: Long) = "daemon/$id/edit"
+    fun newPact(id: Long) = "daemon/$id/pact"
+    fun audience(majorId: Long) = "audience/$majorId"
+
+    /** Leaving these throws away something half-made. */
+    val UNFINISHED = setOf(SUMMONING, NEW_PACT, AUDIENCE)
 }
 
 @Composable
@@ -47,7 +60,6 @@ fun LifegameNavGraph(
     // once the start destination is settled: the two navigations used to
     // race on a cold start and the notification usually lost.
     var started by rememberSaveable { mutableStateOf(false) }
-    var unsavedEdits by remember { mutableStateOf(false) }
     val here by nav.currentBackStackEntryAsState()
     LaunchedEffect(pendingDaemonId.value, started) {
         val id = pendingDaemonId.value ?: return@LaunchedEffect
@@ -56,10 +68,9 @@ fun LifegameNavGraph(
             pendingDaemonId.value = null // it vanished after calling
             return@LaunchedEffect
         }
-        // Never throw away a half-finished ritual or unsaved edits: the
-        // request waits, and Today honours it when the user gets there.
-        val busy = here?.destination?.route == Routes.SUMMONING || unsavedEdits
-        if (!busy) nav.popBackStack(Routes.DAILY, inclusive = false)
+        // Never throw away something half-made: the request waits, and
+        // Today honours it when the user gets there.
+        if (here?.destination?.route !in Routes.UNFINISHED) nav.popBackStack(Routes.DAILY, inclusive = false)
     }
     NavHost(navController = nav, startDestination = Routes.LOADING) {
         composable(Routes.LOADING) {
@@ -102,23 +113,39 @@ fun LifegameNavGraph(
             DailyScreen(
                 repository = repository,
                 onAddDaemon = { nav.navigate(Routes.SUMMONING) },
-                onOpenDetail = { id -> nav.navigate(Routes.detail(id)) { launchSingleTop = true } },
+                onOpenDetail = { id -> nav.navigate(Routes.daemon(id)) { launchSingleTop = true } },
+                onNewPact = { id -> nav.navigate(Routes.newPact(id)) { launchSingleTop = true } },
+                onAudience = { id -> nav.navigate(Routes.audience(id)) { launchSingleTop = true } },
                 onOpenSettings = { nav.navigate(Routes.SETTINGS) },
                 focusDaemonId = pendingDaemonId.value,
                 onFocused = { pendingDaemonId.value = null },
             )
         }
-        composable(
-            route = Routes.DETAIL,
-            arguments = listOf(navArgument("id") { type = NavType.LongType }),
-        ) { entry ->
-            val id = entry.arguments?.getLong("id") ?: return@composable
-            DaemonDetailScreen(
+        withId(Routes.DAEMON) { id ->
+            DaemonScreen(
                 repository = repository,
                 daemonId = id,
-                onUnsavedChange = { unsavedEdits = it },
                 onBack = { nav.popBackStack(Routes.DAILY, inclusive = false) },
+                onEdit = { nav.navigate(Routes.edit(id)) { launchSingleTop = true } },
+                onNewPact = { nav.navigate(Routes.newPact(id)) { launchSingleTop = true } },
+                onAudience = { nav.navigate(Routes.audience(it)) { launchSingleTop = true } },
             )
+        }
+        withId(Routes.EDIT) { id ->
+            DaemonEditScreen(
+                repository = repository,
+                daemonId = id,
+                onBack = { nav.popBackStack(Routes.EDIT, inclusive = true) },
+                onVanished = { nav.popBackStack(Routes.DAILY, inclusive = false) },
+                onNewPact = { nav.navigate(Routes.newPact(id)) { launchSingleTop = true } },
+                onAudience = { nav.navigate(Routes.audience(it)) { launchSingleTop = true } },
+            )
+        }
+        withId(Routes.NEW_PACT) { id ->
+            NewPactScreen(repository, id, onDone = { nav.popBackStack(Routes.NEW_PACT, inclusive = true) })
+        }
+        withId(Routes.AUDIENCE) { id ->
+            AudienceScreen(repository, id, onDone = { nav.popBackStack(Routes.DAILY, inclusive = false) })
         }
         composable(Routes.SETTINGS) {
             SettingsScreen(
@@ -128,3 +155,9 @@ fun LifegameNavGraph(
         }
     }
 }
+
+/** A route whose only argument is a row id. */
+private fun NavGraphBuilder.withId(route: String, content: @Composable (Long) -> Unit) =
+    composable(route, arguments = listOf(navArgument("id") { type = NavType.LongType })) { entry ->
+        entry.arguments?.getLong("id")?.let { content(it) }
+    }

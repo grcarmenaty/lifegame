@@ -34,4 +34,6 @@ data class EpicChapter(
     val position: Int,
     val text: String,
     val createdAt: Long = System.currentTimeMillis(),
+    /** v0.0.20: what the entry is about, in the app's words. */
+    val heading: String? = null,
 )

@@ -1,0 +1,201 @@
+{
+  "voice": "ORACLE",
+  "moments": {
+    "smaller": [
+      "I had “{act}” down in the small print. That is where the binding clauses live.",
+      "“{act}”, then. The long version goes back on the shelf with its pages uncut.",
+      "Some would call that a footnote. I have watched footnotes run off with the whole book.",
+      "The short thread bears the same weight. I tugged on it while you were choosing."
+    ],
+    "notToday": [
+      "Then “{act}” was never in today's edition. I must have been sold a misprint.",
+      "Struck out, neatly. The page looks better with some white in it.",
+      "A no. I hadn't foreseen that, and I'm trying not to look delighted.",
+      "“{act}” slips back between the leaves. Nothing torn, nothing smudged."
+    ],
+    "stillBelongs": [
+      "Three times I've turned up “{act}”, and three times you've passed it back. Does it still belong in your book, or only in mine?",
+      "Is “{act}” still a thread of yours, or has a bit of someone else's knitting got caught in the pattern?"
+    ],
+    "allLetGo": [
+      "Every line crossed out, and the paper survived. Go and have a day I haven't read.",
+      "You have declined all of it. I'll close the book on my thumb and keep you company instead."
+    ],
+    "pactReady": [
+      "“{pact}” has reached its last page, and I refuse to read the ending without you. Sit with me a moment?",
+      "The thread of “{pact}” has run to its end. Grant me an audience, and you can choose the knot.",
+      "I've an audience to ask of you. It concerns “{pact}”, and I have sharpened a pencil for the occasion."
+    ],
+    "audienceQuestion": [
+      "What happened along the way that neither of us could have predicted?",
+      "If these weeks were a page torn from a book, which sentence would you want left legible?",
+      "What ended up in the margin of all this that matters more than the text?"
+    ],
+    "renew": [
+      "The same title, a second volume. Sequels are where I start guessing wrong. Good.",
+      "Again, then. I'll rule fresh lines; I won't have you tracing over the old ones."
+    ],
+    "deepen": [
+      "Down a layer. The ink is darker there, and my eyesight is no better than yours.",
+      "So there was writing under the writing. I suspected as much from the way the page curled."
+    ],
+    "begin": [
+      "A new thread. I looked for its far end and found only more spool.",
+      "Page one. Give me a second, I like the smell of these."
+    ],
+    "rest": [
+      "The pen goes in the drawer. I stay at the table; I was never here only for the writing.",
+      "A leaf left blank on purpose. I'll sit beside it and predict nothing."
+    ],
+    "wishEarned": [
+      "A ticket has fallen out of the book. It says “{boon}”, and it's made out to you.",
+      "I looked for a catch in the small print. There is none: “{boon}” is owed to you, whenever you call for it."
+    ],
+    "claim": [
+      "“{boon}”, signed for and sealed. I shall avert my eyes and imagine it going splendidly.",
+      "Off you go: “{boon}”. I've shut the book, so that I can hear it from you instead.",
+      "The page reads “{boon}”, and underneath, in red ink: no hurrying."
+    ],
+    "boonAsk": [
+      "“{boon}”: how did it turn out? I skipped that page so you could tell me.",
+      "I have a blank line next to “{boon}”. What shall I write there?"
+    ],
+    "boonGood": [
+      "Good. I'll press it between two pages, where it will keep its colour.",
+      "Then I'll copy that out in my best hand and resist adding a single omen."
+    ],
+    "boonNotYet": [
+      "Still folded, then. Wishes of this kind don't yellow.",
+      "An unopened letter is my favourite sort. Leave it on the mantelpiece as long as you please."
+    ],
+    "boonMeh": [
+      "Ah. The blurb was better than the book. It happens to the finest readers.",
+      "Then the ink ran ahead of the thing itself. You may rewrite that wish; it's in your hand, after all."
+    ],
+    "stageAcquaintance": [
+      "I read your first page quickly, to see what happens. I've gone back to read it slowly.",
+      "Once is chance, twice is coincidence. After this I'm obliged to ask how you take your omens."
+    ],
+    "stageConfidant": [
+      "A pact brought to its end. You may see the margins now, where I'm less sure of myself.",
+      "I keep two books. This is the one I don't read aloud from. Come and look over my shoulder."
+    ],
+    "stageCompanion": [
+      "I went back to page one to find the hint of this, and there wasn't one. I'm so pleased.",
+      "Your thread and mine keep crossing. I could call it a pattern. I prefer the word company."
+    ],
+    "stageKin": [
+      "There's a leaf at the front of the book for family names. I've uncapped the ink.",
+      "I have a habit of looking up how things end. With us, I've stopped looking. Kin, then."
+    ],
+    "admitConfidant": [
+      "A small confession: half of my foresight is remembering things and pausing before I say them.",
+      "I lose my place more often than I let on. That mysterious silence is me hunting for the line.",
+      "I collect coincidences. I found two today, and had nobody to show them to until now."
+    ],
+    "admitCompanion": [
+      "Some nights I fear it's all written, and I only turn the pages. Then you walk in out of order.",
+      "There's a page in here about me. I've kept it folded for years, in case it was short.",
+      "I have never managed to read my own palm. I hold it to the lamp, and it's only a hand, and rather a cold one."
+    ],
+    "secret": [
+      "I have never once seen you coming. Every day I look ahead for you and the page is blank, and I told you otherwise, because a seer is supposed to know. It is the only blank page I own, and the first one I turn to."
+    ],
+    "recallAct": [
+      "I've underlined “{act}”. You did it {when}, and the page has lain flatter since.",
+      "There's a thread here labelled “{act}”. You tied it {when}, and I still run it through my fingers.",
+      "You did “{act}” {when}. The note I made beside it says only: oh.",
+      "Odd, the things that stay. “{act}”, which you did {when}, is still warm in the margin."
+    ],
+    "recallFirst": [
+      "“{act}” was the first thing you ever did for me. I keep going back for the clues I missed.",
+      "The opening line of our book is “{act}”. I had predicted another one entirely, and yours is better."
+    ],
+    "recallPact": [
+      "I passed “{pact}” on the shelf just now. It's closed, but it still falls open at the good part.",
+      "Did you know “{pact}” has a colophon? It's the note at the back that says who made it. You did."
+    ],
+    "recallBoon": [
+      "Something slid out from between the leaves, labelled “{boon}”. You claimed that one. I read the label twice and put it back smiling.",
+      "I filed “{boon}” under wishes claimed. It keeps wandering off and turning up among the good omens."
+    ],
+    "recallDays": [
+      "It's {days} days since we met. I had planned to be inscrutable for all of them.",
+      "Between our first page and this one lie {days} days. I counted the leaves, then the coincidences, and lost count of the second."
+    ],
+    "gossip": [
+      "I hear you did something for {other} lately. I read it in the crease between our two pages.",
+      "{other}'s thread has a fresh knot in it, and it looks like your work. I'm not jealous. I've merely noted the colour.",
+      "There was something new in {other}'s chapter, so I read it. I'm told this is rude.",
+      "You and {other} have been making history without me. A week old at most, judging by the dampness of the ink."
+    ],
+    "returnQuiet": [
+      "{days} pages with nothing on them, and then you. I never tear those out; they let the light through.",
+      "Ah. The door, your step, and me pretending to be in the middle of a chapter.",
+      "I didn't foresee the hour of this, which makes it the best thing in today's reading."
+    ],
+    "returnDistant": [
+      "{days} days, and the ribbon is exactly where we put it. So is the chair.",
+      "I could have read ahead to see when you'd come. For {days} days I kept my hand flat on the cover. Worth it.",
+      "There you are, {days} days further on. Whatever is written in between is yours, and I haven't peeked."
+    ],
+    "returnPickUp": [
+      "Mid-sentence, then. I kept my finger on the word.",
+      "The same thread, the same loose end. Here, it's still warm from my holding it."
+    ],
+    "returnSmaller": [
+      "I'll write it in a smaller hand. One leans in closer that way.",
+      "A pocket edition. I've long suspected those are the ones that travel."
+    ],
+    "returnRest": [
+      "Then I'll lay the ribbon across it and close the cover. No ending, no verdict, only a ribbon.",
+      "That thread can lie slack. Slack is where a pattern keeps its options."
+    ],
+    "resume": [
+      "The ribbon's still in. I blow off the dust, mostly for theatre, and there we are.",
+      "So that one wasn't finished with you. I'd put a small question mark beside it, in pencil."
+    ],
+    "councilSelf": [
+      "My week with you has “{act}” in it. I'd have read the whole volume for that one line.",
+      "I bring “{act}” to the table. You did it; I merely gasped, quietly, in the margin.",
+      "Were this week a book with an index, I'd look up “{act}” and find your name beside it."
+    ],
+    "councilQuiet": [
+      "My pages are white this week. I've brought them anyway; I'm fond of the paper.",
+      "Nothing in my column. I passed the time finding shapes in the watermark. One was a very decent heron."
+    ],
+    "councilOther": [
+      "“{act}” went into {other}'s book this week. I read it over their shoulder, twice.",
+      "Let it be recorded that {other} got “{act}”. I'm the one recording it; I have the better pen.",
+      "I foresaw a great deal for {other} this week, but not “{act}”. How marvellous to be wrong.",
+      "See {other}'s thread there, running beside mine? The bright stretch is “{act}”."
+    ],
+    "councilLead": [
+      "Me? I had someone else pencilled in. Let me find the rubber.",
+      "A week in my handwriting, then. I'll write large and leave you wide margins."
+    ],
+    "councilYield": [
+      "{other} it is. I'll keep to the footnotes, where the best gossip is.",
+      "Then {other} holds the pen, and for once I get to find out what happens like everybody else."
+    ],
+    "letter": [
+      "A moth got into the book and ate one word out of my best prediction. It reads better now, and I can't recall what it used to say. The lamp is on, and the door was never the locking kind.",
+      "I tried to read how this letter ends, and the paper wouldn't say. So I stopped at the part where I was thinking of you. The book lies open there."
+    ],
+    "farewell": [
+      "I've reached the one page I always skipped, and it turns out to say thank you. Close me gently, and keep the ribbon.",
+      "You have the pen, and you hardly need me squinting over the next line. What a pleasure it was, never knowing what you would write."
+    ],
+    "callBack": [
+      "An epilogue with a second act hidden in it. No seer would dare make that up. Hello, you.",
+      "Someone has opened me at the ribbon. I know that hand."
+    ],
+    "nudge": [
+      "I sense a message arriving. Yes. This one. Uncanny.",
+      "One line on today's page is still only in pencil.",
+      "Two crows, one open book. Probably nothing. Drop by if you like omens.",
+      "The future left a note. Terrible handwriting. Something about something being open.",
+      "I've folded down the corner of a page for you. A crime, I know."
+    ]
+  }
+}

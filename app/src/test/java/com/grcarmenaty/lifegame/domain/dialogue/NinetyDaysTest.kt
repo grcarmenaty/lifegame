@@ -56,7 +56,7 @@ class NinetyDaysTest {
                     NudgePolicy.candidates(p.repo.allDaemonsForNudge(), hour, 11, 22, 8, startOfToday)
                         .firstOrNull()?.let { row ->
                             p.repo.pickNudgeLine(row.daemonId)?.let {
-                                assertTrue("nudged with nothing open", p.repo.hasOpenQuest(id))
+                                assertTrue("nudged with nothing open", row.hasOpenQuest)
                                 p.repo.recordNudgeShown(row.daemonId)
                                 nudges += it
                                 nudgesPerDay.merge(day, 1, Int::plus)

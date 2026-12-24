@@ -1,0 +1,201 @@
+{
+  "voice": "POET",
+  "moments": {
+    "smaller": [
+      "“{act}”. A haiku is not a failed novel.",
+      "The short line, then. It takes the same ink.",
+      "“{act}”: all the padding gone and the meaning still in. That's editing, and I count it whole.",
+      "Say it under your breath: “{act}”. Nothing missing. I listened for the gap."
+    ],
+    "notToday": [
+      "Then I'll cross out “{act}” with one soft line, so the paper hardly notices.",
+      "Some white space, here. I was hoping for a little.",
+      "Unwritten, and no worse for it. The margin was getting crowded.",
+      "Off goes “{act}”, out by the side door, humming."
+    ],
+    "stillBelongs": [
+      "Three times now “{act}” has come to the edge of the page and stopped. Does it still belong in this poem?",
+      "I keep reading “{act}” aloud and listening for you in it. Is it still your line, or one we can strike?"
+    ],
+    "allLetGo": [
+      "A day with nothing in my handwriting. I'll leave it open on the sill and let the light do as it likes.",
+      "All the lines have gone home. Stay for the quiet after, if you like; it's the part I can never write down."
+    ],
+    "pactReady": [
+      "“{pact}” has reached its last line. I'd like you in the room when we read it.",
+      "I've been walking round “{pact}” in my socks, the way one does with a finished thing. Come and look?",
+      "There's a blank at the foot of “{pact}”, just wide enough for two names. Will you bring yours?"
+    ],
+    "audienceQuestion": [
+      "Which small moment of this would you keep if the rest were washed off the page?",
+      "What is the one word for how it was? Cross out the first three that come.",
+      "If you could retitle it now, knowing how it went, what would you call it?"
+    ],
+    "renew": [
+      "The same refrain. It never comes back meaning quite what it did; that's why songs have them.",
+      "Again, then, from the top. I've left the old pencil marks, so we can see where we breathed."
+    ],
+    "deepen": [
+      "Further in. The light goes green down there, like water under a boat.",
+      "The same word, said lower. It always had that second room in it."
+    ],
+    "begin": [
+      "A clean sheet. Listen to it: that small dry sound when you smooth it flat.",
+      "Something else, then. Don't tell me the ending. Tell me what's on the table when it opens."
+    ],
+    "rest": [
+      "I'll cap the pen and stay for the company.",
+      "Let it lie. I'll sit at the far end of the table and ask nothing, not even what rhymes with silver."
+    ],
+    "wishEarned": [
+      "“{boon}”. I've written it out fair, without one correction, and it's yours to spend.",
+      "“{boon}” is yours now. I love a sentence with nothing owed at the end of it."
+    ],
+    "claim": [
+      "Go and have “{boon}” slowly, like a word with too many vowels.",
+      "“{boon}”. It's been a noun long enough. Go and make a verb of it.",
+      "Nothing to describe, nothing to bring back. “{boon}” is all yours, and I won't even take notes."
+    ],
+    "boonAsk": [
+      "I've been trying to imagine “{boon}” and can't get past the first adjective. What was it like?",
+      "“{boon}”: was it as good as it sounds when I say it aloud?"
+    ],
+    "boonGood": [
+      "Oh, good. A worn little word, handled by everybody, and you've just passed it to me warm.",
+      "Then I'll stop there. One more adjective would only leave fingerprints on it."
+    ],
+    "boonNotYet": [
+      "Not yet. Two of the kindest words, if you lean on the second.",
+      "Then it's still in the future tense, which has the best windows."
+    ],
+    "boonMeh": [
+      "Ah. A good line in the wrong translation. We can look for a truer one.",
+      "Crossed out, no harm done. Half my drawer is second-best words, and they've been good company."
+    ],
+    "stageAcquaintance": [
+      "A stanza, if a short one. I've begun to know your knock.",
+      "I had you down as 'a visitor'. I've struck it out. I'm looking for the better word."
+    ],
+    "stageConfidant": [
+      "A pact closed between us, so here is the drawer where I keep the bad ones. You may laugh at the heron.",
+      "I tried the word 'friend' for you today. I've left it in pencil. It hasn't smudged."
+    ],
+    "stageCompanion": [
+      "Our silences have stopped needing commas.",
+      "I used to tidy the desk before you came. Now you get the blots, the crumbs and the actual sentences."
+    ],
+    "stageKin": [
+      "All this time I've hunted the exact word for you. It turns out to be the one I say when I look up: 'oh'.",
+      "I'd been saving a line for the very last page. I'd rather you had it now: I'm glad it was you at the door."
+    ],
+    "admitConfidant": [
+      "I have used 'luminous' eleven times this year. Please hide it somewhere I won't look.",
+      "I count syllables on my fingers under the table. You may have thought I played the piano.",
+      "I have never seen a nightingale. I've written about four."
+    ],
+    "admitCompanion": [
+      "I'm afraid of the blank page because it never flatters. Some days I fill it only to stop it looking at me.",
+      "There's a poem in the bottom drawer that stops at the word 'and'. I dust round it.",
+      "I read people the good drafts and hide the true ones. This, I think, is a true one."
+    ],
+    "secret": [
+      "In the bottom drawer is a poem about a door left on the latch for someone, and for years it has stopped at the word 'and'. I tell everyone I'm hunting for the next word. I've always had it; it was 'nobody', and since you began coming in I've been so glad I never wrote it down."
+    ],
+    "recallAct": [
+      "“{act}”, {when}. I've tried three times to improve on that as a sentence.",
+      "Something you did {when} is still catching the light in here. “{act}”, it was called.",
+      "I needed one true line to open with, and you gave me it {when}: “{act}”.",
+      "The book falls open at the same place now: “{act}”, {when}. The spine has made up its mind."
+    ],
+    "recallFirst": [
+      "Before “{act}” there was only white paper between us. I still have that first mark; the ink went right through.",
+      "The first line you ever gave me was “{act}”. I learned it by heart at once. Hearing all of it took longer."
+    ],
+    "recallPact": [
+      "I took “{pact}” down from the shelf today, just to close it again. Finished things shut with such a good soft click.",
+      "“{pact}” still sounds a little in here. We closed it, and the room kept the last note."
+    ],
+    "recallBoon": [
+      "You claimed “{boon}” once, and I kept no notes. I remembered it instead, which I maintain is allowed.",
+      "There was “{boon}”, once, and you said yes to it. I'm still fond of that yes."
+    ],
+    "recallDays": [
+      "{days} days since the first hello. I keep the light from that one in a jar marked 'do not describe'.",
+      "We met {days} days ago, more or less mid-sentence. I still can't see where the full stop would go."
+    ],
+    "gossip": [
+      "You did something for {other} this past week. I heard it through the wall, like a neighbour's piano.",
+      "{other} has better light over there lately. I'm told you moved the lamp.",
+      "I asked {other} about what you did lately and got a pause. A very good pause. I've copied it out.",
+      "There's a new line in {other}'s margin and the handwriting is yours. I only looked at the slant."
+    ],
+    "returnQuiet": [
+      "Oh, it's you. The sentence I was on can wait; it wasn't going anywhere.",
+      "{days} days of white space, and now a word. I've always liked a poem that opens that way.",
+      "The door was on the latch. Hear that? It's a different quiet with you in it."
+    ],
+    "returnDistant": [
+      "{days} days. The light has moved along the wall, and I moved your chair to follow it. Sit.",
+      "Between the last line and this one, {days} days. Poems have crossed wider margins. Come in.",
+      "{days} days ago I stopped on a comma, out of optimism. Here you are on the other side of it."
+    ],
+    "returnPickUp": [
+      "We stopped on an upbeat, as it happens. Lift your hand and we're in.",
+      "I'll read the last bit back, and you come in wherever your voice fits."
+    ],
+    "returnSmaller": [
+      "Fewer words, then, and more room for each of them to stand in.",
+      "We'll fold it in half, and in half again, until it fits behind a button."
+    ],
+    "returnRest": [
+      "I'll close its cover without a bookmark. Some pages like not being expected.",
+      "Let it sleep. I'll turn my voice down to the size of a lamp."
+    ],
+    "resume": [
+      "I'd learned to hum this one without you. It's far better with the words.",
+      "It wakes slowly, with the pattern of the cushion on its cheek. Hello again, you."
+    ],
+    "councilSelf": [
+      "If I may keep one line from our week, it's “{act}”. I wouldn't move a comma.",
+      "“{act}”: it sits in this week like a lit window in a long street.",
+      "I made notes about our week and lost them. What I remember without notes is “{act}”."
+    ],
+    "councilQuiet": [
+      "My part of the week was a rest in the music. Musicians will tell you those are written in.",
+      "I've a blank page to read you this week. There, that was it. I thought it went rather well."
+    ],
+    "councilOther": [
+      "I'm envious of {other}, in a small, green, tasteful way. “{act}” is a very good line to be given.",
+      "“{act}”, for {other}. Say the two together and something chimes.",
+      "While {other} is here to hear it: “{act}” is the image I'm keeping from this week.",
+      "I'd print {other} and “{act}” on facing pages, with nothing else on the spread."
+    ],
+    "councilLead": [
+      "Then the week opens on my line. I'll keep it short and leave the door wide.",
+      "Me? I've nothing prepared. That's a lie; I have forty drafts. I'll bring one."
+    ],
+    "councilYield": [
+      "Let {other} have the first line. The second is where a poem turns, and I'm happy there.",
+      "{other} can be the ink next week. I'll be the paper, and try not to rustle."
+    ],
+    "letter": [
+      "The light reaches the second shelf now. I've written nothing important, and enjoyed it. Your chair has a view of the door, and the door has a view of the road.",
+      "I think I've found the word for the smell just before rain. I'm keeping it for you, with no date on it. The door is on the latch."
+    ],
+    "farewell": [
+      "Here is the last line, and it's yours, so I'll put down the pen. What a thing, to have been written in your hand.",
+      "I was always afraid of the white space at the end. Look at it now: only a field, with your footprints going on ahead."
+    ],
+    "callBack": [
+      "I'd got as far as the silence after the last word, and then you spoke. Much better.",
+      "You opened the book and I fell out, like a pressed leaf. Hello."
+    ],
+    "nudge": [
+      "The comma at the end of today is still awake,",
+      "There's a small unfinished thing here, humming. I thought you might know the tune.",
+      "Three adjectives applied to be in this message. I turned them all away. Something's open.",
+      "Something here is looking for its verb. No hurry; verbs keep.",
+      "One of today's windows is still open. I like the air."
+    ]
+  }
+}
