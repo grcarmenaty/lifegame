@@ -29,6 +29,7 @@ import com.grcarmenaty.lifegame.ui.daemon.DaemonScreen
 import com.grcarmenaty.lifegame.ui.daemon.NewPactScreen
 import com.grcarmenaty.lifegame.ui.daily.DailyScreen
 import com.grcarmenaty.lifegame.ui.settings.SettingsScreen
+import com.grcarmenaty.lifegame.ui.summoning.ArrivalScreen
 import com.grcarmenaty.lifegame.ui.summoning.SummoningScreen
 
 private object Routes {
@@ -39,15 +40,17 @@ private object Routes {
     const val EDIT = "daemon/{id}/edit"
     const val NEW_PACT = "daemon/{id}/pact"
     const val AUDIENCE = "audience/{id}"
+    const val ARRIVAL = "arrival/{id}"
     const val SETTINGS = "settings"
 
     fun daemon(id: Long) = "daemon/$id"
     fun edit(id: Long) = "daemon/$id/edit"
     fun newPact(id: Long) = "daemon/$id/pact"
     fun audience(majorId: Long) = "audience/$majorId"
+    fun arrival(id: Long) = "arrival/$id"
 
     /** Leaving these throws away something half-made. */
-    val UNFINISHED = setOf(SUMMONING, NEW_PACT, AUDIENCE)
+    val UNFINISHED = setOf(SUMMONING, NEW_PACT, AUDIENCE, ARRIVAL)
 }
 
 @Composable
@@ -95,14 +98,14 @@ fun LifegameNavGraph(
         composable(Routes.SUMMONING) {
             SummoningScreen(
                 repository = repository,
-                onSummoned = {
-                    // Works for both entry points: from Loading (no Daily on
-                    // the stack yet) we push Daily; from Daily (+) we pop
-                    // Summoning and reuse the existing Daily underneath.
+                onSummoned = { id ->
+                    // Today goes underneath, whether or not it was there,
+                    // so leaving the arrival by any route ends there.
                     nav.navigate(Routes.DAILY) {
                         popUpTo(Routes.SUMMONING) { inclusive = true }
                         launchSingleTop = true
                     }
+                    nav.navigate(Routes.arrival(id))
                 },
                 // On first run there is nothing behind the ritual to go back to.
                 onCancel = if (nav.previousBackStackEntry == null) null
@@ -143,6 +146,9 @@ fun LifegameNavGraph(
         }
         withId(Routes.NEW_PACT) { id ->
             NewPactScreen(repository, id, onDone = { nav.popBackStack(Routes.NEW_PACT, inclusive = true) })
+        }
+        withId(Routes.ARRIVAL) { id ->
+            ArrivalScreen(repository, id, onDone = { nav.popBackStack(Routes.DAILY, inclusive = false) })
         }
         withId(Routes.AUDIENCE) { id ->
             AudienceScreen(repository, id, onDone = { nav.popBackStack(Routes.DAILY, inclusive = false) })

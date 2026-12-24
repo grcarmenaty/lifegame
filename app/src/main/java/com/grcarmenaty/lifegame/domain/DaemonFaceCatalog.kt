@@ -69,4 +69,22 @@ object DaemonFaceCatalog {
         seen += tier3
         return seen.toList()
     }
+
+    /**
+     * Twelve faces that are easy to tell apart, for a first look: the
+     * three made for this pair, then one from each of nine other themes
+     * of the same voice. [selected] is always among them.
+     */
+    fun shortlist(preset: VoicePreset, theme: LifeTheme?, @DrawableRes selected: Int): List<Int> {
+        val voice = preset.name.lowercase()
+        val own = orderedFor(preset, theme).take(3)
+        val rest = DaemonFaceTable.byKey.entries
+            .filter { it.key.substringBeforeLast('_') == voice }
+            // A different variant from each theme, or they'd share a brow.
+            .mapIndexed { i, (_, faces) -> faces[i % faces.size] }
+            .filter { it !in own }
+        val step = (rest.size / 9).coerceAtLeast(1)
+        val picks = (own + rest.filterIndexed { i, _ -> i % step == 0 }).distinct().take(12)
+        return if (selected in picks) picks else listOf(selected) + picks.dropLast(1)
+    }
 }

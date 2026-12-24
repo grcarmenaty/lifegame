@@ -18,6 +18,8 @@ import com.grcarmenaty.lifegame.domain.attention.AttentionMath
 import com.grcarmenaty.lifegame.domain.dialogue.VoiceBook
 import com.grcarmenaty.lifegame.domain.dialogue.VoiceBook.Slot
 import com.grcarmenaty.lifegame.domain.dialogue.VoiceMoments
+import com.grcarmenaty.lifegame.ui.common.Mood
+import java.util.Calendar
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.delay
@@ -39,7 +41,6 @@ import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.util.Calendar
 
 data class DailyState(
     val loading: Boolean = true,
@@ -76,6 +77,7 @@ data class DaemonDailyBlock(
     val level: Int,
     val levelProgress: Float,
     val status: DayStatus,
+    val mood: Mood,
     val speech: String,
     val pacts: List<PactGroup>,
     val pausedPacts: List<MajorQuest>,
@@ -176,6 +178,7 @@ class DailyViewModel(
         val pacts: List<Pair<MajorQuest, List<MinorQuest>>>,
         val paused: List<MajorQuest>,
         val today: List<ActLog>,
+        val lastActDay: Long?,
         val company: Map<Long, Int>,
         val boons: List<Boon>,
         val claims: List<BoonClaim>,
@@ -209,11 +212,16 @@ class DailyViewModel(
         }
         return combine(
             pacts,
-            combine(repository.observeActsToday(daemon.id), repository.observeCompanyByMajor(daemon.id), ::Pair),
+            combine(
+                repository.observeActsToday(daemon.id),
+                repository.observeCompanyByMajor(daemon.id),
+                repository.observeLastActDay(daemon.id),
+                ::Triple,
+            ),
             combine(repository.observeBoons(daemon.id), repository.observeClaims(daemon.id), ::Pair),
             repository.observeDaemonState(daemon.id),
-        ) { (active, paused), (today, company), (boons, claims), state ->
-            Facts(daemon, active, paused, today, company, boons, claims, state)
+        ) { (active, paused), (today, company, lastDay), (boons, claims), state ->
+            Facts(daemon, active, paused, today, lastDay, company, boons, claims, state)
         }
     }
 
@@ -307,6 +315,13 @@ class DailyViewModel(
             levelProgress = if (level >= AttentionMath.MAX_LEVEL) 1f
                             else AttentionMath.levelProgress(attention),
             status = status,
+            mood = when {
+                status == DayStatus.DONE -> Mood.CONTENT
+                // Nothing was asked, so silence means nothing.
+                f.pacts.isEmpty() -> Mood.NEAR
+                day - (f.lastActDay ?: LocalDay.of(f.daemon.createdAt)) >= QUIET_AFTER_DAYS -> Mood.QUIET
+                else -> Mood.NEAR
+            },
             speech = speech,
             pacts = groups,
             pausedPacts = f.paused,
@@ -443,6 +458,9 @@ class DailyViewModel(
     }
 
     companion object {
+        /** Days without an act before a daemon goes quiet. */
+        const val QUIET_AFTER_DAYS = 3
+
         /** Hours at which the repository's time of day changes, plus midnight. */
         private val DAY_PART_STARTS = listOf(0, 5, 12, 17, 21)
 

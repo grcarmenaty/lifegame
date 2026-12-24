@@ -2,10 +2,17 @@ package com.grcarmenaty.lifegame.ui.audience
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,8 +20,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -28,22 +37,35 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -70,11 +92,13 @@ import com.grcarmenaty.lifegame.ui.summoning.SelMinor
 import com.grcarmenaty.lifegame.ui.summoning.SummonSelection
 import com.grcarmenaty.lifegame.ui.summoning.SummonSelectionSaver
 import com.grcarmenaty.lifegame.ui.summoning.toMajorSpecs
+import com.grcarmenaty.lifegame.ui.theme.DaemonAccent
 import com.grcarmenaty.lifegame.ui.theme.SpeechStyle
 import com.grcarmenaty.lifegame.ui.theme.accent
 import com.grcarmenaty.lifegame.ui.theme.pantheonTopBarColors
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlinx.coroutines.delay
 
 /** The climax: a daemon asks to be seen, and a pact is closed. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -103,6 +127,8 @@ fun AudienceScreen(repository: PantheonRepository, majorId: Long, onDone: () -> 
         },
     ) { padding ->
         val daemon = state.daemon ?: return@Scaffold
+        // The ring round the face closes as the user holds, and stays closed.
+        var held by remember { mutableFloatStateOf(0f) }
         AnimatedContent(
             targetState = state.scene,
             transitionSpec = { fadeIn() togetherWith fadeOut() },
@@ -118,13 +144,21 @@ fun AudienceScreen(repository: PantheonRepository, majorId: Long, onDone: () -> 
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(18.dp),
             ) {
-                DaemonPortrait(
-                    face = DaemonFaceSuggestions.faceForDaemon(daemon),
-                    voice = state.voice,
-                    size = if (scene == Scene.DEEPEN || scene == Scene.NEW) 88.dp else 168.dp,
-                )
+                val small = scene == Scene.DEEPEN || scene == Scene.NEW
+                PactRing(
+                    amount = if (scene == Scene.ARRIVAL) held else 1f,
+                    closed = scene != Scene.ARRIVAL,
+                    color = state.voice.accent.color,
+                    size = if (small) 112.dp else 216.dp,
+                ) {
+                    DaemonPortrait(
+                        face = DaemonFaceSuggestions.faceForDaemon(daemon),
+                        voice = state.voice,
+                        size = if (small) 76.dp else 148.dp,
+                    )
+                }
                 when (scene) {
-                    Scene.ARRIVAL -> Arrival(state, onHeld = viewModel::close, onLater = onDone)
+                    Scene.ARRIVAL -> Arrival(state, onHeld = viewModel::close, onLater = onDone, onProgress = { held = it })
                     Scene.CLOSED -> Closed(state, viewModel)
                     Scene.WHAT_NOW -> WhatNow(state, viewModel)
                     Scene.DEEPEN -> Deepen(state, onAgree = viewModel::deepen)
@@ -135,6 +169,72 @@ fun AudienceScreen(repository: PantheonRepository, majorId: Long, onDone: () -> 
                     }
                 }
             }
+        }
+    }
+}
+
+/**
+ * A ring that closes round the face with the hold. When the pact is
+ * closed, a second one opens outwards and fades: the moment itself.
+ */
+@Composable
+private fun PactRing(amount: Float, closed: Boolean, color: Color, size: Dp, content: @Composable () -> Unit) {
+    val burst = remember { Animatable(if (closed) 1f else 0f) }
+    LaunchedEffect(closed) { if (closed) burst.animateTo(1f, tween(900, easing = FastOutSlowInEasing)) }
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier.size(size).drawBehind {
+            val stroke = 3.dp.toPx()
+            val radius = this.size.minDimension / 2 - 14.dp.toPx()
+            val corner = Offset(center.x - radius, center.y - radius)
+            drawCircle(color.copy(alpha = 0.16f), radius, style = Stroke(stroke))
+            drawArc(
+                color, startAngle = -90f, sweepAngle = 360f * amount, useCenter = false,
+                topLeft = corner, size = Size(radius * 2, radius * 2), style = Stroke(stroke, cap = StrokeCap.Round),
+            )
+            if (closed && burst.value < 1f) drawCircle(
+                color.copy(alpha = 0.7f * (1f - burst.value)),
+                radius * (1f + 0.14f * burst.value),
+                style = Stroke(stroke * (1f + 3f * burst.value)),
+            )
+        },
+    ) { content() }
+}
+
+/** The wish just earned, dropped on the table like a seal of wax. */
+@Composable
+private fun WishToken(text: String, accent: DaemonAccent) {
+    var landed by rememberSaveable { mutableStateOf(false) }
+    val haptics = LocalHapticFeedback.current
+    LaunchedEffect(Unit) {
+        if (!landed) {
+            delay(350)
+            landed = true
+            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        }
+    }
+    val drop by animateFloatAsState(
+        if (landed) 1f else 0f,
+        spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessLow),
+        label = "drop",
+    )
+    Surface(
+        color = accent.color,
+        contentColor = accent.onColor,
+        shape = CircleShape,
+        modifier = Modifier.graphicsLayer {
+            alpha = drop.coerceIn(0f, 1f)
+            val scale = 1.35f - 0.35f * drop
+            scaleX = scale; scaleY = scale
+            rotationZ = -7f * drop
+        },
+    ) {
+        Column(
+            Modifier.padding(horizontal = 26.dp, vertical = 14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text("One wish", style = MaterialTheme.typography.labelMedium)
+            Text(text, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         }
     }
 }
@@ -178,7 +278,12 @@ private fun Agree(label: String, state: AudienceState, enabled: Boolean = true, 
 private val dayFormat = DateTimeFormatter.ofPattern("d MMMM", Locale.ENGLISH)
 
 @Composable
-private fun Arrival(state: AudienceState, onHeld: () -> Unit, onLater: () -> Unit) {
+private fun Arrival(
+    state: AudienceState,
+    onHeld: () -> Unit,
+    onLater: () -> Unit,
+    onProgress: (Float) -> Unit,
+) {
     val recap = state.recap ?: return
     Title(recap.major.title)
     if (recap.isRipe) Says(
@@ -194,7 +299,7 @@ private fun Arrival(state: AudienceState, onHeld: () -> Unit, onLater: () -> Uni
             "Closing it now is still your call."
     )
     Spacer(Modifier.height(4.dp))
-    HoldButton("Hold to close the pact", state.voice.accent, onHeld)
+    HoldButton("Hold to close the pact", state.voice.accent, onHeld, onProgress = onProgress)
     TextButton(onClick = onLater) { Text("Not yet") }
 }
 
@@ -207,6 +312,7 @@ private fun Closed(state: AudienceState, viewModel: AudienceViewModel) {
     var boonName by rememberSaveable { mutableStateOf("") }
     val boon = state.boons.firstOrNull { it.id == state.wishBoonId }
     if (boon != null && !closed.boonIsUnnamed) {
+        WishToken(boon.text, state.voice.accent)
         Says(VoiceBook.say(state.voice, Slot.WISH_EARNED, closed.closedId, "boon" to boon.text))
         if (state.boons.size > 1) {
             Quiet("One wish is yours. Which boon should hold it?")

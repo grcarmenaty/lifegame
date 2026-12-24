@@ -840,6 +840,9 @@ class PantheonRepository(
     fun observeCompanyByMajor(daemonId: Long): Flow<Map<Long, Int>> =
         actLogDao.observeCompanyByMajor(daemonId).map { rows -> rows.associate { it.majorId to it.company } }
 
+    /** Local day of the latest act for this daemon. */
+    fun observeLastActDay(daemonId: Long): Flow<Long?> = actLogDao.observeLastDay(daemonId)
+
     /** What an audience looks back on. */
     suspend fun pactRecap(majorId: Long): PactRecap? {
         val major = questDao.getMajorById(majorId) ?: return null

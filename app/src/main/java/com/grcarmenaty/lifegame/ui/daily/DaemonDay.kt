@@ -2,11 +2,14 @@ package com.grcarmenaty.lifegame.ui.daily
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -54,6 +57,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -315,7 +319,6 @@ private fun ActRow(
 ) {
     val done = !item.isOpen && !item.isDeclined
     val settled = done || item.isDeclined
-    val fill by animateColorAsState(if (done) accent.color else Color.Transparent, label = "check")
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = if (item.isDeclined) Color.Transparent else MaterialTheme.colorScheme.surface,
@@ -338,7 +341,7 @@ private fun ActRow(
                     .padding(start = 14.dp, end = 14.dp, top = 10.dp, bottom = if (canNegotiate && !settled) 0.dp else 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                CheckSeal(done, fill, if (item.isDeclined) MaterialTheme.colorScheme.outlineVariant else accent.color, accent)
+                CheckSeal(done, if (item.isDeclined) MaterialTheme.colorScheme.outlineVariant else accent.color, accent)
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
@@ -386,7 +389,10 @@ private fun actDetail(item: ActItem): String {
 internal fun Speech(text: String?, centered: Boolean = false) {
     AnimatedContent(
         targetState = text,
-        transitionSpec = { fadeIn() togetherWith fadeOut() },
+        transitionSpec = {
+            (fadeIn(tween(320, delayMillis = 90)) + slideInVertically(tween(320, delayMillis = 90)) { it / 5 })
+                .togetherWith(fadeOut(tween(120)))
+        },
         label = "speech",
         modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 54.dp),
     ) { line ->
@@ -433,26 +439,37 @@ internal fun LevelBar(level: Int, progress: Float, accent: DaemonAccent) {
     }
 }
 
+/** The seal pressed on a finished act: it lands, then the tick is drawn. */
 @Composable
-private fun CheckSeal(done: Boolean, fill: Color, ring: Color, accent: DaemonAccent) {
+private fun CheckSeal(done: Boolean, ring: Color, accent: DaemonAccent) {
+    val press by animateFloatAsState(
+        if (done) 1f else 0f,
+        spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessMediumLow),
+        label = "press",
+    )
+    val tick by animateFloatAsState(if (done) 1f else 0f, tween(260, delayMillis = if (done) 120 else 0), label = "tick")
     Canvas(Modifier.size(28.dp)) {
         val stroke = 2.dp.toPx()
-        drawCircle(fill, radius = size.minDimension / 2)
-        drawCircle(ring, radius = (size.minDimension - stroke) / 2, style = Stroke(stroke))
-        if (done) {
+        val radius = size.minDimension / 2
+        drawCircle(ring, radius = radius - stroke / 2, style = Stroke(stroke))
+        if (press > 0f) drawCircle(accent.color, radius = radius * press)
+        if (tick > 0f) {
+            val a = Offset(size.width * 0.29f, size.height * 0.52f)
+            val b = Offset(size.width * 0.44f, size.height * 0.67f)
+            val c = Offset(size.width * 0.72f, size.height * 0.36f)
             val path = Path().apply {
-                moveTo(size.width * 0.29f, size.height * 0.52f)
-                lineTo(size.width * 0.44f, size.height * 0.67f)
-                lineTo(size.width * 0.72f, size.height * 0.36f)
+                moveTo(a.x, a.y)
+                val first = (tick / 0.4f).coerceAtMost(1f)
+                lineTo(a.x + (b.x - a.x) * first, a.y + (b.y - a.y) * first)
+                if (tick > 0.4f) {
+                    val second = (tick - 0.4f) / 0.6f
+                    lineTo(b.x + (c.x - b.x) * second, b.y + (c.y - b.y) * second)
+                }
             }
-            drawPath(
-                path, accent.onColor,
-                style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
-            )
+            drawPath(path, accent.onColor, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
         }
     }
 }
-
 
 // ---- Dialogs that belong to a daemon's day ----
 

@@ -45,7 +45,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -64,6 +63,7 @@ import com.grcarmenaty.lifegame.domain.dialogue.VoiceMoments
 import com.grcarmenaty.lifegame.domain.notify.NotificationAccess
 import com.grcarmenaty.lifegame.domain.notify.NotificationPrefs
 import com.grcarmenaty.lifegame.ui.common.DaemonPortrait
+import com.grcarmenaty.lifegame.ui.common.Mood
 import com.grcarmenaty.lifegame.ui.common.spoken
 import com.grcarmenaty.lifegame.ui.theme.SpeechStyle
 import com.grcarmenaty.lifegame.ui.theme.accent
@@ -211,12 +211,11 @@ private fun Seats(blocks: List<DaemonDailyBlock>, onPick: (Int) -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             blocks.forEachIndexed { index, block ->
-                val waiting = block.status == DayStatus.OPEN
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
                         .clip(MaterialTheme.shapes.medium)
-                        .clickable(onClickLabel = "Go to ${block.daemon.name}") { onPick(index) }
+                        .clickable(onClickLabel = "Go to ${block.daemon.name}, ${moodWord(block.mood)}") { onPick(index) }
                         .width(seat)
                         .padding(vertical = 6.dp),
                 ) {
@@ -224,8 +223,7 @@ private fun Seats(blocks: List<DaemonDailyBlock>, onPick: (Int) -> Unit) {
                         face = DaemonFaceSuggestions.faceForDaemon(block.daemon),
                         voice = block.voice,
                         size = 56.dp,
-                        // Content daemons sit back; ones with something to ask lean in.
-                        modifier = Modifier.alpha(if (waiting) 1f else 0.6f),
+                        mood = block.mood,
                     )
                     Text(
                         text = block.daemon.name,
@@ -261,6 +259,7 @@ private fun DaemonHeading(block: DaemonDailyBlock, onOpen: () -> Unit) {
             face = DaemonFaceSuggestions.faceForDaemon(block.daemon),
             voice = block.voice,
             size = 72.dp,
+            mood = block.mood,
         )
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
@@ -387,4 +386,10 @@ private fun LevelUpBanner(
             }
         }
     }
+}
+
+private fun moodWord(mood: Mood): String = when (mood) {
+    Mood.NEAR -> "near"
+    Mood.CONTENT -> "content"
+    Mood.QUIET -> "quiet"
 }
