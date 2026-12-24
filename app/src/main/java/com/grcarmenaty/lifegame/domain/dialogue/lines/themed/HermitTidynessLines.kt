@@ -22,7 +22,7 @@ internal object HermitTidynessLines {
         DialogueLine("heti_morning_early", A,
             "Even the birds are still deciding. Make the bed before anything else. A small ordering.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "heti_greet", cooldownPicks = 3, theme = T),
         DialogueLine("heti_afternoon", A,
             "The sun has moved to the other window. Three things to their places. No more is asked.",

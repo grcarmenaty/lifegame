@@ -22,7 +22,7 @@ internal object GentleMentorDigitalLines {
         DialogueLine("gmdi_morning_early", A,
             "You're up before the feed even loads — bed-to-feed is just a habit, and habits can be broken gently.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmdi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmdi_afternoon", A,
             "Maybe glance at the screen-time number, honestly, without any shame in it — just enough to shape the rest of the day.",

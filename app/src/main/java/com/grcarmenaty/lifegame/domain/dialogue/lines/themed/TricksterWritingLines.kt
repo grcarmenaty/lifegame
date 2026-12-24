@@ -22,7 +22,7 @@ internal object TricksterWritingLines {
         DialogueLine("trwr_morning_early", A,
             "Up before everyone? That's your best writing brain, unguarded and gullible. Let's rob it while it's still sleepy.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trwr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trwr_afternoon", A,
             "We're mid-act and dragging. Coffee, thirty-minute sprint, words on the page. No theatrics — just the heist.",

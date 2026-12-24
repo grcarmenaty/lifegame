@@ -22,7 +22,7 @@ internal object GentleMentorGratitudeLines {
         DialogueLine("gmgr_morning_early", A,
             "You're up early — the quiet itself could be the first thing. Note it, and two more by lunch.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmgr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmgr_afternoon", A,
             "One thing that went well this morning — maybe write it down before it fades.",

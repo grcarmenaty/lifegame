@@ -22,7 +22,7 @@ internal object OracleMeditationLines {
         DialogueLine("orme_morning_early", A,
             "Before the house stirs, the mind is still warm from sleep. Sit now — this quiet doesn't come twice.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orme_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orme_afternoon", A,
             "By midday the mind runs loud. Three breaths at the desk — not a ceremony, just a reset.",

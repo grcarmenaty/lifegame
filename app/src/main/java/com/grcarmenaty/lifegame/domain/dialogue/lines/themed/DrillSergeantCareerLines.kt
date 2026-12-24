@@ -22,7 +22,7 @@ internal object DrillSergeantCareerLines {
         DialogueLine("dsca_morning_early", A,
             "This hour before the meetings start is the best ammunition you'll get all day. Don't spend it on Slack.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dsca_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dsca_afternoon", A,
             "Half the day's on the books. If nothing's shipped yet, fix that — one real deliverable before dark.",

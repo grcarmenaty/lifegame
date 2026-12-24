@@ -22,7 +22,7 @@ internal object GentleMentorRecoveryLines {
         DialogueLine("gmre_morning_early", A,
             "You're up early, and the body's been still for hours — a little mobility before the coffee would help.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmre_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmre_afternoon", A,
             "It's the middle of the day — five minutes of physio exercises now, not 'after this meeting', would do you good.",

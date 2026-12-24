@@ -22,7 +22,7 @@ internal object OracleWritingLines {
         DialogueLine("orwr_morning_early", A,
             "The mind is quiet before dawn in a way it won't be again. Two hundred words, before the world starts talking.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orwr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orwr_afternoon", A,
             "Inspiration is a story people tell after the fact. Sit down and write anything — that's the actual method.",

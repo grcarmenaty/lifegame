@@ -22,7 +22,7 @@ internal object CheerleaderMeditationLines {
         DialogueLine("chme_morning_early", A,
             "You're up before the world stirs. A sit in this quiet hits different — nothing's asking for you yet.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chme_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chme_afternoon", A,
             "A five-minute reset right about now. Eyes closed, three slow breaths. That's the whole thing.",

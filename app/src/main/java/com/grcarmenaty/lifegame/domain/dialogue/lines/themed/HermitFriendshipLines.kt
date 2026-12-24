@@ -22,7 +22,7 @@ internal object HermitFriendshipLines {
         DialogueLine("hefr_morning_early", A,
             "They are up too, perhaps, at this hour. A small hello to the one who rises with the dawn.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "hefr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("hefr_afternoon", A,
             "A small thought sent to one friend, now the day's turned. Five lines, no more.",

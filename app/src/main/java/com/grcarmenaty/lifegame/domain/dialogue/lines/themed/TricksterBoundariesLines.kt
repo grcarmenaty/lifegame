@@ -22,7 +22,7 @@ internal object TricksterBoundariesLines {
         DialogueLine("trbo_morning_early", A,
             "Up before anyone can ask you for anything. Don't open email yet — let's keep this head start ours.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trbo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trbo_afternoon", A,
             "Right about now the “just one more thing” request slinks in. That's the one we refuse. Watch its face.",

@@ -22,7 +22,7 @@ internal object TherapistAdminLines {
         DialogueLine("thad_morning_early", A,
             "You're awake before the queues are. The quiet hours are kind to paperwork, if you want one.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thad_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thad_afternoon", A,
             "One bill, one email, one form — would three small lines fit somewhere in this afternoon?",

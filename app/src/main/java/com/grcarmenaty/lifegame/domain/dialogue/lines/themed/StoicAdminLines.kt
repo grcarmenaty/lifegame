@@ -22,7 +22,7 @@ internal object StoicAdminLines {
         DialogueLine("stad_morning_early", A,
             "The offices open at nine. Call at nine-oh-one and the queue never learns your name.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stad_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stad_afternoon", A,
             "One bill, one email, one form. The afternoon asks three small things of you, then leaves you alone.",

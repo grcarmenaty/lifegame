@@ -22,7 +22,7 @@ internal object GentleMentorCareerLines {
         DialogueLine("gmca_morning_early", A,
             "You're up before the meetings start — that quiet hour is a gift to the craft, if you'd like to spend it that way.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmca_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmca_afternoon", A,
             "One real thing finished today would be plenty — small or large, whatever actually fits the day you're having.",

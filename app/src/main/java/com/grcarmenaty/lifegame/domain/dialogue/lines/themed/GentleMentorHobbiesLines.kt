@@ -22,7 +22,7 @@ internal object GentleMentorHobbiesLines {
         DialogueLine("gmho_morning_early", A,
             "You're up early with a stolen hour in your hands — maybe spend it on the hobby, not the inbox.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmho_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmho_afternoon", A,
             "Even fifteen minutes between meetings counts — joy was never meant to be a luxury.",

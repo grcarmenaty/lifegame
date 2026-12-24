@@ -22,7 +22,7 @@ internal object HermitMeditationLines {
         DialogueLine("heme_morning_early", A,
             "Even the birds are still deciding. The room is still too. Sit in it before anything else.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "heme_greet", cooldownPicks = 3, theme = T),
         DialogueLine("heme_afternoon", A,
             "The sun has moved to the other window. Close the door. A short sitting keeps well here.",

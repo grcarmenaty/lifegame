@@ -6,12 +6,14 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.grcarmenaty.lifegame.data.dao.ActLogDao
 import com.grcarmenaty.lifegame.data.dao.BoonDao
 import com.grcarmenaty.lifegame.data.dao.DaemonDao
 import com.grcarmenaty.lifegame.data.dao.DialogueDao
 import com.grcarmenaty.lifegame.data.dao.EpicChapterDao
 import com.grcarmenaty.lifegame.data.dao.PersonalDateDao
 import com.grcarmenaty.lifegame.data.dao.QuestDao
+import com.grcarmenaty.lifegame.data.entities.ActLog
 import com.grcarmenaty.lifegame.data.entities.Boon
 import com.grcarmenaty.lifegame.data.entities.CooldownPlay
 import com.grcarmenaty.lifegame.data.entities.Daemon
@@ -26,9 +28,9 @@ import com.grcarmenaty.lifegame.data.entities.PersonalDate
     entities = [
         Daemon::class, MajorQuest::class, MinorQuest::class, Boon::class,
         LineSeen::class, CooldownPlay::class, DaemonState::class,
-        EpicChapter::class, PersonalDate::class,
+        EpicChapter::class, PersonalDate::class, ActLog::class,
     ],
-    version = 11,
+    version = 12,
     exportSchema = true,
 )
 abstract class LifegameDatabase : RoomDatabase() {
@@ -38,6 +40,7 @@ abstract class LifegameDatabase : RoomDatabase() {
     abstract fun dialogueDao(): DialogueDao
     abstract fun epicChapterDao(): EpicChapterDao
     abstract fun personalDateDao(): PersonalDateDao
+    abstract fun actLogDao(): ActLogDao
 
     companion object {
         @Volatile private var instance: LifegameDatabase? = null
@@ -49,12 +52,7 @@ abstract class LifegameDatabase : RoomDatabase() {
                     LifegameDatabase::class.java,
                     "lifegame.db"
                 )
-                    .addMigrations(
-                        MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4,
-                        MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7,
-                        MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10,
-                        MIGRATION_10_11,
-                    )
+                    .addMigrations(*ALL_MIGRATIONS)
                     .build()
                     .also { instance = it }
             }
@@ -460,3 +458,80 @@ internal val MIGRATION_10_11 = object : Migration(10, 11) {
         db.execSQL("ALTER TABLE `minor_quests` ADD COLUMN `fragmentOverride` TEXT")
     }
 }
+
+/**
+ * v11 → v12: the "wake up" release (v0.0.19).
+ *
+ *  - `act_log`: new table, the history of completed acts.
+ *  - `cooldown_play`: recreated with a wall-clock `expiresAt`. Old rows
+ *    are dropped on purpose — they never expired, so every existing
+ *    daemon has most of its voice locked.
+ *  - `major_quests`: `closedAt`, and `closureRewarded` (already-closed
+ *    majors have been paid).
+ *  - `daemon_state`: the persisted greeting. Daemons that have already
+ *    introduced themselves get `conversationsHad = 1`, so an upgrade
+ *    doesn't replay the first meeting.
+ */
+internal val MIGRATION_11_12 = object : Migration(11, 12) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS `act_log` (
+              `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+              `daemonId` INTEGER NOT NULL,
+              `majorId` INTEGER NOT NULL,
+              `minorId` INTEGER NOT NULL,
+              `title` TEXT NOT NULL,
+              `weight` INTEGER NOT NULL,
+              `completedAt` INTEGER NOT NULL,
+              `previousCompletedAt` INTEGER,
+              `previousWindowCount` INTEGER NOT NULL,
+              `grantedBoonId` INTEGER,
+              FOREIGN KEY(`daemonId`) REFERENCES `daemons`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+            )
+            """.trimIndent()
+        )
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_act_log_daemonId` ON `act_log` (`daemonId`)")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_act_log_minorId` ON `act_log` (`minorId`)")
+
+        db.execSQL("DROP TABLE `cooldown_play`")
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS `cooldown_play` (
+              `daemonId` INTEGER NOT NULL,
+              `cooldownGroup` TEXT NOT NULL,
+              `surface` TEXT NOT NULL,
+              `expiresAt` INTEGER NOT NULL,
+              PRIMARY KEY(`daemonId`, `cooldownGroup`, `surface`),
+              FOREIGN KEY(`daemonId`) REFERENCES `daemons`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+            )
+            """.trimIndent()
+        )
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_cooldown_play_daemonId` ON `cooldown_play` (`daemonId`)")
+
+        db.execSQL("ALTER TABLE `major_quests` ADD COLUMN `closedAt` INTEGER")
+        db.execSQL("ALTER TABLE `major_quests` ADD COLUMN `closureRewarded` INTEGER NOT NULL DEFAULT 0")
+        db.execSQL("UPDATE `major_quests` SET `closureRewarded` = 1 WHERE `completed` = 1")
+
+        db.execSQL("ALTER TABLE `daemon_state` ADD COLUMN `greetingText` TEXT")
+        db.execSQL("ALTER TABLE `daemon_state` ADD COLUMN `greetingKey` TEXT")
+        db.execSQL("ALTER TABLE `daemon_state` ADD COLUMN `greetingMinorId` INTEGER")
+        db.execSQL("ALTER TABLE `daemon_state` ADD COLUMN `greetingLineId` TEXT")
+        db.execSQL(
+            """
+            UPDATE `daemon_state` SET
+              `conversationsHad` = 1,
+              `firstConversationAt` = (SELECT MIN(`lastPlayedAt`) FROM `line_seen` WHERE `line_seen`.`daemonId` = `daemon_state`.`daemonId`),
+              `lastConversationAt` = (SELECT MAX(`lastPlayedAt`) FROM `line_seen` WHERE `line_seen`.`daemonId` = `daemon_state`.`daemonId`)
+            WHERE `conversationsHad` = 0
+              AND EXISTS (SELECT 1 FROM `line_seen` WHERE `line_seen`.`daemonId` = `daemon_state`.`daemonId`)
+            """.trimIndent()
+        )
+    }
+}
+
+internal val ALL_MIGRATIONS = arrayOf(
+    MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6,
+    MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11,
+    MIGRATION_11_12,
+)

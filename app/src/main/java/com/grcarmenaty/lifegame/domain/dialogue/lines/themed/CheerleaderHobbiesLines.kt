@@ -22,7 +22,7 @@ internal object CheerleaderHobbiesLines {
         DialogueLine("chho_morning_early", A,
             "You're up before the house wakes. A quiet hobby session, uninterrupted — that's a real head-start.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chho_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chho_afternoon", A,
             "Twenty minutes on the hobby, no multitasking. Let it have your whole attention for once.",

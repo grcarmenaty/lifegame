@@ -22,7 +22,7 @@ internal object CoachFriendshipLines {
         DialogueLine("cofr_morning_early", A,
             "First one up gets the quiet hours. Voice note to the early-bird friend — they're up too.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "cofr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("cofr_afternoon", A,
             "Call it halftime. Quick check-in to someone — five minutes is still a real play.",

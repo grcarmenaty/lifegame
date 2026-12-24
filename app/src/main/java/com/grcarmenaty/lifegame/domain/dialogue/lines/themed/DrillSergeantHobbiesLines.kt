@@ -22,7 +22,7 @@ internal object DrillSergeantHobbiesLines {
         DialogueLine("dsho_morning_early", A,
             "Up early. Stolen hour. Use it on the hobby — not on email.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dsho_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dsho_afternoon", A,
             "Fifteen minutes of play between meetings. Don't pretend you don't have it.",

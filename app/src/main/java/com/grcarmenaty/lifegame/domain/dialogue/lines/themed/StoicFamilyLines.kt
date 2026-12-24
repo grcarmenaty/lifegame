@@ -22,7 +22,7 @@ internal object StoicFamilyLines {
         DialogueLine("stfa_morning_early", A,
             "The old folks are awake at this hour too. One call, five minutes, worth more than it costs.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stfa_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stfa_afternoon", A,
             "The cousin you meant to text — now, at midday. Do not draft it for an hour first.",

@@ -22,7 +22,7 @@ internal object PoetWritingLines {
         DialogueLine("ptwr_morning_early", A,
             "First light holds the room like a held breath — set down one word before it lets go.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptwr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptwr_afternoon", A,
             "Light slants across the desk — a thirty-minute sprint, coffee at hand, and the line comes back.",

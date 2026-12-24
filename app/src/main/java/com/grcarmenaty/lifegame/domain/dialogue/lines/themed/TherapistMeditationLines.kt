@@ -22,7 +22,7 @@ internal object TherapistMeditationLines {
         DialogueLine("thme_morning_early", A,
             "You're up early. The quiet hour has its own honesty — a good time to sit, before the world starts asking.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thme_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thme_afternoon", A,
             "Five minutes here — eyes closed, three breaths. I wonder what softens when you stop for a moment.",

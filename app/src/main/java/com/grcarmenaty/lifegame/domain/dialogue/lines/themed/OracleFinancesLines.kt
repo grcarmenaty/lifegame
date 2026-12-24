@@ -22,7 +22,7 @@ internal object OracleFinancesLines {
         DialogueLine("orfi_morning_early", A,
             "Before the house wakes, five minutes with the numbers — faster than coffee, just as bracing.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orfi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orfi_afternoon", A,
             "Midday. Log the receipts now — I've read what memory does to a ledger by evening.",

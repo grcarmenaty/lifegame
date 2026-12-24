@@ -22,7 +22,7 @@ internal object CoachTidynessLines {
         DialogueLine("coti_morning_early", A,
             "First one up again. A kitchen wipe before the coffee — small rep, clean start to build the day on.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "coti_greet", cooldownPicks = 3, theme = T),
         DialogueLine("coti_afternoon", A,
             "Plenty of clock left today. Clear one surface now and the room scores right back at you.",

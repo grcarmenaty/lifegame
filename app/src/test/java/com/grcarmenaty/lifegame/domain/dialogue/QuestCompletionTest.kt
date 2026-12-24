@@ -1,5 +1,6 @@
 package com.grcarmenaty.lifegame.domain.dialogue
 
+import com.grcarmenaty.lifegame.domain.VoicePreset
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -56,5 +57,23 @@ class QuestCompletionTest {
                 )
             }
         }
+    }
+
+    @Test fun tomorrow_is_only_promised_for_daily_quests() {
+        for (voice in VoicePreset.entries) for (tender in listOf(true, false)) {
+            val frames = QuestCompletion.minorFrames(voice, isDaily = false, isTender = tender)
+            assertTrue("$voice has too few frames", frames.size >= 3)
+            assertTrue(frames.none { "tomorrow" in it.lowercase() })
+        }
+    }
+
+    @Test fun tender_quests_are_not_teased() {
+        assertTrue(QuestCompletion.isTender("recovery.selfcompassion.o.talk"))
+        assertTrue(!QuestCompletion.isTender("exercise.run10k.r.easy"))
+        assertTrue(!QuestCompletion.isTender(null))
+        val line = (0L..20L).map {
+            QuestCompletion.minorLine(VoicePreset.TRICKSTER, "you let someone help carry it", it, isTender = true)
+        }
+        assertTrue(line.none { "Didn't think you had it in you" in it || "Suspiciously" in it })
     }
 }

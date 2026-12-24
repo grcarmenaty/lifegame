@@ -22,7 +22,7 @@ internal object StoicFinancesLines {
         DialogueLine("stfi_morning_early", A,
             "A five-minute money check before dawn. Faster than coffee, and about as bracing.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stfi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stfi_afternoon", A,
             "Log the receipts by midday. Memory is not the ledger.",

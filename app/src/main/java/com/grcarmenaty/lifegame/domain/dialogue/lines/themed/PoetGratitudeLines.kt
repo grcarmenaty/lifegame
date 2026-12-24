@@ -22,7 +22,7 @@ internal object PoetGratitudeLines {
         DialogueLine("ptgr_morning_early", A,
             "The quiet at first light is worth noting. The day inherits whatever line you give it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptgr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptgr_afternoon", A,
             "The light's gone slanting. One thing that went right today — note it, no need to dramatize.",

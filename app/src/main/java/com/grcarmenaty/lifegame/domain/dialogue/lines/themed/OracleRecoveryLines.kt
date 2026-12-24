@@ -22,7 +22,7 @@ internal object OracleRecoveryLines {
         DialogueLine("orre_morning_early", A,
             "Hours of stillness sit in the joints before dawn. Move them before the coffee does.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orre_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orre_afternoon", A,
             "Five minutes now — the exercises that get moved to 'after this meeting' quietly become 'not today'.",

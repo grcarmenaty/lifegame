@@ -22,7 +22,7 @@ internal object PoetTidynessLines {
         DialogueLine("ptti_morning_early", A,
             "Wipe the counter while the light's still new — the kitchen learns its own quiet before anyone else is awake.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptti_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptti_afternoon", A,
             "The light is slanting low through the window now — clear just one surface, and the room rhymes back.",

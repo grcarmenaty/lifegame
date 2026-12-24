@@ -22,7 +22,7 @@ internal object DrillSergeantFriendshipLines {
         DialogueLine("dsfr_morning_early", A,
             "You're up before the city — perfect window for a voice note to the friend in another timezone. Two minutes.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dsfr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dsfr_afternoon", A,
             "Lunch with someone. Not at your desk alone. Move.",

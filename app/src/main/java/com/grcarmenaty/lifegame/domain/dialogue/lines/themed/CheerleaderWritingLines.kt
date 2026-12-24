@@ -22,7 +22,7 @@ internal object CheerleaderWritingLines {
         DialogueLine("chwr_morning_early", A,
             "Up EARLY!! Best writing brain of the day. Iconic head-start. Write!!",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chwr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chwr_afternoon", A,
             "Babe!! Mid-day. Cute thirty-minute writing sprint. Coffee + words. Iconic.",

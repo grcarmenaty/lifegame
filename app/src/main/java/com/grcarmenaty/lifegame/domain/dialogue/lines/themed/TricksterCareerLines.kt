@@ -22,7 +22,7 @@ internal object TricksterCareerLines {
         DialogueLine("trca_morning_early", A,
             "Beating your own alarm for a head start on deep work? I see you. Smug looks good on you.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trca_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trca_afternoon", A,
             "We're mid-scene and the plot needs one meaningful beat this afternoon. Pick the hard one — it's funnier.",

@@ -22,7 +22,7 @@ internal object PoetSleepLines {
         DialogueLine("ptsl_morning_early", A,
             "Up before the city. Carry the quiet into the page.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptsl_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptsl_afternoon", A,
             "The light slants. Twenty minutes horizontal — a small mercy.",

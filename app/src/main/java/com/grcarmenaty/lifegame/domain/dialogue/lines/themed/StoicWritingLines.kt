@@ -22,7 +22,7 @@ internal object StoicWritingLines {
         DialogueLine("stwr_morning_early", A,
             "The mind is quiet before dawn. Two hundred words, before the world starts talking.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stwr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stwr_afternoon", A,
             "Inspiration is a story told after the fact. Sit down at mid-day and write anything.",

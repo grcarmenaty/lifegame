@@ -22,7 +22,7 @@ internal object CheerleaderLearningLines {
         DialogueLine("chle_morning_early", A,
             "You're up before everyone and the brain is FRESH. One small chapter now is worth three tonight.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chle_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chle_afternoon", A,
             "Fifteen minutes of lesson before the afternoon slump hits. Sneak it in — I'll keep watch.",

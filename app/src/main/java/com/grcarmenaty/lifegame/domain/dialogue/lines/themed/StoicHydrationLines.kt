@@ -22,7 +22,7 @@ internal object StoicHydrationLines {
         DialogueLine("sthy_morning_early", A,
             "The body has been still for hours at this hour. Drink before anything else.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "sthy_greet", cooldownPicks = 3, theme = T),
         DialogueLine("sthy_afternoon", A,
             "The bottle has not refilled itself all afternoon. It will not start now without you.",

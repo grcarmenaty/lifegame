@@ -22,7 +22,7 @@ internal object HermitDigitalLines {
         DialogueLine("hedi_morning_early", A,
             "The screens are still asleep. Leave them that way a little longer.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "hedi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("hedi_afternoon", A,
             "The light has moved while you scrolled. Twenty minutes phone-down. Look up.",

@@ -22,7 +22,7 @@ internal object GentleMentorFriendshipLines {
         DialogueLine("gmfr_morning_early", A,
             "You're up early — maybe a two-minute voice note to the friend in another timezone.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmfr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmfr_afternoon", A,
             "If you can, maybe lunch with someone today — not alone at the desk.",

@@ -22,7 +22,7 @@ internal object StoicGratitudeLines {
         DialogueLine("stgr_morning_early", A,
             "The quiet at this hour is the first one. Note it. Two more by lunch.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stgr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stgr_afternoon", A,
             "One thing that worked this morning. Write it before you forget it.",

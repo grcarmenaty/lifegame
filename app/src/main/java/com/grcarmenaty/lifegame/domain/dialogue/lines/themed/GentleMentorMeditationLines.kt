@@ -22,7 +22,7 @@ internal object GentleMentorMeditationLines {
         DialogueLine("gmme_morning_early", A,
             "The mind is still quiet in this pre-dawn hush — sit now, before the day gets its hooks in fully.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmme_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmme_afternoon", A,
             "Right where you are at your desk, three slow breaths would do — just a small reset, no ceremony needed.",

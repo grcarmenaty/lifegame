@@ -22,7 +22,7 @@ internal object StoicTidynessLines {
         DialogueLine("stti_morning_early", A,
             "Five minutes on the kitchen before dawn — the rest of the day softens because of it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stti_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stti_afternoon", A,
             "One surface, wiped at mid-day — two minutes is all it costs.",

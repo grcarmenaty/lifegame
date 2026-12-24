@@ -22,7 +22,7 @@ internal object OracleGratitudeLines {
         DialogueLine("orgr_morning_early", A,
             "Up before the house stirs. This quiet is the first entry — note it. Two more find you by lunch.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orgr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orgr_afternoon", A,
             "Something worked this morning — I read it pass by. Write it down before the afternoon buries it.",

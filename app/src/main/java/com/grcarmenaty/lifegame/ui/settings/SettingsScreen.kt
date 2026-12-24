@@ -1,7 +1,6 @@
 package com.grcarmenaty.lifegame.ui.settings
 
-import android.Manifest
-import android.os.Build
+import android.app.Activity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -12,7 +11,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -47,22 +48,32 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.app.ActivityCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.grcarmenaty.lifegame.BuildConfig
 import com.grcarmenaty.lifegame.data.entities.PersonalDate
+import com.grcarmenaty.lifegame.domain.PantheonBackup
 import com.grcarmenaty.lifegame.domain.PantheonRepository
 import com.grcarmenaty.lifegame.domain.SupportedRegion
 import com.grcarmenaty.lifegame.domain.UserPrefs
+import com.grcarmenaty.lifegame.domain.notify.NotificationAccess
 import com.grcarmenaty.lifegame.domain.notify.NotificationPrefs
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import com.grcarmenaty.lifegame.ui.common.HourStepper
+import com.grcarmenaty.lifegame.ui.theme.pantheonTopBarColors
+import java.io.File
 import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -80,7 +91,9 @@ fun SettingsScreen(
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
 
-    var showImportConfirm by rememberSaveable { mutableStateOf(false) }
+    val pendingImport by viewModel.pendingImport.collectAsState()
+    val safetyCopy = remember { File(context.filesDir, "before-last-import.json") }
+    val staged = remember { File(context.filesDir, "before-this-import.json") }
     var showResetConfirm by rememberSaveable { mutableStateOf(false) }
 
     val exportLauncher = rememberLauncherForActivityResult(
@@ -100,7 +113,7 @@ fun SettingsScreen(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
-        viewModel.import {
+        viewModel.prepareImport {
             withContext(Dispatchers.IO) {
                 context.contentResolver.openInputStream(uri)?.use { input ->
                     input.readBytes().toString(Charsets.UTF_8)
@@ -117,9 +130,11 @@ fun SettingsScreen(
     }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
                 title = { Text("Settings") },
+                colors = pantheonTopBarColors(),
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
@@ -153,11 +168,22 @@ fun SettingsScreen(
                 )
                 ActionCard(
                     title = "Import pantheon",
-                    body = "Load a backup. This **replaces** your current " +
-                        "pantheon — the daemons you have now will be lost.",
+                    body = "Load a backup in place of your current pantheon. You'll see " +
+                        "what it holds before anything changes.",
                     actionLabel = "Import",
                     enabled = !busy,
-                    onAction = { showImportConfirm = true },
+                    onAction = { importLauncher.launch(arrayOf("application/json", "*/*")) },
+                )
+                if (safetyCopy.exists()) ActionCard(
+                    title = "Bring back the previous pantheon",
+                    body = "The one you had before your last import.",
+                    actionLabel = "Look inside",
+                    enabled = !busy,
+                    onAction = {
+                        viewModel.prepareImport {
+                            withContext(Dispatchers.IO) { safetyCopy.readText() }
+                        }
+                    },
                 )
             }
 
@@ -175,8 +201,8 @@ fun SettingsScreen(
                 ActionCard(
                     title = "Reset pantheon",
                     body = "Permanently erase every daemon, boon, and " +
-                        "quest. The summoning ritual will run again on " +
-                        "next launch. This cannot be undone.",
+                        "quest, and start again with an empty pantheon. " +
+                        "This cannot be undone.",
                     actionLabel = "Reset",
                     enabled = !busy,
                     destructive = true,
@@ -185,7 +211,7 @@ fun SettingsScreen(
             }
 
             Text(
-                text = "Personae v$appVersion · backup format v4",
+                text = "Personae v$appVersion · backup format v${PantheonBackup.CURRENT_FORMAT_VERSION}",
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -193,25 +219,32 @@ fun SettingsScreen(
         }
     }
 
-    if (showImportConfirm) {
+    pendingImport?.let { pending ->
         AlertDialog(
-            onDismissRequest = { showImportConfirm = false },
-            title = { Text("Replace your current pantheon?") },
+            onDismissRequest = viewModel::cancelImport,
+            title = { Text("Replace your pantheon with this one?") },
             text = {
                 Text(
-                    "Importing wipes every daemon, boon, and quest you " +
-                        "have now and loads the backup in their place. " +
-                        "There is no undo."
+                    pending.summary + "\n\nYour current pantheon is kept as a copy, so you can " +
+                        "bring it back from this screen."
                 )
             },
             confirmButton = {
                 TextButton(onClick = {
-                    showImportConfirm = false
-                    importLauncher.launch(arrayOf("application/json", "*/*"))
-                }) { Text("Choose file") }
+                    viewModel.confirmImport(
+                        stageCopy = { current ->
+                            withContext(Dispatchers.IO) { staged.writeText(current) }
+                        },
+                        keepCopy = {
+                            withContext(Dispatchers.IO) {
+                                if (!staged.renameTo(safetyCopy)) throw IOException("the copy could not be kept")
+                            }
+                        },
+                    )
+                }) { Text("Replace") }
             },
             dismissButton = {
-                TextButton(onClick = { showImportConfirm = false }) { Text("Cancel") }
+                TextButton(onClick = viewModel::cancelImport) { Text("Cancel") }
             },
         )
     }
@@ -245,6 +278,7 @@ private fun Section(title: String, content: @Composable () -> Unit) {
         Text(
             text = title,
             style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.semantics { heading() },
         )
         content()
     }
@@ -300,20 +334,37 @@ private fun NotificationSettingsCard() {
     val scope = rememberCoroutineScope()
 
     val masterEnabled by prefs.masterEnabled.collectAsState(initial = true)
+    val notBefore by prefs.notBefore.collectAsState(initial = 11)
     val quietStart by prefs.quietStart.collectAsState(initial = 22)
     val quietEnd by prefs.quietEnd.collectAsState(initial = 8)
 
-    var startText by rememberSaveable(quietStart) { mutableStateOf(quietStart.toString()) }
-    var endText by rememberSaveable(quietEnd) { mutableStateOf(quietEnd.toString()) }
-
+    // Android's own answer, re-read on return from system settings.
+    var allowed by remember { mutableStateOf(NotificationAccess.isAllowed(context)) }
+    LifecycleResumeEffect(Unit) {
+        allowed = NotificationAccess.isAllowed(context)
+        onPauseOrDispose { }
+    }
+    val activity = context as? Activity
+    fun wouldExplain(): Boolean = NotificationAccess.permission != null && activity != null &&
+        ActivityCompat.shouldShowRequestPermissionRationale(activity, NotificationAccess.permission!!)
+    var couldExplain by remember { mutableStateOf(false) }
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
     ) { granted ->
-        if (!granted) {
-            // User denied — keep the master toggle on but warn via the
-            // body copy. System notification settings still allow them
-            // to opt back in.
+        allowed = NotificationAccess.isAllowed(context)
+        // No rationale before or after means Android never showed the
+        // prompt (refused for good); its settings are the only way left.
+        // A fresh "no" is just a no.
+        if (!granted && !couldExplain && !wouldExplain()) {
+            context.startActivity(NotificationAccess.systemSettingsIntent(context))
         }
+    }
+    val askAndroid = {
+        val permission = NotificationAccess.permission
+        if (permission != null && NotificationAccess.needsPermission(context)) {
+            couldExplain = wouldExplain()
+            permissionLauncher.launch(permission)
+        } else context.startActivity(NotificationAccess.systemSettingsIntent(context))
     }
 
     Card(
@@ -322,65 +373,41 @@ private fun NotificationSettingsCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .toggleable(value = masterEnabled, role = Role.Switch) { on ->
+                        scope.launch { prefs.setMaster(on) }
+                        if (on && !allowed) askAndroid()
+                    },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
+                    Text("Messages from daemons", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "Daemon nudges",
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        "Each daemon decides when you should pay attention to its " +
-                            "quests, and speaks in its own voice. Rate-limited.",
+                        "One a day at most, from whichever daemon has waited longest, " +
+                            "and only when something is open.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Switch(
-                    checked = masterEnabled,
-                    onCheckedChange = { newValue ->
-                        scope.launch { prefs.setMaster(newValue) }
-                        if (newValue && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                        }
-                    },
-                )
+                Spacer(Modifier.width(12.dp))
+                Switch(checked = masterEnabled, onCheckedChange = null)
             }
-            Spacer(Modifier.height(12.dp))
-            Text(
-                "Quiet hours (no nudges)",
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedTextField(
-                    value = startText,
-                    onValueChange = { v -> startText = v.filter { it.isDigit() }.take(2) },
-                    modifier = Modifier.weight(1f),
-                    label = { Text("Start hour (0-23)") },
+            if (masterEnabled && !allowed) {
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    "Android is blocking them, so nothing will arrive.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
                 )
-                OutlinedTextField(
-                    value = endText,
-                    onValueChange = { v -> endText = v.filter { it.isDigit() }.take(2) },
-                    modifier = Modifier.weight(1f),
-                    label = { Text("End hour (0-23)") },
-                )
+                OutlinedButton(onClick = askAndroid) { Text("Allow notifications") }
             }
-            Spacer(Modifier.height(8.dp))
-            Button(
-                onClick = {
-                    val s = startText.toIntOrNull() ?: 22
-                    val e = endText.toIntOrNull() ?: 8
-                    scope.launch { prefs.setQuietHours(s, e) }
-                },
-                modifier = Modifier.fillMaxWidth(),
-                enabled = (startText.toIntOrNull() != null && endText.toIntOrNull() != null) &&
-                    (startText.toInt() != quietStart || endText.toInt() != quietEnd),
-            ) { Text("Save quiet hours") }
+            if (masterEnabled) {
+                Spacer(Modifier.height(8.dp))
+                HourStepper("Not before", notBefore) { scope.launch { prefs.setNotBefore(it) } }
+                HourStepper("Quiet from", quietStart) { scope.launch { prefs.setQuietHours(it, quietEnd) } }
+                HourStepper("Quiet until", quietEnd) { scope.launch { prefs.setQuietHours(quietStart, it) } }
+            }
         }
     }
 }

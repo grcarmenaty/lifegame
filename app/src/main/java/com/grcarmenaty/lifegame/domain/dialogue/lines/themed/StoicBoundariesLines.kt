@@ -22,7 +22,7 @@ internal object StoicBoundariesLines {
         DialogueLine("stbo_morning_early", A,
             "No one owns these hours yet. The email can wait until you decide to be available. That is the whole trick.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stbo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stbo_afternoon", A,
             "Around now comes the “just one more” request. That is the one to refuse. The others were practice.",

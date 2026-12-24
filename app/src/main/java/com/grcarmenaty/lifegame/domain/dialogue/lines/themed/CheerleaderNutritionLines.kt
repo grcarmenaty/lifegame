@@ -22,7 +22,7 @@ internal object CheerleaderNutritionLines {
         DialogueLine("chnu_morning_early", A,
             "You're up early — please eat something real before the coffee does all the work. Just a little something.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chnu_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chnu_afternoon", A,
             "Lunch time. A real plate, actually sitting down, phone face-down. Give it twenty minutes.",

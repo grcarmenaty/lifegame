@@ -22,7 +22,7 @@ internal object PoetNutritionLines {
         DialogueLine("ptnu_morning_early", A,
             "First light, and only the kettle awake — bread, fruit, water before the page gets its turn.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptnu_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptnu_afternoon", A,
             "The shadows have crossed the desk. Lunch deserves a real plate and a table, not a screen balanced on a knee.",

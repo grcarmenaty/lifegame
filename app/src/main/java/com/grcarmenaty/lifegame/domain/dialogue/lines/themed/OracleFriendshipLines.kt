@@ -22,7 +22,7 @@ internal object OracleFriendshipLines {
         DialogueLine("orfr_morning_early", A,
             "Up before the house stirs — the friend in another timezone is awake too. A voice note, two minutes.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orfr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orfr_afternoon", A,
             "Midday. I've read the version where lunch happens alone at the desk. Not that one — find someone.",

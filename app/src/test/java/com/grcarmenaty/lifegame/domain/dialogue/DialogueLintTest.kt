@@ -1,6 +1,7 @@
 package com.grcarmenaty.lifegame.domain.dialogue
 
 import com.grcarmenaty.lifegame.domain.dialogue.lines.DialogueCorpus
+import com.grcarmenaty.lifegame.domain.dialogue.lines.RetiredLines
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -14,7 +15,8 @@ import org.junit.Test
 class DialogueLintTest {
 
     private val corpus = DialogueCorpus.all
-    private val byId = corpus.associateBy { it.id }
+    // Retired lines still exist, so references to them resolve.
+    private val byId = DialogueCorpus.authored.associateBy { it.id }
 
     /** (a) id uniqueness across all archetype files */
     @Test fun ids_are_unique() {
@@ -247,6 +249,59 @@ class DialogueLintTest {
                     "Below this the engine recycles content too quickly.",
                 lines.size >= 30,
             )
+        }
+    }
+
+    // ---- v0.0.19 ----
+
+    /** Every retired id is real: a typo here would let a line speak. */
+    @Test fun retired_ids_exist_and_are_themed() {
+        for (id in RetiredLines.ids) {
+            val line = byId[id]
+            assertNotNull("RetiredLines names unknown id $id", line)
+            assertNotNull("$id is a base line; rewrite it instead of retiring it", line!!.theme)
+        }
+    }
+
+    /**
+     * No daemon shames, moralises about food or plays doctor. A net for
+     * the phrasings that got through before, not a substitute for
+     * reading new lines.
+     */
+    @Test fun no_line_shames_or_prescribes() {
+        val banned = listOf(
+            "binge", "no excuses", "skip it cleanly", "\\bpathetic\\b",
+            "\\byou(.re| are) lazy\\b", "\\bguilty\\b", "you failed", "\\b(clean|cheat) (eating|meal|plates?)\\b",
+            "\\b(one|two|three|four|\\d+) (liters|litres)\\b", "\\bat \\d+%", "earn(ed)? (your|that) (food|meal|dessert)",
+            "burn (it|that) off", "\\blighter for it\\b",
+        ).map { Regex(it, RegexOption.IGNORE_CASE) }
+        val hits = corpus
+            // Nothing asks for these categories or surfaces yet.
+            .filter { it.category != LineCategory.COMPLETION && it.preferredSurface != PreferredSurface.SCREEN }
+            .flatMap { line -> banned.filter { it.containsMatchIn(line.text) }.map { "${line.id}: ${line.text}" } }
+        assertTrue(hits.joinToString("\n"), hits.isEmpty())
+    }
+
+    /** Retiring must never leave a daemon with nothing to say. */
+    @Test fun every_voice_and_theme_keeps_a_usable_pool() {
+        val themes = corpus.mapNotNull { it.theme }.toSet() + null
+        for (voice in com.grcarmenaty.lifegame.domain.VoicePreset.entries) for (theme in themes) {
+            val pool = corpus.filter { it.archetype == voice.name && (it.theme == null || it.theme == theme) }
+            fun ungated(c: LineCategory) = pool.count { it.category == c }
+            assertTrue("$voice x $theme openers", ungated(LineCategory.OPENER) >= 25)
+            assertTrue("$voice x $theme nudges", ungated(LineCategory.NUDGE) >= 5)
+            assertTrue("$voice x $theme closings", ungated(LineCategory.APOTHEOSIS) >= 5)
+            for (level in 1..4) assertTrue("$voice x $theme says nothing at level $level",
+                pool.any { it.onceKey == "level_$level" })
+        }
+    }
+
+    /** Moments that happen once share a key across base and themed packs. */
+    @Test fun once_lines_have_keys() {
+        for (line in corpus) {
+            if (line.stateRequirements.any { it is FirstConversation || it is AtLevelExactly } && line.lifeEvent) {
+                assertNotNull("${line.id} would repeat", line.onceKey)
+            }
         }
     }
 }

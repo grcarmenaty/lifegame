@@ -22,7 +22,7 @@ internal object TherapistNutritionLines {
         DialogueLine("thnu_morning_early", A,
             "Coffee with food, not instead of it — what feels right this morning?",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thnu_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thnu_afternoon", A,
             "A real plate, at a table — what would feel kind for lunch?",

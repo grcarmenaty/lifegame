@@ -22,7 +22,7 @@ internal object CheerleaderFriendshipLines {
         DialogueLine("chfr_morning_early", A,
             "You're up before the day gets loud. A quick text to a friend, before either of you gets swallowed by it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chfr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chfr_afternoon", A,
             "A two-minute call to a friend, just to say hi. No agenda needed, they'll get it.",

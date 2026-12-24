@@ -22,7 +22,7 @@ internal object CheerleaderHydrationLines {
         DialogueLine("chhy_morning_early", A,
             "Up before the sun. Big glass right now — your body's been asking for it all night.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chhy_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chhy_afternoon", A,
             "That bottle's probably empty by now. Second refill's the one everyone skips — not you.",

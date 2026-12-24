@@ -22,7 +22,7 @@ internal object PoetOutdoorsLines {
         DialogueLine("ptou_morning_early", A,
             "First light finds the streets still empty — walk before the city wakes, while they're still draft, unrevised.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptou_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptou_afternoon", A,
             "The shadows have started to lean — ten minutes outside with lunch, and the body lifts a little.",

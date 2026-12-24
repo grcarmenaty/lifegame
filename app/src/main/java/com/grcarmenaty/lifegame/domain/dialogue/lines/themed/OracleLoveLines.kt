@@ -22,7 +22,7 @@ internal object OracleLoveLines {
         DialogueLine("orlo_morning_early", A,
             "Up before the house stirs. Coffee for two if they're awake — the small acts are the whole of it, daily.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orlo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orlo_afternoon", A,
             "Send them something real at midday — not a meme. A sentence. I've read the difference it makes.",

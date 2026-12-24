@@ -22,7 +22,7 @@ internal object GentleMentorHydrationLines {
         DialogueLine("gmhy_morning_early", A,
             "You're up before the house is properly awake — a glass of water first is the simplest kindness you can offer yourself.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmhy_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmhy_afternoon", A,
             "The afternoon is a good moment to refill the bottle, if you have one nearby — just sip slowly, there's no rush to it.",

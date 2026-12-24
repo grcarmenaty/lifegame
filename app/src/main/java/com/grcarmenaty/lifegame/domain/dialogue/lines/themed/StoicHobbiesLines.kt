@@ -22,7 +22,7 @@ internal object StoicHobbiesLines {
         DialogueLine("stho_morning_early", A,
             "A stolen hour, this early. Spend it on the hobby, not on email.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stho_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stho_afternoon", A,
             "Fifteen minutes of play between meetings. Do not pretend you have none.",

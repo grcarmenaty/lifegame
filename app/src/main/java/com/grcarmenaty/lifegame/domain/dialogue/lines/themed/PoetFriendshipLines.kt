@@ -22,7 +22,7 @@ internal object PoetFriendshipLines {
         DialogueLine("ptfr_morning_early", A,
             "A text before the day properly starts — they'll receive it like dawn arriving early.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptfr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptfr_afternoon", A,
             "The light's gone slanting. A two-minute call, just a hi-hi — the line still travels that far.",

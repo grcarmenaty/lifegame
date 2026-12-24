@@ -70,6 +70,10 @@ fun SummonSelection.addCustomMajor(title: String): SummonSelection {
     return copy(majors = majors + SelMajor(key = key, templateId = null, title = title))
 }
 
+/** Drops library majors (and their acts); hand-written ones stay. */
+fun SummonSelection.withoutCatalogMajors(): SummonSelection =
+    copy(majors = majors.filter { it.templateId == null })
+
 fun SummonSelection.removeMajor(key: String): SummonSelection =
     copy(majors = majors.filterNot { it.key == key })
 

@@ -22,7 +22,7 @@ internal object HermitSleepLines {
         DialogueLine("hesl_morning_early", A,
             "Even the birds are still deciding. The body has only just returned from sleep. Be gentle.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "hesl_greet", cooldownPicks = 3, theme = T),
         DialogueLine("hesl_afternoon", A,
             "The sun has moved to the other window. A short rest is also sleep, in its way.",

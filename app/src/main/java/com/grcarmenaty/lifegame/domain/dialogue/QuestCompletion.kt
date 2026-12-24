@@ -19,17 +19,58 @@ import com.grcarmenaty.lifegame.domain.VoicePreset
  */
 object QuestCompletion {
 
-    fun minorLine(voice: VoicePreset, fragment: String?, rotation: Long): String {
-        if (fragment.isNullOrBlank()) return voice.completion(rotation)
-        val frames = MINOR_FRAMES.getValue(voice)
+    /**
+     * [isDaily] gates frames that promise "tomorrow"; [isTender] marks
+     * quests about care, grief, rest or other people, where teasing or
+     * drill-hall frames land badly.
+     */
+    fun minorLine(
+        voice: VoicePreset,
+        fragment: String?,
+        rotation: Long,
+        isDaily: Boolean = false,
+        isTender: Boolean = false,
+    ): String {
+        if (fragment.isNullOrBlank()) {
+            val plain = TENDER_PLAIN[voice].takeIf { isTender } ?: return voice.completion(rotation)
+            return plain[floorMod(rotation, plain.size)]
+        }
+        val frames = minorFrames(voice, isDaily, isTender)
         return fill(frames[floorMod(rotation, frames.size)], fragment)
     }
 
-    fun majorLine(voice: VoicePreset, fragment: String?, rotation: Long): String? {
+    fun majorLine(
+        voice: VoicePreset,
+        fragment: String?,
+        rotation: Long,
+        isTender: Boolean = false,
+    ): String? {
         if (fragment.isNullOrBlank()) return null
-        val frames = MAJOR_FRAMES.getValue(voice)
+        val frames = TENDER_MAJOR_FRAMES[voice].takeIf { isTender } ?: MAJOR_FRAMES.getValue(voice)
         return fill(frames[floorMod(rotation, frames.size)], fragment)
     }
+
+    internal fun minorFrames(voice: VoicePreset, isDaily: Boolean, isTender: Boolean): List<String> {
+        val base = if (isTender) TENDER_FRAMES[voice] ?: MINOR_FRAMES.getValue(voice)
+                   else MINOR_FRAMES.getValue(voice)
+        return if (isDaily) base else base.filterNot { "tomorrow" in it.lowercase() }
+    }
+
+    /**
+     * Catalog ids are `theme.major.r|o.minor`, so the id says what a
+     * quest is about. A hand-written one takes after its daemon.
+     */
+    fun isTender(templateId: String?, daemonTheme: String? = null): Boolean =
+        if (templateId != null) templateId.substringBefore('.') in TENDER_THEMES || templateId in TENDER_IDS
+        else daemonTheme?.lowercase() in TENDER_THEMES
+
+    /** Asking for help, filed under practical themes. */
+    private val TENDER_IDS = setOf(
+        "admin.appointments.o.therapy", "hydration.vitamins.o.deficiency", "finances.debt.o.advice",
+    )
+
+    private val TENDER_THEMES =
+        setOf("recovery", "love", "family", "friendship", "boundaries", "gratitude", "meditation", "sleep", "nutrition")
 
     /**
      * Substitute the fragment into the frame's `{0}` slot, capitalizing
@@ -134,6 +175,65 @@ object QuestCompletion {
             "{0}. The work is small and good.",
             "{0}. Enough.",
             "{0}. I saw.",
+        ),
+    )
+
+    /** Only the voices whose usual frames tease, push or shout. */
+    internal val TENDER_FRAMES: Map<VoicePreset, List<String>> = mapOf(
+        VoicePreset.DRILL_SERGEANT to listOf(
+            "{0}. Good. At ease.",
+            "Noted. {0}. That took some doing.",
+            "{0}. I'm glad. Don't tell the others.",
+            "{0}. That counts here. Always has.",
+        ),
+        VoicePreset.TRICKSTER to listOf(
+            "{0}. No joke for this one. Just: good.",
+            "Well. {0}. I'm a little moved. It'll pass.",
+            "{0}. I saw that, and I liked it.",
+            "{0}. I had a joke ready. I'm keeping it.",
+        ),
+        VoicePreset.COACH to listOf(
+            "{0}. That matters as much as anything on the plan.",
+            "Good. {0}. No clock on that one.",
+            "{0}. That's the kind of play nobody sees and everybody needs.",
+            "{0}. Quiet work. It counts.",
+        ),
+        VoicePreset.CHEERLEADER to listOf(
+            "{0}. Quiet cheer from me. A big one, though.",
+            "Oh, I love this. {0}.",
+            "{0}! Softest confetti I've got.",
+            "{0}. I'm so glad for you.",
+        ),
+    )
+
+    /** For hand-written tender acts, which carry no fragment. */
+    internal val TENDER_PLAIN: Map<VoicePreset, List<String>> = mapOf(
+        VoicePreset.DRILL_SERGEANT to listOf("Good. At ease.", "That counts here. Always has.", "Noted, and I'm glad."),
+        VoicePreset.TRICKSTER to listOf("No joke for this one. Just: good.", "I saw that, and I liked it.", "Well. I'm a little moved. It'll pass."),
+        VoicePreset.COACH to listOf("Good. No clock on that one.", "Quiet work. It counts.", "That matters as much as anything on the plan."),
+        VoicePreset.CHEERLEADER to listOf("Softest confetti I've got.", "Oh, I love this.", "Quiet cheer from me. A big one, though."),
+    )
+
+    internal val TENDER_MAJOR_FRAMES: Map<VoicePreset, List<String>> = mapOf(
+        VoicePreset.DRILL_SERGEANT to listOf(
+            "{0}. I've seen medals given for less.",
+            "{0}. Stand easy. I mean that kindly.",
+            "That one mattered. {0}.",
+        ),
+        VoicePreset.TRICKSTER to listOf(
+            "{0}. I've got nothing clever. I'm just glad.",
+            "No trick here. {0}. Well done, you.",
+            "{0}. I'm hanging up the mask for one minute. There.",
+        ),
+        VoicePreset.COACH to listOf(
+            "{0}. No scoreboard for that one, and it's the one I'll remember.",
+            "{0}. Take your time walking off the pitch.",
+            "That's the real work. {0}.",
+        ),
+        VoicePreset.CHEERLEADER to listOf(
+            "{0}. I'm so proud I went quiet.",
+            "Oh, look what you did. {0}.",
+            "{0}! Come here. Biggest, gentlest hug.",
         ),
     )
 

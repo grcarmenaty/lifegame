@@ -22,7 +22,7 @@ internal object StoicNutritionLines {
         DialogueLine("stnu_morning_early", A,
             "Real food before work, not the pastry-and-coffee bargain. Protein speaks first.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stnu_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stnu_afternoon", A,
             "The lunch decision is now. Cook it, or by three the junk decides for you.",

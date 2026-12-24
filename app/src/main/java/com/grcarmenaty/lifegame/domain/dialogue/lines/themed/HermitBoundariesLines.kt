@@ -22,7 +22,7 @@ internal object HermitBoundariesLines {
         DialogueLine("hebo_morning_early", A,
             "The birds are still deciding. Don't promise yet — the morning hasn't seen the day.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "hebo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("hebo_afternoon", A,
             "The sun has moved along. One small no, slowly. The door has a latch.",

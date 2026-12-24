@@ -22,7 +22,7 @@ internal object CheerleaderFamilyLines {
         DialogueLine("chfa_morning_early", A,
             "You're up before the house wakes up. Good moment for a voice note to mom, dad, whoever's on your mind.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chfa_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chfa_afternoon", A,
             "A two-minute call to a family member. Just a little drop-in — they don't need more than that.",

@@ -22,7 +22,7 @@ internal object OracleExerciseLines {
         DialogueLine("orex_morning_early", A,
             "Before the house wakes, the first rep is always the gate. Pass through it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orex_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orex_afternoon", A,
             "The body asks for movement by midday. Listen now — the question only grows louder from here.",

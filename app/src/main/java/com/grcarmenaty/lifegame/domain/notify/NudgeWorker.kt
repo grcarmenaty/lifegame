@@ -1,33 +1,23 @@
 package com.grcarmenaty.lifegame.domain.notify
 
-import android.Manifest
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.grcarmenaty.lifegame.LifegameApplication
 import com.grcarmenaty.lifegame.MainActivity
 import com.grcarmenaty.lifegame.R
-import com.grcarmenaty.lifegame.domain.dialogue.LineCategory
+import kotlinx.coroutines.flow.first
 import java.util.Calendar
 
 /**
- * Periodic nudge sweep. Runs roughly every 2 hours via WorkManager.
- * For each daemon with notifications enabled, asks the dialogue engine
- * for a `NUDGE`-category line. Posts at most ONE notification per run
- * (human-friendly cap) so a user with 10 daemons doesn't get carpet-bombed.
- *
- * Quiet hours short-circuit early: the worker still runs, but if the
- * current hour is inside the user's quiet window, no notifications post.
- *
- * The line picked is `markPlayed` via the engine's normal path so the
- * same nudge doesn't repeat next run.
+ * Periodic nudge sweep, roughly every 2 hours via WorkManager. Most runs
+ * do nothing: [NudgePolicy] allows one notification a day for the whole
+ * pantheon, and only about something that can still be done.
  */
 class NudgeWorker(
     appContext: Context,
@@ -39,39 +29,33 @@ class NudgeWorker(
         val prefs = NotificationPrefs(applicationContext)
 
         if (!prefs.isMasterEnabled()) return Result.success()
-        if (!hasPostNotificationsPermission()) return Result.success()
-
-        val (qStart, qEnd) = prefs.getQuietHours()
-        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-        if (NotificationPrefs.isQuietHour(hour, qStart, qEnd)) return Result.success()
+        if (!NotificationAccess.isAllowed(applicationContext)) return Result.success()
 
         val repo = app.repository
-        // Architect's "decay-before-nudge" rule: nudge text references
-        // current attention, so settle decay first.
+        // Decay before nudge: the line may refer to current attention.
         runCatching { repo.runDecay() }
-        val daemons = repo.allDaemonsForNudge()
-        if (daemons.isEmpty()) return Result.success()
 
-        // Find at most ONE daemon to nudge this run, preferring the one
-        // whose last nudge is oldest (or who has never been nudged).
-        val candidates = daemons
-            .filter { it.notificationsEnabled }
-            .sortedBy { it.lastNudgeAt ?: 0L }
-
+        val now = Calendar.getInstance()
+        val startOfToday = (now.clone() as Calendar).apply {
+            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val (quietStart, quietEnd) = prefs.getQuietHours()
+        val candidates = NudgePolicy.candidates(
+            daemons = repo.allDaemonsForNudge(),
+            hour = now.get(Calendar.HOUR_OF_DAY),
+            notBeforeHour = prefs.notBefore.first(),
+            quietStart = quietStart,
+            quietEnd = quietEnd,
+            startOfToday = startOfToday,
+        )
         for (entry in candidates) {
             val text = repo.pickNudgeLine(entry.daemonId) ?: continue
             postNudge(entry.daemonId, entry.daemonName, text)
             repo.recordNudgeShown(entry.daemonId)
-            return Result.success()
+            break
         }
         return Result.success()
-    }
-
-    private fun hasPostNotificationsPermission(): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return true
-        return ContextCompat.checkSelfPermission(
-            applicationContext, Manifest.permission.POST_NOTIFICATIONS,
-        ) == PackageManager.PERMISSION_GRANTED
     }
 
     private fun postNudge(daemonId: Long, daemonName: String, text: String) {
@@ -88,7 +72,7 @@ class NudgeWorker(
             .setContentTitle(daemonName)
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_notification)
             .setAutoCancel(true)
             .setContentIntent(pi)
             .build()

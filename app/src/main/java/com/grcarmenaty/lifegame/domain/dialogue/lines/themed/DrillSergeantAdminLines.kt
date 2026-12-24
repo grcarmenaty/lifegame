@@ -22,7 +22,7 @@ internal object DrillSergeantAdminLines {
         DialogueLine("dsad_morning_early", A,
             "You beat the alarm — spend it on the form you've been dodging. Three minutes and it's dead forever.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dsad_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dsad_afternoon", A,
             "One bill paid, one email answered, and the afternoon owes you nothing. Move.",

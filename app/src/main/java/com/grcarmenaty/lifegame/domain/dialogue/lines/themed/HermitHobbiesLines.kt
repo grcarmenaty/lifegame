@@ -22,7 +22,7 @@ internal object HermitHobbiesLines {
         DialogueLine("heho_morning_early", A,
             "The hands are clearer at this hour than later. Paint, string, dough.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "heho_greet", cooldownPicks = 3, theme = T),
         DialogueLine("heho_afternoon", A,
             "Fifteen minutes at the craft, now the day's turned. The desk allows it.",

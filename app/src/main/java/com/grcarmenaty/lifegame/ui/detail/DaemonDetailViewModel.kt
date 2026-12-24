@@ -39,9 +39,6 @@ data class DetailState(
     val minorsByMajor: Map<Long, List<MinorQuest>> = emptyMap(),
     val epicChapters: List<EpicChapter> = emptyList(),
 ) {
-    fun boonTextFor(id: Long?): String? =
-        id?.let { boons.firstOrNull { b -> b.id == it }?.text }
-
     fun minorsFor(majorId: Long): List<MinorQuest> =
         minorsByMajor[majorId] ?: emptyList()
 }
@@ -154,10 +151,17 @@ class DaemonDetailViewModel(
         _undoable.compareAndSet(undo, null)
     }
 
-    fun save(name: String, archetype: String, voicePreset: VoicePreset, face: String?) {
+    fun save(
+        name: String,
+        archetype: String,
+        voicePreset: VoicePreset,
+        face: String?,
+        onDone: () -> Unit = {},
+    ) {
         viewModelScope.launch {
             repository.updateDaemon(daemonId, name.trim(), archetype.trim(), voicePreset, face)
             _saved.value = true
+            onDone()
         }
     }
     fun acknowledgeSaved() { _saved.value = false }
@@ -173,6 +177,10 @@ class DaemonDetailViewModel(
         viewModelScope.launch {
             repository.addBoon(daemonId, text.trim(), initialCount)
         }
+    }
+
+    fun editBoon(boonId: Long, text: String) {
+        viewModelScope.launch { repository.editBoon(boonId, text) }
     }
 
     fun deleteBoon(boonId: Long) {

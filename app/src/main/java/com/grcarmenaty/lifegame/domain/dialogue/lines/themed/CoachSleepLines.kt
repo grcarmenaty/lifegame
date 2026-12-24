@@ -22,7 +22,7 @@ internal object CoachSleepLines {
         DialogueLine("cosl_morning_early", A,
             "Body's up on its own again — that's the program working. Don't spend the gift on extra coffee.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "cosl_greet", cooldownPicks = 3, theme = T),
         DialogueLine("cosl_afternoon", A,
             "Twenty minutes on the clock this halftime — a nap counts as a play. Set the timer and take it.",

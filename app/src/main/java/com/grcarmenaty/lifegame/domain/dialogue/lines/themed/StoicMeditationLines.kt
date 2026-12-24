@@ -22,7 +22,7 @@ internal object StoicMeditationLines {
         DialogueLine("stme_morning_early", A,
             "The mind is still warm at this hour. Sit. Do not squander the quiet.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stme_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stme_afternoon", A,
             "The mind is loud by now. Three breaths at the desk. Not a ceremony — a reset.",

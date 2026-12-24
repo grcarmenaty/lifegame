@@ -22,7 +22,7 @@ internal object TricksterLearningLines {
         DialogueLine("trle_morning_early", A,
             "Up before the alarm, are we? The brain's razor-sharp right now — one small chapter before it notices. Our secret.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trle_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trle_afternoon", A,
             "The afternoon slump is sneaking up — let's ambush it first. Fifteen-minute lesson, and it never sees us coming.",

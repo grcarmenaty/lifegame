@@ -22,7 +22,7 @@ internal object DrillSergeantLearningLines {
         DialogueLine("dsle_morning_early", A,
             "This hour before work starts is the best study time you'll get all day. Don't squander it on news.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dsle_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dsle_afternoon", A,
             "Lunch break's fifteen minutes of study time sitting right there. Don't sleep on it.",

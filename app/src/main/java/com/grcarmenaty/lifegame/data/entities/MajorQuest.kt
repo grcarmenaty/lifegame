@@ -51,4 +51,11 @@ data class MajorQuest(
      * catalog fragment (templateId) or, for custom majors, none.
      */
     val fragmentOverride: String? = null,
+    /** v0.0.19: when it was closed. Null while open, or closed before v12. */
+    val closedAt: Long? = null,
+    /**
+     * v0.0.19: the closure bonus has been paid. Survives reopening, so
+     * close → reopen → close can't be farmed for attention.
+     */
+    val closureRewarded: Boolean = false,
 )

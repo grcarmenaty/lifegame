@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Android 13+ runtime notification permission; requested in-app on first launch. -->
+    <!-- Android 13+ runtime permission. The first daemon asks for it on Today; Settings can ask again. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application

@@ -22,7 +22,7 @@ internal object PoetMeditationLines {
         DialogueLine("ptme_morning_early", A,
             "The window's barely gone grey and the street's still asleep — sit now, before the world remembers its noise.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptme_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptme_afternoon", A,
             "The shadows have shifted across the desk — five minutes, eyes closed, three breaths, and the afternoon resets.",

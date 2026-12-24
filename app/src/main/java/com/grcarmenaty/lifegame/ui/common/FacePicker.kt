@@ -2,7 +2,6 @@ package com.grcarmenaty.lifegame.ui.common
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,7 +10,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -20,10 +21,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.grcarmenaty.lifegame.domain.DaemonFaceCatalog
 import com.grcarmenaty.lifegame.domain.LifeTheme
 import com.grcarmenaty.lifegame.domain.VoicePreset
+import com.grcarmenaty.lifegame.ui.theme.accent
 
 /**
  * Expanded, scrollable panel of daemon faces. The three faces for the
@@ -51,10 +54,11 @@ fun FacePicker(
         columns = GridCells.Adaptive(minSize = 72.dp),
         modifier = modifier
             .fillMaxWidth()
+            .selectableGroup()
             .heightIn(min = 180.dp, max = 280.dp),
         contentPadding = PaddingValues(4.dp),
     ) {
-        items(faces, key = { it }) { res ->
+        itemsIndexed(faces, key = { _, res -> res }) { index, res ->
             val isSelected = res == selectedRes
             val border = if (isSelected)
                 MaterialTheme.colorScheme.primary
@@ -65,7 +69,7 @@ fun FacePicker(
             else
                 MaterialTheme.colorScheme.surface
             val tint = if (isSelected)
-                MaterialTheme.colorScheme.onPrimaryContainer
+                preset.accent.color
             else
                 MaterialTheme.colorScheme.onSurfaceVariant
             Box(
@@ -79,16 +83,24 @@ fun FacePicker(
                         color = border,
                         shape = RoundedCornerShape(12.dp),
                     )
-                    .clickable { onSelect(DaemonFaceCatalog.nameForRes(res) ?: "", res) },
+                    .selectable(selected = isSelected, role = Role.RadioButton) {
+                        onSelect(DaemonFaceCatalog.nameForRes(res) ?: "", res)
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     painter = painterResource(res),
-                    contentDescription = null,
+                    contentDescription = faceLabel(DaemonFaceCatalog.nameForRes(res), index),
                     tint = tint,
                     modifier = Modifier.size(44.dp),
                 )
             }
         }
     }
+}
+
+/** "face_drill_sergeant_sleep_2" → "Face 5: drill sergeant sleep 2". */
+private fun faceLabel(name: String?, index: Int): String {
+    val words = name?.removePrefix("face_")?.replace('_', ' ')
+    return if (words.isNullOrBlank()) "Face ${index + 1}" else "Face ${index + 1}: $words"
 }

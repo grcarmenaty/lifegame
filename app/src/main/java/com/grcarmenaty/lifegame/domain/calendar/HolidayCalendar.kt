@@ -38,9 +38,7 @@ object HolidayCalendar {
         val year = calendar.get(Calendar.YEAR)
 
         // Fixed-date loaded six first (so they outrank fixed-date lesser
-        // ones that may share the day — e.g., Aug 15 is both Assumpció
-        // and the start of the Gràcia festival window; we prefer the
-        // festival framing for the daemons).
+        // ones that may share the day).
         when {
             month == 4 && day == 23 -> return HolidayToken.SANT_JORDI
             month == 9 && day == 24 -> return HolidayToken.LA_MERCE
@@ -50,13 +48,14 @@ object HolidayCalendar {
             month == 1 && day == 1 -> return HolidayToken.CAP_D_ANY
         }
 
-        // Festa Major de Gràcia: Aug 15-21 window. Assumpció (Aug 15)
-        // is subsumed by the festival's opening day.
-        if (month == 8 && day in 15..21) return HolidayToken.FESTA_MAJOR_GRACIA
+        // Festa Major de Gràcia runs Aug 15-21. It is spoken of once, on
+        // its first full day: a week of the same line isn't a festival.
+        if (month == 8 && day == 16) return HolidayToken.FESTA_MAJOR_GRACIA
 
         // Lesser fixed-date holidays.
         when {
             month == 1 && day == 6 -> return HolidayToken.REIS
+            month == 8 && day == 15 -> return HolidayToken.ASSUMPCIO
             month == 5 && day == 1 -> return HolidayToken.FESTA_DEL_TREBALL
             month == 10 && day == 12 -> return HolidayToken.HISPANITAT
             month == 11 && day == 1 -> return HolidayToken.CASTANYADA

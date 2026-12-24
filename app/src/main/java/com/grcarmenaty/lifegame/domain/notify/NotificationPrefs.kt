@@ -23,6 +23,25 @@ class NotificationPrefs(private val context: Context) {
     private val quietStartKey = intPreferencesKey("quiet_start_hour")
     private val quietEndKey = intPreferencesKey("quiet_end_hour")
 
+    private val notBeforeKey = intPreferencesKey("nudge_not_before_hour")
+    private val askedKey = booleanPreferencesKey("permission_asked")
+
+    /** Earliest hour for the day's single notification. */
+    val notBefore: Flow<Int> = context.notificationPrefs.data
+        .map { it[notBeforeKey] ?: 11 }
+
+    /** The daemon has already asked to send notifications (either answer). */
+    val permissionAsked: Flow<Boolean> = context.notificationPrefs.data
+        .map { it[askedKey] ?: false }
+
+    suspend fun setNotBefore(hour: Int) {
+        context.notificationPrefs.edit { it[notBeforeKey] = hour.coerceIn(0, 23) }
+    }
+
+    suspend fun setPermissionAsked() {
+        context.notificationPrefs.edit { it[askedKey] = true }
+    }
+
     val masterEnabled: Flow<Boolean> = context.notificationPrefs.data
         .map { it[masterKey] ?: true }
 

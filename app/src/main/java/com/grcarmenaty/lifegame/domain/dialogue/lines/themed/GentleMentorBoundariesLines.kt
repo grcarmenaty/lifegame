@@ -22,7 +22,7 @@ internal object GentleMentorBoundariesLines {
         DialogueLine("gmbo_morning_early", A,
             "You're up before anyone can ask anything of you — a lovely moment to set your own agenda before the inbox sets it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmbo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmbo_afternoon", A,
             "That favor you're about to say yes to — sit with it a moment, and ask gently whether it's really yours to carry.",

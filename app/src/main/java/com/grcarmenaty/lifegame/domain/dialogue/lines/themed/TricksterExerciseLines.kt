@@ -22,7 +22,7 @@ internal object TricksterExerciseLines {
         DialogueLine("trex_morning_early", A,
             "Cardio before sunrise? Truly insufferable of you. I'm taking notes for the highlight reel.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trex_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trex_afternoon", A,
             "The body's been sending notes all afternoon. A ten-minute walk is the polite reply.",

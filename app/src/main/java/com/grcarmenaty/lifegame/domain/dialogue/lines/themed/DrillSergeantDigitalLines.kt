@@ -22,7 +22,7 @@ internal object DrillSergeantDigitalLines {
         DialogueLine("dsdi_morning_early", A,
             "You're up before the feed is. Keep it that way — bed-to-scroll in two minutes is how mornings die.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dsdi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dsdi_afternoon", A,
             "Mid-day muster. Pull the screen-time number and look at it honestly. Then fix the rest of the day.",

@@ -1,11 +1,14 @@
 package com.grcarmenaty.lifegame.domain
 
+import com.grcarmenaty.lifegame.data.Transactor
+import com.grcarmenaty.lifegame.data.dao.ActLogDao
 import com.grcarmenaty.lifegame.data.dao.BoonDao
 import com.grcarmenaty.lifegame.data.dao.DaemonDao
 import com.grcarmenaty.lifegame.data.dao.DialogueDao
 import com.grcarmenaty.lifegame.data.dao.EpicChapterDao
 import com.grcarmenaty.lifegame.data.dao.PersonalDateDao
 import com.grcarmenaty.lifegame.data.dao.QuestDao
+import com.grcarmenaty.lifegame.data.entities.ActLog
 import com.grcarmenaty.lifegame.data.entities.Boon
 import com.grcarmenaty.lifegame.data.entities.Daemon
 import com.grcarmenaty.lifegame.data.entities.DaemonState
@@ -13,6 +16,7 @@ import com.grcarmenaty.lifegame.data.entities.EpicChapter
 import com.grcarmenaty.lifegame.data.entities.MajorQuest
 import com.grcarmenaty.lifegame.data.entities.MinorQuest
 import com.grcarmenaty.lifegame.data.entities.PersonalDate
+import com.grcarmenaty.lifegame.domain.attention.AttentionBackfill
 import com.grcarmenaty.lifegame.domain.attention.AttentionConfig
 import com.grcarmenaty.lifegame.domain.attention.AttentionDecay
 import com.grcarmenaty.lifegame.domain.attention.AttentionMath
@@ -32,7 +36,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
-import kotlinx.serialization.SerializationException
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.util.Calendar
@@ -61,7 +66,12 @@ class PantheonRepository(
     private val attentionDecay: AttentionDecay,
     private val personalDateDao: PersonalDateDao,
     private val userPrefs: UserPrefs,
+    private val actLogDao: ActLogDao,
+    private val transactor: Transactor,
+    private val clock: () -> Long = System::currentTimeMillis,
 ) {
+    private val greetingLock = Mutex()
+
     private val defaultThresholdForAddedMajor = 3
 
     /**
@@ -91,11 +101,11 @@ class PantheonRepository(
         val state = dialogueStateStore.ensureDaemonState(daemon.id)
         val majors = questDao.getMajorsForDaemon(daemon.id)
         val openMajors = majors.filter { !it.completed }
-        val nowMs = System.currentTimeMillis()
+        val nowMs = clock()
         val recentlyClosedMajor = majors
-            .filter { it.completed }
-            .maxByOrNull { it.createdAt }
-            ?.takeIf { nowMs - it.createdAt < 24L * 3600_000L }
+            .filter { it.completed && it.closedAt != null }
+            .maxByOrNull { it.closedAt ?: 0L }
+            ?.takeIf { nowMs - (it.closedAt ?: 0L) < 24L * 3600_000L }
         val boons = boonDao.getForDaemon(daemon.id)
         val totalWishes = boons.sumOf { it.count }
         // Level is now attention-derived (v0.0.10).
@@ -114,7 +124,12 @@ class PantheonRepository(
         val startOfWeek = startOfLocalWeek(nowMs, tz)
         val minorsToday = questDao.countMinorsCompletedSince(daemon.id, startOfToday)
         val minorsThisWeek = questDao.countMinorsCompletedSince(daemon.id, startOfWeek)
-        val lapsedDailies = questDao.countDailyMinorsLapsed(daemon.id, startOfToday)
+        // A lapse is a whole missed day. If anything at all was done for
+        // this daemon yesterday or today, there is nothing to remark on.
+        val startOfYesterday = startOfLocalDay(startOfToday - 1, tz)
+        val lapsedDailies =
+            if (questDao.countMinorsCompletedSince(daemon.id, startOfYesterday) > 0) 0
+            else questDao.countDailyMinorsLapsed(daemon.id, startOfYesterday)
 
         // v0.0.11: attention loss within the 24h freshness window.
         val attentionLost24h = state.lastDecayAt
@@ -142,11 +157,13 @@ class PantheonRepository(
         // v0.0.18 specificity: first open-now minor across open majors,
         // interpolated into `{quest}` lines. Long titles read badly
         // inside a sentence, so they fall back to template-safe lines.
-        val openQuestTitle = openMajors.firstNotNullOfOrNull { major ->
-            questDao.getMinorsForMajor(major.id)
-                .firstOrNull { isMinorOpenNow(it, nowMs) && it.title.length <= 60 }
-                ?.title?.trim()?.ifBlank { null }
-        }
+        // Rotates by day so the daemon doesn't name the same one forever.
+        val nameable = openMajors
+            .flatMap { questDao.getMinorsForMajor(it.id) }
+            .filter { isMinorOpenNow(it, nowMs) && it.title.isNotBlank() && it.title.length <= 60 }
+        val openQuest = nameable.getOrNull(
+            if (nameable.isEmpty()) 0 else cal.get(Calendar.DAY_OF_YEAR) % nameable.size
+        )
 
         return ConversationContext(
             daemonId = daemon.id,
@@ -169,13 +186,17 @@ class PantheonRepository(
             wishesSpentTotal = state.wishesSpentTotal,
             minutesSinceLastForeground = null,           // still deferred
             dayOfWeek = cal.get(Calendar.DAY_OF_WEEK),
-            timeOfDay = currentTimeOfDay(),
+            timeOfDay = timeOfDay(cal.get(Calendar.HOUR_OF_DAY)),
             attentionPoints = state.attentionPoints,
             attentionLost24h = attentionLost24h,
             holidayToken = holidayToken,
             personalDateLabel = personalDateMatch?.label,
             theme = daemon.theme,
-            openQuestTitle = openQuestTitle,
+            openQuestTitle = openQuest?.title?.trim(),
+            openQuestMinorId = openQuest?.id,
+            hourOfDay = cal.get(Calendar.HOUR_OF_DAY),
+            nowMillis = nowMs,
+            highestLevelSeen = state.lastSeenLevel,
         )
     }
 
@@ -210,6 +231,8 @@ class PantheonRepository(
         val daemonName: String,
         val notificationsEnabled: Boolean,
         val lastNudgeAt: Long?,
+        /** Something can be done for this daemon right now. */
+        val hasOpenQuest: Boolean,
     )
 
     /**
@@ -225,6 +248,7 @@ class PantheonRepository(
                 daemonName = d.name,
                 notificationsEnabled = state.notificationsEnabled,
                 lastNudgeAt = state.lastNudgeAt,
+                hasOpenQuest = hasOpenQuest(d.id),
             )
         }
     }
@@ -234,12 +258,13 @@ class PantheonRepository(
         pickInline(daemonId, LineCategory.NUDGE)
 
     suspend fun recordNudgeShown(daemonId: Long) {
-        dialogueDao.recordNudge(daemonId, System.currentTimeMillis())
+        dialogueDao.recordNudge(daemonId, clock())
     }
 
     suspend fun setNotificationsEnabled(daemonId: Long, enabled: Boolean) {
         dialogueStateStore.ensureDaemonState(daemonId)
         dialogueDao.setNotificationsEnabled(daemonId, enabled)
+        if (enabled) dialogueDao.settleDecayClock(daemonId, clock())
     }
 
     /**
@@ -253,7 +278,14 @@ class PantheonRepository(
      */
     suspend fun pickInline(daemonId: Long, category: LineCategory): String? {
         val daemon = daemonDao.getById(daemonId) ?: return null
-        val ctx = buildContext(daemon)
+        return pickInline(daemonId, category, buildContext(daemon))
+    }
+
+    private suspend fun pickInline(
+        daemonId: Long,
+        category: LineCategory,
+        ctx: ConversationContext,
+    ): String? {
         val state = dialogueStateStore.loadState(daemonId)
         val line = dialogueEngine.pickFor(category, Surface.INLINE, ctx, state) ?: return null
         dialogueStateStore.markPlayed(daemonId, line, Surface.INLINE)
@@ -271,14 +303,71 @@ class PantheonRepository(
     }
 
     /**
-     * Engine-picked OPENER for the Daily card greeting, or null → the
-     * caller falls back to the [VoicePreset] greeting bank. This is
-     * what finally surfaces the contextual corpus (day-of-week,
-     * holidays, level transitions, `{quest}` focus lines) on the main
-     * screen instead of only in notifications.
+     * What the daemon says on the Daily screen right now.
+     *
+     * One pick per part of the day, stored on `daemon_state`: reopening
+     * the app, or the process dying, shows the same words instead of
+     * burning another line. It is re-picked when the part of day or the
+     * voice changes, or when what it says has stopped being true.
+     *
+     * Call it only when the words will be shown: picking marks the line
+     * as played. On a day with nothing scheduled pass [restingDay]; then
+     * only a moment worth interrupting for (a birthday, a new level, the
+     * first meeting) is returned, and null otherwise.
      */
-    suspend fun pickDailyGreeting(daemonId: Long): String? =
-        pickInline(daemonId, LineCategory.OPENER)
+    suspend fun dailyGreeting(daemonId: Long, restingDay: Boolean = false): String? =
+        greetingLock.withLock {
+            val daemon = daemonDao.getById(daemonId) ?: return@withLock null
+            val state = dialogueStateStore.ensureDaemonState(daemonId)
+            val now = clock()
+            val cal = HolidayCalendar.localCalendar(now)
+            val key = listOf(
+                cal.get(Calendar.YEAR), cal.get(Calendar.DAY_OF_YEAR),
+                timeOfDay(cal.get(Calendar.HOUR_OF_DAY)), daemon.voicePreset,
+            ).joinToString(":")
+            val ctx = buildContext(daemon)
+            state.greetingText?.let {
+                if (state.greetingKey == key && stillTrue(state, it, ctx)) return@withLock it
+            }
+
+            val line = dialogueEngine.pickFor(
+                LineCategory.OPENER, Surface.INLINE, ctx, dialogueStateStore.loadState(daemonId),
+            )
+            if (restingDay && line?.lifeEvent != true) return@withLock null
+            if (line != null) dialogueStateStore.markPlayed(daemonId, line, Surface.INLINE)
+            val text = line?.let { renderLine(it.text, ctx) }
+                ?: VoicePreset.fromKey(daemon.voicePreset).greeting(daemonId + now / DAY_MILLIS)
+            dialogueDao.recordConversation(daemonId, now, startOfLocalDay(now, TimeZone.getDefault()))
+            dialogueDao.saveGreeting(
+                daemonId, text, key,
+                minorId = ctx.openQuestMinorId.takeIf { line != null && "{quest}" in line.text },
+                lineId = line?.id,
+            )
+            text
+        }
+
+    /** Whether a stored greeting still describes the day it is shown on. */
+    private suspend fun stillTrue(state: DaemonState, text: String, ctx: ConversationContext): Boolean {
+        state.greetingMinorId?.let { id ->
+            val minor = questDao.getMinorById(id) ?: return false
+            val major = questDao.getMajorById(minor.majorQuestId) ?: return false
+            if (major.completed || !isMinorOpenNow(minor, ctx.nowMillis)) return false
+            if (minor.title.trim() !in text) return false // renamed since
+        }
+        val line = state.greetingLineId?.let(dialogueEngine::lineById) ?: return true
+        return line.stateRequirements.filter { it.canExpireWithinDayPart }.all { it.isSatisfied(ctx) }
+    }
+
+    /** Acts completed for [daemonId] since local midnight, oldest first. */
+    fun observeActsToday(daemonId: Long): Flow<List<ActLog>> =
+        actLogDao.observeSince(daemonId, startOfLocalDay(clock(), TimeZone.getDefault()))
+
+    suspend fun hasOpenQuest(daemonId: Long): Boolean {
+        val now = clock()
+        return questDao.getMajorsForDaemon(daemonId).any { major ->
+            !major.completed && questDao.getMinorsForMajor(major.id).any { isMinorOpenNow(it, now) }
+        }
+    }
 
     // ---- Personal dates (v0.0.11) ----
 
@@ -293,14 +382,11 @@ class PantheonRepository(
 
     suspend fun deletePersonalDate(id: Long) = personalDateDao.deleteById(id)
 
-    private fun currentTimeOfDay(): TimeOfDay {
-        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-        return when (hour) {
-            in 5..11 -> TimeOfDay.MORNING
-            in 12..16 -> TimeOfDay.AFTERNOON
-            in 17..20 -> TimeOfDay.EVENING
-            else -> TimeOfDay.NIGHT
-        }
+    private fun timeOfDay(hour: Int): TimeOfDay = when (hour) {
+        in 5..11 -> TimeOfDay.MORNING
+        in 12..16 -> TimeOfDay.AFTERNOON
+        in 17..20 -> TimeOfDay.EVENING
+        else -> TimeOfDay.NIGHT
     }
 
     fun observeDaemons(): Flow<List<Daemon>> = daemonDao.observeAll()
@@ -382,6 +468,7 @@ class PantheonRepository(
     suspend fun setDecayDisabled(daemonId: Long, disabled: Boolean) {
         dialogueStateStore.ensureDaemonState(daemonId)
         dialogueDao.setDecayDisabled(daemonId, disabled)
+        if (!disabled) dialogueDao.settleDecayClock(daemonId, clock())
     }
 
     suspend fun setMinorsPerBoonOverride(daemonId: Long, minorsPerBoon: Int?) {
@@ -428,7 +515,7 @@ class PantheonRepository(
      *  and as the first step of [NudgeWorker] (Architect's "decay
      *  before nudge" rule). */
     suspend fun runDecay() {
-        attentionDecay.applyForAll()
+        attentionDecay.applyForAll(clock())
     }
 
     /**
@@ -464,7 +551,7 @@ class PantheonRepository(
         majors: List<NewMajorSpec>,
         theme: String? = null,
         face: String? = null,
-    ): Long {
+    ): Long = transactor.run {
         val daemonId = daemonDao.insert(
             Daemon(
                 name = name,
@@ -480,7 +567,7 @@ class PantheonRepository(
         majors.forEach { majorSpec ->
             insertMajorWithMinors(daemonId, boonId, majorSpec)
         }
-        return daemonId
+        daemonId
     }
 
     /** Shared by summoning and the detail screen's "add from library". */
@@ -544,33 +631,21 @@ class PantheonRepository(
      *  - ONE_OFF → exactly 1, then `completed = true`
      */
     /**
-     * Returns the daemon's voiced completion line for this minor (the
-     * catalog quest's fragment composed with the archetype frame, or a
-     * generic per-archetype completion for custom minors) so the Daily
-     * screen can surface it in a snackbar. Returns null when the
-     * completion is rejected (already done / wrong day / window cap).
+     * All writes land in one transaction, so a double tap can't credit
+     * the act twice and undo always finds a complete record.
+     *
+     * Returns null when the completion is rejected (already done / wrong
+     * day / window cap).
      */
-    suspend fun completeMinor(minorId: Long): String? {
-        val minor = questDao.getMinorById(minorId) ?: return null
-        if (minor.completed && minor.cadence == MinorQuest.CADENCE_ONE_OFF) return null
-        val now = System.currentTimeMillis()
+    suspend fun completeMinor(minorId: Long): CompletedAct? = transactor.run {
+        val now = clock()
+        val minor = questDao.getMinorById(minorId) ?: return@run null
+        if (!isMinorOpenNow(minor, now)) return@run null
+        val major = questDao.getMajorById(minor.majorQuestId) ?: return@run null
+        val daemon = daemonDao.getById(major.daemonId) ?: return@run null
 
-        // WEEKLY + day-pinned: today must be a selected day to accept.
-        if (minor.cadence == MinorQuest.CADENCE_WEEKLY) {
-            val days = minor.parsedCadenceDays()
-            if (days.isNotEmpty()) {
-                val today = Calendar.getInstance().get(Calendar.DAY_OF_WEEK)
-                if (today !in days) return null
-            }
-        }
-
-        val isSameWindow = minor.lastCompletedAt?.let { last ->
-            sameWindowAs(minor, last, now)
-        } ?: false
+        val isSameWindow = minor.lastCompletedAt?.let { sameWindowAs(minor, it, now) } ?: false
         val nextCountInWindow = if (isSameWindow) minor.completionsThisWindow + 1 else 1
-        val maxThisWindow = minor.effectiveCount()
-        if (nextCountInWindow > maxThisWindow) return null
-
         questDao.updateMinor(
             minor.copy(
                 completed = minor.cadence == MinorQuest.CADENCE_ONE_OFF,
@@ -578,95 +653,157 @@ class PantheonRepository(
                 completionsThisWindow = nextCountInWindow,
             )
         )
+        // Informational: a major never closes itself, see [completeMajor].
+        questDao.addProgress(major.id, minor.weight)
 
-        val major = questDao.getMajorById(minor.majorQuestId) ?: return null
-        if (!major.completed) {
-            // Track-only: progressCount accumulates as informational
-            // signal, but the major's `completed` flag is never flipped
-            // here.
-            questDao.updateMajor(major.copy(progressCount = major.progressCount + minor.weight))
-        }
-
-        val daemonId = major.daemonId
-        val daemon = daemonDao.getById(daemonId) ?: return null
-        val state = dialogueStateStore.ensureDaemonState(daemonId)
+        val state = dialogueStateStore.ensureDaemonState(daemon.id)
         val voice = VoicePreset.fromKey(daemon.voicePreset)
         val cfg = AttentionConfig.resolve(state, voice)
+        dialogueDao.addAttention(daemon.id, minor.weight, now)
+        emitLevelUpIfCrossed(
+            daemon, state.attentionPoints, state.attentionPoints + minor.weight, state.lastSeenLevel,
+        )
 
-        val before = state.attentionPoints
-        val after = before + minor.weight
-        dialogueDao.addAttention(daemonId, minor.weight, now)
-        emitLevelUpIfCrossed(daemon, before, after, state.lastSeenLevel)
-
-        // Boon-from-minors accrual: bump counter, fire on threshold.
+        // Every N acts credit the first boon. With no boon to credit the
+        // counter waits at the threshold, so the wish isn't lost.
         val nextCounter = state.minorsCompletedSinceAccrual + 1
-        if (nextCounter >= cfg.minorsPerBoonAccrual) {
-            val firstBoon = boonDao.getForDaemon(daemonId).firstOrNull()
-            if (firstBoon != null) {
-                boonDao.incrementCount(firstBoon.id, 1)
-            }
-            dialogueDao.setMinorsCompletedSinceAccrual(daemonId, 0)
-        } else {
-            dialogueDao.setMinorsCompletedSinceAccrual(daemonId, nextCounter)
-        }
+        val boon = if (nextCounter >= cfg.minorsPerBoonAccrual)
+            boonDao.getForDaemon(daemon.id).firstOrNull() else null
+        if (boon != null) boonDao.incrementCount(boon.id, 1)
+        dialogueDao.setMinorsCompletedSinceAccrual(
+            daemon.id,
+            if (boon != null) 0 else nextCounter.coerceAtMost(cfg.minorsPerBoonAccrual),
+        )
 
-        // Quest-specific completion line, voiced by the daemon's
-        // archetype. Catalog minors carry a fragment; custom minors fall
-        // back to a generic per-archetype completion. Rotation advances
-        // by day + in-window count (offset per quest) so a repeating
-        // minor doesn't read identically each time.
+        val actId = actLogDao.insert(
+            ActLog(
+                daemonId = daemon.id,
+                majorId = major.id,
+                minorId = minor.id,
+                title = minor.title,
+                weight = minor.weight,
+                completedAt = now,
+                previousCompletedAt = minor.lastCompletedAt,
+                previousWindowCount = minor.completionsThisWindow,
+                grantedBoonId = boon?.id,
+            )
+        )
+
+        // Rotation advances by day + in-window count (offset per quest)
+        // so a repeating minor doesn't read identically each time.
         val fragment = minor.fragmentOverride ?: QuestCatalog.minorFragment(minor.templateId)
-        val rotation = (now / 86_400_000L) + nextCountInWindow +
+        val rotation = (now / DAY_MILLIS) + nextCountInWindow +
             (minor.templateId?.hashCode()?.toLong() ?: minor.id)
-        return QuestCompletion.minorLine(voice, fragment, rotation)
+        CompletedAct(
+            actId = actId,
+            minorId = minor.id,
+            daemonId = daemon.id,
+            title = minor.title,
+            line = QuestCompletion.minorLine(
+                voice = voice,
+                fragment = fragment,
+                rotation = rotation,
+                isDaily = minor.cadence == MinorQuest.CADENCE_DAILY,
+                isTender = QuestCompletion.isTender(minor.templateId, daemon.theme),
+            ),
+            wishEarned = boon?.text,
+        )
+    }
+
+    /** Take back the latest completion of [minorId]. See [undoAct]. */
+    suspend fun undoLatestAct(minorId: Long): Boolean {
+        val act = actLogDao.latestForMinor(minorId) ?: return false
+        return undoAct(act.id)
     }
 
     /**
-     * User-driven close of a major. Deposits a flat +25 attention
-     * bonus (per v0.0.10 plan §3.1) and emits a [LevelUpEvent] if the
-     * deposit tips through a level threshold.
-     *
-     * NOTE: boon deposit is GONE under the new model — boons accrue
-     * from ongoing minor work, not from discrete major closures. The
-     * `wishBoonId` / `wishRewardCount` columns on `major_quests` are
-     * vestigial and will be dropped in a future schema-cleanup pass.
+     * Take back one completion, if it was made today and is still the
+     * latest of its quest. Acts of different quests can be undone in any
+     * order. Everything the act changed goes back, except a wish that
+     * has already been spent: that stays as a debt on the counter.
+     * Returns false when there is nothing to undo.
      */
-    suspend fun completeMajor(majorId: Long): ApotheosisEvent? {
-        val major = questDao.getMajorById(majorId) ?: return null
-        if (major.completed) return null
-        questDao.updateMajor(major.copy(completed = true))
+    suspend fun undoAct(actId: Long): Boolean = transactor.run {
+        val act = actLogDao.byId(actId) ?: return@run false
+        if (act.completedAt < startOfLocalDay(clock(), TimeZone.getDefault())) return@run false
+        if (actLogDao.latestForMinor(act.minorId)?.id != act.id) return@run false
 
-        val daemon = daemonDao.getById(major.daemonId) ?: return null
+        questDao.getMinorById(act.minorId)?.let { minor ->
+            questDao.updateMinor(
+                minor.copy(
+                    completed = false,
+                    lastCompletedAt = act.previousCompletedAt,
+                    completionsThisWindow = act.previousWindowCount,
+                )
+            )
+        }
+        questDao.addProgress(act.majorId, -act.weight)
+        dialogueDao.removeAttention(act.daemonId, act.weight)
+
+        // Wishes and counter are one number, "acts so far", written as
+        // wishes x N + counter. Undo subtracts one, borrowing a wish when
+        // the counter runs out, so the order of undoing doesn't matter.
+        val state = dialogueStateStore.ensureDaemonState(act.daemonId)
+        val daemon = daemonDao.getById(act.daemonId) ?: return@run false
+        var counter = state.minorsCompletedSinceAccrual - 1
+        if (counter < 0) {
+            val boonId = actLogDao.latestGrantedBoonId(act.daemonId)
+            if (boonId != null && boonDao.decrementIfAvailable(boonId) > 0) {
+                counter += AttentionConfig
+                    .resolve(state, VoicePreset.fromKey(daemon.voicePreset)).minorsPerBoonAccrual
+            }
+        }
+        dialogueDao.setMinorsCompletedSinceAccrual(act.daemonId, counter)
+        actLogDao.deleteById(act.id)
+        true
+    }
+
+    /**
+     * User-driven close of a major. Deposits a flat +25 attention bonus
+     * the first time only; closing it again after a reopen still speaks
+     * the line but pays nothing.
+     *
+     * NOTE: closing deposits no boon — boons accrue from ongoing minor
+     * work. The `wishBoonId` / `wishRewardCount` columns on
+     * `major_quests` are vestigial until pacts arrive (v0.0.20).
+     */
+    suspend fun completeMajor(majorId: Long): ApotheosisEvent? = transactor.run {
+        val major = questDao.getMajorById(majorId) ?: return@run null
+        if (major.completed) return@run null
+        val daemon = daemonDao.getById(major.daemonId) ?: return@run null
+        val now = clock()
+        questDao.updateMajor(major.copy(completed = true, closedAt = now, closureRewarded = true))
+
         val state = dialogueStateStore.ensureDaemonState(daemon.id)
-        dialogueDao.incrementMajorsClosed(daemon.id)
-
         val before = state.attentionPoints
-        val after = before + AttentionMath.MAJOR_CLOSURE_ATTENTION
-        val now = System.currentTimeMillis()
-        dialogueDao.addAttention(daemon.id, AttentionMath.MAJOR_CLOSURE_ATTENTION, now)
-        emitLevelUpIfCrossed(daemon, before, after, state.lastSeenLevel)
+        val bonus = if (major.closureRewarded) 0 else AttentionMath.MAJOR_CLOSURE_ATTENTION
+        val after = before + bonus
+        if (!major.closureRewarded) {
+            dialogueDao.incrementMajorsClosed(daemon.id)
+            dialogueDao.addAttention(daemon.id, bonus, now)
+            emitLevelUpIfCrossed(daemon, before, after, state.lastSeenLevel)
+        }
 
-        val engineLine = pickInline(daemon.id, LineCategory.APOTHEOSIS)
-        // Quest-specific apotheosis line for library majors, voiced by
-        // the archetype; null for custom majors (caller then uses the
-        // engine line / voice preset).
+        // Quest-specific line for library majors. Only custom majors
+        // draw from the engine, so no line is marked as played unseen.
         val voice = VoicePreset.fromKey(daemon.voicePreset)
-        val questFragment = major.fragmentOverride ?: QuestCatalog.majorFragment(major.templateId)
         val questLine = QuestCompletion.majorLine(
             voice,
-            questFragment,
+            major.fragmentOverride ?: QuestCatalog.majorFragment(major.templateId),
             state.majorsClosedTotal.toLong() + (major.templateId?.hashCode()?.toLong() ?: 0L),
+            isTender = QuestCompletion.isTender(major.templateId, daemon.theme),
         )
-        return ApotheosisEvent(
+        val newLevel = AttentionMath.levelFor(after)
+        ApotheosisEvent(
             daemonId = daemon.id,
             daemonName = daemon.name,
             voicePreset = voice,
             completedMajorTitle = major.title,
-            newLevel = AttentionMath.levelFor(after),
-            grantedBoonText = null,   // boons no longer come from major closure
-            grantedBoonCount = 0,
-            engineLine = engineLine,
-            questLine = questLine,
+            newLevel = newLevel,
+            leveledUp = newLevel > AttentionMath.levelFor(before),
+            line = questLine
+                ?: pickInline(daemon.id, LineCategory.APOTHEOSIS)
+                ?: voice.apotheosis(daemon.id),
         )
     }
 
@@ -693,15 +830,13 @@ class PantheonRepository(
     }
 
     /**
-     * Reopen a previously-closed major (e.g., to undo a major that
-     * auto-closed under pre-v0.0.10 behavior, or to walk back a wrong
-     * tap). No wish refund — the boon deposit history is intentionally
-     * permanent.
+     * Reopen a closed major, e.g. to walk back a wrong tap. The closure
+     * bonus stays paid (`closureRewarded`), so it can't be earned twice.
      */
     suspend fun reopenMajor(majorId: Long) {
         val major = questDao.getMajorById(majorId) ?: return
         if (!major.completed) return
-        questDao.updateMajor(major.copy(completed = false))
+        questDao.updateMajor(major.copy(completed = false, closedAt = null))
     }
 
     /**
@@ -875,6 +1010,11 @@ class PantheonRepository(
         )
     }
 
+    suspend fun editBoon(boonId: Long, text: String) {
+        val clean = text.trim()
+        if (clean.isNotEmpty()) boonDao.updateText(boonId, clean)
+    }
+
     suspend fun deleteBoon(boonId: Long): BoonDeletion? {
         val boon = boonDao.getById(boonId) ?: return null
         // The FK is SET_NULL: capture which majors point at this boon
@@ -924,7 +1064,7 @@ class PantheonRepository(
         val birthday = userPrefs.getBirthdayMonthDay()
         return json.encodeToString(
             PantheonBackup(
-                exportedAt = System.currentTimeMillis(),
+                exportedAt = clock(),
                 appVersion = appVersion,
                 daemons = daemons,
                 lineSeen = lineSeen,
@@ -933,96 +1073,119 @@ class PantheonRepository(
                 epicChapters = chapters,
                 personalDates = personalDates,
                 userBirthdayMonthDay = birthday,
+                actLog = actLogDao.all(),
             )
         )
     }
 
-    /**
-     * Replace semantics: wipe the current pantheon, then load the
-     * backup. IDs are preserved so `wishBoonId` references survive
-     * the round-trip; SQLite's autoincrement sequence updates to
-     * `max(id)` so subsequent insertions don't collide.
-     */
-    suspend fun importFromJson(jsonText: String): ImportResult {
+    /** Read a backup without touching anything, to show what it holds. */
+    fun inspectBackup(jsonText: String): BackupCheck {
         val backup = try {
             json.decodeFromString<PantheonBackup>(jsonText)
-        } catch (e: SerializationException) {
-            return ImportResult.Error("Backup is malformed: ${e.message ?: "parse failed"}")
-        } catch (e: IllegalArgumentException) {
-            return ImportResult.Error("Backup is malformed: ${e.message ?: "invalid"}")
+        } catch (e: IllegalArgumentException) { // includes SerializationException
+            return BackupCheck.Unreadable("This file isn't a Personae backup, or it is damaged.")
         }
-        if (backup.formatVersion < PantheonBackup.MIN_SUPPORTED_FORMAT_VERSION ||
-            backup.formatVersion > PantheonBackup.CURRENT_FORMAT_VERSION) {
-            return ImportResult.Error(
-                "Backup format v${backup.formatVersion} not supported by this build " +
-                    "(supported: v${PantheonBackup.MIN_SUPPORTED_FORMAT_VERSION} to " +
-                    "v${PantheonBackup.CURRENT_FORMAT_VERSION})."
+        if (backup.formatVersion !in
+            PantheonBackup.MIN_SUPPORTED_FORMAT_VERSION..PantheonBackup.CURRENT_FORMAT_VERSION
+        ) {
+            return BackupCheck.Unreadable(
+                "This backup uses format v${backup.formatVersion}; this version of Personae " +
+                    "reads v${PantheonBackup.MIN_SUPPORTED_FORMAT_VERSION} to " +
+                    "v${PantheonBackup.CURRENT_FORMAT_VERSION}."
             )
         }
-        reset()
+        return BackupCheck.Readable(backup)
+    }
+
+    /**
+     * Replace semantics: wipe the current pantheon, then load the
+     * backup, in one transaction. If any row is refused (a dangling
+     * reference, say) everything rolls back and the current pantheon is
+     * untouched.
+     *
+     * IDs are preserved so `wishBoonId` references survive the
+     * round-trip; SQLite's autoincrement sequence updates to `max(id)`
+     * so subsequent insertions don't collide.
+     */
+    suspend fun importFromJson(jsonText: String): ImportResult {
+        val backup = when (val check = inspectBackup(jsonText)) {
+            is BackupCheck.Unreadable -> return ImportResult.Error(check.message)
+            is BackupCheck.Readable -> check.backup
+        }
+        try {
+            transactor.run { replacePantheon(backup) }
+        } catch (e: android.database.SQLException) {
+            return ImportResult.Error(
+                "This backup contradicts itself, so nothing was imported. Your pantheon is unchanged."
+            )
+        }
+        // DataStore isn't covered by the transaction; write it last.
+        // Backups before v4 never held dates, so they can't replace them.
+        if (backup.formatVersion >= 4) userPrefs.setBirthdayMonthDay(backup.userBirthdayMonthDay)
+        return ImportResult.Success(daemonCount = backup.daemons.size)
+    }
+
+    private suspend fun replacePantheon(backup: PantheonBackup) {
+        daemonDao.deleteAll() // cascades to everything a daemon owns
+        if (backup.formatVersion >= 4) personalDateDao.deleteAll()
         backup.daemons.forEach { dwc ->
             daemonDao.insert(dwc.daemon)
             dwc.boons.forEach { boonDao.insert(it) }
             dwc.majorQuests.forEach { mwm ->
-                questDao.insertMajor(mwm.major)
+                // Before v5 there was no such flag; a closed major was paid.
+                val major = mwm.major
+                questDao.insertMajor(
+                    if (major.completed) major.copy(closureRewarded = true) else major
+                )
                 mwm.minors.forEach { questDao.insertMinor(it) }
             }
         }
-        // v2 restore: dialogue state. v1 backups have empty lists and
-        // the daemons start fresh on dialogue (acceptable degradation).
-        if (backup.daemonState.isNotEmpty()) {
-            dialogueDao.insertAllDaemonState(backup.daemonState)
-        }
-        if (backup.lineSeen.isNotEmpty()) {
-            dialogueDao.insertAllLineSeen(backup.lineSeen)
-        }
-        if (backup.cooldownPlay.isNotEmpty()) {
-            dialogueDao.insertAllCooldowns(backup.cooldownPlay)
-        }
-        // v3: epic chapters.
-        if (backup.epicChapters.isNotEmpty()) {
-            epicChapterDao.insertAll(backup.epicChapters)
-        }
-        // v4: personal dates + birthday. Restore only — reset wipes
-        // the DataStore birthday because it was part of the prior
-        // pantheon's identity; the imported value (if any) replaces.
-        personalDateDao.deleteAll()
-        if (backup.personalDates.isNotEmpty()) {
-            personalDateDao.insertAll(backup.personalDates)
-        }
-        userPrefs.setBirthdayMonthDay(backup.userBirthdayMonthDay)
+        // v2: dialogue state. v1 backups have empty lists and the
+        // daemons start fresh on dialogue (acceptable degradation).
+        val haveSpoken = backup.lineSeen.groupBy { it.daemonId }
+        dialogueDao.insertAllDaemonState(
+            backup.daemonState.map { state ->
+                // Before v5 conversations weren't counted. A daemon with
+                // any played line has already introduced itself.
+                val lines = haveSpoken[state.daemonId]
+                if (state.conversationsHad > 0 || lines == null) state
+                else state.copy(
+                    conversationsHad = 1,
+                    firstConversationAt = lines.minOf { it.lastPlayedAt },
+                    lastConversationAt = lines.maxOf { it.lastPlayedAt },
+                )
+            }
+        )
+        dialogueDao.insertAllLineSeen(backup.lineSeen)
+        dialogueDao.insertAllCooldowns(backup.cooldownPlay)
+        dialogueDao.deleteExpiredCooldowns(clock())
+        epicChapterDao.insertAll(backup.epicChapters) // v3
+        personalDateDao.insertAll(backup.personalDates) // v4
+        actLogDao.insertAll(backup.actLog) // v5
 
-        // Architect (round 1 v0.0.10): on v1/v2 import, the loaded
-        // DaemonState (if any) lacks the v0.0.10 attention columns and
-        // gets defaults — meaning restored daemons land at level 0
-        // unless we re-run the migration backfill. Ensure a row exists
-        // for every daemon, then backfill attention from the imported
-        // majors using the same helper the migration uses.
+        // v1/v2 backups predate attention: backfill it from the imported
+        // majors with the same helper the migration uses, or restored
+        // daemons would land at level 0.
         if (backup.formatVersion < 3) {
             backup.daemons.forEach { dwc ->
                 dialogueStateStore.ensureDaemonState(dwc.daemon.id)
-                val allMinorsForDaemon = mutableListOf<MinorQuest>()
-                val majors = dwc.majorQuests.map { mwm ->
-                    allMinorsForDaemon += mwm.minors
-                    mwm.major
-                }
-                val backfilled = com.grcarmenaty.lifegame.domain.attention.AttentionBackfill.compute(majors)
+                val backfilled = AttentionBackfill.compute(dwc.majorQuests.map { it.major })
                 if (backfilled > 0) {
-                    dialogueDao.addAttention(dwc.daemon.id, backfilled, System.currentTimeMillis())
+                    dialogueDao.addAttention(dwc.daemon.id, backfilled, clock())
                     val newLevel = AttentionMath.levelFor(backfilled)
                     if (newLevel > 0) dialogueDao.bumpLastSeenLevel(dwc.daemon.id, newLevel)
                 }
             }
         }
-
-        return ImportResult.Success(daemonCount = backup.daemons.size)
     }
 
     suspend fun reset() {
-        // FK CASCADE deletes boons, major_quests, and minor_quests for us.
-        daemonDao.deleteAll()
-        // Personal dates + birthday are user identity, also wiped on reset.
-        personalDateDao.deleteAll()
+        transactor.run {
+            // FK CASCADE deletes everything a daemon owns.
+            daemonDao.deleteAll()
+            // Personal dates + birthday are user identity, also wiped on reset.
+            personalDateDao.deleteAll()
+        }
         userPrefs.setBirthdayMonthDay(null)
     }
 
@@ -1082,7 +1245,7 @@ class PantheonRepository(
         if (m.cadence == MinorQuest.CADENCE_WEEKLY) {
             val days = m.parsedCadenceDays()
             if (days.isNotEmpty()) {
-                val today = Calendar.getInstance().get(Calendar.DAY_OF_WEEK)
+                val today = HolidayCalendar.localCalendar(nowMs).get(Calendar.DAY_OF_WEEK)
                 if (today !in days) return false
             }
         }
@@ -1098,17 +1261,25 @@ data class ApotheosisEvent(
     val voicePreset: VoicePreset,
     val completedMajorTitle: String,
     val newLevel: Int,
-    val grantedBoonText: String?,
-    val grantedBoonCount: Int,
-    /** Engine-selected apotheosis line, or null → caller falls back to voice preset. */
-    val engineLine: String? = null,
-    /**
-     * v0.0.14: quest-specific apotheosis line for a closed library
-     * major (archetype frame × the major's fragment). Null for custom
-     * majors; UI prefers this over [engineLine] when present.
-     */
-    val questLine: String? = null,
+    val leveledUp: Boolean,
+    /** What the daemon says, already resolved to the best available line. */
+    val line: String,
 )
+
+/** What a successful [PantheonRepository.completeMinor] tells the UI. */
+data class CompletedAct(
+    /** Row in `act_log`; hand it to [PantheonRepository.undoAct]. */
+    val actId: Long,
+    val minorId: Long,
+    val daemonId: Long,
+    val title: String,
+    /** The daemon's voiced reply. */
+    val line: String,
+    /** Text of the boon this act just earned a wish for, if any. */
+    val wishEarned: String?,
+)
+
+private const val DAY_MILLIS = 86_400_000L
 
 /**
  * Snapshot returned by [PantheonRepository.deleteMajor], accepted back by

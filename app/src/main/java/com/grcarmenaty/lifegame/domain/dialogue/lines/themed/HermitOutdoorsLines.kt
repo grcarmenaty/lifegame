@@ -22,7 +22,7 @@ internal object HermitOutdoorsLines {
         DialogueLine("heou_morning_early", A,
             "Even the birds are still deciding. The light is slow. Walk the block before screens.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "heou_greet", cooldownPicks = 3, theme = T),
         DialogueLine("heou_afternoon", A,
             "The sun has moved to the other window. A short walk. No phone, no plan.",

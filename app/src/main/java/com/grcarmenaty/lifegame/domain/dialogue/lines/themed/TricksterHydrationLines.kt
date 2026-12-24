@@ -22,7 +22,7 @@ internal object TricksterHydrationLines {
         DialogueLine("trhy_morning_early", A,
             "Up early — big glass, no negotiating. The cells filed a memo overnight and they want compliance.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trhy_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trhy_afternoon", A,
             "Refill time — and I mean actual water, not the vibes you've been running on all afternoon.",

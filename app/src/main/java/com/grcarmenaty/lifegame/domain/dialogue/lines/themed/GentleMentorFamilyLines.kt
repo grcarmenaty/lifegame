@@ -22,7 +22,7 @@ internal object GentleMentorFamilyLines {
         DialogueLine("gmfa_morning_early", A,
             "You're up before most — the old folks are awake too. A five-minute call, and they'll carry it all day.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmfa_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmfa_afternoon", A,
             "That cousin you've been meaning to text — maybe now's the moment, before it turns into an hour of drafting.",

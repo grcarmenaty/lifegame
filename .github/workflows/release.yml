@@ -70,6 +70,10 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
+      # A version bump on main publishes, so nothing ships untested.
+      - name: Unit tests
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
       # NOTE: release APKs are signed with the debug keystore so they install
       # without needing repo secrets. For Play Store / production signing,
       # add a real keystore + the standard RELEASE_STORE_FILE / KEY_ALIAS /

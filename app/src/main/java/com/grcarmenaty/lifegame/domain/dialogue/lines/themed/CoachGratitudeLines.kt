@@ -22,7 +22,7 @@ internal object CoachGratitudeLines {
         DialogueLine("cogr_morning_early", A,
             "First one up gets the quiet hours. Name one thing — the coffee, the quiet, the bed.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "cogr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("cogr_afternoon", A,
             "Call it halftime. One thing the morning gave you — mark it before it fades.",

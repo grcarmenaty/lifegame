@@ -22,7 +22,7 @@ internal object TricksterDigitalLines {
         DialogueLine("trdi_morning_early", A,
             "Up early, and the feed is already circling like it missed you. Don't feed it. Slow coffee, no scroll — iconic.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trdi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trdi_afternoon", A,
             "Go on, peek at the screen-time number. I'll wait. Honest pricing builds character, apparently.",

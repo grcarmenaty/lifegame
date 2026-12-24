@@ -212,24 +212,43 @@ Scaffold is in place. The app builds, runs, and ships:
   `dailyMinorsLapsedCount` from real DAO reads (the v0.0.6.1
   deferrals).
 
-Not yet implemented (deliberately deferred per design v2 / v0.0.3
-council):
-- Epic chapters / scripture view
-- Per-major wish reward configuration UI (the `wishBoonId` and
-  `wishRewardCount` columns exist; v0.0.4 exposes them)
-- Editing quest/boon text (delete + re-add for now)
-- Refund of contributions when a DAILY minor that has contributed is
-  deleted (clean refund needs per-minor completion-count tracking)
-- Custom-interval cadences (every N days) — v0.0.11 ships
-  ONE_OFF / DAILY / WEEKLY / MONTHLY; custom intervals deferred
-- Cross-daemon mechanics (including `@token` flavor references)
-- Failure-handling tonal decay (greeting/completion lines stay neutral
-  for now; reconciliation beats not wired up)
-- Undo for Vanish daemon (quest/boon deletes got undo in v0.0.17; the
-  daemon's graph also spans dialogue state + epics, and its undo window
-  would have to survive the navigation pop — needs a design pass)
-- Unit + UI tests (only the scaffolding directories exist;
-  `MigrationTestHelper` round-trip for 1 → 2 is a tracked follow-up)
+- **"Wake up" release** (v0.0.19, DB v11→v12). Supersedes anything above
+  that contradicts it. Plan and rationale:
+  `docs/design/critica-y-plan-post-v0.0.18.md`.
+  - **Dialogue engine**: `conversationsHad` is actually written (once per
+    local day); cooldowns expire by wall clock (`CooldownPlay.expiresAt`;
+    `cooldownPicks` now means *days*); once-per-relationship moments share
+    a `DialogueLine.onceKey` across base and themed lines; ordinary lines
+    rotate least-played first instead of a fixed ranking.
+  - **Greeting**: `PantheonRepository.dailyGreeting` picks one per part of
+    day and persists it on `daemon_state`.
+  - **RetiredLines**: ~2 700 themed lines that shamed, prescribed or
+    claimed facts their gate can't prove never speak. The 200 themed files
+    are **frozen**: don't add to them. New writing goes in base files or
+    `EverydayLines.kt`. Rule: *a line may state only what its gate proves.*
+  - **Notifications**: `NudgePolicy`: one a day for the whole pantheon,
+    after a chosen hour, only if a quest is open. Tapping one goes to that
+    daemon on Today. The first daemon asks for the Android 13+ permission.
+    Decay pauses whenever notifications can't arrive.
+  - **Acts**: `completeMinor` is transactional and writes `act_log` (the
+    app's only history; in backups, format v5). `undoLatestAct` reverses
+    it. Finished acts stay on Today until midnight.
+  - **Closing a major** pays its +25 once (`closureRewarded`); `closedAt`
+    drives the after-closing lines.
+  - **Import** is previewed, atomic, and keeps the previous pantheon as a
+    copy.
+  - **Design system**: `ui/theme`: parchment/ink schemes with every role
+    set, `VoicePreset.accent` per voice, Grenze for daemon speech and
+    names (`SpeechStyle`), Alegreya Sans for the app's own words.
+
+Not yet implemented (see the plan for v0.0.20 onwards):
+- Smaller / not today answers, pacts, the audience, boon ritual (v0.0.20)
+- Crafted motion, faces with moods (v0.0.21)
+- Bond stages instead of attention/levels/decay, return scene, weekly
+  council, self-writing Scripture (v0.1.0)
+- COMPLETION and SCREEN lines, streaks and foreground time: authored but
+  nothing requests or computes them, so those lines stay silent
+- Undo for Vanish daemon
 
 ## Tech stack
 
@@ -329,7 +348,8 @@ class of "I renamed/removed a type but missed a caller" errors that
 also run `./gradlew :app:kspDebugKotlin` (Room schema validation) and
 `./gradlew :app:testDebugUnitTest` (the dialogue/attention lint tests).
 For changes touching Compose, prefer `:app:assembleDebug` which
-exercises resource processing too.
+exercises resource processing too. CI and the release workflow run
+`testDebugUnitTest`, so a red test blocks a release.
 
 **Android SDK requirement:** the SDK is not always present in the
 ephemeral sandbox. Install with:
@@ -453,7 +473,10 @@ still works as a fallback.
 - **DI:** manual via `LifegameApplication`. Don't add Hilt yet.
 - **Persistence:** Room for structured data; DataStore (Preferences)
   for settings when we need them. No raw `SharedPreferences`.
-- **Schema migrations:** from v2 onwards `exportSchema = true` and the
+- **Tests:** Robolectric runs the real repository on an in-memory DB via
+  `TestPantheon` (movable clock). `NinetyDaysTest` lives 90 days with each
+  voice: run it after touching the engine, corpus, nudges or lapse logic.
+- **Schema migrations:** add the version to `MigrationTest`. From v2 onwards `exportSchema = true` and the
   KSP arg `room.schemaLocation = $projectDir/schemas` writes JSON
   schemas under `app/schemas/`. Commit the v_N_ JSON when bumping the
   schema version and write a hand-rolled `Migration` that matches it

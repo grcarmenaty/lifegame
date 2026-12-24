@@ -22,7 +22,7 @@ internal object DrillSergeantBoundariesLines {
         DialogueLine("dsbo_morning_early", A,
             "You're up before the asks are. Set the day's agenda now — the inbox doesn't outrank you.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dsbo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dsbo_afternoon", A,
             "That favor you're about to accept — halt. Is it your mission, or just the nearest one? Check first.",

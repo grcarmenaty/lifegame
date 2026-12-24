@@ -22,7 +22,7 @@ internal object StoicFriendshipLines {
         DialogueLine("stfr_morning_early", A,
             "Send a voice note to the friend in another timezone while it is still early. Two minutes, that's all.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stfr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stfr_afternoon", A,
             "Lunch with someone, not at the desk alone. Move.",

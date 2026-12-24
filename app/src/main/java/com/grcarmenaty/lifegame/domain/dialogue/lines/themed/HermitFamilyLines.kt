@@ -22,7 +22,7 @@ internal object HermitFamilyLines {
         DialogueLine("hefa_morning_early", A,
             "They are up too, perhaps, at this hour. A small hello. Nothing more.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "hefa_greet", cooldownPicks = 3, theme = T),
         DialogueLine("hefa_afternoon", A,
             "The day has turned. A quiet check-in to a parent, a sibling. Five minutes is enough.",

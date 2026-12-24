@@ -22,7 +22,7 @@ internal object OracleAdminLines {
         DialogueLine("orad_morning_early", A,
             "Awake before the offices are. The form you keep dodging takes three minutes at this hour — then it exits every future.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orad_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orad_afternoon", A,
             "There is a bill in this afternoon with your name on it. In the version worth living, it's paid before the light shifts.",

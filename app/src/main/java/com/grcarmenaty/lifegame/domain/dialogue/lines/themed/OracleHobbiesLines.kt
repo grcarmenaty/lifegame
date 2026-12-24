@@ -22,7 +22,7 @@ internal object OracleHobbiesLines {
         DialogueLine("orho_morning_early", A,
             "Up before the house stirs — a stolen hour. Spend it at the hobby, not the inbox. The good drafts all start there.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orho_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orho_afternoon", A,
             "There are fifteen minutes of play hidden between your meetings. I've seen them — don't pretend you haven't.",

@@ -22,7 +22,7 @@ internal object CoachRecoveryLines {
         DialogueLine("core_morning_early", A,
             "First one up again. Don't sprint into it — the body needs its warm-up same as anyone else's.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "core_greet", cooldownPicks = 3, theme = T),
         DialogueLine("core_afternoon", A,
             "Plenty of clock left today. Twenty minutes feet-up now buys you the fourth quarter.",

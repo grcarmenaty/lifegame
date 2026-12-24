@@ -22,7 +22,7 @@ internal object GentleMentorNutritionLines {
         DialogueLine("gmnu_morning_early", A,
             "You're up early, and something warm would serve you well now — even just an egg and a piece of bread is a fine beginning.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmnu_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmnu_afternoon", A,
             "It's lunchtime, and sitting down to actually eat — even for ten quiet minutes — is worth more than it looks.",

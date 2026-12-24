@@ -22,7 +22,7 @@ internal object TherapistHydrationLines {
         DialogueLine("thhy_morning_early", A,
             "You're up early. A big glass of water first — see what the body actually asked for.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thhy_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thhy_afternoon", A,
             "There's a thirst that goes unspoken by mid-afternoon. Refilling the bottle might be answering it.",

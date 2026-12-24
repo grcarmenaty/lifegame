@@ -22,7 +22,7 @@ internal object PoetFinancesLines {
         DialogueLine("ptfi_morning_early", A,
             "The budget opens like a slow door at this hour. Look once, and let that be enough.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptfi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptfi_afternoon", A,
             "The light's gone slanting. Check the week's number before lunch — honesty is its own kind of kindness.",

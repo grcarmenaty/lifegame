@@ -22,7 +22,7 @@ internal object TricksterOutdoorsLines {
         DialogueLine("trou_morning_early", A,
             "Up before the city? Sneak a walk in while nobody's watching. We'll pretend it was an accident.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trou_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trou_afternoon", A,
             "Halfway through and the plot's sagging — steal a ten-minute walk at lunch and watch the mood flip.",

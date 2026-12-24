@@ -22,7 +22,7 @@ internal object DrillSergeantHydrationLines {
         DialogueLine("dshy_morning_early", A,
             "Body's been dry for eight hours straight. Drink before you touch anything else.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dshy_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dshy_afternoon", A,
             "Bottle still full from this morning? Then you're behind. Refill and catch up.",

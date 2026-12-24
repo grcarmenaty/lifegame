@@ -22,7 +22,7 @@ internal object PoetLoveLines {
         DialogueLine("ptlo_morning_early", A,
             "The light's barely up and it's already the right hour for breakfast in bed — a small ambush of kindness.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptlo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptlo_afternoon", A,
             "The light's crossed the whole desk — send the mid-day text now, unpolished, before you talk yourself into drafting it.",

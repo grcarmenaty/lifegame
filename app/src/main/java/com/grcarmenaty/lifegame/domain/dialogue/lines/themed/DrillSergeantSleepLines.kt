@@ -22,7 +22,7 @@ internal object DrillSergeantSleepLines {
         DialogueLine("dssl_morning_early", A,
             "Up before the alarm — either rested or running on fumes. Don't lie about which.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dssl_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dssl_afternoon", A,
             "Afternoon dip. If you slept badly, ten-minute nap. If not, push through.",

@@ -22,7 +22,7 @@ internal object StoicLearningLines {
         DialogueLine("stle_morning_early", A,
             "The hour before work is the best study time you own. Do not squander it on the news.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stle_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stle_afternoon", A,
             "Fifteen minutes of study over lunch. Do not let the hour go soft on you.",

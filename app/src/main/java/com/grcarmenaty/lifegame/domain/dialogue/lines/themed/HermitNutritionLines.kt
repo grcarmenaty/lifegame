@@ -22,7 +22,7 @@ internal object HermitNutritionLines {
         DialogueLine("henu_morning_early", A,
             "The birds are barely awake. Something warm. The body wakes to it too.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "henu_greet", cooldownPicks = 3, theme = T),
         DialogueLine("henu_afternoon", A,
             "The sun has moved to the other window. A small meal. Sit while you eat it.",
