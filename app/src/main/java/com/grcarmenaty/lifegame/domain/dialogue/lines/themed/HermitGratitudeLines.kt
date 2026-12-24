@@ -22,7 +22,7 @@ internal object HermitGratitudeLines {
         DialogueLine("hegr_morning_early", A,
             "The kettle. The quiet. The unhurried air, this early. Three things, already.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "hegr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("hegr_afternoon", A,
             "One thing the morning gave you, now the day's turned. Notice it before the next task.",

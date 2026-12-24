@@ -22,7 +22,7 @@ internal object GentleMentorLoveLines {
         DialogueLine("gmlo_morning_early", A,
             "You're up early — if they're stirring too, pour a second coffee. It's the small daily acts that build something lasting.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmlo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmlo_afternoon", A,
             "Somewhere in the middle of your day, send them one real sentence — not a meme forwarded without a thought behind it.",

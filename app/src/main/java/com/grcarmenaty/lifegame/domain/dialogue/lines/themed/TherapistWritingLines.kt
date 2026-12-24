@@ -22,7 +22,7 @@ internal object TherapistWritingLines {
         DialogueLine("thwr_morning_early", A,
             "Up before you needed to be. It's quiet enough to set down just one word, if that's all there is.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thwr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thwr_afternoon", A,
             "A thirty-minute sprint this afternoon — coffee and words. What wants out today?",

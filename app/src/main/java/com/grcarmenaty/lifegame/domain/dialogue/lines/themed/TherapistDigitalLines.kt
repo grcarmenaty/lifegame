@@ -22,7 +22,7 @@ internal object TherapistDigitalLines {
         DialogueLine("thdi_morning_early", A,
             "It's early. Notice if the pull to scroll is stronger than the pull toward the coffee.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thdi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thdi_afternoon", A,
             "A glance at the screen-time number, if you're willing. Honest is a kind of kind.",

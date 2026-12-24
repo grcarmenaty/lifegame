@@ -22,7 +22,7 @@ internal object CheerleaderExerciseLines {
         DialogueLine("chex_morning_early", A,
             "Up early AND about to move? Be so for real. I'm screaming a little. Main character behavior.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chex_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chex_afternoon", A,
             "Midday slump hitting? A ten-minute walk gets you the same serotonin as a gym session. Trust me on this.",

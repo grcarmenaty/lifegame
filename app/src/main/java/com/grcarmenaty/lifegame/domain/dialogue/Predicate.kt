@@ -16,6 +16,9 @@ import java.util.Calendar
 interface Predicate {
     fun isSatisfied(ctx: ConversationContext): Boolean
     val archetypeWhitelist: Set<String>? get() = null
+
+    /** Can turn false because of something the user does on the screen. */
+    val canExpireWithinDayPart: Boolean get() = false
 }
 
 // ---- Singletons ----
@@ -30,11 +33,13 @@ object BoonSpentToday : Predicate {
 }
 
 object MinorsCompletedTodayIsZero : Predicate {
+    override val canExpireWithinDayPart = true
     override fun isSatisfied(ctx: ConversationContext) =
         ctx.minorsCompletedToday == 0
 }
 
 object HasOpenMajors : Predicate {
+    override val canExpireWithinDayPart = true
     override fun isSatisfied(ctx: ConversationContext) =
         ctx.openMajors.isNotEmpty()
 }
@@ -60,6 +65,14 @@ val TimeOfDay_Afternoon = TimeOfDayIs(TimeOfDay.AFTERNOON)
 val TimeOfDay_Evening = TimeOfDayIs(TimeOfDay.EVENING)
 val TimeOfDay_Night = TimeOfDayIs(TimeOfDay.NIGHT)
 
+/**
+ * v0.0.19: 05:00-06:59. MORNING runs to noon, so "you're up early" lines
+ * used to be eligible at 11:59.
+ */
+object EarlyMorning : Predicate {
+    override fun isSatisfied(ctx: ConversationContext) = ctx.hourOfDay in 5..6
+}
+
 // ---- Interned small-arity predicates ----
 
 class MinorsCompletedTodayAtLeast(private val n: Int) : Predicate {
@@ -80,6 +93,7 @@ val Streak_7 = StreakAtLeast(7)
 val Streak_14 = StreakAtLeast(14)
 
 class WithWishesAvailable(private val min: Int) : Predicate {
+    override val canExpireWithinDayPart = true
     override fun isSatisfied(ctx: ConversationContext) =
         ctx.totalWishesAvailable >= min
 }
@@ -113,16 +127,17 @@ val DaysSinceFirst_30 = DaysSinceFirstConversationAtLeast(30)
 
 class AfterApotheosisWithin(private val hours: Int) : Predicate {
     override fun isSatisfied(ctx: ConversationContext): Boolean {
-        val closed = ctx.recentlyClosedMajor ?: return false
-        return (System.currentTimeMillis() - closed.createdAt) <=
-            hours.toLong() * 3600_000L
+        val closedAt = ctx.recentlyClosedMajor?.closedAt ?: return false
+        return (ctx.nowMillis - closedAt) <= hours.toLong() * 3600_000L
     }
 }
 val AfterApotheosis_24h = AfterApotheosisWithin(24)
 
 class MinutesSinceLastForegroundAtLeast(private val minutes: Int) : Predicate {
     override fun isSatisfied(ctx: ConversationContext) =
-        (ctx.minutesSinceLastForeground ?: Int.MAX_VALUE) >= minutes
+        // Fail closed: foreground time isn't tracked yet, and "back again"
+        // is false on the first visit of the day.
+        (ctx.minutesSinceLastForeground ?: -1) >= minutes
 }
 /** Believer round 4: the 3-hour floor below which mid-day-return reads
  *  as surveillance for a power user reopening 5x/day. Do NOT lower. */
@@ -146,7 +161,13 @@ class MajorsClosedAtLeast(private val n: Int) : Predicate {
     override fun isSatisfied(ctx: ConversationContext) =
         ctx.majorsClosedTotal >= n
 }
-val MajorsClosed_1 = MajorsClosedAtLeast(1)
+
+/** v0.0.19: exactly n. "Your first" is only true once. */
+class MajorsClosedExactly(private val n: Int) : Predicate {
+    override fun isSatisfied(ctx: ConversationContext) =
+        ctx.majorsClosedTotal == n
+}
+val MajorsClosed_1 = MajorsClosedExactly(1)
 val MajorsClosed_3 = MajorsClosedAtLeast(3)
 val MajorsClosed_10 = MajorsClosedAtLeast(10)
 
@@ -221,8 +242,10 @@ object IsWeekday : Predicate {
  * `lifeEvent = true` so they play once when the daemon hits that level.
  * Distinct from [AtLevelAtLeast], which keeps firing while ≥ N.
  */
-class AtLevelExactly(private val n: Int) : Predicate {
-    override fun isSatisfied(ctx: ConversationContext) = ctx.level == n
+class AtLevelExactly(val n: Int) : Predicate {
+    // Not on the way down: "level one!" after decay celebrates a loss.
+    override fun isSatisfied(ctx: ConversationContext) =
+        ctx.level == n && n >= ctx.highestLevelSeen
 }
 val LevelExactly_0 = AtLevelExactly(0)
 val LevelExactly_1 = AtLevelExactly(1)

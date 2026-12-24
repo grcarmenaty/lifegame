@@ -22,7 +22,7 @@ internal object CoachCareerLines {
         DialogueLine("coca_morning_early", A,
             "First on the field gets the silence before the meetings start. Own that hour — it's the best one you'll get.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "coca_greet", cooldownPicks = 3, theme = T),
         DialogueLine("coca_afternoon", A,
             "Halftime. One meaningful task — the hard one. Shortens by being faced.",

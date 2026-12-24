@@ -22,7 +22,7 @@ internal object GentleMentorLearningLines {
         DialogueLine("gmle_morning_early", A,
             "You're up before the day properly starts, and this pre-work hour is such good study time — try not to fill it with the news instead.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmle_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmle_afternoon", A,
             "Even fifteen minutes over lunch would do — you'd be surprised how much of it actually stays with you.",

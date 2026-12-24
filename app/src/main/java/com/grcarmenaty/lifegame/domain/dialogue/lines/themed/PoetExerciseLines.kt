@@ -22,7 +22,7 @@ internal object PoetExerciseLines {
         DialogueLine("ptex_morning_early", A,
             "The street is still a draft at this hour. Walk into it before anyone else edits it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptex_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptex_afternoon", A,
             "The light's gone slanting, and the body's asking to be moved. A walk is enough answer.",

@@ -22,7 +22,7 @@ internal object StoicSleepLines {
         DialogueLine("stsl_morning_early", A,
             "Rested or hollow, before dawn — the body does not lie about which.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stsl_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stsl_afternoon", A,
             "If the night was short, a small rest this afternoon is wisdom, not weakness.",

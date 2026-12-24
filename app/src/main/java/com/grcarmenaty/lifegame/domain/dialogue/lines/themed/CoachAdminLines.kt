@@ -22,7 +22,7 @@ internal object CoachAdminLines {
         DialogueLine("coad_morning_early", A,
             "Up before the noise — good. Fresh brain versus boring task is the easiest matchup we'll get all day.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "coad_greet", cooldownPicks = 3, theme = T),
         DialogueLine("coad_afternoon", A,
             "Halftime. Twenty-minute admin sprint — pay, file, reply. Run it.",

@@ -22,7 +22,7 @@ internal object GentleMentorAdminLines {
         DialogueLine("gmad_morning_early", A,
             "The house is quiet enough for the form you've been avoiding — three gentle minutes, and it never asks again.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmad_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmad_afternoon", A,
             "If the afternoon allows, one bill paid or one email answered would be plenty — a soft pace suits this work.",

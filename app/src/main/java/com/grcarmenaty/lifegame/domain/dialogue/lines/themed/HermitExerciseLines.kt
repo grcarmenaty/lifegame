@@ -22,7 +22,7 @@ internal object HermitExerciseLines {
         DialogueLine("heex_morning_early", A,
             "The body unfolds slowly at this hour. A stretch, no more.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "heex_greet", cooldownPicks = 3, theme = T),
         DialogueLine("heex_afternoon", A,
             "A short walk suits this slow hour. The kettle waits after.",

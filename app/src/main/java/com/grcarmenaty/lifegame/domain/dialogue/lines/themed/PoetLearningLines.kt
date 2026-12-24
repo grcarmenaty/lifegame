@@ -22,7 +22,7 @@ internal object PoetLearningLines {
         DialogueLine("ptle_morning_early", A,
             "The light's barely up, and already there's room for one small chapter — the day's first kept promise.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptle_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptle_afternoon", A,
             "The shadows have started to lean — fifteen minutes now, before the slump, gets ahead of the dim.",

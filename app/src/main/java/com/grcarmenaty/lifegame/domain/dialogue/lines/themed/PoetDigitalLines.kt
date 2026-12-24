@@ -22,7 +22,7 @@ internal object PoetDigitalLines {
         DialogueLine("ptdi_morning_early", A,
             "First light doesn't need scrolling through. Let the coffee be enough this early.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptdi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptdi_afternoon", A,
             "The light's gone slanting. Worth a glance at the screen-time number — honesty is its own kind of kindness.",

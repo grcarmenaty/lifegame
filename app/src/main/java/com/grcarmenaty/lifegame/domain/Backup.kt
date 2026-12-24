@@ -1,5 +1,6 @@
 package com.grcarmenaty.lifegame.domain
 
+import com.grcarmenaty.lifegame.data.entities.ActLog
 import com.grcarmenaty.lifegame.data.entities.Boon
 import com.grcarmenaty.lifegame.data.entities.CooldownPlay
 import com.grcarmenaty.lifegame.data.entities.Daemon
@@ -45,9 +46,11 @@ data class PantheonBackup(
     // with empty defaults.
     val personalDates: List<PersonalDate> = emptyList(),
     val userBirthdayMonthDay: String? = null,
+    // v5 addition (v0.0.19) — the history of completed acts.
+    val actLog: List<ActLog> = emptyList(),
 ) {
     companion object {
-        const val CURRENT_FORMAT_VERSION = 4
+        const val CURRENT_FORMAT_VERSION = 5
         const val MIN_SUPPORTED_FORMAT_VERSION = 1
     }
 }
@@ -64,6 +67,12 @@ data class MajorBackup(
     val major: MajorQuest,
     val minors: List<MinorQuest>,
 )
+
+/** Outcome of reading a backup before committing to it. */
+sealed class BackupCheck {
+    data class Readable(val backup: PantheonBackup) : BackupCheck()
+    data class Unreadable(val message: String) : BackupCheck()
+}
 
 sealed class ImportResult {
     data class Success(val daemonCount: Int) : ImportResult()

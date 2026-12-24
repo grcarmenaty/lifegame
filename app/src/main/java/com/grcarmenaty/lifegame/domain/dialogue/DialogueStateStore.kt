@@ -11,11 +11,14 @@ import com.grcarmenaty.lifegame.data.entities.LineSeen
  * round-trips. We do exactly two reads (line_seen + cooldown_play) and
  * fold them into a single [DialogueState] snapshot.
  */
-class DialogueStateStore(private val dao: DialogueDao) {
+class DialogueStateStore(
+    private val dao: DialogueDao,
+    private val clock: () -> Long = System::currentTimeMillis,
+) {
 
     suspend fun loadState(daemonId: Long): DialogueState {
         val seen = dao.lineSeenForDaemon(daemonId)
-        val cooldowns = dao.cooldownsForDaemon(daemonId)
+        val cooldowns = dao.activeCooldowns(daemonId, clock())
 
         val played = HashSet<String>(seen.size)
         val playCounts = HashMap<String, Int>(seen.size)
@@ -40,7 +43,7 @@ class DialogueStateStore(private val dao: DialogueDao) {
     }
 
     suspend fun markPlayed(daemonId: Long, line: DialogueLine, surface: Surface) {
-        val now = System.currentTimeMillis()
+        val now = clock()
         val prior = dao.lineSeen(daemonId, line.id)
         dao.upsertLineSeen(
             LineSeen(
@@ -50,7 +53,8 @@ class DialogueStateStore(private val dao: DialogueDao) {
                 playCount = (prior?.playCount ?: 0) + 1,
             )
         )
-        val group = line.cooldownGroup ?: return
+        if (line.onceKey != null) return // spent for good via line_seen
+        val (group, days) = line.rest ?: return
         val surfaceTag = when {
             line.crossSurfaceCooldown -> "BOTH"
             surface == Surface.INLINE -> "INLINE"
@@ -61,7 +65,7 @@ class DialogueStateStore(private val dao: DialogueDao) {
                 daemonId = daemonId,
                 cooldownGroup = group,
                 surface = surfaceTag,
-                expiresAtPicks = line.cooldownPicks ?: 8,
+                expiresAt = now + restMillis(days),
             )
         )
     }
@@ -73,5 +77,17 @@ class DialogueStateStore(private val dao: DialogueDao) {
         val fresh = DaemonState(daemonId = daemonId)
         dao.upsertDaemonState(fresh)
         return fresh
+    }
+
+    private fun restMillis(days: Int): Long {
+        // Slightly under n days, so a group used at 09:10 is free again
+        // by 08:00 n days later instead of slipping a day each time.
+        return days.coerceIn(1, MAX_COOLDOWN_DAYS) * DAY_MILLIS - 6 * HOUR_MILLIS
+    }
+
+    private companion object {
+        const val HOUR_MILLIS = 3_600_000L
+        const val DAY_MILLIS = 24 * HOUR_MILLIS
+        const val MAX_COOLDOWN_DAYS = 30
     }
 }

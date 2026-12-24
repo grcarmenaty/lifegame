@@ -22,7 +22,7 @@ internal object CoachOutdoorsLines {
         DialogueLine("coou_morning_early", A,
             "You're up early — walk the block before the screens. Start the day with a clear head.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "coou_greet", cooldownPicks = 3, theme = T),
         DialogueLine("coou_afternoon", A,
             "Midday — a lunch walk, twenty minutes, no phone. Run the play.",

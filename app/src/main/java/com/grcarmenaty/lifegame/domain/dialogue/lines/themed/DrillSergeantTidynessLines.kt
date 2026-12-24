@@ -22,7 +22,7 @@ internal object DrillSergeantTidynessLines {
         DialogueLine("dsti_morning_early", A,
             "Up before the rest of the house. Five-minute reset on the kitchen — everything else gets easier after.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dsti_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dsti_afternoon", A,
             "One surface, wiped, right now — don't tell me you don't have two minutes mid-day.",

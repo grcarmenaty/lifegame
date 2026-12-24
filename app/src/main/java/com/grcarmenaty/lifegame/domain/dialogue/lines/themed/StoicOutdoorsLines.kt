@@ -22,7 +22,7 @@ internal object StoicOutdoorsLines {
         DialogueLine("stou_morning_early", A,
             "This is the bird hour. Step outside for five — do not pretend you have none to spare.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stou_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stou_afternoon", A,
             "The sun is high now. A lunch walk — not “after this meeting”, which never comes.",

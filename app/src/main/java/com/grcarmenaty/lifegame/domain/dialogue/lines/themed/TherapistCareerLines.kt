@@ -22,7 +22,7 @@ internal object TherapistCareerLines {
         DialogueLine("thca_morning_early", A,
             "The brain's freshest right now. Which task actually deserves that?",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thca_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thca_afternoon", A,
             "There's usually one task you've been avoiding all day. It tends to shrink once you face it.",

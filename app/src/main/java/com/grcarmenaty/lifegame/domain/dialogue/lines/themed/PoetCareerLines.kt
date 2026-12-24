@@ -22,7 +22,7 @@ internal object PoetCareerLines {
         DialogueLine("ptca_morning_early", A,
             "The brain is cleanest at first light, before the inbox gets a vote. This is the hour for the hard thing.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptca_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptca_afternoon", A,
             "The light's gone slanting across the desk. One meaningful task — the hard one shortens by being faced.",

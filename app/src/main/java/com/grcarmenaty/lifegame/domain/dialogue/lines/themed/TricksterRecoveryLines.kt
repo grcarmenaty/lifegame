@@ -22,7 +22,7 @@ internal object TricksterRecoveryLines {
         DialogueLine("trre_morning_early", A,
             "Up with the birds and already scheming? Slow start first — non-negotiable. The body keeps a petty little ledger.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trre_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trre_afternoon", A,
             "We're mid-act — pick your move: a twenty-minute lie-down or a walk in the shade. Either way, the universe loses.",

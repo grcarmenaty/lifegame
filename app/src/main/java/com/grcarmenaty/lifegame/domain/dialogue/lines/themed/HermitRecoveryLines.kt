@@ -22,7 +22,7 @@ internal object HermitRecoveryLines {
         DialogueLine("here_morning_early", A,
             "Even the birds are still deciding. Tea, then nothing. The day will arrive on its own.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "here_greet", cooldownPicks = 3, theme = T),
         DialogueLine("here_afternoon", A,
             "The sun has moved to the other window. Twenty minutes feet-up. The lamp will keep watch.",

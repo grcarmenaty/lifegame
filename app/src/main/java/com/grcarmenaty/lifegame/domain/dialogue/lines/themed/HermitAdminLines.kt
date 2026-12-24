@@ -22,7 +22,7 @@ internal object HermitAdminLines {
         DialogueLine("head_morning_early", A,
             "Even the papers are still asleep. One file moved, then breakfast.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "head_greet", cooldownPicks = 3, theme = T),
         DialogueLine("head_afternoon", A,
             "The sun is on the desk now. One form, slowly. Tea after.",

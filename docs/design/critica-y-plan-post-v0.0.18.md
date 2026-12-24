@@ -1,7 +1,7 @@
 # Crítica y plan de mejora, post-v0.0.18
 
-> Estado: propuesta. No cambia ninguna decisión de producto por sí sola;
-> las que hacen falta están en la sección 6.
+> Estado: aprobado. La fase 1 (v0.0.19) está implementada, junto con la
+> base del rediseño. Las decisiones de la sección 6 están tomadas.
 
 **Cómo se ha hecho.** Lectura del código, simulación de 90 días con el
 motor de diálogos y el corpus reales (300 partidas: 10 arquetipos × 6
@@ -156,7 +156,7 @@ de arquetipo × tema** y escribir menos, reaccionando a hechos reales.
 
 Esfuerzo relativo: S, M, L.
 
-### Fase 1 · v0.0.19 — Que lo que ya existe funcione
+### Fase 1 · v0.0.19 — Que lo que ya existe funcione (hecha)
 
 Sin decisiones de producto pendientes. Una sola migración, v11 → v12.
 
@@ -218,14 +218,37 @@ aviso al día, y 0 reproches tras un día completo.
 **Hecho cuando** una major por defecto tarda al menos una semana en madurar
 y todo el ciclo se completa sin entrar en la edición.
 
-### Fase 3 · v0.0.21 — Que parezca un panteón
+### Rediseño · repartido entre v0.0.19 y v0.0.21
 
-1. Color propio por daemon, retrato de 64–72 dp y cita en serif. (M)
-2. Movimiento y háptica en este orden: completar, deseo, cierre,
-   invocación. Respetar "reducir animaciones". (L)
-3. Invocación ligera: una major, tres actos sugeridos y el resto tras "ver
-   más"; "Next" fijo; el daemon toma forma desde el paso 2. (M)
-4. Accesibilidad de la sección 4. (S)
+La referencia visual es el artefacto del plan: una sala con daemons, no una
+lista con iconos.
+
+**Base, hecha en v0.0.19**
+
+- **Color:** pergamino de día, tinta de noche, con todos los roles
+  definidos. `PaletteTest` comprueba el contraste y que nada caiga en el
+  morado de Material.
+- **Un color por voz**, en cara, controles y progreso.
+- **Tipografía:** Grenze para nombres, títulos y todo lo que dice un daemon;
+  Alegreya Sans para lo que dice la app. Incluidas en la APK (licencia OFL).
+- **Today:** el panteón sentado arriba, caras grandes, la frase como
+  protagonista y quests con casilla. Lo hecho se queda hasta medianoche y el
+  daemon cierra el día. Sin contador de atención.
+- **Página del daemon:** cara, nombre y sus palabras primero; después
+  quests, boons y Scripture; la edición, al final.
+- **Invocación:** el daemon toma forma mientras respondes, "Next" fijo y
+  cuatro actos sugeridos en vez de 24 casillas.
+- **Accesibilidad:** caras con etiqueta, selección con borde y marca,
+  encabezados y filas que aguantan letra al doble.
+
+**Acabado, en v0.0.21**
+
+1. Cuatro momentos trabajados: completar, ganar un deseo, cerrar un pacto y
+   la llegada de un daemon (la cara se dibuja sola). (L)
+2. Caras que cambian con el ánimo: cerca, callado, contento. (M)
+3. Selector de caras con 12 opciones claras y el resto tras "más". (S)
+4. Icono de la app y pantalla de arranque con el mismo lenguaje. (S)
+5. Prueba en teléfonos reales y con TalkBack. (M)
 
 ### Fase 4 · v0.1 — La relación (requiere decisiones)
 
@@ -263,16 +286,10 @@ Más líneas temáticas, más regiones o festivos, más caras, Hilt o
 modularizar, ni ajustar los números del decaimiento antes de decidir si
 sigue.
 
-## 6. Decisiones pendientes
+## 6. Decisiones tomadas
 
-1. **¿Atención, niveles y decaimiento, o vínculo?** El roadmap post-v0.0.9
-   recoge que elegiste mantener el decaimiento, la reserva y el nivel como
-   puerta. Recomiendo cambiarlo por etapas que no se pierden. Si prefieres
-   mantenerlo: ocultar el número y decaer solo si hay algo pendiente.
-2. **¿Cerrar una major concede un boon?** Se quitó en v0.0.10. Recomiendo
-   devolverlo, una vez por major, y bajar los que dan las minors.
-3. **¿En qué idioma vive la app?** Todo es inglés fijo en Kotlin, con
-   calendario catalán. Conviene decidirlo antes de reescribir: escribir en
-   el idioma final sale mejor que traducir.
-
-Ninguna bloquea la fase 1.
+1. **Atención, niveles y decaimiento se sustituyen por vínculo** en v0.1.
+   Los niveles 0–4 pasan a las cinco etapas, sin perder nada. Hasta entonces
+   siguen funcionando, sin contador en Today.
+2. **Cerrar un pacto concede un boon**, una vez por pacto (v0.0.20).
+3. **La app vive en inglés**, con calendario de Barcelona.

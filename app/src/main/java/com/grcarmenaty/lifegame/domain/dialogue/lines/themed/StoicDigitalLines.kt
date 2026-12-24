@@ -22,7 +22,7 @@ internal object StoicDigitalLines {
         DialogueLine("stdi_morning_early", A,
             "Do not check the feed before your feet hit the floor. Bed-to-feed in two minutes is a habit. Break it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stdi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stdi_afternoon", A,
             "Look at the screen-time number honestly at midday. Adjust the rest of the day to match.",

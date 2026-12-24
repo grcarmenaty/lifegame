@@ -22,7 +22,7 @@ internal object TherapistOutdoorsLines {
         DialogueLine("thou_morning_early", A,
             "A walk before the city wakes has its own quality. What do you notice in streets this empty?",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thou_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thou_afternoon", A,
             "A ten-minute walk at lunch — notice what it does for the body.",

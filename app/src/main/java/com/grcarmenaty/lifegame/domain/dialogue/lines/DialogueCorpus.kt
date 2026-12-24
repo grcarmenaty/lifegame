@@ -8,7 +8,13 @@ import com.grcarmenaty.lifegame.domain.dialogue.DialogueLine
  * single read-only list.
  */
 object DialogueCorpus {
-    val all: List<DialogueLine> = listOf(
+    /** What daemons can say. */
+    val all: List<DialogueLine> by lazy {
+        authored.filterNot(RetiredLines::isRetired)
+    }
+
+    /** Everything in the line files, including [RetiredLines]. */
+    internal val authored: List<DialogueLine> = listOf(
         DrillSergeantLines.all,
         OracleLines.all,
         GentleMentorLines.all,
@@ -19,6 +25,7 @@ object DialogueCorpus {
         TherapistLines.all,
         CoachLines.all,
         HermitLines.all,
+        EverydayLines.all,
         // v0.0.12 themed packs. Each pack mirrors the base archetype's
         // structure (60 lines) with theme-specific vocabulary; the
         // engine filters by `DialogueLine.theme`.

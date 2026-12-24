@@ -22,7 +22,7 @@ internal object TherapistGratitudeLines {
         DialogueLine("thgr_morning_early", A,
             "This early quiet is its own thing. Notice it — the day tends to carry that forward.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thgr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thgr_afternoon", A,
             "One thing that went right today. Note it — no need to make it bigger than it is.",

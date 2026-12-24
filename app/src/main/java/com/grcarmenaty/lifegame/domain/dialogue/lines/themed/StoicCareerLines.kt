@@ -22,7 +22,7 @@ internal object StoicCareerLines {
         DialogueLine("stca_morning_early", A,
             "The hour before meetings is the best one you own today. Do not hand it to Slack.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stca_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stca_afternoon", A,
             "Nothing shipped by midday is not a verdict, only a prompt. Ship one real thing before dark.",

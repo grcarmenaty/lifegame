@@ -22,7 +22,7 @@ internal object OracleTidynessLines {
         DialogueLine("orti_morning_early", A,
             "A five-minute reset on the kitchen now, and the rest of the day arrives softer for it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orti_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orti_afternoon", A,
             "One surface, wiped — you have two minutes, and that's genuinely enough.",

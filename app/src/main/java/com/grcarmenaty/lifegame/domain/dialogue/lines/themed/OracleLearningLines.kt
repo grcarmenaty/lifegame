@@ -22,7 +22,7 @@ internal object OracleLearningLines {
         DialogueLine("orle_morning_early", A,
             "This hour before work is the best study time you own. I've watched the news swallow it. Don't let it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orle_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orle_afternoon", A,
             "Fifteen minutes at the book over lunch — I've read the version where you doze instead. This one reads better.",

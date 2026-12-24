@@ -22,7 +22,7 @@ internal object CheerleaderBoundariesLines {
         DialogueLine("chbo_morning_early", A,
             "You're up before anyone can ask you for anything. Don't open email yet — this hour is all yours.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chbo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chbo_afternoon", A,
             "Hi babe. When the “just one more thing” request lands today, you already know the answer. Proud in advance.",

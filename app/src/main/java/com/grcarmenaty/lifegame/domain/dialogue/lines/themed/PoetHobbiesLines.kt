@@ -22,7 +22,7 @@ internal object PoetHobbiesLines {
         DialogueLine("ptho_morning_early", A,
             "A quiet session at first light, before anyone's asking anything of you. The day inherits the line.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptho_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptho_afternoon", A,
             "The light's gone slanting. Twenty minutes on the hobby, nothing else running — just the line.",

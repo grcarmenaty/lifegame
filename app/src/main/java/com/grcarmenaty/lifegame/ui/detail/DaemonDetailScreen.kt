@@ -1,5 +1,6 @@
 package com.grcarmenaty.lifegame.ui.detail
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,7 +9,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -40,6 +43,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -49,10 +53,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.layout.size
+import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.grcarmenaty.lifegame.data.entities.Boon
 import com.grcarmenaty.lifegame.data.entities.EpicChapter
@@ -64,6 +72,7 @@ import com.grcarmenaty.lifegame.domain.LifeTheme
 import com.grcarmenaty.lifegame.domain.PantheonRepository
 import com.grcarmenaty.lifegame.domain.VoicePreset
 import com.grcarmenaty.lifegame.domain.catalog.QuestCatalog
+import com.grcarmenaty.lifegame.ui.common.DaemonPortrait
 import com.grcarmenaty.lifegame.ui.common.FacePicker
 import com.grcarmenaty.lifegame.ui.common.VoicePresetPicker
 import com.grcarmenaty.lifegame.ui.summoning.MajorPickStep
@@ -71,7 +80,9 @@ import com.grcarmenaty.lifegame.ui.summoning.MinorPickStep
 import com.grcarmenaty.lifegame.ui.summoning.SummonSelection
 import com.grcarmenaty.lifegame.ui.summoning.SummonSelectionSaver
 import com.grcarmenaty.lifegame.ui.summoning.toMajorSpecs
-import androidx.compose.foundation.layout.heightIn
+import com.grcarmenaty.lifegame.ui.theme.SpeechStyle
+import com.grcarmenaty.lifegame.ui.theme.accent
+import com.grcarmenaty.lifegame.ui.theme.pantheonTopBarColors
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -82,6 +93,8 @@ fun DaemonDetailScreen(
     repository: PantheonRepository,
     daemonId: Long,
     onBack: () -> Unit,
+    /** True while there are edits that leaving would lose. */
+    onUnsavedChange: (Boolean) -> Unit = {},
 ) {
     val viewModel: DaemonDetailViewModel = viewModel(
         factory = DaemonDetailViewModel.factory(repository, daemonId)
@@ -121,6 +134,8 @@ fun DaemonDetailScreen(
 
     var showVanishConfirm by rememberSaveable { mutableStateOf(false) }
     var showAddBoon by rememberSaveable { mutableStateOf(false) }
+    var editBoonId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var pendingEarlyClose by rememberSaveable { mutableStateOf<Long?>(null) }
     var pendingDeleteBoonId by rememberSaveable { mutableStateOf<Long?>(null) }
     var showAddMajor by rememberSaveable { mutableStateOf(false) }
     var showLibrary by rememberSaveable { mutableStateOf(false) }
@@ -133,32 +148,31 @@ fun DaemonDetailScreen(
     val theme = LifeTheme.fromKey(daemon.theme)
     val selectedFaceRes = DaemonFaceCatalog.resForName(faceKey)
         ?: DaemonFaceSuggestions.faceFor(voice, theme, daemon.id)
-    val dirty = name != daemon.name ||
-        archetype != daemon.archetype ||
+    // Saving trims, so a trailing space alone isn't a change.
+    val dirty = name.trim() != daemon.name.trim() ||
+        archetype.trim() != daemon.archetype.trim() ||
         voiceKey != daemon.voicePreset ||
         faceKey != daemon.face
+    LaunchedEffect(dirty) { onUnsavedChange(dirty) }
+    DisposableEffect(Unit) { onDispose { onUnsavedChange(false) } }
     val canSave = dirty && name.isNotBlank() && archetype.isNotBlank()
 
     LaunchedEffect(saved) { if (saved) viewModel.acknowledgeSaved() }
 
+    var confirmDiscard by rememberSaveable { mutableStateOf(false) }
+    val leave = { if (dirty) confirmDiscard = true else onBack() }
+    BackHandler(enabled = dirty) { confirmDiscard = true }
+    val context = LocalContext.current
+
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
-                title = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            painter = painterResource(selectedFaceRes),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(28.dp),
-                        )
-                        Spacer(Modifier.size(8.dp))
-                        Text(daemon.name)
-                    }
-                },
+                title = {},
+                colors = pantheonTopBarColors(),
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = leave) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 },
@@ -181,14 +195,81 @@ fun DaemonDetailScreen(
         ) {
             Spacer(Modifier.height(4.dp))
 
+            DaemonHeader(
+                face = selectedFaceRes,
+                voice = voice,
+                name = daemon.name,
+                standsFor = daemon.archetype,
+                words = state.daemonState?.greetingText,
+            )
             LevelSection(
+                voice = voice,
                 level = state.level,
                 progress = state.levelProgress,
                 attentionPoints = state.attentionPoints,
                 atMaxLevel = state.level >= com.grcarmenaty.lifegame.domain.attention.AttentionMath.MAX_LEVEL,
             )
 
-            Text("Edit", style = MaterialTheme.typography.headlineSmall)
+            SectionHeader(
+                title = "Quests",
+                actionLabel = "+ Major",
+                onAction = { showAddMajor = true },
+                secondaryLabel = if (QuestCatalog.majorsFor(theme).isNotEmpty()) "+ Library" else null,
+                onSecondary = { showLibrary = true },
+            )
+            if (state.majors.isEmpty()) {
+                Text(
+                    text = "No quests yet.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                state.majors.forEach { major ->
+                    MajorCard(
+                        major = major,
+                        minors = state.minorsFor(major.id),
+                        onAddMinor = { addingMinorForMajor = major.id },
+                        onEditMajor = { editMajorId = major.id },
+                        onDeleteMajor = { viewModel.requestDeleteMajor(major.id, major.title) },
+                        onEditMinor = { editMinorId = it },
+                        onDeleteMinor = { viewModel.deleteMinor(it) },
+                        onCompleteMajor = {
+                            if (major.progressCount >= major.thresholdCount)
+                                viewModel.completeMajor(major.id)
+                            else pendingEarlyClose = major.id
+                        },
+                        onReopenMajor = { viewModel.reopenMajor(major.id) },
+                    )
+                }
+            }
+
+            HorizontalDivider()
+            SectionHeader(
+                title = "Boons",
+                actionLabel = "+ Boon",
+                onAction = { showAddBoon = true },
+            )
+            if (state.boons.isEmpty()) {
+                Text(
+                    text = "No boons yet — the daemon has nothing to grant.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                state.boons.forEach { boon ->
+                    BoonRow(
+                        boon = boon,
+                        onEdit = { editBoonId = boon.id },
+                        onDelete = { pendingDeleteBoonId = boon.id },
+                    )
+                }
+            }
+
+            HorizontalDivider()
+            ScriptureSection(chapters = state.epicChapters)
+
+            HorizontalDivider()
+            Text("Who they are", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it },
@@ -199,7 +280,7 @@ fun DaemonDetailScreen(
                 value = archetype,
                 onValueChange = { archetype = it },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Archetype") },
+                label = { Text("What they stand for") },
             )
             VoicePresetPicker(
                 selected = voice,
@@ -228,61 +309,6 @@ fun DaemonDetailScreen(
             TuningSection(state = state, viewModel = viewModel)
 
             HorizontalDivider()
-            SectionHeader(
-                title = "Boons",
-                actionLabel = "+ Boon",
-                onAction = { showAddBoon = true },
-            )
-            if (state.boons.isEmpty()) {
-                Text(
-                    text = "No boons yet — the daemon has nothing to grant.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                state.boons.forEach { boon ->
-                    BoonRow(
-                        boon = boon,
-                        onDelete = { pendingDeleteBoonId = boon.id },
-                    )
-                }
-            }
-
-            HorizontalDivider()
-            SectionHeader(
-                title = "Quest history",
-                actionLabel = "+ Major",
-                onAction = { showAddMajor = true },
-                secondaryLabel = if (QuestCatalog.majorsFor(theme).isNotEmpty()) "+ Library" else null,
-                onSecondary = { showLibrary = true },
-            )
-            if (state.majors.isEmpty()) {
-                Text(
-                    text = "No quests yet.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                state.majors.forEach { major ->
-                    MajorCard(
-                        major = major,
-                        minors = state.minorsFor(major.id),
-                        grantsBoonText = state.boonTextFor(major.wishBoonId),
-                        onAddMinor = { addingMinorForMajor = major.id },
-                        onEditMajor = { editMajorId = major.id },
-                        onDeleteMajor = { viewModel.requestDeleteMajor(major.id, major.title) },
-                        onEditMinor = { editMinorId = it },
-                        onDeleteMinor = { viewModel.deleteMinor(it) },
-                        onCompleteMajor = { viewModel.completeMajor(major.id) },
-                        onReopenMajor = { viewModel.reopenMajor(major.id) },
-                    )
-                }
-            }
-
-            HorizontalDivider()
-            ScriptureSection(chapters = state.epicChapters)
-
-            HorizontalDivider()
             OutlinedButton(
                 onClick = { showVanishConfirm = true },
                 modifier = Modifier.fillMaxWidth(),
@@ -291,6 +317,61 @@ fun DaemonDetailScreen(
                 ),
             ) { Text("Vanish daemon") }
             Spacer(Modifier.height(24.dp))
+        }
+    }
+
+    if (confirmDiscard) {
+        AlertDialog(
+            onDismissRequest = { confirmDiscard = false },
+            title = { Text("Leave without saving?") },
+            text = { Text("You changed who ${daemon.name} is, but haven't saved it.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmDiscard = false
+                    // Leave once it's written: popping cancels the save.
+                    if (canSave) viewModel.save(name, archetype, voice, faceKey, onBack)
+                    else onBack()
+                }) { Text(if (canSave) "Save and leave" else "Leave") }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmDiscard = false; onBack() }) { Text("Discard") }
+            },
+        )
+    }
+
+    pendingEarlyClose?.let { id ->
+        val major = state.majors.firstOrNull { it.id == id }
+        AlertDialog(
+            onDismissRequest = { pendingEarlyClose = null },
+            title = { Text("Close it early?") },
+            text = {
+                Text(
+                    "“${major?.title.orEmpty()}” isn't marked as ready yet. It's still " +
+                        "your call, and you can reopen it later."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    pendingEarlyClose = null
+                    viewModel.completeMajor(id)
+                }) { Text("Close it") }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingEarlyClose = null }) { Text("Not yet") }
+            },
+        )
+    }
+
+    editBoonId?.let { id ->
+        state.boons.firstOrNull { it.id == id }?.let { boon ->
+            EditBoonDialog(
+                boon = boon,
+                onDismiss = { editBoonId = null },
+                onSave = { text ->
+                    viewModel.editBoon(id, text)
+                    editBoonId = null
+                },
+            )
         }
     }
 
@@ -308,6 +389,8 @@ fun DaemonDetailScreen(
             confirmButton = {
                 TextButton(onClick = {
                     showVanishConfirm = false
+                    // A notification from a daemon that is gone leads nowhere.
+                    NotificationManagerCompat.from(context).cancel(daemonId.toInt())
                     viewModel.vanish(onBack)
                 }) { Text("Vanish") }
             },
@@ -445,25 +528,20 @@ fun DaemonDetailScreen(
                 TextButton(onClick = viewModel::dismissApotheosis) { Text("Continue") }
             },
             title = {
-                Text(
-                    text = "${event.daemonName} — level ${event.newLevel}",
-                    style = MaterialTheme.typography.headlineSmall,
-                )
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+                    DaemonPortrait(face = selectedFaceRes, voice = event.voicePreset, size = 112.dp)
+                    Text(event.completedMajorTitle, textAlign = TextAlign.Center)
+                }
             },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    val voiceText = event.questLine
-                        ?: event.engineLine
-                        ?: event.voicePreset.apotheosis(event.daemonId)
-                    Text(
-                        text = "“$voiceText”",
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                    Text(
-                        text = "“${event.completedMajorTitle}” is complete.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    Text("“${event.line}”", style = SpeechStyle, color = MaterialTheme.colorScheme.onSurface)
+                    if (event.leveledUp) {
+                        Text(
+                            text = "You and ${event.daemonName} are at level ${event.newLevel} now.",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
                     Text(
                         text = "Write a chapter to keep this in the daemon's scripture, " +
                             "or just continue.",
@@ -490,6 +568,62 @@ fun DaemonDetailScreen(
 // ---- Sub-composables ----
 
 @Composable
+private fun DaemonHeader(
+    face: Int,
+    voice: VoicePreset,
+    name: String,
+    standsFor: String,
+    words: String?,
+) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        DaemonPortrait(face = face, voice = voice, size = 144.dp)
+        Text(
+            text = name,
+            style = MaterialTheme.typography.displayMedium,
+            color = voice.accent.color,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { heading() },
+        )
+        Text(
+            text = standsFor,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (!words.isNullOrBlank()) {
+            Spacer(Modifier.height(12.dp))
+            Text(text = "“$words”", style = SpeechStyle, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+@Composable
+private fun EditBoonDialog(boon: Boon, onDismiss: () -> Unit, onSave: (String) -> Unit) {
+    var text by rememberSaveable(boon.id) { mutableStateOf(boon.text) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Reword this boon") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Wishes you already have stay. As you grow closer, it can grow too.")
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { text = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Boon") },
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onSave(text) }, enabled = text.isNotBlank()) { Text("Save") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+    )
+}
+
+@Composable
 private fun SectionHeader(
     title: String,
     actionLabel: String,
@@ -502,7 +636,7 @@ private fun SectionHeader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text(text = title, style = MaterialTheme.typography.headlineSmall)
+        Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (secondaryLabel != null && onSecondary != null) {
                 TextButton(onClick = onSecondary) { Text(secondaryLabel) }
@@ -514,6 +648,7 @@ private fun SectionHeader(
 
 @Composable
 private fun LevelSection(
+    voice: VoicePreset,
     level: Int,
     progress: Float,
     attentionPoints: Int,
@@ -537,10 +672,12 @@ private fun LevelSection(
         LinearProgressIndicator(
             progress = { progress },
             modifier = Modifier.fillMaxWidth(),
+            color = voice.accent.color,
+            trackColor = MaterialTheme.colorScheme.outlineVariant,
         )
         Text(
             text = if (atMaxLevel)
-                "$attentionPoints attention · the buffer fills"
+                "$attentionPoints attention, and some to spare"
             else
                 "$attentionPoints attention",
             style = MaterialTheme.typography.bodyMedium,
@@ -550,7 +687,7 @@ private fun LevelSection(
 }
 
 @Composable
-private fun BoonRow(boon: Boon, onDelete: () -> Unit) {
+private fun BoonRow(boon: Boon, onEdit: () -> Unit, onDelete: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
@@ -572,6 +709,9 @@ private fun BoonRow(boon: Boon, onDelete: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            IconButton(onClick = onEdit) {
+                Icon(Icons.Default.Edit, contentDescription = "Edit boon")
+            }
             IconButton(onClick = onDelete) {
                 Icon(Icons.Default.Delete, contentDescription = "Delete boon")
             }
@@ -583,7 +723,6 @@ private fun BoonRow(boon: Boon, onDelete: () -> Unit) {
 private fun MajorCard(
     major: MajorQuest,
     minors: List<MinorQuest>,
-    grantsBoonText: String?,
     onAddMinor: () -> Unit,
     onEditMajor: () -> Unit,
     onDeleteMajor: () -> Unit,
@@ -634,13 +773,6 @@ private fun MajorCard(
                     Icon(Icons.Default.Delete, contentDescription = "Delete major quest")
                 }
             }
-            if (!grantsBoonText.isNullOrBlank()) {
-                Text(
-                    text = "→ grants “$grantsBoonText”",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
             if (minors.isNotEmpty()) {
                 Spacer(Modifier.height(8.dp))
                 minors.forEach { minor ->
@@ -663,8 +795,10 @@ private fun MajorCard(
                         Text("Add minor")
                     }
                     Spacer(Modifier.weight(1f))
-                    Button(onClick = onCompleteMajor) {
-                        Text("Mark complete")
+                    if (major.progressCount >= major.thresholdCount) {
+                        Button(onClick = onCompleteMajor) { Text("Close this quest") }
+                    } else {
+                        TextButton(onClick = onCompleteMajor) { Text("Close early") }
                     }
                 } else {
                     Spacer(Modifier.weight(1f))
@@ -1045,9 +1179,9 @@ private fun TuningSection(
     val ds = state.daemonState ?: return
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Tuning", style = MaterialTheme.typography.headlineSmall)
+        Text("Tuning", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
         Text(
-            "Defaults come from the archetype. Override per-daemon below.",
+            "Each voice comes with its own pace. Leave a field empty to keep it.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -1058,10 +1192,10 @@ private fun TuningSection(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f).padding(end = 12.dp)) {
                 Text("Daemon nudges", style = MaterialTheme.typography.bodyLarge)
                 Text(
-                    "Allow this daemon to send notifications.",
+                    "Let this daemon send notifications. Off also pauses its decay.",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -1077,7 +1211,7 @@ private fun TuningSection(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f).padding(end = 12.dp)) {
                 Text("Pause level decay", style = MaterialTheme.typography.bodyLarge)
                 Text(
                     "When on, attention never drops from neglect.",
@@ -1143,7 +1277,7 @@ private fun ScriptureSection(chapters: List<EpicChapter>) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text("Scripture", style = MaterialTheme.typography.headlineSmall)
+            Text("Scripture", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
             TextButton(onClick = { expanded = !expanded }) {
                 Text(
                     if (expanded) "Hide"

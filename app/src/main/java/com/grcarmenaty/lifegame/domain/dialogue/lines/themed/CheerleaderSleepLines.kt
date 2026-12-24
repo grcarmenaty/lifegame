@@ -22,7 +22,7 @@ internal object CheerleaderSleepLines {
         DialogueLine("chsl_morning_early", A,
             "Up EARLY and not feral?? Sleep is WORKING babe. Iconic morning queen.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chsl_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chsl_afternoon", A,
             "Babe!! Mid-day energy = mid-day NAP if needed. Twenty minutes. No guilt.",

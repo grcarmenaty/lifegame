@@ -22,7 +22,7 @@ internal object OracleNutritionLines {
         DialogueLine("ornu_morning_early", A,
             "Before the commute swallows the morning — real food, not the pastry-coffee bargain. Protein speaks first.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ornu_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ornu_afternoon", A,
             "The lunch hour is a fork in the day. Cook now, or by three the vending machine decides for you.",

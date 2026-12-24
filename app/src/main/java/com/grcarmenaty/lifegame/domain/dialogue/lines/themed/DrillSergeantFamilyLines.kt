@@ -22,7 +22,7 @@ internal object DrillSergeantFamilyLines {
         DialogueLine("dsfa_morning_early", A,
             "You're up early — so are the old folks. One call, five minutes. Worth more than you think.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dsfa_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dsfa_afternoon", A,
             "That cousin you've been meaning to text? Now. Don't draft it for an hour.",

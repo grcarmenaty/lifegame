@@ -2,21 +2,29 @@ package com.grcarmenaty.lifegame.domain.dialogue
 
 /**
  * The selector. Reads `DialogueState` (one batched read upstream) plus
- * `ConversationContext` and picks the highest-ranked eligible line.
+ * `ConversationContext` and picks one eligible line.
  *
- * Ordering inside the surviving tier:
- *   lifeEvent desc -> recencyKey asc -> themed-first
- *   -> priority desc -> playCount asc (Hades soft-exhaust)
- *   -> lastPlayedAt asc
+ * Order (v0.0.19):
+ *   1. Life events and today-only essentials: something is happening
+ *      *now* (a holiday, a new level, a return), so say that.
+ *   2. Everything else rotates: least played, then least recent.
  *
- * "Themed-first" (v0.0.12) ensures that when both a themed and a base
- * line are eligible at the same tier/recency, the themed variant wins.
- * A base life-event still beats a themed filler because lifeEvent and
- * recency rank above the theme tiebreaker.
+ * The old order ranked recency, theme and priority above play count, so
+ * a handful of lines won every tie forever and the rest never spoke.
+ * CONTEXTUAL and FILLER compete together for the same reason.
  *
  * Pure CPU over an in-memory list — safe on the caller's dispatcher.
  */
 class DialogueEngine(private val corpus: List<DialogueLine>) {
+
+    private val byPool: Map<Pair<String, LineCategory>, List<DialogueLine>> by lazy {
+        corpus.groupBy { it.archetype to it.category }
+    }
+
+    /** Line id → once-key, for the few lines that carry one. */
+    private val onceKeys: Map<String, String> by lazy {
+        corpus.mapNotNull { line -> line.onceKey?.let { line.id to it } }.toMap()
+    }
 
     fun pickFor(
         category: LineCategory,
@@ -27,37 +35,50 @@ class DialogueEngine(private val corpus: List<DialogueLine>) {
         val played = state.played
         val cooldowns = state.cooldownsFor(surface)
 
-        val eligible = corpus.asSequence()
-            .filter { it.category == category }
+        val spentOnceKeys = played.mapNotNullTo(HashSet()) { onceKeys[it] }
+        // A level skipped on the way up isn't "reached" on the way down.
+        val topLevel = (4 downTo 1).firstOrNull { "level_$it" in spentOnceKeys } ?: 0
+        for (level in 1..topLevel) spentOnceKeys += "level_$level"
+
+        val pool = byPool[ctx.archetypeKey to category].orEmpty() +
+            byPool["ANY" to category].orEmpty()
+        return pool.asSequence()
             .filter { !it.deprecated }
-            .filter { it.archetype == ctx.archetypeKey || it.archetype == "ANY" }
-            // v0.0.12: theme-tagged lines only fire for daemons with
-            // a matching theme. Untagged lines (theme = null) are the
-            // base corpus and stay eligible for every daemon.
+            // Theme-tagged lines only fire for daemons with a matching
+            // theme; untagged lines are the base corpus.
             .filter { it.theme == null || it.theme == ctx.theme }
             .filter { surfaceMatches(it.preferredSurface, surface) }
             .filter { it.requires.all(played::contains) }
             .filter { it.forbids.none(played::contains) }
             .filter { satisfiedAndPermitted(it, ctx) }
-            .filter { it.cooldownGroup == null || it.cooldownGroup !in cooldowns }
-            .toList()
-
-        if (eligible.isEmpty()) return null
-
-        val byTier = eligible.groupBy { it.tier }
-        val tier = listOf(LineTier.ESSENTIAL, LineTier.CONTEXTUAL, LineTier.FILLER)
-            .firstOrNull { (byTier[it] ?: emptyList()).isNotEmpty() }
-            ?: return null
-
-        return byTier[tier]!!.sortedWith(
-            compareByDescending<DialogueLine> { it.lifeEvent }
-                .thenBy { it.recencyKey.ordinal }
-                .thenByDescending { it.theme != null }   // themed wins ties
-                .thenByDescending { it.priority }
-                .thenBy { state.playCounts[it.id] ?: 0 }
-                .thenBy { state.lastPlayedAt[it.id] ?: 0L }
-        ).first()
+            .filter { line ->
+                val once = onceKeys[line.id]
+                if (once != null) once !in spentOnceKeys
+                else line.rest.let { it == null || it.first !in cooldowns }
+            }
+            .minWithOrNull(
+                compareBy<DialogueLine> { urgency(it) }
+                    // For a moment, prefer the version about this
+                    // daemon's own theme. Ordinary lines just rotate.
+                    .thenBy { if (it.lifeEvent && it.theme == null) 1 else 0 }
+                    .thenBy { state.playCounts[it.id] ?: 0 }
+                    .thenBy { state.lastPlayedAt[it.id] ?: 0L }
+                    .thenByDescending { it.priority }
+                    // Stable shuffle, different for each daemon, so
+                    // unplayed lines don't surface in file order.
+                    .thenBy { (it.id.hashCode() * 31 + ctx.daemonId.hashCode()) * MIX }
+            )
     }
+
+    private fun urgency(line: DialogueLine): Int = when {
+        line.lifeEvent -> 0
+        line.tier == LineTier.ESSENTIAL -> 1
+        else -> 2
+    }
+
+    private val byId: Map<String, DialogueLine> by lazy { corpus.associateBy { it.id } }
+
+    fun lineById(id: String): DialogueLine? = byId[id]
 
     private fun surfaceMatches(pref: PreferredSurface, asking: Surface): Boolean = when (pref) {
         PreferredSurface.EITHER -> true
@@ -72,5 +93,10 @@ class DialogueEngine(private val corpus: List<DialogueLine>) {
             if (!p.isSatisfied(ctx)) return false
         }
         return true
+    }
+
+    private companion object {
+        /** Knuth's multiplicative hash: scatters near-identical ids. */
+        const val MIX = -1640531535
     }
 }

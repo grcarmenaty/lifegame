@@ -22,7 +22,7 @@ internal object DrillSergeantNutritionLines {
         DialogueLine("dsnu_morning_early", A,
             "Eat something real before work touches you, not pastry-and-coffee. Protein first.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dsnu_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dsnu_afternoon", A,
             "Cook lunch now or you'll be buying junk by three. Move.",

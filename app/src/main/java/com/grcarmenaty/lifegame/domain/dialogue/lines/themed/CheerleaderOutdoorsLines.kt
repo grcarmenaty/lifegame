@@ -22,7 +22,7 @@ internal object CheerleaderOutdoorsLines {
         DialogueLine("chou_morning_early", A,
             "You're up before the city. A walk right now, streets all empty and quiet — nobody else gets this version.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chou_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chou_afternoon", A,
             "A lunchtime walk, even just ten minutes, resets the whole afternoon. Worth stepping away for.",

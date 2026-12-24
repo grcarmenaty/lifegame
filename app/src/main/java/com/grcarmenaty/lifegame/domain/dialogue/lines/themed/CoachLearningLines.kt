@@ -22,7 +22,7 @@ internal object CoachLearningLines {
         DialogueLine("cole_morning_early", A,
             "You're up early and the brain's sharp — one small chapter now beats three foggy ones later.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "cole_greet", cooldownPicks = 3, theme = T),
         DialogueLine("cole_afternoon", A,
             "Fifteen minutes of study before the afternoon slump hits — we pre-empt the fumble, not react to it.",

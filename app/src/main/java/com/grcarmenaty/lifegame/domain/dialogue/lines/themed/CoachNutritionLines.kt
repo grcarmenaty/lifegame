@@ -22,7 +22,7 @@ internal object CoachNutritionLines {
         DialogueLine("conu_morning_early", A,
             "You're up early — coffee with food, not coffee instead of it. Fuel up first.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "conu_greet", cooldownPicks = 3, theme = T),
         DialogueLine("conu_afternoon", A,
             "Midday — a real plate at the table, twenty minutes. Not at the desk.",

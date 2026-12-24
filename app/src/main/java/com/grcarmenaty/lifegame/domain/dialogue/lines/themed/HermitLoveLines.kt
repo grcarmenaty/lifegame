@@ -22,7 +22,7 @@ internal object HermitLoveLines {
         DialogueLine("helo_morning_early", A,
             "The birds are barely awake. The kettle on for two. Small ritual.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "helo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("helo_afternoon", A,
             "The sun has moved to the other window. A short message — nothing for show, just the day they're having.",

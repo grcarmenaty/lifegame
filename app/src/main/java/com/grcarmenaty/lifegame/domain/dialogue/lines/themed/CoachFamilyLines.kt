@@ -22,7 +22,7 @@ internal object CoachFamilyLines {
         DialogueLine("cofa_morning_early", A,
             "First one up gets the quiet hours — they're probably up too. Quick hello, clean tape.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "cofa_greet", cooldownPicks = 3, theme = T),
         DialogueLine("cofa_afternoon", A,
             "Call it halftime. Five minutes between meetings is still a real play.",

@@ -22,7 +22,7 @@ internal object DrillSergeantRecoveryLines {
         DialogueLine("dsre_morning_early", A,
             "Mobility before coffee, even up this early — the body's been still for hours.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dsre_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dsre_afternoon", A,
             "Physio exercises, five minutes, now — not “after this meeting.”",

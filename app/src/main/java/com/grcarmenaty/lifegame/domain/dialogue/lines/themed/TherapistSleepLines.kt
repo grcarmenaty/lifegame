@@ -22,7 +22,7 @@ internal object TherapistSleepLines {
         DialogueLine("thsl_morning_early", A,
             "Up before the alarm, and without any rage about it — that's worth noticing.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thsl_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thsl_afternoon", A,
             "A twenty-minute lie-down this afternoon — would that feel like permission, or like giving up?",

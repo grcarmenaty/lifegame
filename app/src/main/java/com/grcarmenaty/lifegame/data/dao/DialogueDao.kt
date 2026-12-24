@@ -30,14 +30,14 @@ interface DialogueDao {
 
     // ---- cooldown_play ----
 
-    @Query("SELECT * FROM cooldown_play WHERE daemonId = :daemonId")
-    suspend fun cooldownsForDaemon(daemonId: Long): List<CooldownPlay>
+    @Query("SELECT * FROM cooldown_play WHERE daemonId = :daemonId AND expiresAt > :now")
+    suspend fun activeCooldowns(daemonId: Long, now: Long): List<CooldownPlay>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertCooldown(row: CooldownPlay)
 
-    @Query("DELETE FROM cooldown_play WHERE daemonId = :daemonId AND cooldownGroup = :group AND surface = :surface")
-    suspend fun clearCooldown(daemonId: Long, group: String, surface: String)
+    @Query("DELETE FROM cooldown_play WHERE expiresAt <= :now")
+    suspend fun deleteExpiredCooldowns(now: Long)
 
     @Query("DELETE FROM cooldown_play")
     suspend fun deleteAllCooldowns()
@@ -61,6 +61,23 @@ interface DialogueDao {
 
     @Query("UPDATE daemon_state SET majorsClosedTotal = majorsClosedTotal + 1 WHERE daemonId = :daemonId")
     suspend fun incrementMajorsClosed(daemonId: Long)
+
+    /**
+     * Counts a day of conversation: at most one per local day, however
+     * many greetings the day shows.
+     */
+    @Query("""
+        UPDATE daemon_state
+        SET conversationsHad = conversationsHad +
+                (CASE WHEN lastConversationAt IS NULL OR lastConversationAt < :startOfDay THEN 1 ELSE 0 END),
+            firstConversationAt = COALESCE(firstConversationAt, :at),
+            lastConversationAt = :at
+        WHERE daemonId = :daemonId
+    """)
+    suspend fun recordConversation(daemonId: Long, at: Long, startOfDay: Long)
+
+    @Query("UPDATE daemon_state SET greetingText = :text, greetingKey = :key, greetingMinorId = :minorId, greetingLineId = :lineId WHERE daemonId = :daemonId")
+    suspend fun saveGreeting(daemonId: Long, text: String, key: String, minorId: Long?, lineId: String?)
 
     @Query("UPDATE daemon_state SET wishesSpentTotal = wishesSpentTotal + 1 WHERE daemonId = :daemonId")
     suspend fun incrementWishesSpent(daemonId: Long)
@@ -93,6 +110,14 @@ interface DialogueDao {
         WHERE daemonId = :daemonId
     """)
     suspend fun applyDecay(daemonId: Long, amount: Int, at: Long)
+
+    /** Days spent with decay paused must not be charged later. */
+    @Query("UPDATE daemon_state SET lastAttentionUpdateAt = :now WHERE daemonId = :daemonId AND lastAttentionUpdateAt IS NOT NULL")
+    suspend fun settleDecayClock(daemonId: Long, now: Long)
+
+    /** Undo of [addAttention]: leaves the decay clock alone. */
+    @Query("UPDATE daemon_state SET attentionPoints = MAX(0, attentionPoints - :amount) WHERE daemonId = :daemonId")
+    suspend fun removeAttention(daemonId: Long, amount: Int)
 
     @Query("UPDATE daemon_state SET lastSeenLevel = :level WHERE daemonId = :daemonId AND lastSeenLevel < :level")
     suspend fun bumpLastSeenLevel(daemonId: Long, level: Int)

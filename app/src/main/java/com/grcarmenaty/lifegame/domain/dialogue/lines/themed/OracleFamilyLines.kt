@@ -22,7 +22,7 @@ internal object OracleFamilyLines {
         DialogueLine("orfa_morning_early", A,
             "Up before the house stirs — the old folks are awake too. One call, five minutes. Worth what it costs.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orfa_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orfa_afternoon", A,
             "Midday, and that cousin is still waiting on the text you meant to send. Now — not after an hour of drafting.",

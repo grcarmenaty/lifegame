@@ -22,7 +22,7 @@ internal object DrillSergeantMeditationLines {
         DialogueLine("dsme_morning_early", A,
             "Pre-dawn, the mind's still warm. Sit — don't squander the quiet.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dsme_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dsme_afternoon", A,
             "Mind's loud by mid-day. Three breaths at the desk — not a ceremony, a reset.",

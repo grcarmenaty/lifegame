@@ -22,7 +22,7 @@ internal object CheerleaderTidynessLines {
         DialogueLine("chti_morning_early", A,
             "Up EARLY!! Quick kitchen wipe before coffee. Iconic morning vibe.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chti_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chti_afternoon", A,
             "Babe!! One surface clear right now. Just one. Future-you OBSESSED.",

@@ -22,7 +22,7 @@ internal object TherapistTidynessLines {
         DialogueLine("thti_morning_early", A,
             "Up before you needed to be. A quick kitchen wipe while it's quiet might feel good.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thti_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thti_afternoon", A,
             "One surface cleared this afternoon — just one. What would that give you room to think about?",

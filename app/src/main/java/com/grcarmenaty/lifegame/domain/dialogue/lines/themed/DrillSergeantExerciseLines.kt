@@ -31,7 +31,7 @@ internal object DrillSergeantExerciseLines {
         DialogueLine("dsex_morning_early", A,
             "Pre-dawn rep. Quiet city. Hardest minute is the first one.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dsex_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dsex_afternoon", A,
             "Midday roll call. Trained already? Breathe. Haven't yet? Get up.",

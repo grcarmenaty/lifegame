@@ -22,7 +22,7 @@ internal object GentleMentorTidynessLines {
         DialogueLine("gmti_morning_early", A,
             "You're up early and the kitchen counter's still cluttered from yesterday — five quiet minutes there sets the whole tone.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmti_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmti_afternoon", A,
             "It's the middle of the day — one surface, wiped clean, is plenty. You don't have to reach for more than that.",

@@ -22,7 +22,7 @@ internal object HermitHydrationLines {
         DialogueLine("hehy_morning_early", A,
             "The birds are barely awake. Water, then the kettle, then anything else.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "hehy_greet", cooldownPicks = 3, theme = T),
         DialogueLine("hehy_afternoon", A,
             "The sun has moved past the window. A glass beside the work. Drink slowly.",

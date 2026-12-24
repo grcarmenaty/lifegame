@@ -22,7 +22,7 @@ internal object TricksterTidynessLines {
         DialogueLine("trti_morning_early", A,
             "Awake before the kettle? Sneak a kitchen wipe in before coffee — the mess won't even see it coming.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trti_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trti_afternoon", A,
             "Halfway through and the surfaces are winning. Clear one — just one — and tonight-you will owe me a favour.",

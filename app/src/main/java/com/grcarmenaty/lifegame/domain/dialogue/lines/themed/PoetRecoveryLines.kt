@@ -22,7 +22,7 @@ internal object PoetRecoveryLines {
         DialogueLine("ptre_morning_early", A,
             "The first light asks for a slow start today — the body keeps its own ledger, and it shows.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptre_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptre_afternoon", A,
             "The light is slanting toward evening — twenty minutes horizontal now, and the afternoon will still be here.",

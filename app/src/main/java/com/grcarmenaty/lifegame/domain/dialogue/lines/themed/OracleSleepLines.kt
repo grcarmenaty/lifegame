@@ -22,7 +22,7 @@ internal object OracleSleepLines {
         DialogueLine("orsl_morning_early", A,
             "Either rested or hollow, this early — the body can't lie about which one it is.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orsl_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orsl_afternoon", A,
             "If last night ran shallow, the debt shows up right about now. Ten minutes of dark closes some of the gap.",

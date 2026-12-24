@@ -22,7 +22,7 @@ internal object StoicExerciseLines {
         DialogueLine("stex_morning_early", A,
             "Few are awake before dawn. The work belongs to you alone — that is its weight.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stex_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stex_afternoon", A,
             "By midday the training is still in your control. The outcome never was. Begin anyway.",

@@ -22,7 +22,7 @@ internal object OracleHydrationLines {
         DialogueLine("orhy_morning_early", A,
             "Before the house stirs, the body's been still and drying for hours. Drink before anything else touches it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orhy_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orhy_afternoon", A,
             "The bottle hasn't refilled itself while you worked — they never do in the drafts I read. Fill it now.",

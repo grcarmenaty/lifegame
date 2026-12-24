@@ -22,7 +22,7 @@ internal object DrillSergeantWritingLines {
         DialogueLine("dswr_morning_early", A,
             "Mind's quiet before dawn. Two hundred words before the world starts talking back.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dswr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dswr_afternoon", A,
             "Inspiration's a lie you tell yourself mid-day. Sit down. Write something. Anything.",

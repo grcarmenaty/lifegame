@@ -22,7 +22,7 @@ internal object HermitCareerLines {
         DialogueLine("heca_morning_early", A,
             "Still dark in the inbox. An hour like this is for the slow work.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "heca_greet", cooldownPicks = 3, theme = T),
         DialogueLine("heca_afternoon", A,
             "The light has shifted on the desk. A small task, a pause. Then another.",

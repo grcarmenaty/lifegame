@@ -22,7 +22,7 @@ internal object TricksterGratitudeLines {
         DialogueLine("trgr_morning_early", A,
             "Up early, and it's quiet — worth noting. The credits roll on small things like this one.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trgr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trgr_afternoon", A,
             "Something's gone right today, somewhere in the mess. Note it down. Iconic restraint, not settling for zero.",

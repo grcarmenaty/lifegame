@@ -22,7 +22,7 @@ internal object GentleMentorOutdoorsLines {
         DialogueLine("gmou_morning_early", A,
             "It's the bird hour, before the city's properly woken — step outside for five minutes, that's plenty for now.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmou_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmou_afternoon", A,
             "The sun's high now — a lunch walk would suit you better than another 'I'll go after this meeting' that never quite arrives.",

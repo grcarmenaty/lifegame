@@ -22,7 +22,7 @@ internal object CoachMeditationLines {
         DialogueLine("come_morning_early", A,
             "You're up early — sit before the screens. Start the day with a clear head.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "come_greet", cooldownPicks = 3, theme = T),
         DialogueLine("come_afternoon", A,
             "Midday reset — five minutes, eyes closed, breath counted. That's the play.",

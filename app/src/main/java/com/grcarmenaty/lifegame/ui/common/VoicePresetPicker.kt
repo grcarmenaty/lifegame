@@ -5,9 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -17,10 +15,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.grcarmenaty.lifegame.domain.DaemonFaceSuggestions
 import com.grcarmenaty.lifegame.domain.VoicePreset
+import com.grcarmenaty.lifegame.ui.theme.SpeechStyle
+import com.grcarmenaty.lifegame.ui.theme.accent
 
 @Composable
 fun VoicePresetPicker(
@@ -34,7 +34,7 @@ fun VoicePresetPicker(
     var expanded by rememberSaveable { mutableStateOf(!collapsible) }
 
     Column(
-        modifier = modifier,
+        modifier = modifier.selectableGroup(),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         if (!expanded) {
@@ -69,7 +69,7 @@ fun VoicePresetPicker(
                 onClick = { expanded = !expanded },
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text(if (expanded) "Show only selected" else "Show all archetypes")
+                Text(if (expanded) "Show only selected" else "Show all voices")
             }
         }
     }
@@ -81,47 +81,22 @@ private fun PresetCard(
     isSelected: Boolean,
     onClick: (() -> Unit)?,
 ) {
-    val containerColor = if (isSelected)
-        MaterialTheme.colorScheme.primary
-    else
-        MaterialTheme.colorScheme.surface
-    val titleColor = if (isSelected)
-        MaterialTheme.colorScheme.onPrimary
-    else
-        MaterialTheme.colorScheme.onSurface
-    val bodyColor = if (isSelected)
-        MaterialTheme.colorScheme.onPrimary
-    else
-        MaterialTheme.colorScheme.onSurfaceVariant
-
-    val cardModifier = Modifier.fillMaxWidth()
-    val content: @Composable () -> Unit = {
-        Column(modifier = Modifier.padding(14.dp)) {
-            Text(
-                text = preset.displayName,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = titleColor,
+    ChoiceCard(
+        isSelected = isSelected,
+        onClick = onClick,
+        leading = {
+            DaemonPortrait(
+                face = DaemonFaceSuggestions.faceFor(preset),
+                voice = preset,
+                size = 52.dp,
             )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = "“${preset.sample}”",
-                style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Start,
-                color = bodyColor,
-            )
-        }
-    }
-    if (onClick == null) {
-        Card(
-            colors = CardDefaults.cardColors(containerColor = containerColor),
-            modifier = cardModifier,
-        ) { content() }
-    } else {
-        Card(
-            colors = CardDefaults.cardColors(containerColor = containerColor),
-            modifier = cardModifier,
-            onClick = onClick,
-        ) { content() }
+        },
+    ) {
+        Text(
+            preset.displayName,
+            style = MaterialTheme.typography.titleMedium,
+            color = preset.accent.color,
+        )
+        Text("“${preset.sample}”", style = SpeechStyle.copy(fontSize = 18.sp, lineHeight = 22.sp))
     }
 }

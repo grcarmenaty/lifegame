@@ -23,7 +23,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val repo = (application as LifegameApplication).repository
-        consumeDaemonExtra(intent)
+        // Only a fresh launch: a recreated activity still holds the intent.
+        if (savedInstanceState == null) consumeDaemonExtra(intent)
         setContent {
             LifegameTheme {
                 LifegameNavGraph(
@@ -41,6 +42,7 @@ class MainActivity : ComponentActivity() {
 
     private fun consumeDaemonExtra(intent: Intent?) {
         val id = intent?.getLongExtra(NudgeWorker.EXTRA_DAEMON_ID, -1L) ?: -1L
+        intent?.removeExtra(NudgeWorker.EXTRA_DAEMON_ID)
         if (id > 0L) pendingDaemonId.value = id
     }
 }

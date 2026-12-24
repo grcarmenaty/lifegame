@@ -68,4 +68,10 @@ data class ConversationContext(
      * from breaking the daemon's speech. Enforced by `DialogueLintTest`.
      */
     val openQuestTitle: String? = null,
+    /** v0.0.19: id of the minor behind [openQuestTitle]. */
+    val openQuestMinorId: Long? = null,
+    val hourOfDay: Int = 12,
+    /** Top level already celebrated; decay never lowers it. */
+    val highestLevelSeen: Int = 0,
+    val nowMillis: Long = System.currentTimeMillis(),
 )

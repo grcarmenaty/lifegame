@@ -22,7 +22,7 @@ internal object OracleOutdoorsLines {
         DialogueLine("orou_morning_early", A,
             "Bird hour, and the day hasn't decided what it is yet. Five minutes outside now costs nothing you'll miss later.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orou_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orou_afternoon", A,
             "The sun sits highest around now, and most of you let a meeting eat the walk that was meant to use it.",

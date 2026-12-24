@@ -22,7 +22,7 @@ internal object TricksterFamilyLines {
         DialogueLine("trfa_morning_early", A,
             "Up early, and the ensemble likes to see its call sheet respected. A quick voice note to mom, dad, or a sibling.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trfa_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trfa_afternoon", A,
             "A two-minute call, right now, no rehearsal. Just drop in — writing the script first defeats the point.",

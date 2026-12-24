@@ -22,7 +22,7 @@ internal object TherapistExerciseLines {
         DialogueLine("thex_morning_early", A,
             "Up before most people. How is your body greeting the day?",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thex_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thex_afternoon", A,
             "Could a small movement break shift something for you right now?",

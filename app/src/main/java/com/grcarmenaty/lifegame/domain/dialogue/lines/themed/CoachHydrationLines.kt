@@ -22,7 +22,7 @@ internal object CoachHydrationLines {
         DialogueLine("cohy_morning_early", A,
             "You're up before the noise starts — big glass first. Cells are already on the field.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "cohy_greet", cooldownPicks = 3, theme = T),
         DialogueLine("cohy_afternoon", A,
             "Halftime check-in — refill the bottle. Vibes don't count as hydration.",

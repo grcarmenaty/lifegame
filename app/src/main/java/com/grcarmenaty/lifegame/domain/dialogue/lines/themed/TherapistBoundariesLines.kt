@@ -22,7 +22,7 @@ internal object TherapistBoundariesLines {
         DialogueLine("thbo_morning_early", A,
             "The email can't reach you until you let it in. This early hour is yours — what if it stayed that way?",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thbo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thbo_afternoon", A,
             "Somewhere in this afternoon lives a “just one more”. That's usually the one worth refusing.",

@@ -22,7 +22,7 @@ internal object CoachWritingLines {
         DialogueLine("cowr_morning_early", A,
             "First one up again, room's a held breath. Set down one word and let the rest follow from it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "cowr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("cowr_afternoon", A,
             "Plenty of clock left today. A thirty-minute sprint, coffee and words — that's the play, run it.",

@@ -22,7 +22,7 @@ internal object TherapistHobbiesLines {
         DialogueLine("thho_morning_early", A,
             "Up early. A quiet hobby session now, and the day tends to carry that mood forward.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thho_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thho_afternoon", A,
             "Twenty minutes on the hobby, no multitasking. Just the thing itself, for once.",

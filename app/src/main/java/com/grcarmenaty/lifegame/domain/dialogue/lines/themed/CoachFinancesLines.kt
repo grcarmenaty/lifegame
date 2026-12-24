@@ -22,7 +22,7 @@ internal object CoachFinancesLines {
         DialogueLine("cofi_morning_early", A,
             "First one up gets the quiet hours. A glance at the budget app reads the field early.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "cofi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("cofi_afternoon", A,
             "Call it halftime. Check the week's number before lunch — honest pricing, no surprises.",

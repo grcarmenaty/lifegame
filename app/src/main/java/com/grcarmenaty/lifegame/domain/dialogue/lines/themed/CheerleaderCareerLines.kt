@@ -22,7 +22,7 @@ internal object CheerleaderCareerLines {
         DialogueLine("chca_morning_early", A,
             "Up before the meetings are. This quiet hour is where the real work lives — take it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chca_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chca_afternoon", A,
             "Hi babe. One meaningful thing this afternoon. Pick the hard one — you always make it look easy after.",

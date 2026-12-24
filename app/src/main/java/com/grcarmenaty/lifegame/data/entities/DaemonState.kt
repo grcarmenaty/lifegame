@@ -66,4 +66,13 @@ data class DaemonState(
     val lastDecayAmount: Int = 0,
     /** When that tick happened; null if none yet. */
     val lastDecayAt: Long? = null,
+    // v0.0.19 — the greeting on screen, persisted so a process restart
+    // neither changes it nor burns another line:
+    val greetingText: String? = null,
+    /** Local day + part of day + voice the greeting was picked for. */
+    val greetingKey: String? = null,
+    /** The minor a {quest} greeting names; it is re-picked once that closes. */
+    val greetingMinorId: Long? = null,
+    /** Which line it was, to re-check that what it says still holds. */
+    val greetingLineId: String? = null,
 )

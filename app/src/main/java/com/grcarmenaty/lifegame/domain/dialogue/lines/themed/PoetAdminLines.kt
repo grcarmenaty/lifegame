@@ -22,7 +22,7 @@ internal object PoetAdminLines {
         DialogueLine("ptad_morning_early", A,
             "The offices are still dark at this hour. Whoever files early never meets the nine o'clock queue.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptad_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptad_afternoon", A,
             "The light has crossed to the desk's far edge — room there for one bill, one email, one form. Three small lines.",

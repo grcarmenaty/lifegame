@@ -22,7 +22,7 @@ internal object TherapistFinancesLines {
         DialogueLine("thfi_morning_early", A,
             "Up early. If you open the budget app, just look for now. No need to fix anything yet.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thfi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thfi_afternoon", A,
             "Checking the week's number before lunch, maybe. Honest tends to be kinder than avoidant.",

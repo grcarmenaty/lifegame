@@ -22,7 +22,7 @@ internal object TherapistFriendshipLines {
         DialogueLine("thfr_morning_early", A,
             "Up early. A text before the day starts often lands differently — like an actual gift.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thfr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thfr_afternoon", A,
             "A two-minute call, just a hi-hi. It's amazing how far that actually travels.",

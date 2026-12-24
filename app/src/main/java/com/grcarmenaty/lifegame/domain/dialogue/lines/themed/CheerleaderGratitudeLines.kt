@@ -22,7 +22,7 @@ internal object CheerleaderGratitudeLines {
         DialogueLine("chgr_morning_early", A,
             "You're up before the house wakes. Notice the quiet — that's worth naming, not just having.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chgr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chgr_afternoon", A,
             "Midday check-in. One thing that went right today — small is fine, name it anyway.",

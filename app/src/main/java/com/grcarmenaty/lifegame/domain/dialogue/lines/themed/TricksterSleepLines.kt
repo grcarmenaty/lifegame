@@ -22,7 +22,7 @@ internal object TricksterSleepLines {
         DialogueLine("trsl_morning_early", A,
             "Up before the alarm and not furious about it? Suspicious. That's the sleep arc paying off — don't tell a soul.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trsl_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trsl_afternoon", A,
             "Here's the afternoon fork: a twenty-minute nap or another coffee. One of these you'll regret. Choose wisely, gremlin.",

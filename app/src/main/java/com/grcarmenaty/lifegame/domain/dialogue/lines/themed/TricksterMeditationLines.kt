@@ -22,7 +22,7 @@ internal object TricksterMeditationLines {
         DialogueLine("trme_morning_early", A,
             "Up before everyone, are we? The quiet won't hold — steal a sit before the world barges in and ruins it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trme_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trme_afternoon", A,
             "Here's the mid-day twist: five minutes, eyes shut, three slow breaths, and the afternoon stops winning. Try it.",

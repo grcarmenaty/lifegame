@@ -11,12 +11,14 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.grcarmenaty.lifegame.domain.PantheonRepository
@@ -41,14 +43,23 @@ fun LifegameNavGraph(
     pendingDaemonId: MutableState<Long?> = remember { mutableStateOf(null) },
 ) {
     val nav = rememberNavController()
-    // When the app is launched via a nudge notification tap, navigate to
-    // the daemon detail screen. Single-use: clear the value after dispatch.
-    LaunchedEffect(pendingDaemonId.value) {
+    // A tapped notification leads to that daemon's acts on Today. Only
+    // once the start destination is settled: the two navigations used to
+    // race on a cold start and the notification usually lost.
+    var started by rememberSaveable { mutableStateOf(false) }
+    var unsavedEdits by remember { mutableStateOf(false) }
+    val here by nav.currentBackStackEntryAsState()
+    LaunchedEffect(pendingDaemonId.value, started) {
         val id = pendingDaemonId.value ?: return@LaunchedEffect
-        nav.navigate(Routes.detail(id)) {
-            launchSingleTop = true
+        if (!started) return@LaunchedEffect
+        if (repository.getDaemon(id) == null) {
+            pendingDaemonId.value = null // it vanished after calling
+            return@LaunchedEffect
         }
-        pendingDaemonId.value = null
+        // Never throw away a half-finished ritual or unsaved edits: the
+        // request waits, and Today honours it when the user gets there.
+        val busy = here?.destination?.route == Routes.SUMMONING || unsavedEdits
+        if (!busy) nav.popBackStack(Routes.DAILY, inclusive = false)
     }
     NavHost(navController = nav, startDestination = Routes.LOADING) {
         composable(Routes.LOADING) {
@@ -60,6 +71,7 @@ fun LifegameNavGraph(
                         popUpTo(Routes.LOADING) { inclusive = true }
                     }
                     decided = true
+                    started = true
                 }
             }
             Box(
@@ -81,21 +93,19 @@ fun LifegameNavGraph(
                         launchSingleTop = true
                     }
                 },
-                onCancel = {
-                    // If there's nothing behind summoning (first-run cancel),
-                    // popBackStack returns false and the app exits — acceptable.
-                    if (!nav.popBackStack()) {
-                        // First-run cancel — nothing to fall back to; nav stays put.
-                    }
-                },
+                // On first run there is nothing behind the ritual to go back to.
+                onCancel = if (nav.previousBackStackEntry == null) null
+                           else ({ nav.popBackStack(Routes.DAILY, inclusive = false) }),
             )
         }
         composable(Routes.DAILY) {
             DailyScreen(
                 repository = repository,
                 onAddDaemon = { nav.navigate(Routes.SUMMONING) },
-                onOpenDetail = { id -> nav.navigate(Routes.detail(id)) },
+                onOpenDetail = { id -> nav.navigate(Routes.detail(id)) { launchSingleTop = true } },
                 onOpenSettings = { nav.navigate(Routes.SETTINGS) },
+                focusDaemonId = pendingDaemonId.value,
+                onFocused = { pendingDaemonId.value = null },
             )
         }
         composable(
@@ -106,13 +116,14 @@ fun LifegameNavGraph(
             DaemonDetailScreen(
                 repository = repository,
                 daemonId = id,
-                onBack = { nav.popBackStack() },
+                onUnsavedChange = { unsavedEdits = it },
+                onBack = { nav.popBackStack(Routes.DAILY, inclusive = false) },
             )
         }
         composable(Routes.SETTINGS) {
             SettingsScreen(
                 repository = repository,
-                onBack = { nav.popBackStack() },
+                onBack = { nav.popBackStack(Routes.DAILY, inclusive = false) },
             )
         }
     }

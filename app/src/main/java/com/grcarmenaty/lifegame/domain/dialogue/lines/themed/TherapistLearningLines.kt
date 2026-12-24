@@ -22,7 +22,7 @@ internal object TherapistLearningLines {
         DialogueLine("thle_morning_early", A,
             "You're up early, when the mind's at its freshest. I wonder what it actually wants to know.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thle_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thle_afternoon", A,
             "Fifteen minutes before the afternoon slump sets in — and it's fine to be gentle with yourself about it.",

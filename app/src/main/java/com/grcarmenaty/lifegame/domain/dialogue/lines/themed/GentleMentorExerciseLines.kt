@@ -22,7 +22,7 @@ internal object GentleMentorExerciseLines {
         DialogueLine("gmex_morning_early", A,
             "You're up early — let's warm up gently, joints before muscles. There's time for it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmex_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmex_afternoon", A,
             "If you've already trained today, rest now. If not, even ten minutes would still count for something.",

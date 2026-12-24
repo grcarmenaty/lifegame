@@ -22,7 +22,7 @@ internal object GentleMentorSleepLines {
         DialogueLine("gmsl_morning_early", A,
             "You're up early, and if last night was short, a nap later would only be sensible — the body does ask for it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmsl_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmsl_afternoon", A,
             "A twenty-minute rest right now could repair whatever the morning cost you — no guilt about it, truly.",

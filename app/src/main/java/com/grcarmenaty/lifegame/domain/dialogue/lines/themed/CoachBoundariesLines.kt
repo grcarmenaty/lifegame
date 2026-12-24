@@ -22,7 +22,7 @@ internal object CoachBoundariesLines {
         DialogueLine("cobo_morning_early", A,
             "Early hours, clean tape — don't spend them over-committing. Say less before noon and mean all of it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "cobo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("cobo_afternoon", A,
             "Halftime. Decline one ask — short, clean. Run the play.",

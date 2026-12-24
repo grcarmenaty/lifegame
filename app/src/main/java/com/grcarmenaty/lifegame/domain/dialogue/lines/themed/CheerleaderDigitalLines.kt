@@ -22,7 +22,7 @@ internal object CheerleaderDigitalLines {
         DialogueLine("chdi_morning_early", A,
             "You're up before the scroll even wakes up. Slow coffee, no feed — I'm savoring this one with you.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chdi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chdi_afternoon", A,
             "Midday check-in, just us: a quick honest peek at your screen time. No judgment, only curiosity.",

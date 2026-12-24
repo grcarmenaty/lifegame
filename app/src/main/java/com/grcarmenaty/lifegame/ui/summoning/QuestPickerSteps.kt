@@ -1,17 +1,18 @@
 package com.grcarmenaty.lifegame.ui.summoning
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -20,6 +21,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -29,6 +31,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.grcarmenaty.lifegame.data.entities.MinorQuest
@@ -47,12 +50,6 @@ fun MajorPickStep(
     val catalog = QuestCatalog.majorsFor(theme)
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (catalog.isNotEmpty()) {
-            Text(
-                "Pick the quests that fit — as many as you like. We pre-tick a " +
-                    "few small acts under each; adjust them next.",
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
             catalog.forEach { major ->
                 CheckRow(
                     checked = selection.has(major.templateId),
@@ -128,8 +125,16 @@ fun MinorPickStep(
                 )
                 val catalogMajor = QuestCatalog.major(sm.templateId)
                 if (catalogMajor != null) {
-                    SubHeader("Repeating")
-                    catalogMajor.repeating.forEach { cm ->
+                    var showAll by rememberSaveable(sm.key) { mutableStateOf(false) }
+                    // What was ticked when this step opened stays listed
+                    // even if it gets unticked, so rows don't vanish.
+                    val shortlist = rememberSaveable(sm.key) { sm.minorTemplateIds.toList() }
+                    fun listed(cm: CatalogMinor) =
+                        showAll || cm.templateId in shortlist || cm.templateId in sm.minorTemplateIds
+                    val repeating = catalogMajor.repeating.filter(::listed)
+                    val oneOff = catalogMajor.oneOff.filter(::listed)
+                    if (repeating.isNotEmpty()) SubHeader("Again and again")
+                    repeating.forEach { cm ->
                         CheckRow(
                             checked = cm.templateId in sm.minorTemplateIds,
                             title = cm.title,
@@ -137,14 +142,21 @@ fun MinorPickStep(
                             onToggle = { onChange(selection.toggleMinor(sm.key, cm.templateId)) },
                         )
                     }
-                    SubHeader("One-off — harder")
-                    catalogMajor.oneOff.forEach { cm ->
+                    if (oneOff.isNotEmpty()) SubHeader("Once, and harder")
+                    oneOff.forEach { cm ->
                         CheckRow(
                             checked = cm.templateId in sm.minorTemplateIds,
                             title = cm.title,
                             subtitle = "One-off",
                             onToggle = { onChange(selection.toggleMinor(sm.key, cm.templateId)) },
                         )
+                    }
+                    val hidden = catalogMajor.repeating.size + catalogMajor.oneOff.size -
+                        repeating.size - oneOff.size
+                    if (showAll || hidden > 0) {
+                        TextButton(onClick = { showAll = !showAll }) {
+                            Text(if (showAll) "Show fewer ideas" else "Show $hidden more ideas")
+                        }
                     }
                 }
                 sm.customMinors.forEachIndexed { i, cmn ->
@@ -188,23 +200,27 @@ private fun CheckRow(
     subtitle: String?,
     onToggle: () -> Unit,
 ) {
-    Card(
+    Surface(
         modifier = Modifier.fillMaxWidth(),
-        onClick = onToggle,
-        colors = CardDefaults.cardColors(
-            containerColor = if (checked)
-                MaterialTheme.colorScheme.secondaryContainer
-            else
-                MaterialTheme.colorScheme.surface
+        shape = MaterialTheme.shapes.medium,
+        color = if (checked) MaterialTheme.colorScheme.primaryContainer
+                else MaterialTheme.colorScheme.surface,
+        border = BorderStroke(
+            1.dp,
+            if (checked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
         ),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(end = 12.dp),
+                // One checkbox per row for TalkBack, not a card and a box.
+                .toggleable(value = checked, role = Role.Checkbox, onValueChange = { onToggle() })
+                .heightIn(min = 56.dp)
+                .padding(start = 14.dp, end = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Checkbox(checked = checked, onCheckedChange = { onToggle() })
+            Checkbox(checked = checked, onCheckedChange = null)
+            Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f).padding(vertical = 8.dp)) {
                 Text(title, style = MaterialTheme.typography.bodyLarge)
                 if (subtitle != null) {

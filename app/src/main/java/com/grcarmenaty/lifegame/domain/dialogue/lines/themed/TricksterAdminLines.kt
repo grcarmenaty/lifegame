@@ -22,7 +22,7 @@ internal object TricksterAdminLines {
         DialogueLine("trad_morning_early", A,
             "Up before the queues even exist? Sneaky. Hit the gestoria at nine and walk out unbearably smug.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trad_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trad_afternoon", A,
             "Heist window's open: one bill, one email, one form. In, out, and the pile never knew we were here.",

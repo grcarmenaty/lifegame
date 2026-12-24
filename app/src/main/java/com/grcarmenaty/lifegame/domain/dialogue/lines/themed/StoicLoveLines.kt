@@ -22,7 +22,7 @@ internal object StoicLoveLines {
         DialogueLine("stlo_morning_early", A,
             "Coffee for two, if they are up. Small acts, done daily, are the whole of it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stlo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stlo_afternoon", A,
             "Text them something real, not a meme. A sentence they can hold.",

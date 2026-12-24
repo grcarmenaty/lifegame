@@ -22,7 +22,7 @@ internal object CoachHobbiesLines {
         DialogueLine("coho_morning_early", A,
             "First one up gets the quiet hours. Hands on the thing — paint, string, dough.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "coho_greet", cooldownPicks = 3, theme = T),
         DialogueLine("coho_afternoon", A,
             "Call it halftime. Fifteen minutes on the side-project — Pomodoro fuel for later.",

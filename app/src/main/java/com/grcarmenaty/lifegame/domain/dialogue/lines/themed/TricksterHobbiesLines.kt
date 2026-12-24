@@ -22,7 +22,7 @@ internal object TricksterHobbiesLines {
         DialogueLine("trho_morning_early", A,
             "Up early for a quiet hobby session? Suspiciously productive of you. I'm not complaining.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trho_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trho_afternoon", A,
             "Twenty minutes on the hobby this afternoon — no multitasking, no side quests. Just the bit, pure.",

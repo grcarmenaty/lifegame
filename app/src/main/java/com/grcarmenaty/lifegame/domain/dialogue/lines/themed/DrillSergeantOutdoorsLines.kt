@@ -22,7 +22,7 @@ internal object DrillSergeantOutdoorsLines {
         DialogueLine("dsou_morning_early", A,
             "Bird hour, pre-dawn. Step outside for five — don't pretend you don't have it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dsou_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dsou_afternoon", A,
             "Sun's high at mid-day — lunch walk, not “I'll go after this meeting.”",

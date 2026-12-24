@@ -22,7 +22,7 @@ internal object StoicRecoveryLines {
         DialogueLine("stre_morning_early", A,
             "Up early calls for a slow start, not optional. The body keeps the ledger.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "stre_greet", cooldownPicks = 3, theme = T),
         DialogueLine("stre_afternoon", A,
             "Mid-day asks for a pause — a twenty-minute lie-down, or a walk in shade. Pick one.",

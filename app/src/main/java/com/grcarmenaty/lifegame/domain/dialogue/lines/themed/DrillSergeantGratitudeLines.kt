@@ -22,7 +22,7 @@ internal object DrillSergeantGratitudeLines {
         DialogueLine("dsgr_morning_early", A,
             "Up early. The quiet's the first one. Note it. Two more by lunch.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dsgr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dsgr_afternoon", A,
             "One thing that worked this morning. Write it down before you forget it.",

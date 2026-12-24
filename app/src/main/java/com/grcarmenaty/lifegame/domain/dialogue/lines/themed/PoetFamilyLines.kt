@@ -22,7 +22,7 @@ internal object PoetFamilyLines {
         DialogueLine("ptfa_morning_early", A,
             "A voice note at first light — to mom, dad, whoever's on your mind. The day inherits it either way.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptfa_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptfa_afternoon", A,
             "The light's gone slanting. A two-minute call, dropped in unannounced — the line doesn't need rehearsal.",

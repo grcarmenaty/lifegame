@@ -22,7 +22,7 @@ internal object PoetBoundariesLines {
         DialogueLine("ptbo_morning_early", A,
             "The inbox is still asleep — no need to wake it. This first hour reads better unshared.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ptbo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ptbo_afternoon", A,
             "The light is slanting, and here comes the “just one more”. That's the line the margin was drawn for.",

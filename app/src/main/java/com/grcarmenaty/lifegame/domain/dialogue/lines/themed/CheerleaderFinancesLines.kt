@@ -22,7 +22,7 @@ internal object CheerleaderFinancesLines {
         DialogueLine("chfi_morning_early", A,
             "You're up before the day gets loud. A quick glance at the budget app — nothing more, just a look.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chfi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chfi_afternoon", A,
             "Lunch out today? Check the week's number first — an honest thirty-second look, that's all.",

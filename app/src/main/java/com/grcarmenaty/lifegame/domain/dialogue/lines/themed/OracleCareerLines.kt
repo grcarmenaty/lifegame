@@ -22,7 +22,7 @@ internal object OracleCareerLines {
         DialogueLine("orca_morning_early", A,
             "This hour before the first meeting is the best one you own today. I've watched Slack take it. Don't let it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orca_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orca_afternoon", A,
             "Midday, and the ledger's still blank. I've seen the version where nothing ships today. Write one real line against it.",

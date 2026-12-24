@@ -22,7 +22,7 @@ internal object PoetHydrationLines {
         DialogueLine("pthy_morning_early", A,
             "First light hits the glass before it hits anything else — a big pour, and the cells already write back.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "pthy_greet", cooldownPicks = 3, theme = T),
         DialogueLine("pthy_afternoon", A,
             "The shadows have crossed the desk, and the bottle's gone light in your hand — the page gets thirsty too.",

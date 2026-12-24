@@ -22,7 +22,7 @@ internal object TherapistRecoveryLines {
         DialogueLine("thre_morning_early", A,
             "Up before you needed to be. A slow start is fine — what is the body keeping track of, lately?",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thre_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thre_afternoon", A,
             "Twenty minutes horizontal might be worth more right now than anything on the list.",

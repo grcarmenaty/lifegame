@@ -22,7 +22,7 @@ internal object HermitWritingLines {
         DialogueLine("hewr_morning_early", A,
             "Even the birds are still deciding. The pen warms first. Three lines, then breakfast.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "hewr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("hewr_afternoon", A,
             "The sun has moved to the other window. A short note. The light is even, the hand steady.",

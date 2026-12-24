@@ -22,7 +22,7 @@ internal object OracleBoundariesLines {
         DialogueLine("orbo_morning_early", A,
             "Awake before anyone can ask anything of you. Set the day's agenda now, before the inbox tries to write it for you.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "orbo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("orbo_afternoon", A,
             "There is a favor circling you this afternoon — I've seen it land. Before the yes leaves your mouth, ask: is it yours?",

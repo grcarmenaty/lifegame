@@ -22,7 +22,7 @@ internal object HermitFinancesLines {
         DialogueLine("hefi_morning_early", A,
             "The numbers are still asleep at this hour. Look briefly, then to other rooms.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "hefi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("hefi_afternoon", A,
             "One small reckoning, now the light's turned. Then close the book.",

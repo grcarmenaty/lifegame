@@ -10,8 +10,8 @@ import com.grcarmenaty.lifegame.domain.notify.NotificationPrefs
  * gates from the v0.0.10 council outcomes:
  *
  *   - if [DaemonState.decayDisabled] → no decay (user kill switch)
- *   - if notifications are globally off (master toggle) AND notifications
- *     are off for this daemon → no decay (user opted out of attention)
+ *   - if notifications are off, globally or for this daemon, or Android
+ *     is blocking them → no decay: nothing would warn the user
  *   - never punish before [ResolvedAttentionConfig.decayGraceDays] of inactivity
  *
  * "No foreground sessions in the window" guard isn't wired in v0.0.10
@@ -26,15 +26,23 @@ class AttentionDecay(
     private val daemonDao: DaemonDao,
     private val dialogueDao: DialogueDao,
     private val notificationPrefs: NotificationPrefs,
+    private val canPostNotifications: () -> Boolean,
 ) {
     suspend fun applyForAll(now: Long = System.currentTimeMillis()): Int {
-        val masterEnabled = notificationPrefs.isMasterEnabled()
+        val masterEnabled = notificationPrefs.isMasterEnabled() && canPostNotifications()
         var totalDrop = 0
         val daemons = daemonDao.getAll()
         for (daemon in daemons) {
             val state = dialogueDao.daemonState(daemon.id) ?: continue
             val voice = VoicePreset.fromKey(daemon.voicePreset)
             val cfg = AttentionConfig.resolve(state, voice)
+            val paused = cfg.decayDisabled || !masterEnabled || !state.notificationsEnabled
+            if (paused) {
+                // Keep the clock moving, or resuming would charge the
+                // whole pause at once.
+                dialogueDao.settleDecayClock(daemon.id, now)
+                continue
+            }
             val drop = decayFor(state.lastAttentionUpdateAt, now, cfg, masterEnabled, state.notificationsEnabled)
             if (drop > 0) {
                 dialogueDao.applyDecay(daemon.id, drop, now)
@@ -57,7 +65,7 @@ class AttentionDecay(
     ): Int {
         if (cfg.decayDisabled) return 0
         if (cfg.decayPerDay <= 0) return 0
-        if (!masterNotificationsEnabled && !daemonNotificationsEnabled) return 0
+        if (!masterNotificationsEnabled || !daemonNotificationsEnabled) return 0
         val anchor = lastAttentionUpdateAt ?: return 0  // never anchored = never decay yet
         val daysSinceUpdate = ((now - anchor) / DAY_MILLIS).toInt()
         val effectiveDays = daysSinceUpdate - cfg.decayGraceDays

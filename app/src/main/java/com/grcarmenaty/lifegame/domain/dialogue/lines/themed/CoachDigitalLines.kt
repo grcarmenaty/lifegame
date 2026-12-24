@@ -22,7 +22,7 @@ internal object CoachDigitalLines {
         DialogueLine("codi_morning_early", A,
             "First one up gets the quiet hours. Phone in another room until breakfast — nothing on the tape yet to distract you.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "codi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("codi_afternoon", A,
             "Call it halftime. Twenty minutes, notifications off — one clean block swings the second half.",

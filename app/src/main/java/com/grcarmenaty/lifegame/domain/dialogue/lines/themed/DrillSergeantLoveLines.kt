@@ -22,7 +22,7 @@ internal object DrillSergeantLoveLines {
         DialogueLine("dslo_morning_early", A,
             "Up early — coffee for two if they're up too. Small acts, daily, that's the whole game.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dslo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dslo_afternoon", A,
             "Text them something real this afternoon. Not a meme — an actual sentence.",

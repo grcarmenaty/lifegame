@@ -22,7 +22,7 @@ internal object CoachExerciseLines {
         DialogueLine("coex_morning_early", A,
             "First one on the field gets the quiet hours. They're yours — warm up.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "coex_greet", cooldownPicks = 3, theme = T),
         DialogueLine("coex_afternoon", A,
             "Call it halftime — nothing logged yet. Ten-minute walk makes the play.",

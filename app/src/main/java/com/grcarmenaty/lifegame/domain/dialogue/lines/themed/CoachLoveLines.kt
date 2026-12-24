@@ -22,7 +22,7 @@ internal object CoachLoveLines {
         DialogueLine("colo_morning_early", A,
             "You're up early — make the coffee for two. Small offering, clean start to the day.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "colo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("colo_afternoon", A,
             "Midday check-in — one line, just how's the day going. Run it.",

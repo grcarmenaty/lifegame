@@ -22,7 +22,7 @@ internal object TricksterNutritionLines {
         DialogueLine("trnu_morning_early", A,
             "Up before the sun, and who are we impressing? Fine — coffee WITH food, not instead of it. Radical, I know.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trnu_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trnu_afternoon", A,
             "This is the part where you either eat a real lunch at a table, or I narrate your sad desk crumbs. Your call.",

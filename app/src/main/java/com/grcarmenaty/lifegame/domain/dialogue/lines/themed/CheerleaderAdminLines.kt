@@ -22,7 +22,7 @@ internal object CheerleaderAdminLines {
         DialogueLine("chad_morning_early", A,
             "The offices aren't even open yet and you're already ahead of every queue in town. Who ARE we.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chad_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chad_afternoon", A,
             "Hi babe. One bill, one email, one form — three tiny dragons, and you eat tiny dragons for lunch.",

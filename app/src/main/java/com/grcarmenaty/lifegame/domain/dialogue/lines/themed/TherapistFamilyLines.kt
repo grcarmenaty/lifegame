@@ -22,7 +22,7 @@ internal object TherapistFamilyLines {
         DialogueLine("thfa_morning_early", A,
             "Up early. A voice note to mom, dad, a sibling — whoever it lands with, the day carries it forward.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thfa_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thfa_afternoon", A,
             "A two-minute call, if you just drop in. It doesn't need rehearsing.",

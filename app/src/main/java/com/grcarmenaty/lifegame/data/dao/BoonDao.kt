@@ -37,6 +37,9 @@ interface BoonDao {
     @Query("UPDATE boons SET count = count - 1 WHERE id = :id AND count > 0")
     suspend fun decrementIfAvailable(id: Long): Int
 
+    @Query("UPDATE boons SET text = :text WHERE id = :id")
+    suspend fun updateText(id: Long, text: String)
+
     @Query("DELETE FROM boons WHERE id = :id")
     suspend fun deleteById(id: Long)
 

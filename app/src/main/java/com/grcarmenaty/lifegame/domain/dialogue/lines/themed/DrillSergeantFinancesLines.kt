@@ -22,7 +22,7 @@ internal object DrillSergeantFinancesLines {
         DialogueLine("dsfi_morning_early", A,
             "You're up before the day starts spending. Five-minute money check — faster than coffee, just as bracing.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "dsfi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("dsfi_afternoon", A,
             "Receipts logged yet? If not, do it now — memory's not your ledger.",

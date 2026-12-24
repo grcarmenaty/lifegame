@@ -22,7 +22,7 @@ internal object OracleDigitalLines {
         DialogueLine("ordi_morning_early", A,
             "Up before the house stirs. I've watched bed-to-feed happen in under two minutes. Not this draft.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "ordi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("ordi_afternoon", A,
             "Midday. Look at the honest number on the screen-time page. The rest of the day still bends around it.",

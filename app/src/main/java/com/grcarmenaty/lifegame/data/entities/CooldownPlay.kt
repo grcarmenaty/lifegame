@@ -28,5 +28,10 @@ data class CooldownPlay(
     val daemonId: Long,
     val cooldownGroup: String,
     val surface: String,
-    val expiresAtPicks: Int,
+    /**
+     * Wall-clock expiry (v0.0.19). Replaced a pick counter that nothing
+     * ever decremented, which locked every group for life. Defaults to
+     * 0 = already expired, so rows from older backups come back inert.
+     */
+    val expiresAt: Long = 0,
 )

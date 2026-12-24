@@ -22,7 +22,7 @@ internal object TherapistLoveLines {
         DialogueLine("thlo_morning_early", A,
             "You're up early. A small surprise — breakfast in bed, a note? Notice what wants to be offered.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "thlo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("thlo_afternoon", A,
             "A mid-day text, just because — the unpolished one often lands warmer than the drafted one.",

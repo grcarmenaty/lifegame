@@ -22,7 +22,7 @@ internal object CheerleaderRecoveryLines {
         DialogueLine("chre_morning_early", A,
             "You're up early — no need to sprint out of the gate. Let the body wake up at its own pace.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chre_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chre_afternoon", A,
             "Twenty minutes lying down right now would do more than another coffee. That's a real restorative move.",

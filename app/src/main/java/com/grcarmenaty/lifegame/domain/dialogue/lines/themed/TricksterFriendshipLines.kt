@@ -22,7 +22,7 @@ internal object TricksterFriendshipLines {
         DialogueLine("trfr_morning_early", A,
             "Up early — a pre-day text and the crew will genuinely believe you have your life together. Let them.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trfr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trfr_afternoon", A,
             "A two-minute call, just a quick hi-hi. Don't theatre it, don't overthink it, just call.",

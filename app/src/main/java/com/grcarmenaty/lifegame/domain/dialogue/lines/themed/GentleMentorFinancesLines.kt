@@ -22,7 +22,7 @@ internal object GentleMentorFinancesLines {
         DialogueLine("gmfi_morning_early", A,
             "You're up early — a five-minute money check might be kinder than the coffee. Almost.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmfi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmfi_afternoon", A,
             "Those receipts in your pocket — maybe log them now, before the memory of them drifts.",

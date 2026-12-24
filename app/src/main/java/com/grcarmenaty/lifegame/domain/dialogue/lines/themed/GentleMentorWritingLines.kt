@@ -22,7 +22,7 @@ internal object GentleMentorWritingLines {
         DialogueLine("gmwr_morning_early", A,
             "You're up early and the mind's still quiet — two hundred words, gently, and then the day can properly start.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "gmwr_greet", cooldownPicks = 3, theme = T),
         DialogueLine("gmwr_afternoon", A,
             "It's the middle of the day, and inspiration is mostly a story we tell ourselves — sit down and write, that's the only real trick.",

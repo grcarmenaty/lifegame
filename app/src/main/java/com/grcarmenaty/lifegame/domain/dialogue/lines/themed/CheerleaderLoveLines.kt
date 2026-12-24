@@ -22,7 +22,7 @@ internal object CheerleaderLoveLines {
         DialogueLine("chlo_morning_early", A,
             "You're up before them. Breakfast in bed is right there for the taking — imagine their face.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "chlo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("chlo_afternoon", A,
             "A midday text for no reason at all. The no-reason ones are the best ones, honestly.",

@@ -22,7 +22,7 @@ internal object TricksterFinancesLines {
         DialogueLine("trfi_morning_early", A,
             "Up early, and a glance at the budget app before anyone's even awake? Certified power move.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trfi_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trfi_afternoon", A,
             "Thinking about lunch out? Check the weekly number first — honest pricing builds character, allegedly.",

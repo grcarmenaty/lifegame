@@ -22,7 +22,7 @@ internal object TricksterLoveLines {
         DialogueLine("trlo_morning_early", A,
             "Awake before them? Perfect — breakfast in bed is the oldest trick in the book and it still works. Steal it.",
             LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(TimeOfDay_Morning, IsWeekday),
+            stateRequirements = listOf(EarlyMorning, IsWeekday),
             cooldownGroup = "trlo_greet", cooldownPicks = 3, theme = T),
         DialogueLine("trlo_afternoon", A,
             "Slow afternoon? Fire off a just-because text. No grand speech — that's the trick, it lands because it's small.",
