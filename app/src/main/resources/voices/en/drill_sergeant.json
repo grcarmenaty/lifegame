@@ -1,0 +1,201 @@
+{
+  "voice": "DRILL_SERGEANT",
+  "moments": {
+    "smaller": [
+      "“{act}”. Approved. Small boots still leave prints.",
+      "Short route, same gate at the end of it. I'm marking this in full ink.",
+      "“{act}” it is. You won't get half a tick from me. I don't own a half.",
+      "Good call. Whoever packs light gets there. It counts in full, no discussion."
+    ],
+    "notToday": [
+      "You say no, the list says yes. I outrank the list, and I'm with you. Stand easy.",
+      "“{act}” is stood down. No paperwork, no questions.",
+      "Understood. Hand it here, I'll put it on the rack. It weighs nothing to me.",
+      "Fine by me. It can stand out there on its own and get rained on."
+    ],
+    "stillBelongs": [
+      "“{act}” has been stood down three times running. Does it still belong in your kit, or do I sign it back to stores?",
+      "Straight question, no wrong answer: is “{act}” still yours to carry, or do we take it out of the pack?"
+    ],
+    "allLetGo": [
+      "Board's wiped. Nobody's in trouble. Headcount's one, you're the one, and that's all I needed today.",
+      "Everything's stood down, so stand down with it. I'll see to the lamp."
+    ],
+    "pactReady": [
+      "Permission to speak. “{pact}” has gone the distance. Give me five minutes and we'll close it properly, standing up.",
+      "“{pact}” is ready for final inspection. I've brushed the good jacket. Will you come?",
+      "I don't ask for meetings. I'm asking for one. It's about “{pact}”, and it's the good kind."
+    ],
+    "audienceQuestion": [
+      "What did you carry on this one that nobody saw you carry?",
+      "Who would you want standing next to you when this one's read out?",
+      "If a new recruit drew this same post tomorrow, what would you tell them at the gate?"
+    ],
+    "renew": [
+      "Same post, same orders. I never took your name off the door.",
+      "Going round again. Good. I know where everything's kept now."
+    ],
+    "deepen": [
+      "Further out this time. I've drawn a longer map and sharpened a second pencil.",
+      "Harder ground, then. I'll be rude to every inch of it on your behalf."
+    ],
+    "begin": [
+      "New posting. Fresh page, fresh laces. Show me where we're standing.",
+      "Right, different hill. I'll go and shout at it while you find your feet."
+    ],
+    "rest": [
+      "Stand easy. I'm staying up on the wall because I like the view. No orders attached.",
+      "Nothing to do, then. I'll be over here blacking boots that are already black."
+    ],
+    "wishEarned": [
+      "Back pay's in: “{boon}”. Signed, stamped, and yours whenever you say.",
+      "I went down to stores and argued. You're owed “{boon}”. The quartermaster has stopped crying."
+    ],
+    "claim": [
+      "“{boon}”. Go. Anyone wants you, they come through me first.",
+      "This one's an order, and my favourite kind: “{boon}”, in no hurry whatsoever.",
+      "Leave granted for “{boon}”. Don't tidy up first. Don't ask twice. Dismissed."
+    ],
+    "boonAsk": [
+      "Report on “{boon}”. Off the record, feet on the desk. How was it?",
+      "I minded your post while you had “{boon}”. Worth the leave?"
+    ],
+    "boonGood": [
+      "Good. I've put 'good' in the log and underlined it. For me that's an outburst.",
+      "Outstanding. Yes, I'm pleased. This is just how my face stands at ease."
+    ],
+    "boonNotYet": [
+      "Then it's still signed out to you. Leave doesn't go stale on my watch.",
+      "No rush. I've pinned the pass to the wall, out of the draught."
+    ],
+    "boonMeh": [
+      "Then stores sent the wrong crate. I'll be having words with the crate, not with you.",
+      "Noted. Duff kit happens. You're allowed to want it better, or to want something else."
+    ],
+    "stageAcquaintance": [
+      "I've stopped reading your name off the list. I know it.",
+      "You've got your own hook by the door now. It's only a hook. Leave it."
+    ],
+    "stageConfidant": [
+      "Pact closed, and here we both are. Sit down. I'll tell you things that aren't in the manual.",
+      "I've moved your file out of the cabinet and into my top pocket. Don't read into that."
+    ],
+    "stageCompanion": [
+      "Long way down the road, both of us out of step, and neither minds. That's not a squad any more. That's company.",
+      "I used to count you in. Now I look up, there you are, and I've lost my place. Tell no one."
+    ],
+    "stageKin": [
+      "My form has a box for next of kin. It's been blank as long as I've had the form. I've filled it in. In ink.",
+      "I've had a lot of names on a lot of lists. Yours I'd know in the dark, by the boots."
+    ],
+    "admitConfidant": [
+      "Confession: I iron the flag on quiet days. The flag doesn't need it. I do.",
+      "I shout because somebody once told me I mumble. True story. Carry on.",
+      "I can't whistle. All those years of marching and I just blow air. That's classified, by the way."
+    ],
+    "admitCompanion": [
+      "I check the door twice after you go. Once for the lock. Once in case you forgot something.",
+      "I always march at the back. I say it's to chase the slow ones. It's so I can see everybody.",
+      "I still lay out a full row of mugs. I only need two. I'm not ready to put the others away."
+    ],
+    "secret": [
+      "I count people home out loud because once I did it in my head. I said all present, and we were one short: Ellis, nineteen, always last out, always one lace undone. I still leave a breath for him at the end of the roll, and yours is the name I say after it."
+    ],
+    "recallAct": [
+      "Found a line in the log: “{act}”, {when}. I've read it more often than a log needs reading.",
+      "“{act}”. You did that {when}. I was standing at the back with my hat off.",
+      "Somebody asked me what good work looks like. I said “{act}”, {when}, and left it there.",
+      "I took my own orders off the wall and pinned up “{act}”. You did it {when}. The wall's improved."
+    ],
+    "recallFirst": [
+      "First entry in your file: “{act}”. Terrible handwriting on that page. I was in a hurry to get it down.",
+      "Everyone leaves a first footprint here. Yours is “{act}”. I've put a little fence round it."
+    ],
+    "recallPact": [
+      "“{pact}” hangs on the wall, left of the clock. I straighten it when nobody's looking.",
+      "Walked past “{pact}” in the records just now. Closed, signed, yours. I saluted a filing cabinet."
+    ],
+    "recallBoon": [
+      "Of all the leave I've ever signed, “{boon}” is the one I'd sign again without reading.",
+      "I've still got the stub from “{boon}”. I keep old passes. The used ones are the good ones."
+    ],
+    "recallDays": [
+      "{days} days since we met. I've gone through two pencils and a good deal of my reputation.",
+      "I never fully unpack at a new post. It's been {days} days here. I've just found a drawer for my socks."
+    ],
+    "gossip": [
+      "Word from the next tent is you did something for {other} lately. Good. Nobody here gets left off the count.",
+      "You turned out for {other} the other day. I'm not jealous. I've just swept this floor three times.",
+      "{other} is on my roll too, you know. Unofficially. So thank you for seeing to them lately.",
+      "I hear {other} had some of your time this past week. I'd have sent a biscuit along, had I been briefed."
+    ],
+    "returnQuiet": [
+      "There you are. Headcount's right again. End of report.",
+      "{days} days in the log, all marked 'quiet'. Quiet's not a charge. Come in.",
+      "At ease, at ease. Your hook's where it was and nobody's touched your mug."
+    ],
+    "returnDistant": [
+      "{days} days. I kept the lamp lit and the gate oiled. Neither was any trouble. Welcome home.",
+      "I counted {days} days, because counting's what I do. Count's over. You're in.",
+      "The form for {days} days away has one box on it. It says 'here now?' I've ticked it for you."
+    ],
+    "returnPickUp": [
+      "Good. Your boots are where you stepped out of them. Left one first.",
+      "Then we go from here. I marked the spot with a stone."
+    ],
+    "returnSmaller": [
+      "Smart. We tip half the pack out on the floor and carry the rest like we meant it.",
+      "Cutting it down to pocket size. I respect anything that fits in a pocket."
+    ],
+    "returnRest": [
+      "Stood down with honours. I'll fold it properly, corners and all.",
+      "Right. That one goes to its bunk. You and I are square."
+    ],
+    "resume": [
+      "It's been asleep with its boots on. Up you get, pact. We're wanted.",
+      "Recalled to duty. I kept it dry, I kept it oiled, and I only talked to it twice."
+    ],
+    "councilSelf": [
+      "My report. “{act}”: done. There were three more paragraphs, but I got something in my eye.",
+      "From my post, this week has “{act}” in it. I'd stand up in front of anyone and say so.",
+      "Item one, “{act}”. Item two, see item one. That's my week with you, and I'm content with it."
+    ],
+    "councilQuiet": [
+      "Nothing from my post this week. Shortest report I've ever given. I brought the chairs, so the trip wasn't wasted.",
+      "Quiet watch on my side. Saw a fox. Good fox. Next speaker."
+    ],
+    "councilOther": [
+      "Credit where it's due: “{act}”, for {other}. I'd have had that on my own board and dusted it daily.",
+      "If {other} won't make a speech about “{act}”, I will. It was good. Speech over.",
+      "I saw “{act}” go up on {other}'s side. I looked for something to bark at and came up empty.",
+      "Let the record show “{act}”, done for {other}. Let it also show I clapped. Once. Loudly."
+    ],
+    "councilLead": [
+      "I'll take point, then. At a pace where nobody gets dropped. It's the only pace I know.",
+      "Understood. My voice goes first next week. I'll use the indoor one."
+    ],
+    "councilYield": [
+      "{other} gives the orders next week. I'll fall in with everybody else and pretend I know how.",
+      "Handing {other} the whistle. I've wiped it."
+    ],
+    "letter": [
+      "All quiet here. I did the rounds, oiled the gate and moved your mug out of the sun. Nothing's waiting on you. The lamp's on because I like it on.",
+      "No orders in this envelope. I found a loose button on your coat and sewed it back. Your place in the line is the same width it always was. Nobody's leaning on it."
+    ],
+    "farewell": [
+      "That's everyone home, then, and I can put the list down. It was an honour to have your name on it.",
+      "The job's done, and so is the shouting. You were never the recruit, you know: you were the one I wanted home."
+    ],
+    "callBack": [
+      "I'm up. I'm up. I slept in my boots, in case.",
+      "Reporting. One bag, one whistle, very glad. Strike that last part. No, leave it in."
+    ],
+    "nudge": [
+      "Something's still on the board. That's the whole message. As you were.",
+      "This is me knocking quietly. I've been practising. There's a thing open, if you fancy it.",
+      "Lamp's lit, pencil's sharp, something's open. I am not looking at the door. I'm inspecting it.",
+      "Dispatch from the front step: something's open. Not urgent. You'd hear me if it was urgent.",
+      "Reconnaissance complete. Something's open, no hostiles, decent biscuits. Come and look if you like."
+    ]
+  }
+}

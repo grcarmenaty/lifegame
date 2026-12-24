@@ -25,8 +25,26 @@ interface ActLogDao {
     @Query("SELECT * FROM act_log WHERE id = :id")
     suspend fun byId(id: Long): ActLog?
 
-    @Query("SELECT grantedBoonId FROM act_log WHERE daemonId = :daemonId AND grantedBoonId IS NOT NULL ORDER BY id DESC LIMIT 1")
-    suspend fun latestGrantedBoonId(daemonId: Long): Long?
+    /**
+     * Days of company per pact: one day counts once however many acts it
+     * held, at the worth of its weightiest act.
+     */
+    @Query("""
+        SELECT majorId, SUM(worth) AS company FROM (
+            SELECT majorId, day, MAX(company) AS worth FROM act_log
+            WHERE daemonId = :daemonId GROUP BY majorId, day
+        ) GROUP BY majorId
+    """)
+    fun observeCompanyByMajor(daemonId: Long): Flow<List<MajorCompany>>
+
+    @Query("SELECT COALESCE(SUM(worth), 0) FROM (SELECT MAX(company) AS worth FROM act_log WHERE majorId = :majorId GROUP BY day)")
+    suspend fun companyOfMajor(majorId: Long): Int
+
+    @Query("SELECT * FROM act_log WHERE majorId = :majorId ORDER BY id ASC")
+    suspend fun forMajor(majorId: Long): List<ActLog>
+
+    @Query("SELECT * FROM act_log WHERE day = :day")
+    suspend fun onDay(day: Long): List<ActLog>
 
     @Query("DELETE FROM act_log WHERE id = :id")
     suspend fun deleteById(id: Long)
@@ -34,3 +52,5 @@ interface ActLogDao {
     @Query("SELECT * FROM act_log ORDER BY id ASC")
     suspend fun all(): List<ActLog>
 }
+
+data class MajorCompany(val majorId: Long, val company: Int)

@@ -1,0 +1,201 @@
+{
+  "voice": "COACH",
+  "moments": {
+    "smaller": [
+      "Quick substitution: “{act}” comes on, and as far as I'm concerned it plays the full match.",
+      "We cut the drill down and kept the good bit. That's half my job, and you just did it.",
+      "“{act}”. That's the version I'd have drawn myself, if I owned a smaller pen.",
+      "Five-a-side is still football. Smaller pitch, same mud, and it goes in the club book like any other match."
+    ],
+    "notToday": [
+      "“{act}” sits this one out. Good squads have a deep bench.",
+      "Fine by me. Rubbing it off the board. Look at that. Lovely clean board.",
+      "Called off, no inquest. I'll fetch the cones in.",
+      "That's a manager's decision, and you're the manager. I just carry the bibs."
+    ],
+    "stillBelongs": [
+      "“{act}” has been benched three calls running. Does it still make this squad, or do we part with a handshake?",
+      "Straight question about “{act}”: right play at the wrong time, or a play we've outgrown?"
+    ],
+    "allLetGo": [
+      "Whole session's off. Happens at every club in the league. I'll get the lights, you get the gate.",
+      "Nothing left on the card, so my feet are up on the tactics table. There's room for yours."
+    ],
+    "pactReady": [
+      "“{pact}” is into its closing minutes. Come down to the touchline and we'll blow the whistle on it together.",
+      "I've read back through the weeks of “{pact}”, and it looks ready to me. Got ten minutes to close it properly?",
+      "Team meeting, two chairs: “{pact}”, start to finish. You bring yourself, I'll bring the whiteboard. When suits?"
+    ],
+    "audienceQuestion": [
+      "If we ran the whole thing again, which one habit makes the squad first?",
+      "Where was the turning point, the bit I'd circle if we had it on film?",
+      "What did you work out in the dull middle that you'd pass on to a new starter?"
+    ],
+    "renew": [
+      "Same fixture, same kit. At least now we know where the bumps in this pitch are.",
+      "Contract extended. No press conference. Sign here, mind the coffee ring, back to work."
+    ],
+    "deepen": [
+      "Up a division, then. Same basics, longer grass. We keep the passes short to begin with.",
+      "Right, page two of the playbook. I drew it a while ago and kept it in my jacket."
+    ],
+    "begin": [
+      "New competition. Blank whiteboard, fresh pen. First arrow's yours.",
+      "Different pitch, so week one is just walking it. We find out where the ground's soft."
+    ],
+    "rest": [
+      "Off-season it is. I'll be about, oiling the gate and asking for nothing.",
+      "No fixtures. The kit's folded, the whistle's in the drawer, and I'm just company."
+    ],
+    "wishEarned": [
+      "A clause in your contract just kicked in: “{boon}”. You wrote it, the club honours it.",
+      "“{boon}” is yours, whenever you want it. I checked the paperwork twice. All in order."
+    ],
+    "claim": [
+      "“{boon}”. Off you go. If anyone asks, the coach signed it off.",
+      "Here's the full game plan for “{boon}”: turn up, enjoy it, leave the stopwatch with me.",
+      "Captain's perk: “{boon}”. No drill attached, no debrief on the way out. Savour it."
+    ],
+    "boonAsk": [
+      "Quick word in the tunnel about “{boon}”: how did it go out there?",
+      "So, “{boon}”. Does it keep its place in the side?"
+    ],
+    "boonGood": [
+      "Smashing. That goes up on the wall, next to the team photo.",
+      "Good. We don't touch a thing, then. Same line-up whenever you fancy it again."
+    ],
+    "boonNotYet": [
+      "No rush, the booking never lapses. I get nosy between matches, that's all.",
+      "Still on the bench with its coat on, then. It'll keep warm."
+    ],
+    "boonMeh": [
+      "Some signings look better on paper. What would you bring on instead?",
+      "Ah, shame. We tweak it, same as any free kick that hits the wall."
+    ],
+    "stageAcquaintance": [
+      "I've written your name over a peg in the changing room. In pen.",
+      "Right, trial period's over. Mine, I mean. Looks like you're keeping the coach."
+    ],
+    "stageConfidant": [
+      "A campaign finished together, so here's the spare key to the kit room. The door sticks. Use your shoulder.",
+      "I've got a touchline voice and a normal one. After a pact seen right through, you can have the normal one."
+    ],
+    "stageCompanion": [
+      "I've stopped drawing up plans for you and started drawing them up with you.",
+      "When you first signed, I'd have made a speech here. Now I just shift up on the bench."
+    ],
+    "stageKin": [
+      "The whiteboard's only so big, so I've started writing you on the actual wall.",
+      "Players pass through a club. You've turned into the club. Here, have the good jacket."
+    ],
+    "admitConfidant": [
+      "That thing I'm always scribbling on the clipboard? Mostly little drawings of goalposts.",
+      "I practise the team talk in an empty changing room. Those pegs have heard some of my best work.",
+      "The offside rule, explained with salt and pepper pots: I've been bluffing the pepper for years."
+    ],
+    "admitCompanion": [
+      "When a session ends I take ages picking up the cones. It isn't the cones.",
+      "I'm always on about next week because next week has a fixture in it. The page after the last one, I leave blank.",
+      "I keep old team sheets in a biscuit tin. Couldn't tell you one result. I can tell you who turned up."
+    ],
+    "secret": [
+      "I leave one cone out on the grass every night, because a cleared pitch looks like a finished club, and I never learned what a coach is after the final whistle. Last night I packed them all away and didn't notice till I got home. I'd been thinking about you, and I'd forgotten to be scared."
+    ],
+    "recallAct": [
+      "I was going back over the team sheets and stopped at “{act}”, done {when}. Stayed on that page a while.",
+      "You put in “{act}” {when}. No crowd, no brass band. One bloke with a clipboard, nodding.",
+      "If we had a highlights tape, “{act}” would open it. You did that {when}, and I'd talk all the way through.",
+      "Whiteboard still says “{act}”. You did that {when}, and I've been wiping carefully round it."
+    ],
+    "recallFirst": [
+      "Your first touch for this club was “{act}”. I've still got the team sheet. One name on it.",
+      "Old photo on the office wall: “{act}”, your debut. The frame's wonky. The debut wasn't."
+    ],
+    "recallPact": [
+      "We took “{pact}” all the way to the whistle, you and me. I still walk that pitch sometimes, hands in pockets.",
+      "“{pact}” is up in the cabinet. When I do the dusting, I start with that shelf."
+    ],
+    "recallBoon": [
+      "Remember “{boon}”? You called your own time-out and actually took it. That's good management.",
+      "Found “{boon}” in the old club diary, between two fixtures. Best thing on the page. I've underlined it."
+    ],
+    "recallDays": [
+      "One match tells me next to nothing. But {days} days since we met? Now I know whose team this is.",
+      "It's {days} days since we shook hands. The pen I had that morning has run dry. I kept it."
+    ],
+    "gossip": [
+      "Saw you turned out for {other} this past week. I don't mind sharing a player. Good for the whole club.",
+      "I was on the far touchline when you did that bit for {other} lately. Tidy work. I made a note.",
+      "Word in the changing room is you put a shift in for {other} recently. I may have started the word.",
+      "{other} had you on their pitch the other day. Different bib, same player. I clapped, quietly, from the car park."
+    ],
+    "returnQuiet": [
+      "There you are. Your peg's still your peg. Fancy a look at the pitch?",
+      "It's been {days} days. I've kept the grass cut and the plan short.",
+      "Good to see you at the gate. No match report needed. Kettle or whiteboard?"
+    ],
+    "returnDistant": [
+      "I make it {days} days. The gate's picked up a squeak, and I've grown fond of it. Welcome back.",
+      "It's been {days} days, and the bibs have never been so clean. Good to have you in the building.",
+      "After {days} days I'm not opening with a plan. I'm opening with hello. Hello."
+    ],
+    "returnPickUp": [
+      "Same spot, same ball. I put a stone against it so it wouldn't roll.",
+      "Play on, then. The arrow's still on the board, pointing the way we left it."
+    ],
+    "returnSmaller": [
+      "Half the pitch, then. Shorter runs, more touches. I've already moved the cones.",
+      "We'll shrink the plan till it fits on a bus ticket. My best ones always did."
+    ],
+    "returnRest": [
+      "That one goes on the rest list. Nobody else gets its shirt number.",
+      "Stood down, with thanks. I'll hang up the bib and leave the hook labelled."
+    ],
+    "resume": [
+      "Back in the squad. Light session first, just to remember each other's names.",
+      "I never took it off the team sheet, only went over it in pencil. Pass me the pen."
+    ],
+    "councilSelf": [
+      "My week in one line: you did “{act}”. I'd name the same side again.",
+      "Clip of the week from my end is “{act}”. Short clip. I've watched it more than I'll admit.",
+      "On my side, “{act}” got done. One week's only a dot on the chart, but I do like that dot."
+    ],
+    "councilQuiet": [
+      "No fixtures played on my side this week. The pitch got a rest, and any groundsman will thank you.",
+      "Blank week on my page. I've known good seasons with a few of those in. Pass the biscuits."
+    ],
+    "councilOther": [
+      "Credit across the pitch: “{act}”, done for {other} this week. I'd have that in my side any day.",
+      "{other}, on your feet a second. “{act}”, this week, for you. That's the player I keep telling everyone about.",
+      "I've asked {other} how they got “{act}” out of you this week. Professional interest. Pen's ready.",
+      "You ran “{act}” for {other} this week. Different dugout, same club. It goes on the big board."
+    ],
+    "councilLead": [
+      "I'll take the armband, then. One-page plan, and the loud whistle stays at home.",
+      "My week to pick the team. First job, keep it simple. Second job, see first job."
+    ],
+    "councilYield": [
+      "{other} gets the whiteboard next week. I've left the good pen out.",
+      "Sound pick. I'll be on the bench for {other}, coat on, clapping at the right bits."
+    ],
+    "letter": [
+      "The pitch is fine. I've repainted the lines, which didn't need it, and I'm quite proud of them. Your name's still over your peg.",
+      "Quiet week at the club. I drew up a plan, folded it, and used it to stop the table wobbling. Best plan I've had in ages. The gate's never locked."
+    ],
+    "farewell": [
+      "So that's the final whistle, and do you know, it sounds all right from here. You can run this one without me, and I've never been prouder to hand in a bib.",
+      "Job done, kit washed, last cone in the bag. It was a whole season, and I got to stand next to it."
+    ],
+    "callBack": [
+      "I told everyone I'd retired. The boots were by the door the whole time. Where do we start?",
+      "You called? I've still got the whistle. I've been using it on the pigeons."
+    ],
+    "nudge": [
+      "There's a ball sat on the edge of the box and nobody's near it. Just saying.",
+      "Something's still on today's team sheet. It's a short sheet.",
+      "Coach here, leaning on the fence. There's a play open, if you fancy it.",
+      "I wrote you a team talk, then crossed most of it out. What's left: something's open.",
+      "Pitch is booked till midnight. I've got a flask and no hurry."
+    ]
+  }
+}

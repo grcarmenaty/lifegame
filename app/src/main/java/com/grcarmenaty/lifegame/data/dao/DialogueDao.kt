@@ -115,6 +115,14 @@ interface DialogueDao {
     @Query("UPDATE daemon_state SET lastAttentionUpdateAt = :now WHERE daemonId = :daemonId AND lastAttentionUpdateAt IS NOT NULL")
     suspend fun settleDecayClock(daemonId: Long, now: Long)
 
+    /** A daemon that asks for nothing can't be neglected. */
+    @Query("""
+        UPDATE daemon_state SET lastAttentionUpdateAt = :now
+        WHERE lastAttentionUpdateAt IS NOT NULL AND daemonId NOT IN
+            (SELECT daemonId FROM major_quests WHERE completed = 0 AND pausedAt IS NULL)
+    """)
+    suspend fun settleDecayOfResting(now: Long)
+
     /** Undo of [addAttention]: leaves the decay clock alone. */
     @Query("UPDATE daemon_state SET attentionPoints = MAX(0, attentionPoints - :amount) WHERE daemonId = :daemonId")
     suspend fun removeAttention(daemonId: Long, amount: Int)

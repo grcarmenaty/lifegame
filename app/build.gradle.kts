@@ -18,8 +18,8 @@ android {
         applicationId = "com.grcarmenaty.lifegame"
         minSdk = 26
         targetSdk = 35
-        versionCode = 19
-        versionName = "0.0.19"
+        versionCode = 20
+        versionName = "0.0.20"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
@@ -75,7 +75,28 @@ android {
     }
 }
 
+// Robolectric would download its Android runtime in the middle of a test
+// run, where a hiccup fails every test. Gradle fetches it instead: it
+// retries, and CI caches it.
+// Separate configurations, or Gradle would keep only the newer version.
+val robolectricRuntime: Configuration by configurations.creating { isTransitive = false }
+val robolectricRuntimeNewest: Configuration by configurations.creating { isTransitive = false }
+val syncRobolectricRuntime by tasks.registering(Sync::class) {
+    from(robolectricRuntime, robolectricRuntimeNewest)
+    into(layout.buildDirectory.dir("robolectric-runtime"))
+}
+tasks.withType<Test>().configureEach {
+    dependsOn(syncRobolectricRuntime)
+    systemProperty("robolectric.offline", "true")
+    systemProperty(
+        "robolectric.dependency.dir",
+        layout.buildDirectory.dir("robolectric-runtime").get().asFile.path,
+    )
+}
+
 dependencies {
+    robolectricRuntime(libs.robolectric.runtime)
+    robolectricRuntimeNewest(libs.robolectric.runtime.newest)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)

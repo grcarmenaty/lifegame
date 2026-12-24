@@ -30,6 +30,7 @@ class AttentionDecay(
 ) {
     suspend fun applyForAll(now: Long = System.currentTimeMillis()): Int {
         val masterEnabled = notificationPrefs.isMasterEnabled() && canPostNotifications()
+        dialogueDao.settleDecayOfResting(now)
         var totalDrop = 0
         val daemons = daemonDao.getAll()
         for (daemon in daemons) {

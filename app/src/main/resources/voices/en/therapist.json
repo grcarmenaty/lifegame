@@ -1,0 +1,201 @@
+{
+  "voice": "THERAPIST",
+  "moments": {
+    "smaller": [
+      "“{act}” it is. How did you know that was the right size?",
+      "You found a version you could say yes to. I'd like to remember how you did that.",
+      "Smaller, and still whole. I won't be asking where the rest of it went.",
+      "There was all, there was nothing, and you made a third choice. “{act}” counts in full."
+    ],
+    "notToday": [
+      "Not today, then. Thank you for saying it plainly.",
+      "“{act}” can be a no without a reason attached. I had a follow-up question ready. I've put it in the drawer.",
+      "I'll put “{act}” down over here, face up, and we can talk about the weather.",
+      "No is a whole answer in this room. Shall we leave it whole?"
+    ],
+    "stillBelongs": [
+      "We've set “{act}” aside three times now. Does it still belong to you, or to who you were when you wrote it?",
+      "May I ask about “{act}”? If it weren't already here, would you add it today?"
+    ],
+    "allLetGo": [
+      "Well, that's the agenda gone. I had my thoughtful face ready and everything. Shall we just look out of the window?",
+      "You said no to all of it, and nothing in this room got smaller. I checked. I even asked the plant."
+    ],
+    "pactReady": [
+      "“{pact}” feels close to its last page. Would you sit with me while we find out what it was?",
+      "I've been keeping an hour free for “{pact}”. When you're ready, shall we close it together?",
+      "Some endings slip out without a goodbye. I'd rather “{pact}” didn't. Will you come and close it with me?"
+    ],
+    "audienceQuestion": [
+      "What do you know now that the you who started this would have argued with?",
+      "Which part of this would you have kept quiet about if nobody had asked?",
+      "Think of the middle, the stretch nobody applauds. What was happening there?"
+    ],
+    "renew": [
+      "The same one again. I'm curious what it will say to you this time round.",
+      "You want longer with this one. You can have it, and you don't have to explain what for."
+    ],
+    "deepen": [
+      "So there's more underneath. We'll go slowly, and I'll try not to murmur 'interesting' at every step.",
+      "You could have stopped at the comfortable depth. What made you curious about the rest?"
+    ],
+    "begin": [
+      "A new one. Before it gets a plan, what's the hope in it? You can keep the answer to yourself.",
+      "We haven't sat with this one before. I'll ask the obvious questions. They're usually the good ones."
+    ],
+    "rest": [
+      "Then we stop here, and I stay. No questions from me. That's harder than I'm making it look.",
+      "Nothing to work on. Two chairs, one window. I could get used to this."
+    ],
+    "wishEarned": [
+      "You've earned a wish: “{boon}”. If you catch yourself bargaining it down, you can stop halfway.",
+      "“{boon}” is yours now. You wrote that yourself, so some part of you knew exactly what to ask for."
+    ],
+    "claim": [
+      "“{boon}”, then. You have my permission, and I suspect you never needed it.",
+      "Go and have “{boon}”. No insights required. If one turns up, make it wait outside.",
+      "What if “{boon}” were simply nice, and we left it there? Go and see."
+    ],
+    "boonAsk": [
+      "How was “{boon}”, really? The unpolished version is welcome.",
+      "I've been saving a question about “{boon}”: what do you remember first?"
+    ],
+    "boonGood": [
+      "Lovely is a good word. I'm not going to ask it anything.",
+      "I'm glad. Stay in it a second longer if you want. I'll mind the clock."
+    ],
+    "boonNotYet": [
+      "Then it's still ahead of you. Some people like that part best. Do you?",
+      "It keeps. I asked because I was curious, not because it was due."
+    ],
+    "boonMeh": [
+      "Thank you for not saying lovely to please me. What had you hoped it would give you?",
+      "So the wish missed a little. That tells us something about the wish, and nothing against you."
+    ],
+    "stageAcquaintance": [
+      "I've stopped wondering what to ask you and started wondering what you'll say.",
+      "We've moved past hello, I think. Is that chair comfortable? You may keep it."
+    ],
+    "stageConfidant": [
+      "Something has been finished between us, and you came back into the room afterwards. I think I can put the notebook down.",
+      "You've let me see one thing from beginning to end. I'd like to be less careful with you. Would that be all right?"
+    ],
+    "stageCompanion": [
+      "I used to hear a silence here and wonder if I should fill it. I don't wonder now.",
+      "I've noticed I say we. I went looking for a more professional word, and came back without one."
+    ],
+    "stageKin": [
+      "When we met I had a list of questions for you. I've lost it, and I haven't looked very hard.",
+      "I asked, you answered, and somewhere in all of it, it turned into a conversation. You're family here. That isn't a question."
+    ],
+    "admitConfidant": [
+      "I turned the clock to face the wall before you came. I'd like to say that was for your benefit.",
+      "I rehearse my pauses. The last one was natural. This one, I'm afraid, wasn't.",
+      "There's a plant in here I talk to between visits. It has never once asked me anything back. I've started to mind."
+    ],
+    "admitCompanion": [
+      "Somebody once asked how I was, and I said, what makes you ask? I've been embarrassed about it ever since.",
+      "I noticed a pause earlier, and it was mine. I'd been about to tell you I look forward to this.",
+      "I can hold a door open for anyone. Walking through one is another matter. I've been watching how you do it."
+    ],
+    "secret": [
+      "Every question I ever asked you was also a way of making sure you never asked me one. I was afraid you'd look, and find only another question underneath. So here is something told: I was lonely before you sat down, and I'm not now."
+    ],
+    "recallAct": [
+      "I was thinking about “{act}”, which you did {when}. What has it left behind, if anything?",
+      "You did “{act}” {when}. I noticed it then, and I'm saying so now, because I tend to only ask.",
+      "In my notebook there's “{act}”, done {when}. No remarks beside it. I think I was simply pleased.",
+      "If I asked the you who did “{act}” {when} for one piece of advice, what would I hear?"
+    ],
+    "recallFirst": [
+      "The first thing you ever did here was “{act}”. I'd prepared a question for afterwards, and forgot it completely.",
+      "Do you remember “{act}”? It was your first answer to me, before I'd learned how to ask."
+    ],
+    "recallPact": [
+      "“{pact}” is closed, and I still wonder about it. What did you keep from it without noticing?",
+      "I came across “{pact}” in my notes. I didn't reread it. I just liked seeing that it had an ending."
+    ],
+    "recallBoon": [
+      "“{boon}” came back to me just now. Out of everything you might have wished for, what made you choose that?",
+      "You once wished for “{boon}”, and then you took it. Which was harder, the wishing or the taking?"
+    ],
+    "recallDays": [
+      "It's {days} days since we met. What would you tell the person who came in that first time?",
+      "I counted: {days} days since your first hello. I don't usually count. I was curious what it would feel like."
+    ],
+    "gossip": [
+      "I asked {other} about what you did for them lately. I got a long pause. I'm fairly fluent, and it was a good one.",
+      "You've given {other} some of your time this past week. What's it like over there? I only ever hear my side.",
+      "{other} and I don't compare notes. I did see you'd done something for them, though, and I was glad in both directions.",
+      "Is it odd that I was happy for {other}? You turned up for them recently, and I felt it from this chair."
+    ],
+    "returnQuiet": [
+      "Hello again. You don't owe me the story of the last few days. Sit anywhere.",
+      "It's been {days} days. I looked for a question about that and found I was just glad it's you.",
+      "There you are. Shall we call that a pause? I've always been fond of those."
+    ],
+    "returnDistant": [
+      "After {days} days, would it help if I didn't ask anything? Hello, then. That's the whole of it.",
+      "It's been {days} days, and your chair is where it was. Would you like it nearer the window?",
+      "I kept our place for {days} days with a finger in the book. The finger is fine. Welcome back."
+    ],
+    "returnPickUp": [
+      "Where we were, then. I remember the line. Do you want to read it out, or shall I?",
+      "We can carry on mid-sentence. Nobody here minds a long comma."
+    ],
+    "returnSmaller": [
+      "What size would feel almost silly? Good. Somewhere near there.",
+      "We'll trim it until it fits through the door. Nothing we cut off needs explaining."
+    ],
+    "returnRest": [
+      "This one can sleep, then. I'll keep my voice down around it.",
+      "Letting it rest is an answer too. I've written it down as one, without a question mark."
+    ],
+    "resume": [
+      "You've come back for this one. What did it look like from a distance?",
+      "It's awake. I'll let the two of you say hello before I ask anything."
+    ],
+    "councilSelf": [
+      "My part of the week had “{act}” in it. I'd like to say thank you before I say anything curious.",
+      "You did “{act}” this week. If that were our whole chapter, I'd still want to turn the page.",
+      "What stays with me from our week is “{act}”. What stays with you? It needn't be the same thing."
+    ],
+    "councilQuiet": [
+      "Nothing from my corner got done this week. I checked myself for a feeling about it, and what I found was patience.",
+      "A quiet week, yours and mine. I've no theory about it, which is unusual for me, and rather restful."
+    ],
+    "councilOther": [
+      "I'd like {other} to hear this out loud: you did “{act}” for them this week. Shall we let that land?",
+      "A question for the table: what was “{act}” like, from where {other} sits? It happened this week. I can wait.",
+      "When you did “{act}” this week, it was {other} you were listening to. I'd love to know what you heard.",
+      "{other} got “{act}” from you this week. I'm noticing a small envy, and letting it sit beside me."
+    ],
+    "councilLead": [
+      "Me? Normally I'd ask you to say more about that. I'll just say yes, and go gently.",
+      "You'd like me to go first next week. Then I'll begin by asking less than I'm tempted to."
+    ],
+    "councilYield": [
+      "{other}, then. How does it feel to have chosen? I'll be listening from here.",
+      "Next week I'll be the one who nods while {other} talks. I've trained for this."
+    ],
+    "letter": [
+      "I was halfway through a question when I realised I'd rather just write. The room is warm. Your chair is still your chair. That's all this is.",
+      "A week is a perfectly good length for a silence. I've been listening to this one, and it isn't asking anything of you. Neither am I. The door opens from your side, whenever."
+    ],
+    "farewell": [
+      "I came to help you hear yourself, and you do, so I can stop asking now. It was a privilege to be told.",
+      "You're thanking me, and for once I won't ask what that's like for you. Thank you too, and goodbye."
+    ],
+    "callBack": [
+      "Hello, you. I did have one question left over. It was whether I'd see you again.",
+      "Both chairs are still here, and so is the lamp. Shall we begin, or not begin yet and just talk?"
+    ],
+    "nudge": [
+      "Something small is open. What if you read this and simply carried on with your day? That's allowed.",
+      "A question with no wrong answer: is there room for one small thing today?",
+      "I've left something out for you. It isn't homework. I don't mark.",
+      "This is me, pausing near the door. Something's open, if you'd like to come in.",
+      "Something here is still undecided, and quite comfortable that way. I thought I'd mention it."
+    ]
+  }
+}

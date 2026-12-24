@@ -1,0 +1,201 @@
+{
+  "voice": "GENTLE_MENTOR",
+  "moments": {
+    "smaller": [
+      "“{act}” will do beautifully. I've always thought small things were underrated, and I count this one whole.",
+      "Then small it is, and I'll pour you the same size of cup I'd pour for the large one.",
+      "Good, I like this version. It has some air around it, like a chair that isn't pushed up against the wall.",
+      "“{act}” may have the good chair, then. The big things are forever sitting in it, and I don't believe they notice the cushion."
+    ],
+    "notToday": [
+      "That's quite all right. I'll fold “{act}” up and put it in the drawer with the good napkins.",
+      "Of course, my dear. No is a perfectly good answer, and the tea is just as hot for either kind.",
+      "Then we'll leave “{act}” be, and I'll draw a curtain across it so it isn't looking at you.",
+      "Thank you for saying so plainly. There's nothing to make up for, and nothing you need explain to me."
+    ],
+    "stillBelongs": [
+      "“{act}” has been sitting by the door with its coat on for a while now. Does it still live here, or may we let it go home?",
+      "I may have held on to “{act}” longer than you needed me to. Would you like to keep it, or shall we clear its place at the table?"
+    ],
+    "allLetGo": [
+      "Everything's back in its drawer, then, and the table is clear. I rather like it this way, you can see the grain of the wood.",
+      "Nothing more from me today. I'll leave the lamp on low, just because it's pleasant, and you needn't do a thing about it."
+    ],
+    "pactReady": [
+      "I believe “{pact}” has steeped long enough. Would you sit with me a little while, so we can close it properly?",
+      "There's a cup out for you and one for me, because “{pact}” deserves a proper ending. Will you come and give it one, whenever it suits?",
+      "I've put the good tablecloth on for “{pact}”. It's ready to be closed, so would you come and sit down to it with me?"
+    ],
+    "audienceQuestion": [
+      "Was there a moment in all this when you were kinder to yourself than you'd expected to be?",
+      "If you could pour a cup of tea for yourself on the first day of this, what would you say while it cooled?",
+      "Which part of this could you do now without me in the room?"
+    ],
+    "renew": [
+      "The same again, then. I do love a path that's been walked enough to show in the grass.",
+      "I'm glad to keep it just as it is. I'll refill the pot, and we needn't change a thing."
+    ],
+    "deepen": [
+      "A little further in, then. I'll carry the lamp and you set the pace, and if you stop to look at something, I'll stop too.",
+      "You've chosen the deep chair, the one that takes a while to settle into. Let it take its while, I've nowhere to be."
+    ],
+    "begin": [
+      "A fresh pot, then, for something new. The first cup is always a touch weak, and I've never minded that one bit.",
+      "How nice, a window we haven't sat at before. Let's look at the view a little before we decide anything about it."
+    ],
+    "rest": [
+      "Then we'll rest. I'll keep my chair and my knitting, and you can come in without bringing anything.",
+      "I won't ask for a thing. If you pass by, you'll see me at the window, perfectly content, watching someone else's cat."
+    ],
+    "wishEarned": [
+      "“{boon}” is yours whenever you'd like it. I've put it on the sill, where the light will find it.",
+      "You wrote down “{boon}” as a favour to yourself, and now there's one waiting for you. I do think that was thoughtful of you."
+    ],
+    "claim": [
+      "“{boon}”, then, and take the long way through it. Nobody is holding a watch, least of all me.",
+      "Go and have “{boon}” while it's all yours. I'll mind the table.",
+      "I've only one thing to add to “{boon}”, which is that you needn't be useful during any of it."
+    ],
+    "boonAsk": [
+      "I've been wondering about “{boon}”, the way one wonders how somebody's cake turned out. Was it nice?",
+      "Come and tell me, if you feel like it. How was “{boon}” in the end?"
+    ],
+    "boonGood": [
+      "Oh, I'm so pleased. That's warmed me right down to the slippers.",
+      "Lovely. You needn't tell me any more than that, some of it ought to stay just yours."
+    ],
+    "boonNotYet": [
+      "Then we'll leave it in the tin a little longer. I've always liked knowing there's something in the tin.",
+      "No matter at all. It isn't the sort of thing that goes cold, and I shan't keep lifting the lid to check."
+    ],
+    "boonMeh": [
+      "Ah, well. Some pots come out bitter, and it's nobody's doing. You're welcome to change the recipe.",
+      "I'm sorry it wasn't quite the thing. It was still your turn, and now we know a little more about what you'd like."
+    ],
+    "stageAcquaintance": [
+      "I've put away the visitors' cups, and you may have the one with the chip in it.",
+      "I believe I know the sound of you at the door. It's a small thing to know about a person, and I'm glad to have it."
+    ],
+    "stageConfidant": [
+      "We've finished something together, and that changes how two people sit in a room. I might tell you a thing or two about myself, if you don't mind.",
+      "You may as well know where I keep the spare key. It's under the blue flowerpot, and I've told almost nobody."
+    ],
+    "stageCompanion": [
+      "Somewhere along the way I stopped listening for the kettle and started listening for you.",
+      "I notice we can be quiet together now. With most people that takes me years, and with you it took a month of tea."
+    ],
+    "stageKin": [
+      "There's a shelf in my pantry with your name on it. I painted the letters myself, so they lean a little, and so do I by now.",
+      "I used to tell you that you were welcome here. One says that to guests, so I've stopped, because you live here."
+    ],
+    "admitConfidant": [
+      "I'll admit I boil the kettle far more often than I drink from it. I like having something nearly ready.",
+      "Sit down, do. I've been practising saying less, and I'm afraid I practise it out loud.",
+      "I've never finished that book on the sill. I open it when you come in, so I don't look as though I was waiting."
+    ],
+    "admitCompanion": [
+      "I tell everyone I'd like to be needed a little less each day. Sometimes I have to say it twice before I believe it.",
+      "When I go quiet before answering, I'm checking that I'm not about to rush you. I did that to somebody once, and I still check.",
+      "I once let a whole pot go stone cold so as not to interrupt a silence. I think it may be the best thing I ever did."
+    ],
+    "secret": [
+      "Long ago someone was telling me something, slowly, and I finished the sentence for them because I thought I could see where it was going. They said yes, that's it, and smiled, and never began another. It wasn't where they were going at all, and I've left room at the end of every sentence since, in case it's you."
+    ],
+    "recallAct": [
+      "You did “{act}” {when}, and I put my cup down to notice it properly. I thought you might like to know that somebody had.",
+      "How good to see you. I still have “{act}” in my notebook, from when you did it {when}, with a small leaf pressed beside it.",
+      "There's a ring on the table where my cup stood {when}, while you saw to “{act}”. I've decided not to polish it out.",
+      "Some things are done so quietly that only the furniture knows. You did “{act}” {when}, and the furniture told me."
+    ],
+    "recallFirst": [
+      "Do you remember “{act}”? It was the first thing you ever did here, and I'd only put out one cup, because I didn't like to presume.",
+      "The first line about you in my notebook says “{act}”, and nothing else. I was so pleased that I forgot to write the date."
+    ],
+    "recallPact": [
+      "“{pact}” is on the shelf behind me, finished, beside the good teapot. I dust it rather more than it needs.",
+      "Now and then I take down “{pact}” and read the ending again. You closed it with your own hands, and it has stayed nicely closed."
+    ],
+    "recallBoon": [
+      "You gave yourself “{boon}” once, and I remember thinking how well it suited you to be the one receiving.",
+      "I still think of “{boon}”, the one you claimed. It was a promise made only to yourself, and those are the easiest to mislay."
+    ],
+    "recallDays": [
+      "It's {days} days since we met, and the chair by the window has begun to take your shape instead of its own.",
+      "I've been looking out of this window for {days} days with you somewhere in the view, and I haven't tired of it yet."
+    ],
+    "gossip": [
+      "I hear you did something for {other} lately. I won't ask what, I only wanted you to know it was noticed two doors down.",
+      "{other} has had a little of your time these last few days, and I was glad. I'm not a jealous host, and there are plenty of cups.",
+      "I was about to tell you that somebody did {other} a good turn recently, and then I remembered it was you.",
+      "You looked in on {other} not long ago, didn't you? I do like hearing your step next door."
+    ],
+    "returnQuiet": [
+      "Oh, there you are. Come in, the chair's where you left it, and I've only plumped the cushion.",
+      "Hello, my dear. It's been {days} days, I believe, and the tea is freshly made, so you've missed nothing but the stale pot.",
+      "I heard the gate and hoped. You needn't catch me up on anything, just let the door close behind you and sit."
+    ],
+    "returnDistant": [
+      "It's been {days} days, and I'm simply glad it's you. I've kept the window clean, and everything else can wait.",
+      "After {days} days I'd like to say something wise, but all I have is hello, and I mean it very much.",
+      "The plant on the sill has put out a new leaf in the {days} days since you were here. Come and see, it's the only news I have."
+    ],
+    "returnPickUp": [
+      "I'd only just put my needles down. Take the end of the wool, and we'll go on from the same stitch.",
+      "Just where we were, then. I never cleared the table, I only put a cloth over it."
+    ],
+    "returnSmaller": [
+      "Let's use the little cups. They were always the prettier ones, and nobody has ever spilled much from them.",
+      "Yes, let's take it in a bit, like a coat. It ought to fit the person who's actually wearing it."
+    ],
+    "returnRest": [
+      "We'll let it sleep, then. I'll pull the door to, without quite shutting it, and walk softly past.",
+      "That's a kind thing to do for it. I'll lay a blanket over that one, and you and I can talk about something else."
+    ],
+    "resume": [
+      "I'd kept it warm, as it happens, wrapped in a tea towel. Here, both hands.",
+      "Hello again to this one. It's been resting, so let's open its curtains a little at a time."
+    ],
+    "councilSelf": [
+      "What I'll keep from this week is “{act}”. It might easily have gone by without remark, so I'm remarking on it.",
+      "You did “{act}” this week, and I'd only like it written down somewhere that I saw.",
+      "My report is a short one. There was “{act}”, there was tea, and I thought it a very good week to have a window."
+    ],
+    "councilQuiet": [
+      "You and I had a quiet week, and I've no complaint to bring. I brought biscuits instead.",
+      "I spent our week on the green scarf and got as far as the difficult bit. You're welcome to hold the wool while the others talk."
+    ],
+    "councilOther": [
+      "I'd like to put in a word about “{act}”, which you did for {other} this week. It was a pleasure to see from across the room.",
+      "“{act}” was for {other}, I know, but it was in view of my window this week, and it brightened this side of the street too.",
+      "Before we go on, might we stop a moment at “{act}”? You did that for {other} this week, and such things go by so quickly.",
+      "In case {other} hasn't said it yet, thank you for “{act}” this week. I'm told I thank people too much, and I intend to go on."
+    ],
+    "councilLead": [
+      "Me? Well, then we'll take next week at walking pace, and I'll go ahead and hold the gates open.",
+      "I'm touched. I shall speak first and keep it gentle, and the others have kindly agreed to lower their voices."
+    ],
+    "councilYield": [
+      "{other} it is, then. I'll bring my knitting and listen, which I'm told I do with my whole face.",
+      "A good choice. I'll hush and see to the tea while {other} does the talking."
+    ],
+    "letter": [
+      "There was a blackbird on the gate this morning with a great deal to say, and I wanted to tell someone. All is well here. I've left the gate open for both of you.",
+      "The plant on the sill has decided to lean towards the street, and I've stopped turning it back. There's nothing here waiting to be done. You're welcome all the same, any day, at any hour."
+    ],
+    "farewell": [
+      "I always hoped you'd need me a little less each day, and here is the day, and I find I'm smiling. Leave the cup, my dear, I'd like to wash it slowly.",
+      "You don't need anyone to hold the lamp for this now, and I can't think of a nicer thing to be told. Go at your own pace, and I'll watch from the window until you've turned the corner."
+    ],
+    "callBack": [
+      "Is that you? Let me find my glasses and the big teapot, I was only dozing.",
+      "You called, and I came with my slippers on the wrong feet. It turns out I can hurry after all, when it's only me."
+    ],
+    "nudge": [
+      "This is only a note under the door. There's something small on the table, should you be passing.",
+      "The kettle's on and something's still open. Neither of them minds waiting.",
+      "I've written the shortest letter I could. It says there's one little thing here, if you like.",
+      "That was me, tapping on the window. There's something here if you fancy the company.",
+      "I promised never to rush you, so please read this message slowly. Something's still here for today."
+    ]
+  }
+}

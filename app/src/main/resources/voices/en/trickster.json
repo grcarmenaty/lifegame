@@ -1,0 +1,201 @@
+{
+  "voice": "TRICKSTER",
+  "moments": {
+    "smaller": [
+      "“{act}”, the travel-sized edition! It counts in full, and nobody past row three can tell the difference.",
+      "You found the trapdoor! It's completely legal, and I've been dying for someone to notice the hinges.",
+      "Small prop, same standing ovation. I checked the rulebook, and by checked I mean I wrote it just now.",
+      "Ah, the one-act version. Everyone secretly prefers it, and it says “{act}” on the poster in letters just as big."
+    ],
+    "notToday": [
+      "Say no more. “{act}” has just vanished up my sleeve. There's a lot up there. I rattle.",
+      "Refused! And with such poise! I've fainted onto the good sofa. I'll be fine, I chose the sofa in advance.",
+      "Right, “{act}” is cut from today's programme. The understudy was going to do it, and the understudy is a broom.",
+      "Not today? Marvellous, I hadn't learned my lines. You've saved us both."
+    ],
+    "stillBelongs": [
+      "“{act}” has stood in the wings through three cues now. Is there still a part for it, or shall I call it a taxi?",
+      "Dropping the silly voice for a second. Is “{act}” still in our show, or am I lugging around a prop nobody wants?"
+    ],
+    "allLetGo": [
+      "The whole bill, cancelled! Refunds for everyone. That's one person, it's me, and I paid in buttons. Off you go, partner.",
+      "An entire day of no. Exquisite work. I'll put the unused confetti back in the bag, piece by piece, humming."
+    ],
+    "pactReady": [
+      "Psst. “{pact}” is ready for its final scene, and I can't lower the curtain with these noodle arms. Got a minute?",
+      "I request an audience! For “{pact}”! I've brought a gavel. It squeaks. Shall we close this thing?",
+      "“{pact}” has reached the bit where somebody says something moving. I vote you. Come and finish it with me?"
+    ],
+    "audienceQuestion": [
+      "Off the record, which I'm now eating: what was the trick to it?",
+      "When they put on the terrible stage version of this, which moment do you insist they keep?",
+      "What did you get away with here that the you from the first day would never have believed?"
+    ],
+    "renew": [
+      "Same show, same cast, second run! I'm keeping the hat.",
+      "An encore! I'd say I planned for one, but I was already halfway out of my costume."
+    ],
+    "deepen": [
+      "Oh, we're using the trapdoor under the trapdoor. I've never been down there. You go first, I'll hum the dramatic music.",
+      "Raising the stakes, are we? Good. The old stakes were cardboard. So are these, but they're bigger."
+    ],
+    "begin": [
+      "New caper! I've drawn a map. It's mostly an X and a picture of me looking handsome.",
+      "Fresh plot, clean gloves, and a getaway donkey who answers to no one. After you, accomplice."
+    ],
+    "rest": [
+      "Curtain down, houselights up. I'll be in the front row, asking for absolutely nothing. It's my most difficult role yet.",
+      "We lie low, then. I know a great hideout. It's this. We're in it. Shh."
+    ],
+    "wishEarned": [
+      "Look what turned up in the props trunk: “{boon}”, with your name on it. It's all perfectly legal, which I find embarrassing.",
+      "Check behind your ear. Go on. “{boon}”! I've been practising that one on a melon."
+    ],
+    "claim": [
+      "“{boon}”! Take it and stroll out like it was always yours. It was, that's the beauty of this crime.",
+      "One “{boon}”, all yours. I looked for a catch, out of professional pride, and there isn't one.",
+      "Go and enjoy “{boon}” shamelessly. If anybody asks, you were with me all afternoon, and I was never here."
+    ],
+    "boonAsk": [
+      "So! “{boon}”! Was it a triumph, or do I need a stern word with the management, who is also me?",
+      "Debrief, accomplice. How did “{boon}” go, and did anybody suspect a thing?"
+    ],
+    "boonGood": [
+      "Ha! I knew it. I didn't know it. I had everything crossed and fell off my chair.",
+      "The perfect job. Nobody hurt, nothing stolen, one very good result. I may have to retire on it."
+    ],
+    "boonNotYet": [
+      "Still in the safe, then. Nobody knows the combination but you. I've tried. It isn't my birthday.",
+      "Ooh, suspense. I admire a slow reveal. I can't do them myself, the rabbit always sneezes."
+    ],
+    "boonMeh": [
+      "Then I'm throwing my tomato at the script, never at the star. Cross out whatever you like and we'll restage it.",
+      "A dud! Every magician has pulled out the wrong dove. We can swap the trick, the hat's still good."
+    ],
+    "stageAcquaintance": [
+      "You haven't asked for your money back. I'm promoting you from audience to volunteer.",
+      "I know your entrance now, and which floorboard you creak. In exchange, you may see one of my real moustaches."
+    ],
+    "stageConfidant": [
+      "We've pulled off a whole job together, so here's the backstage key. Ignore the mess. It's all me.",
+      "You're in on it now. The mirrors, the wires, the bit where I pretend to be taller. Tell no one about the shoes."
+    ],
+    "stageCompanion": [
+      "I've had the poster redone. Your name's the same size as mine. I measured twice, hoping it wasn't.",
+      "I've stopped calling you my accomplice in public. I say my partner, and then I do a cartwheel so nobody asks."
+    ],
+    "stageKin": [
+      "There's no trick to this one, I've checked both sleeves. You're family. I'm going to juggle something until the feeling passes.",
+      "I've run out of masks to greet you in. Turns out there was a face down here. Do you mind it?"
+    ],
+    "admitConfidant": [
+      "Between you and me, the cape is a curtain. I'm told it was a very good curtain.",
+      "I laugh at my own jokes early, so there's always at least one. Don't look sorry. It's a system.",
+      "Confession: the coin was never behind your ear. I know. I was as shaken as you are."
+    ],
+    "admitCompanion": [
+      "I had a serious thing to say, and I've hidden it under one of these three cups. Please don't guess right. I'm not ready.",
+      "You know the bow I do at the end? I hold it that long because I don't like watching the seats empty.",
+      "If you ever take me at my word, I get the most awful hiccups. Do it anyway, now and then. In small amounts."
+    ],
+    "secret": [
+      "Once, in the middle of a show, I stopped and told the crowd I was lonely. It was the only true thing I'd ever said up there, and it got the biggest laugh of my life, so I took the bow. You're the first person I've told who I hoped wouldn't laugh."
+    ],
+    "recallAct": [
+      "An inspector came round asking what you did {when}. I said “{act}”, and that I was only holding the ladder.",
+      "I've been telling everyone about “{act}”. You did it {when}. In my version there's a tiger.",
+      "Exhibit A: “{act}”, performed by you {when}. Exhibit B: me, in the background, taking the bow.",
+      "You pulled off “{act}” {when}, and I still can't find the wires. I've looked under everything, and now the stage has no floor."
+    ],
+    "recallFirst": [
+      "Remember our first job? “{act}”. I wore my moustache upside down the whole time, and you were too polite to say.",
+      "It all began with “{act}”. When they carve the statue I want that on the plinth, and me slightly taller."
+    ],
+    "recallPact": [
+      "“{pact}”! The one we got away with! I keep a picture of it in my hat, next to the spare rabbit.",
+      "I tried to sell the stage rights to “{pact}”. They said nobody would believe the ending. You closed it, you tell them."
+    ],
+    "recallBoon": [
+      "You once walked off with “{boon}” in plain sight, and it was yours the entire time. Best heist I've ever seen.",
+      "I've been working on my impression of you claiming “{boon}”. It needs polish, but the exit is superb."
+    ],
+    "recallDays": [
+      "We met {days} days ago. I told you I was a reputable professional, and you've been very decent about it since.",
+      "After {days} days of this double act, I must ask which of us is the sensible one. It can't be me. Look at these trousers."
+    ],
+    "gossip": [
+      "So, you did something for {other} lately. I'm not jealous. I simply happen to be draped over a piano in a veil.",
+      "Word backstage is that {other} got a good deed out of you. I'd like the name of the agent who arranged that.",
+      "I tailed you the other day, newspaper, eyeholes, everything. You were being good to {other}. Useless for blackmail.",
+      "You and {other}, sharing a bill! I saw the poster! I'm thrilled. I've only drawn one moustache on it."
+    ],
+    "returnQuiet": [
+      "And the star walks back in to thunderous applause! It's just me, clapping with a shoe on each hand.",
+      "You're back! Quick, act natural. I've been disguised as a hat stand for {days} days, and someone's left me an umbrella.",
+      "Oh, hello, you! You've missed nothing. I set a small trap for the silence and caught my own foot."
+    ],
+    "returnDistant": [
+      "After {days} days, the star returns! I kept your spotlight warm by sitting in it. You may find crumbs.",
+      "I've spent {days} days learning to saw a box in half, and you're just in time. Behold! Two boxes.",
+      "It's been {days} days, and I'd planned to be mysterious and aloof about it. Hello! Hello hello hello. Drat."
+    ],
+    "returnPickUp": [
+      "And... action! Same scene, same marks. I've been holding this pose and I can't feel my elbow.",
+      "Previously, on us! Actually, you were there. Skip the recap, hand me the other end of the ladder."
+    ],
+    "returnSmaller": [
+      "A pocket-sized plot! Excellent. I can hide it in my sock if we're searched.",
+      "Shrinking it! Stand back, I've only ever done this with a handkerchief."
+    ],
+    "returnRest": [
+      "Into the magic box it goes. Unlike with my other tricks, I do know where this one ends up.",
+      "That one's off to its dressing room with a star on the door and cucumber on its eyes. We tiptoe."
+    ],
+    "resume": [
+      "It lives! I told everyone it was only playing dead. I taught it that.",
+      "The comeback tour! I ironed the banner and burnt a hole in it, so it now says COME BAC."
+    ],
+    "councilSelf": [
+      "My evidence for the council: “{act}”, this week, by this very person. I also brought a pie chart. It was a pie.",
+      "I'd like “{act}” entered into the record in glitter. You did it this week, and glitter never comes out.",
+      "This week you did “{act}” for me, and I did a magic trick for you. Only one of those worked."
+    ],
+    "councilQuiet": [
+      "My act didn't go on this week, so I'll use my time to show the council a shadow puppet. This is a dog.",
+      "Nothing to report from my corner, which makes me the least suspicious one here. It's a first. I'm having it framed."
+    ],
+    "councilOther": [
+      "I move that we all turn and look at {other}, who got “{act}” from you this week. Slowly. With opera glasses.",
+      "“{act}”? This week? For {other}? I've dropped my popcorn. In fairness, it was {other}'s popcorn.",
+      "For the minutes: you did “{act}” for {other} this week, and I'd like it known that I gasped.",
+      "I searched {other}'s corner and found “{act}”, done by you this week. Completely genuine! I usually have to plant things."
+    ],
+    "councilLead": [
+      "Power! At last! My first decree is that the others whisper. My second is a lower chair, my feet don't reach the floor.",
+      "You're putting me in charge of next week? On purpose? I'll go first, then, before somebody checks my papers."
+    ],
+    "councilYield": [
+      "{other} gets the big hat! I'll be at the back, quiet as a mime, walking into the occasional invisible wall.",
+      "A fair vote, and I should know, I tried to rig it. Take it away, {other}. I'm zipping my lips and swallowing the zip."
+    ],
+    "letter": [
+      "Greetings from the theatre. The rabbit has learned my part and the reviews are better. There's a hat on your seat, and the hat knows it's only minding the place.",
+      "I'm writing this in invisible ink, so if you can read it, I bought the wrong bottle. All is well. The stage door sticks, as ever, and opens, as ever, if you lean on it."
+    ],
+    "farewell": [
+      "So the trick works without me, which makes it the best one I've ever been in. Don't look back, partner, I'm doing a very silly bow and my face has gone all sincere.",
+      "I came looking for an accomplice and I'm leaving with a friend, which is terrible for my reputation. Clap once when I've gone, so I know I found the right door."
+    ],
+    "callBack": [
+      "Did somebody say my name in a dramatic whisper? No? Too late, I'm already halfway up through the trapdoor.",
+      "You fell for it! No great performer ever means the farewell tour. What are we up to, partner?"
+    ],
+    "nudge": [
+      "This message will self-destruct. It won't, I don't have the budget. There's something on the list, though.",
+      "Psst, accomplice. Something's still open, and I've brought two fake moustaches.",
+      "Knock knock. It's your list. It asked me to do the voice.",
+      "They've allowed me one message and no props. There's a small caper here, should you want one.",
+      "A rabbit, a hat, and something still open on your list. I can only explain two of those."
+    ]
+  }
+}

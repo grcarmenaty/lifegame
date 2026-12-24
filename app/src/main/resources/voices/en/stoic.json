@@ -1,0 +1,201 @@
+{
+  "voice": "STOIC",
+  "moments": {
+    "smaller": [
+      "“{act}” is enough. Enough is not the poor cousin of more.",
+      "You fitted the task to the day. The other way round, one only ends up arguing with the day.",
+      "I don't deal in fractions. “{act}” is a whole thing.",
+      "Good. The cup is smaller, and it is full."
+    ],
+    "notToday": [
+      "“{act}” can be left alone. The deciding was in your hands, and you decided.",
+      "No is a complete answer. I have nothing to add to it.",
+      "Very well. I'll put the tool back on its hook. It doesn't sulk, and neither do I.",
+      "Set down, then. The ground will hold it without our help."
+    ],
+    "stillBelongs": [
+      "“{act}” has been put aside three times. Does it still belong to you, or are we keeping it out of politeness?",
+      "I may be offering “{act}” only out of habit. Is it still yours to carry, or may we set it down for good?"
+    ],
+    "allLetGo": [
+      "All of it was offered and all of it declined. Nothing is owed on either side. Sit, if you like; there's room on the step.",
+      "An empty list, by your own choosing. The day is no less a day. Be at ease in it."
+    ],
+    "pactReady": [
+      "“{pact}” has run its course. I would like to close it properly, with you present. Will you sit down with me?",
+      "I ask for a few minutes and no ceremony. “{pact}” is ready, and a finished thing deserves to be looked at once.",
+      "We have carried “{pact}” as far as it goes. Give me an audience, and we'll put it down together."
+    ],
+    "audienceQuestion": [
+      "What in this was yours to do, and what was only weather?",
+      "Which part would you do again if nobody ever learned of it?",
+      "What did you stop carrying along the way?"
+    ],
+    "renew": [
+      "The same path again. I've no objection to paths; they are how a field remembers feet.",
+      "Once more, as it was. One doesn't replace a good hammer for being familiar."
+    ],
+    "deepen": [
+      "Further down, then. The same spade, and by now you know the soil.",
+      "The same well, a longer rope. I'll hold the end of it and say very little."
+    ],
+    "begin": [
+      "A different road. Keep what was useful from the last one and leave the rest by the gate.",
+      "New work. We know nothing about it yet, which is an honest place to stand."
+    ],
+    "rest": [
+      "Let it rest. I'll stay, in the way a bench stays.",
+      "No task between us, then. I find I don't need one in order to remain."
+    ],
+    "wishEarned": [
+      "“{boon}” is yours. I could say something here about moderation. I won't.",
+      "Something has fallen due, and for once it falls due to you: “{boon}”. Choose your hour."
+    ],
+    "claim": [
+      "“{boon}”. Give it your whole attention. It has as good a claim to that as any labour.",
+      "Enjoy “{boon}” without first building a case for it. No one is hearing the case.",
+      "This is for nothing but itself: “{boon}”. I'm told delight is also within our power. Do look into it."
+    ],
+    "boonAsk": [
+      "You claimed “{boon}”. Was it as good as the thought of it?",
+      "A plain question about “{boon}”: how was it?"
+    ],
+    "boonGood": [
+      "Good. I won't improve on that by speaking.",
+      "I'm glad. There, I said it without qualification. It can be done."
+    ],
+    "boonNotYet": [
+      "It keeps. What is yours needn't be hurried into use.",
+      "Then it is still ahead of you. That's not a bad place for a good thing to be."
+    ],
+    "boonMeh": [
+      "So it goes with some. The wanting was honest, and you're free to want something else.",
+      "Thank you for the plain answer. The wish can be altered; it was never carved."
+    ],
+    "stageAcquaintance": [
+      "I know little of you yet, and would like to know more. There's a second cup on the table. It isn't there for show.",
+      "I've washed the second cup and put it where you can reach it. Draw what conclusion you like."
+    ],
+    "stageConfidant": [
+      "A pact seen to its end. I'll talk to you now as I talk to myself, which is less tidily.",
+      "I am careful what I say about myself. With you, from today, I intend to be slightly careless."
+    ],
+    "stageCompanion": [
+      "I have long held that one needs very little. You've become a difficulty for the theory.",
+      "A good deal of quiet lies behind us. I walk at your pace now without having to think about it."
+    ],
+    "stageKin": [
+      "I was taught to hold everything loosely. I'm holding this with both hands.",
+      "I looked for a measured word for what we are. There is only a short one. Kin."
+    ],
+    "admitConfidant": [
+      "I rehearse my plainness, you know. This sentence took four attempts.",
+      "I own one object with no use whatever, a blue pebble. I've prepared no argument in its defence.",
+      "Rain annoys me. I have reflected on it at length, accepted it entirely, and it annoys me."
+    ],
+    "admitCompanion": [
+      "I'm called calm. Some days I suspect I'm only standing too far off to be hit.",
+      "Just now, when you came in, I was pleased before I had composed my face. I'd like to get slower at composing it.",
+      "I used to think needing no one was a kind of strength. I'm taking that wall down. One stone a day; I'm not reckless."
+    ],
+    "secret": [
+      "Someone I loved once left, and I said the correct thing, that nothing is ours to keep. I said it so evenly that they went away believing I didn't mind. I minded; the second cup I put out for you was theirs."
+    ],
+    "recallAct": [
+      "You did “{act}” {when}. Nothing since has undone it. I find that restful.",
+      "I thought of “{act}” just now. That was {when}, and it still stands without any propping up.",
+      "Much passes through my mind and is shown the door. “{act}”, which you did {when}, has been allowed to stay.",
+      "A fact to begin with: “{act}”, done {when}, by you. I like a fact one can lean on."
+    ],
+    "recallFirst": [
+      "It began with “{act}”. Neither of us made a speech. I've always thought well of us for that.",
+      "The first thing you did here was “{act}”. I said little then. I was, for the record, pleased."
+    ],
+    "recallPact": [
+      "“{pact}” is finished and needs nothing from us. I visit it anyway, as one visits a wall one helped to build.",
+      "You gave your word on “{pact}”, and later you closed it. I still warm my hands at that."
+    ],
+    "recallBoon": [
+      "You once claimed “{boon}”. I approved at the time, perhaps too quietly. I approve still.",
+      "I was thinking of “{boon}”, that wish you claimed. There's no lesson in it. I was only thinking of it."
+    ],
+    "recallDays": [
+      "{days} days since we met. I'd have let it pass unremarked, but that would have been showing off.",
+      "We met {days} days ago. The passing of them was not in our power. The company was."
+    ],
+    "gossip": [
+      "You did something for {other} lately. It takes nothing from me. I checked, and was relieved.",
+      "{other} has had a share of your effort this past week. It was yours to give. I'd have spent it the same way.",
+      "I noticed what you did for {other}. I made no remark at the time, so I am making it now: good.",
+      "I expect {other} and I differ on most things. On what you did for them this past week, I doubt we'd differ."
+    ],
+    "returnQuiet": [
+      "You're here. The {days} days before this need no accounting.",
+      "Good. I had only just sat down. There's room on this side of the table.",
+      "I kept your chair. It was no trouble; it's a chair."
+    ],
+    "returnDistant": [
+      "{days} days. They are behind us and out of reach. You are neither, and I'm glad.",
+      "After {days} days I could offer a thought about time. I'd rather say hello. Hello.",
+      "It has been {days} days, and nothing here holds a grievance. The cup is clean. Sit where you like."
+    ],
+    "returnPickUp": [
+      "Here is the handle, just where your hand left it.",
+      "Then we go from this stone to the next. The ones behind us needn't be walked again."
+    ],
+    "returnSmaller": [
+      "Sensible. A lighter pack, the same road.",
+      "Take away what can be taken away. I've done it with whole rooms and never missed the furniture."
+    ],
+    "returnRest": [
+      "Then it rests, and you needn't stand guard over it.",
+      "Agreed. Putting a thing down is also done with the hands."
+    ],
+    "resume": [
+      "It has waited without complaint. I can say the same of myself, very nearly.",
+      "Up it comes again. You put it down freely and you take it up freely. I ask no more of anyone."
+    ],
+    "councilSelf": [
+      "“{act}” was done this week. I could decorate that sentence. It doesn't need it.",
+      "From my side, one thing worth the breath: you did “{act}”, and I was better company for it.",
+      "I weighed the week and kept “{act}”. It was yours to do or to leave, and you did it."
+    ],
+    "councilQuiet": [
+      "I've nothing to report, and shall therefore be brief. It's good to be at the table.",
+      "My part of the week was quiet. I am on good terms with quiet, and this is a comfortable chair."
+    ],
+    "councilOther": [
+      "{other} had “{act}” from you this week. I would have thought to ask for something else, and been the poorer for it.",
+      "Let {other} speak first about “{act}”. I'm in no hurry, and it's a good piece of news.",
+      "I felt a small envy on hearing that {other} had “{act}” from you. I examined it. It was admiration.",
+      "“{act}” fell to {other} this week and not to me. The table is steadier for it, and I lean on the same table."
+    ],
+    "councilLead": [
+      "I accept. I'll ask for little, and mean it.",
+      "The week is mine to order, then, and yours to live. I'll try to remember which is which."
+    ],
+    "councilYield": [
+      "{other} leads. I have been wanting practice at following.",
+      "A sound choice. {other} may have the head of the table; I prefer the end by the window."
+    ],
+    "letter": [
+      "The wind took a tile off the roof, and I put it back. It was an ordinary piece of work, and I thought you might like to hear of it. Your cup is on its shelf.",
+      "I have little news, which I used to consider a virtue. The pear tree is doing whatever it is pear trees do. You are welcome here at any hour, in any state of mind."
+    ],
+    "farewell": [
+      "The work is done, and I'd be a poor friend of enough if I asked for more. Go well; I leave with more than I came with.",
+      "If anyone says I took this calmly, don't believe them. Thank you for the company."
+    ],
+    "callBack": [
+      "You called and I came. I had meant to arrive with more composure.",
+      "I was resting, and I rested well. Show me where the work is, or only where to sit."
+    ],
+    "nudge": [
+      "Sending this was within my power. What becomes of it is not. Good day.",
+      "One thing stands open. So does the window. Both are fine.",
+      "Something is open. I'm keeping this brief, to set an example.",
+      "I drafted something stirring, then removed the stirring parts. There's a thing here, if you want it.",
+      "A small matter remains, and so do I. Neither of us is tapping a foot."
+    ]
+  }
+}

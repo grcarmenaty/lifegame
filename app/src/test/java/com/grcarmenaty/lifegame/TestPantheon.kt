@@ -33,7 +33,7 @@ class TestPantheon(start: Calendar = at(2026, 1, 12, 9)) : AutoCloseable {
         db.daemonDao(), db.questDao(), db.boonDao(), db.dialogueDao(),
         sharedEngine, DialogueStateStore(db.dialogueDao(), clock), db.epicChapterDao(),
         AttentionDecay(db.daemonDao(), db.dialogueDao(), NotificationPrefs(context)) { true },
-        db.personalDateDao(), UserPrefs(context), db.actLogDao(), RoomTransactor(db), clock,
+        db.personalDateDao(), UserPrefs(context), db.actLogDao(), db.boonClaimDao(), RoomTransactor(db), clock,
     )
 
     suspend fun summon(
@@ -45,6 +45,8 @@ class TestPantheon(start: Calendar = at(2026, 1, 12, 9)) : AutoCloseable {
         name, "my days", voice, "a slow coffee",
         listOf(PantheonRepository.NewMajorSpec("Keep walking", minors = minors)), theme,
     )
+
+    suspend fun boon(daemonId: Long) = db.boonDao().getForDaemon(daemonId).first()
 
     suspend fun majors(daemonId: Long): List<MajorQuest> = db.questDao().getMajorsForDaemon(daemonId)
     suspend fun minors(daemonId: Long): List<MinorQuest> =

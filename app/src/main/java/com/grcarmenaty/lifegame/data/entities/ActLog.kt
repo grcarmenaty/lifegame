@@ -39,10 +39,16 @@ data class ActLog(
     val title: String,
     val weight: Int,
     val completedAt: Long,
+    /** Local day of [completedAt]. */
+    val day: Long = 0,
+    /** Days of company it is worth, see [MinorQuest.companyWorth]. */
+    val company: Int = 1,
     /** The minor's `lastCompletedAt` before this act; undo restores it. */
     val previousCompletedAt: Long? = null,
     /** The minor's window counter before this act; undo restores it. */
     val previousWindowCount: Int = 0,
-    /** Boon credited by this act, if it tipped the accrual counter. */
+    /** Refusals in a row before this act; undo restores them. */
+    val previousDeclines: Int = 0,
+    /** Unused since v0.0.20: wishes come from pacts, not acts. */
     val grantedBoonId: Long? = null,
 )

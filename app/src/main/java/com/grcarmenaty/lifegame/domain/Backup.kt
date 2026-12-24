@@ -2,6 +2,7 @@ package com.grcarmenaty.lifegame.domain
 
 import com.grcarmenaty.lifegame.data.entities.ActLog
 import com.grcarmenaty.lifegame.data.entities.Boon
+import com.grcarmenaty.lifegame.data.entities.BoonClaim
 import com.grcarmenaty.lifegame.data.entities.CooldownPlay
 import com.grcarmenaty.lifegame.data.entities.Daemon
 import com.grcarmenaty.lifegame.data.entities.DaemonState
@@ -48,9 +49,11 @@ data class PantheonBackup(
     val userBirthdayMonthDay: String? = null,
     // v5 addition (v0.0.19) — the history of completed acts.
     val actLog: List<ActLog> = emptyList(),
+    // v6 addition (v0.0.20).
+    val boonClaims: List<BoonClaim> = emptyList(),
 ) {
     companion object {
-        const val CURRENT_FORMAT_VERSION = 5
+        const val CURRENT_FORMAT_VERSION = 6
         const val MIN_SUPPORTED_FORMAT_VERSION = 1
     }
 }

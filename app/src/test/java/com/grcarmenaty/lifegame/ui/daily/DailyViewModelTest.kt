@@ -15,7 +15,6 @@ import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -31,36 +30,87 @@ class DailyViewModelTest {
     @Before fun main() = Dispatchers.setMain(Dispatchers.Default)
     @After fun close() { Dispatchers.resetMain(); p.close() }
 
-    @Test fun finished_acts_stay_until_the_day_turns_then_come_back() = runBlocking {
-        p.summon()
-        val vm = DailyViewModel(p.repo) { p.now }
-        val watcher = CoroutineScope(Dispatchers.Default)
-        watcher.launch { vm.state.collect { } } // the screen, left open
-        suspend fun until(what: (DaemonDailyBlock) -> Boolean) = withTimeout(5_000) {
-            vm.state.first { s -> s.daemons.singleOrNull()?.let(what) == true }.daemons.single()
+    private fun screen(block: suspend (DailyViewModel, suspend ((DaemonDailyBlock) -> Boolean) -> DaemonDailyBlock) -> Unit) =
+        runBlocking {
+            val vm = DailyViewModel(p.repo) { p.now }
+            val watcher = CoroutineScope(Dispatchers.Default)
+            watcher.launch { vm.state.collect { } } // the screen, left open
+            try {
+                block(vm) { what ->
+                    withTimeout(5_000) {
+                        vm.state.first { s -> s.daemons.singleOrNull()?.let(what) == true }.daemons.single()
+                    }
+                }
+            } finally { watcher.cancel() }
         }
 
-        val open = until { it.status == DayStatus.OPEN && it.speech != null }
-        val act = open.majorGroups.single().acts.single()
-        assertEquals(0, act.doneToday)
+    private val DaemonDailyBlock.asks get() = pacts.flatMap { it.asks }
+    private val DaemonDailyBlock.more get() = pacts.flatMap { it.more }
 
-        vm.completeMinor(act.minor.id)
+    @Test fun finished_acts_stay_until_the_day_turns_then_come_back() = screen { vm, until ->
+        p.summon()
+        val open = until { it.status == DayStatus.OPEN }
+        val act = open.asks.single()
+        vm.complete(act.minor.id)
         val done = until { it.status == DayStatus.DONE }
-        assertEquals(1, done.majorGroups.single().acts.single().doneToday)
-        assertNotNull(done.speech)
+        assertEquals(1, done.asks.single().doneToday)
 
         vm.undo(act.minor.id, open.daemon.id)
         until { it.status == DayStatus.OPEN }
-        vm.completeMinor(act.minor.id)
+        vm.complete(act.minor.id)
         until { it.status == DayStatus.DONE }
 
         // Overnight with the app still open, then back to the foreground.
         p.moveTo(1, 8)
         vm.onResume()
-        val stored = suspend { p.state(open.daemon.id).greetingText }
-        val morning = until { it.status == DayStatus.OPEN && it.speech != null }
-        assertEquals("last night's reply must not hide the new greeting", stored(), morning.speech)
-        assertEquals(0, morning.majorGroups.single().acts.single().doneToday)
-        watcher.cancel()
+        val morning = until { it.status == DayStatus.OPEN }
+        assertEquals("last night's reply must not hide the new greeting",
+            p.state(open.daemon.id).greetingText, morning.speech)
+    }
+
+    @Test fun the_day_asks_for_three_and_keeps_the_rest_within_reach() = screen { vm, until ->
+        p.summon(minors = List(6) { TestPantheon.daily("Act $it") })
+        val start = until { it.status == DayStatus.OPEN }
+        assertEquals(3, start.asks.size)
+        assertEquals(3, start.more.size)
+        start.asks.forEach { vm.complete(it.minor.id) }
+        val done = until { it.status == DayStatus.DONE }
+        assertEquals("nothing new slides in", start.asks.map { it.minor.id }.toSet(), done.asks.map { it.minor.id }.toSet())
+        vm.complete(done.more.first().minor.id)
+        until { it.asks.size == 4 }
+    }
+
+    @Test fun putting_everything_off_still_closes_the_day() = screen { vm, until ->
+        p.summon()
+        val open = until { it.status == DayStatus.OPEN }
+        vm.decline(open.asks.single(), open)
+        val off = until { it.status == DayStatus.LET_GO }
+        assertEquals(true, off.asks.single().isDeclined)
+        vm.undoDecline(off.asks.single(), off)
+        until { it.status == DayStatus.OPEN }
+    }
+
+    @Test fun smaller_asks_for_words_only_once() = screen { vm, until ->
+        p.summon()
+        val open = until { it.status == DayStatus.OPEN }
+        vm.smaller(open.asks.single(), open)
+        assertEquals("Walk", vm.shrinking.value?.title)
+        vm.shrink(open.asks.single(), "Shoes on", open)
+        val small = until { it.asks.single().isSmall }
+        assertEquals("Shoes on", small.asks.single().title)
+        vm.backToFull(small.asks.single(), small)
+        val full = until { !it.asks.single().isSmall }
+        vm.smaller(full.asks.single(), full)
+        until { it.asks.single().isSmall }
+    }
+
+    @Test fun a_mixed_day_does_not_claim_the_whole_list() = screen { vm, until ->
+        p.summon(minors = List(2) { TestPantheon.daily("Act $it") })
+        val open = until { it.asks.size == 2 }
+        vm.decline(open.asks[0], open)
+        vm.complete(open.asks[1].minor.id)
+        val end = until { it.status == DayStatus.DONE }
+        assertEquals(false, com.grcarmenaty.lifegame.domain.dialogue.VoiceMoments.DAY_CLOSED
+            .getValue(end.voice).any { it in end.speech })
     }
 }
