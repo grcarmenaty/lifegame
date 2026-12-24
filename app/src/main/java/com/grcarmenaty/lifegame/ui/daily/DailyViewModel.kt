@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.grcarmenaty.lifegame.data.entities.ActLog
 import com.grcarmenaty.lifegame.data.entities.Boon
 import com.grcarmenaty.lifegame.data.entities.BoonClaim
+import com.grcarmenaty.lifegame.data.entities.CouncilRecord
 import com.grcarmenaty.lifegame.data.entities.Daemon
 import com.grcarmenaty.lifegame.data.entities.DaemonState
 import com.grcarmenaty.lifegame.data.entities.MajorQuest
@@ -14,7 +15,8 @@ import com.grcarmenaty.lifegame.domain.AskPlanner
 import com.grcarmenaty.lifegame.domain.LocalDay
 import com.grcarmenaty.lifegame.domain.PantheonRepository
 import com.grcarmenaty.lifegame.domain.VoicePreset
-import com.grcarmenaty.lifegame.domain.attention.AttentionMath
+import com.grcarmenaty.lifegame.domain.bond.Bond
+import com.grcarmenaty.lifegame.domain.bond.BondStage
 import com.grcarmenaty.lifegame.domain.dialogue.VoiceBook
 import com.grcarmenaty.lifegame.domain.dialogue.VoiceBook.Slot
 import com.grcarmenaty.lifegame.domain.dialogue.VoiceMoments
@@ -38,6 +40,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -45,7 +48,12 @@ import kotlinx.coroutines.launch
 data class DailyState(
     val loading: Boolean = true,
     val daemons: List<DaemonDailyBlock> = emptyList(),
-    val pendingLevelUps: List<PendingLevelUp> = emptyList(),
+    /** Set on the first visit after a while, until it is answered. */
+    val homecoming: Homecoming? = null,
+    /** The Sunday whose council waits for the user. */
+    val council: Long? = null,
+    /** Daemons thanked and laid to rest. */
+    val atRest: List<Daemon> = emptyList(),
 )
 
 /** Where a daemon's day stands. Decides what it says and shows. */
@@ -74,8 +82,12 @@ enum class DayStatus {
 data class DaemonDailyBlock(
     val daemon: Daemon,
     val voice: VoicePreset,
-    val level: Int,
-    val levelProgress: Float,
+    val bond: Bond,
+    /** A stage reached and not yet celebrated. */
+    val newStage: BondStage?,
+    /** Chosen at council to speak first this week. */
+    val leads: Boolean,
+    val ownLine: String?,
     val status: DayStatus,
     val mood: Mood,
     val speech: String,
@@ -110,12 +122,8 @@ data class ActItem(
     val isDeclined: Boolean,
 )
 
-/** Daemons whose computed level has risen above their `lastSeenLevel`. */
-data class PendingLevelUp(
-    val daemonId: Long,
-    val daemonName: String,
-    val newLevel: Int,
-)
+/** The closest daemon speaks first when the user comes back. */
+data class Homecoming(val block: DaemonDailyBlock, val daysAway: Long)
 
 /** Something that just happened, and how to take it back. */
 class Notice(val message: String, val undo: (suspend () -> Unit)? = null)
@@ -171,6 +179,8 @@ class DailyViewModel(
             }
         },
     ).map { dayPartKey() }.distinctUntilChanged()
+        // Before anything is read, so a return shows from the first frame.
+        .onEach { repository.noteVisit() }
 
     /** One daemon's facts, before the pantheon decides who asks what. */
     private data class Facts(
@@ -183,6 +193,7 @@ class DailyViewModel(
         val boons: List<Boon>,
         val claims: List<BoonClaim>,
         val state: DaemonState?,
+        val bond: Bond,
     )
 
     val state: StateFlow<DailyState> =
@@ -192,8 +203,10 @@ class DailyViewModel(
                     else combine(daemons.map(::factsFlow)) { it.toList() }
                 combine(facts, replies) { all, said ->
                     all to said.filterValues { it.part == part }.mapValues { it.value.line }
-                }.mapLatest { (all, said) -> assemble(all, said, part) }
+                }.combine(repository.observeCouncils()) { (all, said), councils -> Triple(all, said, councils) }
+                    .mapLatest { (all, said, councils) -> assemble(all, said, councils, part) }
             }
+            .combine(repository.observeRetired()) { state, atRest -> state.copy(atRest = atRest) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DailyState())
 
     /** The screen came to the foreground; "now" may have moved. */
@@ -219,33 +232,44 @@ class DailyViewModel(
                 ::Triple,
             ),
             combine(repository.observeBoons(daemon.id), repository.observeClaims(daemon.id), ::Pair),
-            repository.observeDaemonState(daemon.id),
-        ) { (active, paused), (today, company, lastDay), (boons, claims), state ->
-            Facts(daemon, active, paused, today, lastDay, company, boons, claims, state)
+            combine(repository.observeDaemonState(daemon.id), repository.observeBond(daemon), ::Pair),
+        ) { (active, paused), (today, company, lastDay), (boons, claims), (state, bond) ->
+            Facts(daemon, active, paused, today, lastDay, company, boons, claims, state, bond)
         }
     }
 
-    private suspend fun assemble(all: List<Facts>, said: Map<Long, String>, part: String): DailyState {
+    private suspend fun assemble(
+        all: List<Facts>, said: Map<Long, String>, councils: List<CouncilRecord>, part: String,
+    ): DailyState {
         val now = clock()
         val day = LocalDay.of(now)
+        val leader = councils.firstOrNull { it.leadsOn(day) }?.leaderId
+        val away = all.filter { it.state?.awaySince != null }
         val asks = AskPlanner.plan(
             all.map { f ->
                 AskPlanner.Seat(
                     f.daemon.id,
                     f.pacts.flatMap { it.second }.filter { repository.isAvailableOn(it, now) },
+                    isLight = f.state?.lightOn == day,
                 )
             },
             day,
+            leader,
         )
-        val blocks = all.map { f -> block(f, asks[f.daemon.id].orEmpty().toSet(), said[f.daemon.id], part, now, day) }
+        val blocks = all.map { f ->
+            val block = block(f, asks[f.daemon.id].orEmpty().toSet(), said[f.daemon.id], part, now, day)
+                .copy(leads = f.daemon.id == leader)
+            // Coming back is one matter; the rest can wait until it's settled.
+            if (away.isEmpty()) block else block.copy(newStage = null, askAbout = null, inDoubt = null)
+        }
+        val speaker = away.sortedBy { it.daemon.id }.maxByOrNull { it.bond.stage }
         return DailyState(
             loading = false,
             daemons = blocks,
-            pendingLevelUps = all.mapNotNull { f ->
-                val s = f.state ?: return@mapNotNull null
-                val level = AttentionMath.levelFor(s.attentionPoints)
-                if (level > s.lastSeenLevel) PendingLevelUp(f.daemon.id, f.daemon.name, level) else null
+            homecoming = speaker?.let { f ->
+                Homecoming(blocks.first { it.daemon.id == f.daemon.id }, day - f.state!!.awaySince!!)
             },
+            council = repository.councilWaiting(councils, all.map { it.daemon }).takeIf { away.isEmpty() },
         )
     }
 
@@ -300,27 +324,42 @@ class DailyViewModel(
             DayStatus.LET_GO -> listOfNotNull(reply, VoiceBook.say(voice, Slot.ALL_LET_GO, day)).joinToString("\n")
             DayStatus.RESTING -> repository.dailyGreeting(f.daemon.id, restingDay = true)
                 ?: VoiceMoments.restingDay(voice)
-            DayStatus.PAUSED -> VoiceBook.say(voice, Slot.REST, day)
+            DayStatus.PAUSED -> reply ?: VoiceBook.say(voice, Slot.REST, day)
             // Asked only when the answer will be shown: asking uses the
             // line up. The repository keeps words that still hold.
             else -> reply ?: repository.dailyGreeting(f.daemon.id).orEmpty()
         }
-        val attention = f.state?.attentionPoints ?: 0
-        val level = AttentionMath.levelFor(attention)
         return DaemonDailyBlock(
             daemon = f.daemon,
             voice = voice,
-            level = level,
-            // At the top there is no next level: the bar stays full.
-            levelProgress = if (level >= AttentionMath.MAX_LEVEL) 1f
-                            else AttentionMath.levelProgress(attention),
+            bond = f.bond,
+            newStage = f.bond.stage.takeIf { it.ordinal > (f.state?.stageSeen ?: 0) },
+            leads = false,
+            ownLine = f.state?.ownLine,
             status = status,
             mood = when {
                 status == DayStatus.DONE -> Mood.CONTENT
                 // Nothing was asked, so silence means nothing.
-                f.pacts.isEmpty() -> Mood.NEAR
-                day - (f.lastActDay ?: LocalDay.of(f.daemon.createdAt)) >= QUIET_AFTER_DAYS -> Mood.QUIET
-                else -> Mood.NEAR
+                asked.isEmpty() -> Mood.NEAR
+                else -> {
+                    val near = listOfNotNull(
+                        f.lastActDay, f.state?.nearSince, LocalDay.of(f.daemon.createdAt),
+                        f.pacts.maxOfOrNull { (pact, _) -> LocalDay.of(pact.createdAt) },
+                    ).max()
+                    // A weekly habit isn't quiet on its sixth day.
+                    val cadences = f.pacts.flatMap { it.second }.map { it.cadence }
+                    val rhythm = when {
+                        MinorQuest.CADENCE_DAILY in cadences -> 0
+                        MinorQuest.CADENCE_WEEKLY in cadences -> 6
+                        MinorQuest.CADENCE_MONTHLY in cadences -> 30
+                        else -> 0
+                    }
+                    when {
+                        day - near >= DISTANT_AFTER_DAYS + rhythm -> Mood.DISTANT
+                        day - near >= QUIET_AFTER_DAYS + rhythm -> Mood.QUIET
+                        else -> Mood.NEAR
+                    }
+                }
             },
             speech = speech,
             pacts = groups,
@@ -426,7 +465,40 @@ class DailyViewModel(
         reply(block.daemon.id, VoiceBook.say(block.voice, slot, claim.id))
     }
 
-    fun acknowledgeLevelUp(daemonId: Long) = act { repository.acknowledgeLevelUp(daemonId) }
+    // ---- Between the two of you ----
+
+    fun celebrate(block: DaemonDailyBlock) = act {
+        val boon = repository.celebrateStage(block.daemon.id) ?: return@act
+        _notices.emit(Notice("A wish is yours: ${boon.text}"))
+    }
+
+    fun comeBack(home: Homecoming, answer: PantheonRepository.Return) = act {
+        repository.answerReturn(home.block.daemon.id, answer)
+        val slot = when (answer) {
+            PantheonRepository.Return.PICK_UP -> Slot.RETURN_PICK_UP
+            PantheonRepository.Return.SMALLER -> Slot.RETURN_SMALLER
+            PantheonRepository.Return.REST -> Slot.RETURN_REST
+        }
+        reply(home.block.daemon.id, VoiceBook.say(home.block.voice, slot, LocalDay.of(clock())))
+        // Without a small version on record, ask for one: "small" should mean it.
+        if (answer == PantheonRepository.Return.SMALLER) {
+            val left = repository.todaysAsks()[home.block.daemon.id].orEmpty()
+            _shrinking.value = home.block.pacts.flatMap { it.asks + it.more }
+                .firstOrNull { it.minor.id in left && it.minor.smallerTitle == null }
+        }
+    }
+
+    /** A daemon at rest is called back, and says so. */
+    fun wake(daemon: Daemon) = act {
+        repository.callBack(daemon.id)
+        reply(daemon.id, VoiceBook.say(VoicePreset.fromKey(daemon.voicePreset), Slot.CALL_BACK, LocalDay.of(clock())))
+    }
+
+    fun skipCouncil(sunday: Long) = act { repository.concludeCouncil(sunday, leaderId = null) }
+
+    fun setOwnLine(daemonId: Long, line: String) = act { repository.setOwnLine(daemonId, line) }
+
+    fun writeWords(chapterId: Long, text: String) = act { repository.writeWords(chapterId, text) }
 
     // ---- Helpers ----
 
@@ -460,6 +532,7 @@ class DailyViewModel(
     companion object {
         /** Days without an act before a daemon goes quiet. */
         const val QUIET_AFTER_DAYS = 3
+        const val DISTANT_AFTER_DAYS = 7
 
         /** Hours at which the repository's time of day changes, plus midnight. */
         private val DAY_PART_STARTS = listOf(0, 5, 12, 17, 21)

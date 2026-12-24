@@ -64,12 +64,16 @@ import com.grcarmenaty.lifegame.domain.DaemonFaceSuggestions
 import com.grcarmenaty.lifegame.domain.LifeTheme
 import com.grcarmenaty.lifegame.domain.PantheonRepository
 import com.grcarmenaty.lifegame.domain.VoicePreset
+import com.grcarmenaty.lifegame.domain.dialogue.VoiceBook
 import com.grcarmenaty.lifegame.ui.common.CadencePicker
 import com.grcarmenaty.lifegame.ui.common.ChoiceCard
+import com.grcarmenaty.lifegame.ui.common.DaemonPortrait
 import com.grcarmenaty.lifegame.ui.common.DurationPicker
 import com.grcarmenaty.lifegame.ui.common.FacePicker
 import com.grcarmenaty.lifegame.ui.common.ThemePicker
 import com.grcarmenaty.lifegame.ui.common.VoicePresetPicker
+import com.grcarmenaty.lifegame.ui.common.spoken
+import com.grcarmenaty.lifegame.ui.theme.SpeechStyle
 import com.grcarmenaty.lifegame.ui.theme.pantheonTopBarColors
 import kotlinx.coroutines.launch
 
@@ -95,6 +99,7 @@ fun DaemonEditScreen(
     var addingBoon by rememberSaveable { mutableStateOf(false) }
     var changingTheme by rememberSaveable { mutableStateOf(false) }
     var vanishing by rememberSaveable { mutableStateOf(false) }
+    var thanking by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(viewModel) {
         viewModel.notices.collect { notice ->
@@ -192,14 +197,15 @@ fun DaemonEditScreen(
                 state.daemonState?.notificationsEnabled ?: true,
                 viewModel::setMessages,
             )
-            SwitchRow(
-                "Never lose level",
-                "Time apart won't lower the level you've reached.",
-                state.daemonState?.decayDisabled ?: false,
-                viewModel::setDecayPaused,
-            )
 
             Section("Farewell")
+            Text(
+                "When their work is done, you can thank them and lay them to rest. They keep " +
+                    "their Scripture, and you can call them back.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            OutlinedButton(onClick = { thanking = true }) { Text("Thank ${daemon.name}") }
             OutlinedButton(
                 onClick = { vanishing = true },
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
@@ -259,6 +265,24 @@ fun DaemonEditScreen(
         },
         confirmButton = { TextButton(onClick = { changingTheme = false }) { Text("Cancel") } },
     )
+    val leaving = state.daemon
+    if (thanking && leaving != null) {
+        val voice = VoicePreset.fromKey(leaving.voicePreset)
+        AlertDialog(
+            onDismissRequest = { thanking = false },
+            icon = { DaemonPortrait(DaemonFaceSuggestions.faceForDaemon(leaving), voice, size = 112.dp) },
+            title = { Text(leaving.name) },
+            text = { Text(spoken(VoiceBook.say(voice, VoiceBook.Slot.FAREWELL, leaving.id)), style = SpeechStyle) },
+            confirmButton = {
+                TextButton(onClick = {
+                    thanking = false
+                    NotificationManagerCompat.from(context).cancel(daemonId.toInt())
+                    viewModel.layToRest(onVanished)
+                }) { Text("Lay to rest") }
+            },
+            dismissButton = { TextButton(onClick = { thanking = false }) { Text("Not yet") } },
+        )
+    }
     if (vanishing) AlertDialog(
         onDismissRequest = { vanishing = false },
         title = { Text("Vanish ${state.daemon?.name}?") },

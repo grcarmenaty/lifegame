@@ -5,20 +5,7 @@ import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
 import kotlinx.serialization.Serializable
 
-/**
- * Per-daemon dialogue / relationship state. v0.0.10 absorbs the
- * attention economy: `attentionPoints` is the central currency,
- * driving level (derived) and decaying when neglected. Decay rate
- * and grace period are nullable overrides — null falls back to the
- * archetype default on `VoicePreset`. Same for
- * `minorsPerBoonAccrual`.
- *
- * `lastSeenLevel` is the fire-once gate for the boon-level-up
- * prompt: when the computed level exceeds it, the UI surfaces the
- * "your relationship has grown" affordance, then bumps it.
- * Per Ally round 1 polish: `lastSeenLevel` only grows; decay never
- * rewinds it, so a level-down + level-back-up doesn't re-prompt.
- */
+/** What passes between the user and one daemon. */
 @Serializable
 @Entity(
     tableName = "daemon_state",
@@ -36,38 +23,13 @@ data class DaemonState(
     val lastConversationAt: Long? = null,
     val firstConversationAt: Long? = null,
     val conversationsHad: Int = 0,
+    /** Pacts closed ripe; with [pactsBase], the bond's second measure. */
     val majorsClosedTotal: Int = 0,
     val wishesSpentTotal: Int = 0,
-    val screenOpenCount: Int = 0,
-    val lastScreenOpenAt: Long? = null,
-    /** Per-daemon notification toggle — added v0.0.7. Also gates decay. */
     val notificationsEnabled: Boolean = true,
     val lastNudgeAt: Long? = null,
-    // v0.0.10 attention economy:
-    val attentionPoints: Int = 0,
-    val lastAttentionUpdateAt: Long? = null,
-    /** Override; null = use [VoicePreset.decayPerDay]. */
-    val attentionDecayPerDay: Int? = null,
-    /** Override; null = use [VoicePreset.decayGraceDays]. */
-    val attentionDecayGraceDays: Int? = null,
-    /** User-driven kill switch for decay on this specific daemon. */
-    val decayDisabled: Boolean = false,
-    val minorsCompletedSinceAccrual: Int = 0,
-    /** Override; null = use [VoicePreset.minorsPerBoonAccrual]. */
-    val minorsPerBoonAccrual: Int? = null,
-    /**
-     * Greatest level we've shown the boon-level-up prompt for.
-     * `currentLevel > lastSeenLevel` ⇒ pending prompt. Never rewinds
-     * on decay (Ally polish, round 1).
-     */
-    val lastSeenLevel: Int = 0,
-    // v0.0.11 — attention-loss reactive lines:
-    /** Points removed in the most recent decay tick. 0 ⇒ no recent loss. */
-    val lastDecayAmount: Int = 0,
-    /** When that tick happened; null if none yet. */
-    val lastDecayAt: Long? = null,
-    // v0.0.19 — the greeting on screen, persisted so a process restart
-    // neither changes it nor burns another line:
+    // The greeting on screen, persisted so a process restart neither
+    // changes it nor burns another line:
     val greetingText: String? = null,
     /** Local day + part of day + voice the greeting was picked for. */
     val greetingKey: String? = null,
@@ -75,4 +37,20 @@ data class DaemonState(
     val greetingMinorId: Long? = null,
     /** Which line it was, to re-check that what it says still holds. */
     val greetingLineId: String? = null,
+    // v0.1.0 — the bond:
+    /** Standing brought over from the old levels. */
+    val bondDaysBase: Int = 0,
+    val pactsBase: Int = 0,
+    /** Highest [com.grcarmenaty.lifegame.domain.bond.BondStage] already celebrated. */
+    val stageSeen: Int = 0,
+    /** Kin only: a line the user wrote for the daemon to say. */
+    val ownLine: String? = null,
+    // v0.1.0 — coming and going, as local days:
+    val lastVisitDay: Long? = null,
+    /** Day of the visit before a long gap, while the return is unanswered. */
+    val awaySince: Long? = null,
+    /** Last answer that brought the daemon near again. */
+    val nearSince: Long? = null,
+    /** Day on which it asks for one small act only. */
+    val lightOn: Long? = null,
 )

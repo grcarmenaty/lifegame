@@ -88,9 +88,9 @@ class AudienceViewModel(
     /** [boonName] names the boon made for this wish, if one had to be. */
     fun remember(answer: String, boonName: String) = once {
         val s = _state.value
-        val title = s.closed?.title ?: return@once
+        if (s.closed == null) return@once
         if (s.closed.boonIsUnnamed) s.closed.boonId?.let { repository.editBoon(it, boonName) }
-        if (answer.isNotBlank()) repository.addEpicChapter(s.daemon!!.id, answer, heading = "Closed “$title”")
+        if (answer.isNotBlank()) repository.writeWords(s.closed.chapterId, answer)
         _state.update { it.copy(scene = Scene.WHAT_NOW) }
     }
 

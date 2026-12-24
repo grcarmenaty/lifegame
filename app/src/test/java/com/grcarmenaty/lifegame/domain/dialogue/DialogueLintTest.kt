@@ -111,47 +111,6 @@ class DialogueLintTest {
     }
 
     /**
-     * (h) every line whose predicates include AfterLapse(_) must carry
-     * `cooldownGroup = LAPSE_REACTIVE_COOLDOWN` and
-     * `crossSurfaceCooldown = true` (Skeptic round 3 compound-shame fix).
-     */
-    @Test fun lapse_reactive_lines_carry_cross_surface_cooldown() {
-        for (line in corpus) {
-            val touchesLapse = line.stateRequirements.any { it is AfterLapse }
-            if (!touchesLapse) continue
-            assertEquals(
-                "Line ${line.id} reacts to lapses but isn't in the cross-surface " +
-                    "compound-shame guard",
-                LAPSE_REACTIVE_COOLDOWN, line.cooldownGroup,
-            )
-            assertTrue(
-                "Line ${line.id} reacts to lapses but isn't crossSurfaceCooldown",
-                line.crossSurfaceCooldown,
-            )
-        }
-    }
-
-    /**
-     * Believer round 5 protect-list: the 180-min foreground floor on
-     * mid-day-return is load-bearing. Any line that uses
-     * `MinutesSinceLastForegroundAtLeast` must use the canonical
-     * 3-hour singleton, never an arbitrary value.
-     */
-    @Test fun mid_day_return_uses_canonical_3h_floor() {
-        for (line in corpus) {
-            val p = line.stateRequirements
-                .firstOrNull { it is MinutesSinceLastForegroundAtLeast }
-                ?: continue
-            assertTrue(
-                "Line ${line.id} uses a non-canonical foreground floor — Believer " +
-                    "round 5 protect-list demands ForegroundFloor_3h (180 min). " +
-                    "Lowering this turns the daemon into surveillance.",
-                p === ForegroundFloor_3h,
-            )
-        }
-    }
-
-    /**
      * Ally round 4: RecencyKey enum order is load-bearing for the sort
      * (TODAY before EVER). A silent reorder would invert the ordering.
      */
@@ -291,17 +250,18 @@ class DialogueLintTest {
             assertTrue("$voice x $theme openers", ungated(LineCategory.OPENER) >= 25)
             assertTrue("$voice x $theme nudges", ungated(LineCategory.NUDGE) >= 5)
             assertTrue("$voice x $theme closings", ungated(LineCategory.APOTHEOSIS) >= 5)
-            for (level in 1..4) assertTrue("$voice x $theme says nothing at level $level",
-                pool.any { it.onceKey == "level_$level" })
         }
     }
 
-    /** Moments that happen once share a key across base and themed packs. */
-    @Test fun once_lines_have_keys() {
-        for (line in corpus) {
-            if (line.stateRequirements.any { it is FirstConversation || it is AtLevelExactly } && line.lifeEvent) {
-                assertNotNull("${line.id} would repeat", line.onceKey)
-            }
-        }
+    /** A line whose trigger is gone must not linger in the corpus. */
+    @Test fun nothing_waits_for_a_retired_trigger() {
+        val stuck = corpus.filter { line -> line.stateRequirements.any { it === RetiredTrigger } }.map { it.id }
+        assertTrue("$stuck", stuck.isEmpty())
+    }
+
+    @Test fun nobody_talks_about_levels() {
+        val said = corpus.filter { Regex("\\blevel (one|two|three|four|up|\\d)", RegexOption.IGNORE_CASE).containsMatchIn(it.text) }
+            .filter { it.category != LineCategory.COMPLETION && it.preferredSurface != PreferredSurface.SCREEN }
+        assertTrue(said.joinToString("\n") { "${it.id}: ${it.text}" }, said.isEmpty())
     }
 }

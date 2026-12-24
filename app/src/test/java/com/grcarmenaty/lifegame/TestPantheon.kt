@@ -11,11 +11,9 @@ import com.grcarmenaty.lifegame.data.entities.MinorQuest
 import com.grcarmenaty.lifegame.domain.PantheonRepository
 import com.grcarmenaty.lifegame.domain.UserPrefs
 import com.grcarmenaty.lifegame.domain.VoicePreset
-import com.grcarmenaty.lifegame.domain.attention.AttentionDecay
 import com.grcarmenaty.lifegame.domain.dialogue.DialogueEngine
 import com.grcarmenaty.lifegame.domain.dialogue.DialogueStateStore
 import com.grcarmenaty.lifegame.domain.dialogue.lines.DialogueCorpus
-import com.grcarmenaty.lifegame.domain.notify.NotificationPrefs
 import java.util.Calendar
 
 /** Plain app for Robolectric: no WorkManager, no real database. */
@@ -32,8 +30,7 @@ class TestPantheon(start: Calendar = at(2026, 1, 12, 9)) : AutoCloseable {
     val repo = PantheonRepository(
         db.daemonDao(), db.questDao(), db.boonDao(), db.dialogueDao(),
         sharedEngine, DialogueStateStore(db.dialogueDao(), clock), db.epicChapterDao(),
-        AttentionDecay(db.daemonDao(), db.dialogueDao(), NotificationPrefs(context)) { true },
-        db.personalDateDao(), UserPrefs(context), db.actLogDao(), db.boonClaimDao(), RoomTransactor(db), clock,
+        db.personalDateDao(), UserPrefs(context), db.actLogDao(), db.boonClaimDao(), db.councilDao(), RoomTransactor(db), clock,
     )
 
     suspend fun summon(

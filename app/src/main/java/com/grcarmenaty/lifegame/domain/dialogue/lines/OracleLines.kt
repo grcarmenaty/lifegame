@@ -39,11 +39,6 @@ internal object OracleLines {
             LineTier.CONTEXTUAL, LineCategory.OPENER,
             stateRequirements = listOf(TimeOfDay_Night),
             cooldownGroup = "or_greet", cooldownPicks = 3),
-        DialogueLine("or_mid_day_return", A, "Back again, hands still empty. I saw this visit. In the next one, you carry something.",
-            LineTier.CONTEXTUAL, LineCategory.OPENER,
-            preferredSurface = PreferredSurface.INLINE,
-            stateRequirements = listOf(TimeOfDay_Afternoon, MinorsCompletedTodayIsZero, ForegroundFloor_3h),
-            cooldownGroup = "mid_day_return", cooldownPicks = 2),
         DialogueLine("or_post_apotheosis", A, "You closed it. Somewhere ahead, a door you haven't reached unlocked itself.",
             LineTier.ESSENTIAL, LineCategory.OPENER,
             recencyKey = RecencyKey.TODAY,
@@ -73,39 +68,9 @@ internal object OracleLines {
 
         // -------- OPENER · per-level transitions --------
 
-        DialogueLine("or_level_1_reached", A, "One knot in the thread. Small — but I have seen what it anchors.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_1),
-            cooldownGroup = "or_level_xform", cooldownPicks = 999),
-        DialogueLine("or_level_2_reached", A, "Twice woven. Coincidence has left the room.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_2),
-            cooldownGroup = "or_level_xform", cooldownPicks = 999),
-        DialogueLine("or_level_3_reached", A, "The pattern carries your handwriting now. I read further because of it.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_3),
-            cooldownGroup = "or_level_xform", cooldownPicks = 999),
-        DialogueLine("or_level_4_reached", A, "I saw this height long ago and doubted my own reading. I was wrong to.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_4),
-            cooldownGroup = "or_level_xform", cooldownPicks = 999),
 
         // -------- OPENER · attention loss --------
 
-        DialogueLine("or_attention_loss_mild", A, "The thread has slipped a little. I watched where it fell. Your hand knows where.",
-            LineTier.CONTEXTUAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLost_3),
-            cooldownGroup = "or_atten_loss", cooldownPicks = 2),
-        DialogueLine("or_attention_loss_hard", A, "Rows have come undone — I won't pretend otherwise. But the version where you return today holds. I've read it.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLost_10),
-            cooldownGroup = "or_atten_loss", cooldownPicks = 2),
 
         // -------- OPENER · holidays --------
 
@@ -292,13 +257,6 @@ internal object OracleLines {
             LineTier.CONTEXTUAL, LineCategory.NUDGE,
             stateRequirements = listOf(TimeOfDay_Evening, HasOpenMajors),
             cooldownGroup = "or_nudge", cooldownPicks = 1, crossSurfaceCooldown = true),
-        DialogueLine("or_nudge_attention_loss", A,
-            "Untended, the pattern thins. Your return is still in it. It reads better sooner.",
-            LineTier.CONTEXTUAL, LineCategory.NUDGE,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLost_10),
-            cooldownGroup = "or_loss_nudge",
-            cooldownPicks = 2, crossSurfaceCooldown = true),
 
         // -------- quest-title lines ({quest} interpolation) --------
         DialogueLine("or_quest_focus", A,

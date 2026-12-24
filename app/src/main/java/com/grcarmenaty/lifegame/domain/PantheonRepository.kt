@@ -4,6 +4,7 @@ import com.grcarmenaty.lifegame.data.Transactor
 import com.grcarmenaty.lifegame.data.dao.ActLogDao
 import com.grcarmenaty.lifegame.data.dao.BoonClaimDao
 import com.grcarmenaty.lifegame.data.dao.BoonDao
+import com.grcarmenaty.lifegame.data.dao.CouncilDao
 import com.grcarmenaty.lifegame.data.dao.DaemonDao
 import com.grcarmenaty.lifegame.data.dao.DialogueDao
 import com.grcarmenaty.lifegame.data.dao.EpicChapterDao
@@ -12,16 +13,16 @@ import com.grcarmenaty.lifegame.data.dao.QuestDao
 import com.grcarmenaty.lifegame.data.entities.ActLog
 import com.grcarmenaty.lifegame.data.entities.Boon
 import com.grcarmenaty.lifegame.data.entities.BoonClaim
+import com.grcarmenaty.lifegame.data.entities.CouncilRecord
 import com.grcarmenaty.lifegame.data.entities.Daemon
 import com.grcarmenaty.lifegame.data.entities.DaemonState
 import com.grcarmenaty.lifegame.data.entities.EpicChapter
 import com.grcarmenaty.lifegame.data.entities.MajorQuest
 import com.grcarmenaty.lifegame.data.entities.MinorQuest
 import com.grcarmenaty.lifegame.data.entities.PersonalDate
-import com.grcarmenaty.lifegame.domain.attention.AttentionBackfill
-import com.grcarmenaty.lifegame.domain.attention.AttentionConfig
-import com.grcarmenaty.lifegame.domain.attention.AttentionDecay
-import com.grcarmenaty.lifegame.domain.attention.AttentionMath
+import com.grcarmenaty.lifegame.domain.bond.Bond
+import com.grcarmenaty.lifegame.domain.bond.BondStage
+import com.grcarmenaty.lifegame.domain.bond.Memories
 import com.grcarmenaty.lifegame.domain.calendar.HolidayCalendar
 import com.grcarmenaty.lifegame.domain.calendar.HolidayToken
 import com.grcarmenaty.lifegame.domain.catalog.QuestCatalog
@@ -29,17 +30,19 @@ import com.grcarmenaty.lifegame.domain.dialogue.ConversationContext
 import com.grcarmenaty.lifegame.domain.dialogue.DialogueEngine
 import com.grcarmenaty.lifegame.domain.dialogue.DialogueStateStore
 import com.grcarmenaty.lifegame.domain.dialogue.LineCategory
+import com.grcarmenaty.lifegame.domain.dialogue.LineTier
 import com.grcarmenaty.lifegame.domain.dialogue.QuestCompletion
 import com.grcarmenaty.lifegame.domain.dialogue.Surface
 import com.grcarmenaty.lifegame.domain.dialogue.TimeOfDay
+import com.grcarmenaty.lifegame.domain.dialogue.VoiceBook
+import com.grcarmenaty.lifegame.domain.dialogue.VoiceBook.Slot
+import java.time.format.DateTimeFormatter
 import java.util.Calendar
+import java.util.Locale
 import java.util.TimeZone
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -67,28 +70,15 @@ class PantheonRepository(
     private val dialogueEngine: DialogueEngine,
     private val dialogueStateStore: DialogueStateStore,
     private val epicChapterDao: EpicChapterDao,
-    private val attentionDecay: AttentionDecay,
     private val personalDateDao: PersonalDateDao,
     private val userPrefs: UserPrefs,
     private val actLogDao: ActLogDao,
     private val boonClaimDao: BoonClaimDao,
+    private val councilDao: CouncilDao,
     private val transactor: Transactor,
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     private val greetingLock = Mutex()
-
-    /**
-     * Emits when a daemon's computed level rises above its
-     * `lastSeenLevel`. UI listens via [LaunchedEffect] and queues the
-     * boon-level-up review banner. `extraBufferCapacity = 16` so a
-     * burst of completions across daemons doesn't drop events.
-     */
-    private val _levelUps = MutableSharedFlow<LevelUpEvent>(
-        replay = 0,
-        extraBufferCapacity = 16,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST,
-    )
-    val levelUps: SharedFlow<LevelUpEvent> = _levelUps.asSharedFlow()
 
     // ---- Dialogue engine integration ----
 
@@ -111,8 +101,6 @@ class PantheonRepository(
             ?.takeIf { nowMs - (it.closedAt ?: 0L) < 24L * 3600_000L }
         val boons = boonDao.getForDaemon(daemon.id)
         val totalWishes = boons.sumOf { it.count }
-        // Level is now attention-derived (v0.0.10).
-        val level = AttentionMath.levelFor(state.attentionPoints)
         val daysSinceFirst = state.firstConversationAt?.let {
             ((nowMs - it) / (24L * 3600_000L)).toInt()
         }
@@ -127,20 +115,6 @@ class PantheonRepository(
         val startOfWeek = startOfLocalWeek(nowMs, tz)
         val minorsToday = questDao.countMinorsCompletedSince(daemon.id, startOfToday)
         val minorsThisWeek = questDao.countMinorsCompletedSince(daemon.id, startOfWeek)
-        // A lapse is a whole missed day. If anything at all was done for
-        // this daemon yesterday or today, there is nothing to remark on.
-        val startOfYesterday = startOfLocalDay(startOfToday - 1, tz)
-        val lapsedDailies =
-            if (questDao.countMinorsCompletedSince(daemon.id, startOfYesterday) > 0) 0
-            // With a full pantheon some daemons weren't asked for anything.
-            else if (daemonDao.count() > AskPlanner.MAX_TOTAL) 0
-            else questDao.countDailyMinorsLapsed(daemon.id, startOfYesterday, LocalDay.of(startOfYesterday))
-
-        // v0.0.11: attention loss within the 24h freshness window.
-        val attentionLost24h = state.lastDecayAt
-            ?.let { if (nowMs - it <= 24L * 3600_000L) state.lastDecayAmount else 0 }
-            ?: 0
-
         // v0.0.11: calendar token resolution. Birthday > personal > cultural.
         val cal = HolidayCalendar.localCalendar(nowMs, tz)
         val todayMonth = cal.get(Calendar.MONTH) + 1
@@ -175,14 +149,12 @@ class PantheonRepository(
             daemonId = daemon.id,
             daemonName = daemon.name,
             archetypeKey = daemon.voicePreset,
-            level = level,
+            level = bondOf(daemon, state).stage.ordinal,
             openMajors = openMajors,
             recentlyClosedMajor = recentlyClosedMajor,
             recentlyCompletedMinors = emptyList(),       // still deferred
             minorsCompletedToday = minorsToday,
             minorsCompletedThisWeek = minorsThisWeek,
-            dailyMinorsLapsedCount = lapsedDailies,
-            streakDays = 0,                              // still deferred
             totalWishesAvailable = totalWishes,
             recentlySpentBoonText = null,                // still deferred
             conversationsHad = state.conversationsHad,
@@ -190,11 +162,8 @@ class PantheonRepository(
             daysSinceFirstConversation = daysSinceFirst,
             majorsClosedTotal = state.majorsClosedTotal,
             wishesSpentTotal = state.wishesSpentTotal,
-            minutesSinceLastForeground = null,           // still deferred
             dayOfWeek = cal.get(Calendar.DAY_OF_WEEK),
             timeOfDay = timeOfDay(cal.get(Calendar.HOUR_OF_DAY)),
-            attentionPoints = state.attentionPoints,
-            attentionLost24h = attentionLost24h,
             holidayToken = holidayToken,
             personalDateLabel = personalDateMatch?.label,
             theme = daemon.theme,
@@ -202,7 +171,6 @@ class PantheonRepository(
             openQuestMinorId = openQuest?.id,
             hourOfDay = cal.get(Calendar.HOUR_OF_DAY),
             nowMillis = nowMs,
-            highestLevelSeen = state.lastSeenLevel,
         )
     }
 
@@ -239,6 +207,9 @@ class PantheonRepository(
         val lastNudgeAt: Long?,
         /** One of today's asks is still open. */
         val hasOpenQuest: Boolean,
+        /** It has a pact that isn't resting. */
+        val hasActivePact: Boolean,
+        val stage: BondStage,
     )
 
     /**
@@ -247,7 +218,7 @@ class PantheonRepository(
      * default `notificationsEnabled = true` lights up.
      */
     suspend fun allDaemonsForNudge(): List<DaemonNudgeRow> {
-        return daemonDao.getAll().map { d ->
+        return daemonDao.getActive().map { d ->
             val state = dialogueStateStore.ensureDaemonState(d.id)
             DaemonNudgeRow(
                 daemonId = d.id,
@@ -255,13 +226,26 @@ class PantheonRepository(
                 notificationsEnabled = state.notificationsEnabled,
                 lastNudgeAt = state.lastNudgeAt,
                 hasOpenQuest = openAsks(d.id).isNotEmpty(),
+                hasActivePact = questDao.getMajorsForDaemon(d.id).any { it.isActive },
+                stage = bondOf(d, state).stage,
             )
         }
     }
 
-    /** Engine pick for a NUDGE line, mark-played, returns text or null. */
-    suspend fun pickNudgeLine(daemonId: Long): String? =
-        pickInline(daemonId, LineCategory.NUDGE)
+    /** What a message says: every other day something tied to the day. */
+    suspend fun pickNudgeLine(daemonId: Long): String? {
+        val daemon = daemonDao.getById(daemonId) ?: return null
+        val turn = LocalDay.of(clock()) + daemonId
+        val fromEngine = if (turn % 2 == 0L) pickInline(daemonId, LineCategory.NUDGE) else null
+        return fromEngine ?: VoiceBook.say(VoicePreset.fromKey(daemon.voicePreset), Slot.NUDGE, turn / 2)
+    }
+
+    suspend fun letterFrom(daemonId: Long): String? = daemonDao.getById(daemonId)?.let {
+        VoiceBook.say(VoicePreset.fromKey(it.voicePreset), Slot.LETTER, LocalDay.of(clock()) / 7)
+    }
+
+    /** Local day the user last opened the app. */
+    suspend fun lastVisitDay(): Long? = dialogueDao.allDaemonState().mapNotNull { it.lastVisitDay }.maxOrNull()
 
     suspend fun recordNudgeShown(daemonId: Long) {
         dialogueDao.recordNudge(daemonId, clock())
@@ -270,7 +254,6 @@ class PantheonRepository(
     suspend fun setNotificationsEnabled(daemonId: Long, enabled: Boolean) {
         dialogueStateStore.ensureDaemonState(daemonId)
         dialogueDao.setNotificationsEnabled(daemonId, enabled)
-        if (enabled) dialogueDao.settleDecayClock(daemonId, clock())
     }
 
     /**
@@ -318,8 +301,8 @@ class PantheonRepository(
      *
      * Call it only when the words will be shown: picking marks the line
      * as played. On a day with nothing scheduled pass [restingDay]; then
-     * only a moment worth interrupting for (a birthday, a new level, the
-     * first meeting) is returned, and null otherwise.
+     * only something worth interrupting for (a birthday, the first
+     * meeting, a memory) is returned, and null otherwise.
      */
     suspend fun dailyGreeting(daemonId: Long, restingDay: Boolean = false): String? =
         // Not cancellable: a line marked as played must also be stored.
@@ -340,18 +323,55 @@ class PantheonRepository(
             val line = dialogueEngine.pickFor(
                 LineCategory.OPENER, Surface.INLINE, ctx, dialogueStateStore.loadState(daemonId),
             )
-            if (restingDay && line?.lifeEvent != true) return@withLock null
-            if (line != null) dialogueStateStore.markPlayed(daemonId, line, Surface.INLINE)
-            val text = line?.let { renderLine(it.text, ctx) }
+            // Something is happening today, so that comes first.
+            val isMoment = line != null && (line.lifeEvent || line.tier == LineTier.ESSENTIAL)
+            val memory = if (isMoment) null else memoryFor(daemon, state, now)
+            if (restingDay && line?.lifeEvent != true && memory == null) return@withLock null
+            if (memory != null) dialogueStateStore.markSeen(daemonId, memory.id)
+            else if (line != null) dialogueStateStore.markPlayed(daemonId, line, Surface.INLINE)
+            val text = memory?.text ?: line?.let { renderLine(it.text, ctx) }
                 ?: VoicePreset.fromKey(daemon.voicePreset).greeting(daemonId + now / DAY_MILLIS)
             dialogueDao.recordConversation(daemonId, now, startOfLocalDay(now, TimeZone.getDefault()))
             dialogueDao.saveGreeting(
                 daemonId, text, key,
-                minorId = ctx.openQuestMinorId.takeIf { line != null && "{quest}" in line.text },
-                lineId = line?.id,
+                minorId = ctx.openQuestMinorId.takeIf { memory == null && line != null && "{quest}" in line.text },
+                lineId = memory?.id ?: line?.id,
             )
             text
         } }
+
+    /**
+     * Something only this daemon could say, on the first greeting of
+     * some days. The secret waits for no such day, only for a morning
+     * after the two became kin.
+     */
+    private suspend fun memoryFor(daemon: Daemon, state: DaemonState, now: Long): Memories.Memory? {
+        val today = LocalDay.of(now)
+        if (state.lastConversationAt?.let { LocalDay.of(it) == today } != false) return null
+        // Under the question of coming back it would go unread.
+        if (state.awaySince != null) return null
+        val majors = questDao.getMajorsForDaemon(daemon.id)
+        val facts = Memories.Facts(
+            daemonId = daemon.id,
+            voice = VoicePreset.fromKey(daemon.voicePreset),
+            stage = BondStage.of(minOf(state.stageSeen, bondOf(daemon, state).stage.ordinal)),
+            today = today,
+            metOn = LocalDay.of(daemon.createdAt),
+            // The log is younger than some friendships: with anything from
+            // before it, nobody can say which act was the first.
+            firstAct = actLogDao.first(daemon.id).takeIf { state.bondDaysBase == 0 && majors.none { it.companyBase > 0 } },
+            recentActs = actLogDao.between(today - 60, today).filter { it.daemonId == daemon.id },
+            closedPacts = majors.filter { it.completed && it.closureRewarded }, // seen through, not closed early
+            claims = boonClaimDao.forDaemon(daemon.id),
+            others = actLogDao.between(today - 6, today).map { it.daemonId }.distinct()
+                .filter { it != daemon.id }.mapNotNull { daemonDao.getById(it) }
+                .filter { it.retiredAt == null }.map { it.name },
+            ownLine = state.ownLine,
+        )
+        val played = dialogueDao.lineSeenForDaemon(daemon.id).associate { it.lineId to it.playCount }
+        return Memories.secret(facts, played)
+            ?: if (Memories.isDayForOne(daemon.id, today)) Memories.pick(facts, played) else null
+    }
 
     /** Whether a stored greeting still describes the day it is shown on. */
     private suspend fun stillTrue(state: DaemonState, text: String, ctx: ConversationContext): Boolean {
@@ -388,15 +408,17 @@ class PantheonRepository(
     suspend fun todaysAsks(): Map<Long, List<Long>> {
         val now = clock()
         return AskPlanner.plan(
-            seats = daemonDao.getAll().map { d ->
+            seats = daemonDao.getActive().map { d ->
                 AskPlanner.Seat(
                     d.id,
-                    questDao.getMajorsForDaemon(d.id).filter { it.isActive }
+                    isLight = dialogueDao.daemonState(d.id)?.lightOn == LocalDay.of(now),
+                    available = questDao.getMajorsForDaemon(d.id).filter { it.isActive }
                         .flatMap { questDao.getMinorsForMajor(it.id) }
                         .filter { isAvailableOn(it, now) },
                 )
             },
             day = LocalDay.of(now),
+            leader = councilDao.latest().firstOrNull { it.leadsOn(LocalDay.of(now)) }?.leaderId,
         )
     }
 
@@ -482,7 +504,7 @@ class PantheonRepository(
         else -> TimeOfDay.NIGHT
     }
 
-    fun observeDaemons(): Flow<List<Daemon>> = daemonDao.observeAll()
+    fun observeDaemons(): Flow<List<Daemon>> = daemonDao.observeActive()
     fun observeDaemon(id: Long): Flow<Daemon?> = daemonDao.observe(id)
     suspend fun daemonCount(): Int = daemonDao.count()
     suspend fun getDaemon(id: Long): Daemon? = daemonDao.getById(id)
@@ -502,72 +524,158 @@ class PantheonRepository(
 
     suspend fun vanishDaemon(id: Long) = daemonDao.deleteById(id)
 
-    /**
-     * v0.0.10: level is now attention-derived. Falls back to the
-     * pre-migration formula (1 + completed-majors) only if the
-     * `daemon_state` row hasn't been created yet (shouldn't happen
-     * post-migration — every daemon gets a row via INSERT OR IGNORE).
-     */
-    suspend fun levelOf(daemonId: Long): Int {
-        val state = dialogueDao.daemonState(daemonId)
-        return if (state == null) {
-            1 + questDao.countCompletedMajorsForDaemon(daemonId)
-        } else {
-            AttentionMath.levelFor(state.attentionPoints)
-        }
-    }
-
-    /** Read accessor for UI to display the attention-point counter. */
-    suspend fun attentionOf(daemonId: Long): Int =
-        dialogueDao.daemonState(daemonId)?.attentionPoints ?: 0
-
-    /** Observable per-daemon state — used by detail screen to react to
-     *  attention/decay changes without per-tick polling. */
     fun observeDaemonState(daemonId: Long): Flow<DaemonState?> =
         dialogueDao.observeDaemonState(daemonId)
 
-    /** All daemon_state rows, observable — for the Daily screen banner
-     *  that surfaces pending level-ups. */
-    fun observeAllDaemonState(): Flow<List<DaemonState>> =
-        dialogueDao.observeAllDaemonState()
+    // ---- The bond (v0.1.0) ----
 
-    /**
-     * Returns the resolved decay/accrual config for [daemonId] — used
-     * by the detail screen edit form to display the effective values.
-     */
-    suspend fun resolvedAttentionConfig(daemonId: Long) =
-        getDaemon(daemonId)?.let { daemon ->
-            val state = dialogueStateStore.ensureDaemonState(daemonId)
-            AttentionConfig.resolve(state, VoicePreset.fromKey(daemon.voicePreset))
-        }
-
-    suspend fun setDecayOverride(daemonId: Long, decayPerDay: Int?, graceDays: Int?) {
-        dialogueStateStore.ensureDaemonState(daemonId)
-        dialogueDao.setDecayOverride(daemonId, decayPerDay, graceDays)
+    private fun bond(daemon: Daemon, state: DaemonState?, logged: Int): Bond {
+        // Slow acts are worth several days, but never more than have passed.
+        val daysSoFar = (LocalDay.of(clock()) - LocalDay.of(daemon.createdAt) + 1).coerceAtLeast(1).toInt()
+        return Bond(
+            days = (state?.bondDaysBase ?: 0) + logged.coerceAtMost(daysSoFar),
+            pacts = (state?.pactsBase ?: 0) + (state?.majorsClosedTotal ?: 0),
+        )
     }
 
-    suspend fun setDecayDisabled(daemonId: Long, disabled: Boolean) {
-        dialogueStateStore.ensureDaemonState(daemonId)
-        dialogueDao.setDecayDisabled(daemonId, disabled)
-        if (!disabled) dialogueDao.settleDecayClock(daemonId, clock())
-    }
+    private suspend fun bondOf(daemon: Daemon, state: DaemonState): Bond =
+        bond(daemon, state, actLogDao.companyOfDaemon(daemon.id))
+
+    fun observeBond(daemon: Daemon): Flow<Bond> =
+        combine(actLogDao.observeCompanyOfDaemon(daemon.id), dialogueDao.observeDaemonState(daemon.id)) { logged, state ->
+            bond(daemon, state, logged)
+        }
 
     /**
-     * Pending level-up addressables for the Daily banner. A daemon is
-     * pending if its computed level exceeds its `lastSeenLevel`.
+     * The user has seen that the two grew closer. Pays one wish for each
+     * stage reached since the last time and writes it down. Returns the
+     * boon that holds the wish, or null if there was nothing new.
      */
-    suspend fun pendingLevelUpDaemons(): List<DaemonState> =
-        dialogueDao.allDaemonState().filter {
-            AttentionMath.levelFor(it.attentionPoints) > it.lastSeenLevel
-        }
+    suspend fun celebrateStage(daemonId: Long): Boon? = transactor.run {
+        val daemon = daemonDao.getById(daemonId) ?: return@run null
+        val state = dialogueStateStore.ensureDaemonState(daemonId)
+        val stage = bondOf(daemon, state).stage
+        val gained = stage.ordinal - state.stageSeen
+        if (gained <= 0) return@run null
+        dialogueDao.setStageSeen(daemonId, stage.ordinal)
+        val boonId = boonDao.getForDaemon(daemonId).firstOrNull()?.id ?: addBoon(daemonId, UNNAMED_BOON, 0)
+        boonDao.incrementCount(boonId, gained)
+        writeChapter(daemonId, "Became ${stage.together}")
+        boonDao.getById(boonId)
+    }
 
-    /** Bump `lastSeenLevel` after the user acknowledges a level-up. */
-    suspend fun acknowledgeLevelUp(daemonId: Long) {
-        val state = dialogueDao.daemonState(daemonId) ?: return
-        val current = AttentionMath.levelFor(state.attentionPoints)
-        if (current > state.lastSeenLevel) {
-            dialogueDao.bumpLastSeenLevel(daemonId, current)
+    /** Kin only: a line in the user's words, for the daemon to say. */
+    suspend fun setOwnLine(daemonId: Long, line: String) {
+        dialogueStateStore.ensureDaemonState(daemonId)
+        dialogueDao.setOwnLine(daemonId, line.trim().trim('“', '”', '"').ifBlank { null })
+    }
+
+    // ---- Coming and going (v0.1.0) ----
+
+    /**
+     * The user opened the app. After three days or more without a visit,
+     * each daemon with something under way notices, once.
+     */
+    suspend fun noteVisit() = transactor.run {
+        val today = LocalDay.of(clock())
+        for (daemon in daemonDao.getActive()) {
+            val state = dialogueStateStore.ensureDaemonState(daemon.id)
+            val last = state.lastVisitDay
+            if (last == today) continue
+            val wasAway = last != null && today - last >= AWAY_AFTER_DAYS &&
+                questDao.getMajorsForDaemon(daemon.id).any { it.isActive }
+            // An older return left unanswered has passed; let it be.
+            dialogueDao.recordVisit(daemon.id, today, awaySince = last.takeIf { wasAway })
         }
+    }
+
+    enum class Return { PICK_UP, SMALLER, REST }
+
+    /**
+     * How to go on after a while away. Picking up or going small is said
+     * to the whole pantheon; resting only to [daemonId], and the next
+     * daemon may then ask for itself.
+     */
+    suspend fun answerReturn(daemonId: Long, answer: Return) = transactor.run {
+        val today = LocalDay.of(clock())
+        val away = dialogueDao.allDaemonState().filter { it.awaySince != null }
+        val gone = today - (away.firstOrNull { it.daemonId == daemonId }?.awaySince ?: today)
+        when (answer) {
+            Return.PICK_UP -> away.forEach { dialogueDao.comeNear(it.daemonId, today, lightOn = null) }
+            Return.SMALLER -> {
+                away.forEach { dialogueDao.comeNear(it.daemonId, today, lightOn = today) }
+                val asks = todaysAsks()
+                away.flatMap { asks[it.daemonId].orEmpty() }.forEach { chooseSmaller(it) }
+            }
+            Return.REST -> {
+                questDao.getMajorsForDaemon(daemonId).filter { it.isActive }
+                    .forEach { setPactResting(it.id, resting = true) }
+                dialogueDao.comeNear(daemonId, today, lightOn = null)
+            }
+        }
+        if (gone >= 7) writeChapter(daemonId, "Came back after $gone days")
+    }
+
+    // ---- The council (v0.1.0) ----
+
+    fun observeCouncils(): Flow<List<CouncilRecord>> = councilDao.observeLatest()
+
+    /** The Sunday whose council is waiting for the user, if any. */
+    fun councilWaiting(held: List<CouncilRecord>, daemons: List<Daemon>): Long? {
+        val sunday = Council.openOn(LocalDay.of(clock())) ?: return null
+        // It takes two to talk, and a week to talk about.
+        val seasoned = daemons.any { LocalDay.of(it.createdAt) <= Council.week(sunday).first }
+        return sunday.takeIf { daemons.size >= 2 && seasoned && held.none { it.sunday == sunday } }
+    }
+
+    data class CouncilSession(
+        val sunday: Long,
+        val seats: List<Council.Seat>,
+        val talk: List<Council.Said>,
+        /** Everyone who may speak, daemons at rest included. */
+        val daemons: Map<Long, Daemon>,
+    )
+
+    suspend fun openCouncil(sunday: Long): CouncilSession {
+        val week = Council.week(sunday)
+        val acts = actLogDao.between(week.first, week.last).groupBy { it.daemonId }
+        val everyone = daemonDao.getAll()
+        val (resting, active) = everyone
+            .map { d -> d to Council.Seat(d.id, d.name, VoicePreset.fromKey(d.voicePreset), acts[d.id].orEmpty()) }
+            .partition { it.first.retiredAt != null }
+        val seats = active.map { it.second }
+        return CouncilSession(
+            sunday, seats, Council.talk(seats, resting.map { it.second }, sunday), everyone.associateBy { it.id },
+        )
+    }
+
+    /** [leaderId] leads until the next council; null skips this one. */
+    suspend fun concludeCouncil(sunday: Long, leaderId: Long?) = transactor.run {
+        councilDao.insert(CouncilRecord(sunday, heldOn = LocalDay.of(clock()), leaderId = leaderId))
+        if (leaderId != null) writeChapter(
+            leaderId, "Led the week of ${LocalDay.date(sunday + 1).format(CHAPTER_DAY)}",
+        )
+    }
+
+    // ---- Thanks and rest (v0.1.0) ----
+
+    fun observeRetired(): Flow<List<Daemon>> = daemonDao.observeRetired()
+
+    /** Its work is done: it leaves the day but keeps everything it holds. */
+    suspend fun layToRest(daemonId: Long) = transactor.run {
+        val daemon = daemonDao.getById(daemonId)?.takeIf { it.retiredAt == null } ?: return@run
+        daemonDao.update(daemon.copy(retiredAt = clock()))
+        writeChapter(daemonId, "Laid to rest, with thanks")
+    }
+
+    suspend fun callBack(daemonId: Long) = transactor.run {
+        val daemon = daemonDao.getById(daemonId)?.takeIf { it.retiredAt != null } ?: return@run
+        daemonDao.update(daemon.copy(retiredAt = null))
+        val today = LocalDay.of(clock())
+        dialogueStateStore.ensureDaemonState(daemonId)
+        dialogueDao.recordVisit(daemonId, today, awaySince = null)
+        dialogueDao.comeNear(daemonId, today, lightOn = null)
+        writeChapter(daemonId, "Called back")
     }
 
     // ---- Epic chapters ----
@@ -575,27 +683,20 @@ class PantheonRepository(
     fun observeEpicChapters(daemonId: Long): Flow<List<EpicChapter>> =
         epicChapterDao.observeForDaemon(daemonId)
 
-    suspend fun addEpicChapter(daemonId: Long, text: String, heading: String? = null) {
-        if (text.isBlank()) return
-        val position = epicChapterDao.countForDaemon(daemonId)
-        epicChapterDao.insert(
-            EpicChapter(
-                daemonId = daemonId, position = position, text = text.trim(),
-                createdAt = clock(), heading = heading,
-            )
+    /** Scripture writes its own headings; the words under them are the user's. */
+    private suspend fun writeChapter(daemonId: Long, heading: String): Long = epicChapterDao.insert(
+        EpicChapter(
+            daemonId = daemonId,
+            position = epicChapterDao.countForDaemon(daemonId),
+            text = "",
+            createdAt = clock(),
+            heading = heading,
         )
-    }
+    )
+
+    suspend fun writeWords(chapterId: Long, text: String) = epicChapterDao.updateText(chapterId, text.trim())
 
     suspend fun deleteEpicChapter(chapterId: Long) = epicChapterDao.deleteById(chapterId)
-
-    // ---- Decay (called by workers) ----
-
-    /** Run decay for every daemon. Used by the periodic decay worker
-     *  and as the first step of [NudgeWorker] (Architect's "decay
-     *  before nudge" rule). */
-    suspend fun runDecay() {
-        attentionDecay.applyForAll(clock())
-    }
 
     /**
      * Authoring shape for the summoning ritual's first batch of minors.
@@ -639,6 +740,7 @@ class PantheonRepository(
                 voicePreset = voicePreset.name,
                 theme = theme,
                 face = face,
+                createdAt = clock(),
             )
         )
         val boonId = boonDao.insert(
@@ -647,6 +749,9 @@ class PantheonRepository(
         majors.forEach { majorSpec ->
             insertMajorWithMinors(daemonId, boonId, majorSpec)
         }
+        // The day you met is the first visit.
+        dialogueStateStore.ensureDaemonState(daemonId)
+        dialogueDao.recordVisit(daemonId, LocalDay.of(clock()), awaySince = null)
         daemonId
     }
 
@@ -699,24 +804,6 @@ class PantheonRepository(
     }
 
     /**
-     * Mark a minor quest complete. Side effects:
-     *  - the minor row updates (ONE_OFF → completed; repeatable → window
-     *    counter advances)
-     *  - progressCount on the parent major bumps (informational only;
-     *    the major **never** auto-closes, see [completeMajor])
-     *  - the daemon's `attentionPoints` grows by `minor.weight`
-     *  - `minorsCompletedSinceAccrual` increments; on threshold, +1 to
-     *    the daemon's first boon and counter resets
-     *  - if attention crosses a level threshold, [levelUps] emits
-     *
-     * v0.0.12 cadence semantics:
-     *  - DAILY → up to `cadenceCount` completions per local day
-     *  - WEEKLY (no days) → up to `cadenceCount` per local ISO week
-     *  - WEEKLY (with days) → 1 per selected day; rejects on other days
-     *  - MONTHLY → up to `cadenceCount` per local month
-     *  - ONE_OFF → exactly 1, then `completed = true`
-     */
-    /**
      * All writes land in one transaction, so a double tap can't credit
      * the act twice and undo always finds a complete record.
      *
@@ -745,10 +832,10 @@ class PantheonRepository(
         questDao.addProgress(major.id, minor.weight)
 
         val state = dialogueStateStore.ensureDaemonState(daemon.id)
-        dialogueDao.addAttention(daemon.id, minor.weight, now)
-        emitLevelUpIfCrossed(
-            daemon, state.attentionPoints, state.attentionPoints + minor.weight, state.lastSeenLevel,
-        )
+        // Acting is an answer to "how do we go on?".
+        // One act answers for the whole pantheon.
+        if (state.awaySince != null) dialogueDao.allDaemonState().filter { it.awaySince != null }
+            .forEach { dialogueDao.comeNear(it.daemonId, today, lightOn = null) }
 
         val title = minor.titleOn(today)
         val actId = actLogDao.insert(
@@ -818,7 +905,6 @@ class PantheonRepository(
             )
         }
         questDao.addProgress(act.majorId, -act.weight)
-        dialogueDao.removeAttention(act.daemonId, act.weight)
 
         actLogDao.deleteById(act.id)
         true
@@ -861,7 +947,7 @@ class PantheonRepository(
 
     /**
      * Close a pact. In one transaction it: marks it closed, pays a wish
-     * and a bonus if it was ripe, and opens the next round with every
+     * if it was ripe, and opens the next round with every
      * act that isn't finished. Opening it here rather than after the user
      * answers "what now?" means that leaving the audience early, or the
      * app dying, never makes living habits disappear.
@@ -873,7 +959,7 @@ class PantheonRepository(
         val now = clock()
         val earned = pactRecap(majorId)?.isRipe == true
         questDao.updateMajor(
-            major.copy(completed = true, closedAt = now, closureRewarded = true, pausedAt = null)
+            major.copy(completed = true, closedAt = now, closureRewarded = earned, pausedAt = null)
         )
 
         val state = dialogueStateStore.ensureDaemonState(daemon.id)
@@ -881,15 +967,10 @@ class PantheonRepository(
         var boonId = (boons.firstOrNull { it.id == major.wishBoonId } ?: boons.firstOrNull())?.id
         // The wish is stored before the user names it, so it can't be lost.
         val unnamed = earned && boonId == null
-        if (unnamed) boonId = addBoon(daemon.id, "Something you'd enjoy", 0)
+        if (unnamed) boonId = addBoon(daemon.id, UNNAMED_BOON, 0)
         if (earned) {
             boonDao.incrementCount(boonId!!, 1)
             dialogueDao.incrementMajorsClosed(daemon.id)
-            dialogueDao.addAttention(daemon.id, AttentionMath.MAJOR_CLOSURE_ATTENTION, now)
-            emitLevelUpIfCrossed(
-                daemon, state.attentionPoints,
-                state.attentionPoints + AttentionMath.MAJOR_CLOSURE_ATTENTION, state.lastSeenLevel,
-            )
         }
 
         val nextId = questDao.insertMajor(
@@ -917,6 +998,7 @@ class PantheonRepository(
             nextId = nextId,
             voice = voice,
             title = major.title,
+            chapterId = writeChapter(daemon.id, "Closed “${major.title}”"),
             boonId = boonId.takeIf { earned },
             boonIsUnnamed = unnamed,
             line = QuestCompletion.majorLine(
@@ -973,6 +1055,7 @@ class PantheonRepository(
     suspend fun setPactResting(majorId: Long, resting: Boolean) = transactor.run {
         questDao.getMajorById(majorId)?.let {
             questDao.updateMajor(it.copy(pausedAt = if (resting) clock() else null))
+            if (!resting) dialogueDao.markNear(it.daemonId, LocalDay.of(clock()))
         }
         Unit
     }
@@ -996,28 +1079,6 @@ class PantheonRepository(
         val claim = boonClaimDao.byId(claimId) ?: return@run
         val askAgain = answer == BoonClaim.NOT_YET && claim.answer != BoonClaim.NOT_YET
         boonClaimDao.answer(claimId, answer, if (askAgain) LocalDay.of(clock()) + 3 else null)
-    }
-
-    private suspend fun emitLevelUpIfCrossed(
-        daemon: Daemon,
-        attentionBefore: Int,
-        attentionAfter: Int,
-        lastSeenLevel: Int,
-    ) {
-        val newLevel = AttentionMath.levelFor(attentionAfter)
-        if (newLevel > lastSeenLevel) {
-            // Ally polish: multi-level jump fires ONCE with final level;
-            // lastSeenLevel never rewinds on decay.
-            _levelUps.tryEmit(
-                LevelUpEvent(
-                    daemonId = daemon.id,
-                    daemonName = daemon.name,
-                    voicePreset = VoicePreset.fromKey(daemon.voicePreset),
-                    newLevel = newLevel,
-                    previousLevel = AttentionMath.levelFor(attentionBefore),
-                )
-            )
-        }
     }
 
     // ---- CRUD: quests ----
@@ -1217,6 +1278,7 @@ class PantheonRepository(
                 userBirthdayMonthDay = birthday,
                 actLog = actLogDao.all(),
                 boonClaims = boonClaimDao.all(),
+                councils = councilDao.all(),
             )
         )
     }
@@ -1224,7 +1286,9 @@ class PantheonRepository(
     /** Read a backup without touching anything, to show what it holds. */
     fun inspectBackup(jsonText: String): BackupCheck {
         val backup = try {
-            json.decodeFromString<PantheonBackup>(jsonText)
+            json.decodeFromString<PantheonBackup>(jsonText).let {
+                if (it.formatVersion < 7) it.withBondsFromLevels(json.parseToJsonElement(jsonText)) else it
+            }
         } catch (e: IllegalArgumentException) { // includes SerializationException
             return BackupCheck.Unreadable("This file isn't a Personae backup, or it is damaged.")
         }
@@ -1270,6 +1334,7 @@ class PantheonRepository(
 
     private suspend fun replacePantheon(backup: PantheonBackup) {
         daemonDao.deleteAll() // cascades to everything a daemon owns
+        councilDao.deleteAll()
         if (backup.formatVersion >= 4) personalDateDao.deleteAll()
         backup.daemons.forEach { dwc ->
             daemonDao.insert(dwc.daemon)
@@ -1277,7 +1342,7 @@ class PantheonRepository(
             dwc.majorQuests.forEach { mwm ->
                 // Before v5 there was no such flag; a closed major was paid.
                 var major = mwm.major
-                if (major.completed) major = major.copy(closureRewarded = true)
+                if (major.completed && backup.formatVersion < 5) major = major.copy(closureRewarded = true)
                 if (backup.formatVersion < 6) major = major.copy(
                     companyBase = (12 * major.progressCount / major.thresholdCount.coerceAtLeast(1)).coerceAtMost(12),
                 )
@@ -1293,8 +1358,10 @@ class PantheonRepository(
                 // Before v5 conversations weren't counted. A daemon with
                 // any played line has already introduced itself.
                 val lines = haveSpoken[state.daemonId]
-                if (state.conversationsHad > 0 || lines == null) state
-                else state.copy(
+                // Restoring is a visit: an old file isn't an absence.
+                val here = state.copy(lastVisitDay = LocalDay.of(clock()), awaySince = null)
+                if (state.conversationsHad > 0 || lines == null) here
+                else here.copy(
                     conversationsHad = 1,
                     firstConversationAt = lines.minOf { it.lastPlayedAt },
                     lastConversationAt = lines.maxOf { it.lastPlayedAt },
@@ -1314,26 +1381,14 @@ class PantheonRepository(
         )
         boonClaimDao.insertAll(backup.boonClaims) // v6
 
-        // v1/v2 backups predate attention: backfill it from the imported
-        // majors with the same helper the migration uses, or restored
-        // daemons would land at level 0.
-        if (backup.formatVersion < 3) {
-            backup.daemons.forEach { dwc ->
-                dialogueStateStore.ensureDaemonState(dwc.daemon.id)
-                val backfilled = AttentionBackfill.compute(dwc.majorQuests.map { it.major })
-                if (backfilled > 0) {
-                    dialogueDao.addAttention(dwc.daemon.id, backfilled, clock())
-                    val newLevel = AttentionMath.levelFor(backfilled)
-                    if (newLevel > 0) dialogueDao.bumpLastSeenLevel(dwc.daemon.id, newLevel)
-                }
-            }
-        }
+        councilDao.insertAll(backup.councils) // v7
     }
 
     suspend fun reset() {
         transactor.run {
             // FK CASCADE deletes everything a daemon owns.
             daemonDao.deleteAll()
+            councilDao.deleteAll()
             // Personal dates + birthday are user identity, also wiped on reset.
             personalDateDao.deleteAll()
         }
@@ -1424,6 +1479,8 @@ data class PactClosed(
     val nextId: Long,
     val voice: VoicePreset,
     val title: String,
+    /** Its entry in Scripture, waiting for the user's words. */
+    val chapterId: Long,
     /** The boon that gained a wish; null if the pact was closed early. */
     val boonId: Long?,
     /** The daemon had no boon, so one was made for the user to name. */
@@ -1444,6 +1501,14 @@ data class CompletedAct(
 
 private const val DAY_MILLIS = 86_400_000L
 
+/** Days without a visit before a return is worth a word. */
+const val AWAY_AFTER_DAYS = 3
+
+/** Holds a wish earned before the user named any boon. */
+private const val UNNAMED_BOON = "Something you'd enjoy"
+
+private val CHAPTER_DAY = DateTimeFormatter.ofPattern("d MMMM", Locale.ENGLISH)
+
 /**
  * Snapshot returned by [PantheonRepository.deleteMajor], accepted back by
  * [PantheonRepository.restoreMajor] while an undo affordance is live.
@@ -1462,13 +1527,4 @@ data class MajorDeletion(
 data class BoonDeletion(
     val boon: Boon,
     val grantingMajorIds: List<Long>,
-)
-
-/** Emitted when a daemon's computed level rises above [lastSeenLevel]. */
-data class LevelUpEvent(
-    val daemonId: Long,
-    val daemonName: String,
-    val voicePreset: VoicePreset,
-    val newLevel: Int,
-    val previousLevel: Int,
 )

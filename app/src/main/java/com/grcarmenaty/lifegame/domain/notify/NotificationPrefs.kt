@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -24,6 +25,7 @@ class NotificationPrefs(private val context: Context) {
     private val quietEndKey = intPreferencesKey("quiet_end_hour")
 
     private val notBeforeKey = intPreferencesKey("nudge_not_before_hour")
+    private val letterKey = longPreferencesKey("letter_for_visit")
     private val askedKey = booleanPreferencesKey("permission_asked")
 
     /** Earliest hour for the day's single notification. */
@@ -33,6 +35,13 @@ class NotificationPrefs(private val context: Context) {
     /** The daemon has already asked to send notifications (either answer). */
     val permissionAsked: Flow<Boolean> = context.notificationPrefs.data
         .map { it[askedKey] ?: false }
+
+    /** The visit day after which a letter was last sent, so it is sent once. */
+    val letterFor: Flow<Long?> = context.notificationPrefs.data.map { it[letterKey] }
+
+    suspend fun setLetterFor(visitDay: Long) {
+        context.notificationPrefs.edit { it[letterKey] = visitDay }
+    }
 
     suspend fun setNotBefore(hour: Int) {
         context.notificationPrefs.edit { it[notBeforeKey] = hour.coerceIn(0, 23) }

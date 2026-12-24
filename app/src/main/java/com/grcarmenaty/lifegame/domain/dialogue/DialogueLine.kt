@@ -67,7 +67,7 @@ data class DialogueChoice(
 
 /**
  * Lines marking a moment that happens once per relationship: the first
- * meeting, reaching a level, the first closed major. All variants of the
+ * meeting, the first closed major. All variants of the
  * same moment (base and themed) share a key, and the engine never picks
  * a second line for a key that has played. This is what makes them
  * unrepeatable, so they ignore [DialogueLine.cooldownGroup].
@@ -78,7 +78,6 @@ val DialogueLine.onceKey: String?
         for (p in stateRequirements) {
             when (p) {
                 is FirstConversation -> return "first_conversation"
-                is AtLevelExactly -> return "level_${p.n}"
                 is MajorsClosedExactly -> return "first_closure"
                 else -> Unit
             }
@@ -87,15 +86,12 @@ val DialogueLine.onceKey: String?
     }
 
 /**
- * What must rest after this line plays, and for how many days. Two kinds
- * of line get a rest whatever their file says, because each is
- * ESSENTIAL and would otherwise win every pick while its gate holds:
- * remarks on a lapse (once a week, so a hard stretch isn't met with the
- * same sentence every morning) and on a closed major (once per closing).
+ * What must rest after this line plays, and for how many days. Remarks
+ * on a closed major rest whatever their file says: they are ESSENTIAL
+ * and would otherwise win every pick for a day.
  */
 internal val DialogueLine.rest: Pair<String, Int>?
     get() = when {
-        stateRequirements.any { it is AfterLapse } -> LAPSE_REACTIVE_COOLDOWN to 7
         stateRequirements.any { it is AfterApotheosisWithin } -> "post_apotheosis" to 2
         else -> cooldownGroup?.let { it to (cooldownPicks ?: 8) }
     }

@@ -85,13 +85,6 @@ val MinorsToday_3 = MinorsCompletedTodayAtLeast(3)
 val MinorsToday_4 = MinorsCompletedTodayAtLeast(4)
 val MinorsToday_5 = MinorsCompletedTodayAtLeast(5)
 
-class StreakAtLeast(private val days: Int) : Predicate {
-    override fun isSatisfied(ctx: ConversationContext) = ctx.streakDays >= days
-}
-val Streak_3 = StreakAtLeast(3)
-val Streak_7 = StreakAtLeast(7)
-val Streak_14 = StreakAtLeast(14)
-
 class WithWishesAvailable(private val min: Int) : Predicate {
     override val canExpireWithinDayPart = true
     override fun isSatisfied(ctx: ConversationContext) =
@@ -106,10 +99,6 @@ val Level_1 = AtLevelAtLeast(1)
 val Level_2 = AtLevelAtLeast(2)
 val Level_3 = AtLevelAtLeast(3)
 val Level_4 = AtLevelAtLeast(4)
-// Legacy interns kept so older lines compile during the v0.0.11
-// expansion; new content should prefer the Level_1..Level_4 set.
-val Level_5 = AtLevelAtLeast(5)
-val Level_10 = AtLevelAtLeast(10)
 
 class ConversationsHadAtLeast(private val n: Int) : Predicate {
     override fun isSatisfied(ctx: ConversationContext) = ctx.conversationsHad >= n
@@ -132,28 +121,6 @@ class AfterApotheosisWithin(private val hours: Int) : Predicate {
     }
 }
 val AfterApotheosis_24h = AfterApotheosisWithin(24)
-
-class MinutesSinceLastForegroundAtLeast(private val minutes: Int) : Predicate {
-    override fun isSatisfied(ctx: ConversationContext) =
-        // Fail closed: foreground time isn't tracked yet, and "back again"
-        // is false on the first visit of the day.
-        (ctx.minutesSinceLastForeground ?: -1) >= minutes
-}
-/** Believer round 4: the 3-hour floor below which mid-day-return reads
- *  as surveillance for a power user reopening 5x/day. Do NOT lower. */
-val ForegroundFloor_3h = MinutesSinceLastForegroundAtLeast(180)
-
-// ---- Reactive predicates (Skeptic's archetypeWhitelist guard) ----
-
-class AfterLapse(private val min: Int) : Predicate {
-    override val archetypeWhitelist = setOf(
-        "DRILL_SERGEANT", "COACH", "TRICKSTER", "STOIC",
-    )
-    override fun isSatisfied(ctx: ConversationContext) =
-        ctx.dailyMinorsLapsedCount >= min
-}
-val AfterLapse_1 = AfterLapse(1)
-val AfterLapse_3 = AfterLapse(3)
 
 // ---- Earned predicates (Believer round 2) ----
 
@@ -234,55 +201,3 @@ object IsWeekday : Predicate {
     override fun isSatisfied(ctx: ConversationContext) =
         ctx.dayOfWeek in Calendar.MONDAY..Calendar.FRIDAY
 }
-
-// ---- v0.0.11 level-exact predicates (transition gating) ----
-
-/**
- * Exact-level match. Used for level-transition openers paired with
- * `lifeEvent = true` so they play once when the daemon hits that level.
- * Distinct from [AtLevelAtLeast], which keeps firing while ≥ N.
- */
-class AtLevelExactly(val n: Int) : Predicate {
-    // Not on the way down: "level one!" after decay celebrates a loss.
-    override fun isSatisfied(ctx: ConversationContext) =
-        ctx.level == n && n >= ctx.highestLevelSeen
-}
-val LevelExactly_0 = AtLevelExactly(0)
-val LevelExactly_1 = AtLevelExactly(1)
-val LevelExactly_2 = AtLevelExactly(2)
-val LevelExactly_3 = AtLevelExactly(3)
-val LevelExactly_4 = AtLevelExactly(4)
-
-// ---- v0.0.11 attention-loss predicates ----
-
-/**
- * Fires when the daemon lost at least [n] attention points in the most
- * recent decay tick AND that tick happened within the last 24h. Used
- * by reactive lines that acknowledge the loss in the daemon's voice
- * instead of letting the bar drop silently.
- *
- * Whitelisted to archetypes that can carry the weight without becoming
- * shame-amplifiers (Drill Sergeant / Coach / Trickster / Stoic / Oracle).
- * Gentle Mentor / Therapist / Hermit have their own milder variants
- * that read attentionLost24h directly via a separate predicate.
- */
-class AttentionLostAtLeast(private val n: Int) : Predicate {
-    override val archetypeWhitelist = setOf(
-        "DRILL_SERGEANT", "COACH", "TRICKSTER", "STOIC", "ORACLE",
-    )
-    override fun isSatisfied(ctx: ConversationContext) =
-        ctx.attentionLost24h >= n
-}
-val AttentionLost_3 = AttentionLostAtLeast(3)
-val AttentionLost_10 = AttentionLostAtLeast(10)
-
-/**
- * Gentle variant — no whitelist, suitable for soft-stance archetypes.
- * They acknowledge the loss without weaponizing it.
- */
-class AttentionLostAtLeastGentle(private val n: Int) : Predicate {
-    override fun isSatisfied(ctx: ConversationContext) =
-        ctx.attentionLost24h >= n
-}
-val AttentionLostGentle_3 = AttentionLostAtLeastGentle(3)
-val AttentionLostGentle_10 = AttentionLostAtLeastGentle(10)

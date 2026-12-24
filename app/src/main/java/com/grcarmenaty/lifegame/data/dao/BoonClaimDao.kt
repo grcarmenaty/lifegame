@@ -18,6 +18,9 @@ interface BoonClaimDao {
     @Query("SELECT * FROM boon_claim WHERE daemonId = :daemonId ORDER BY id DESC")
     fun observeForDaemon(daemonId: Long): Flow<List<BoonClaim>>
 
+    @Query("SELECT * FROM boon_claim WHERE daemonId = :daemonId ORDER BY id DESC")
+    suspend fun forDaemon(daemonId: Long): List<BoonClaim>
+
     @Query("SELECT * FROM boon_claim WHERE id = :id")
     suspend fun byId(id: Long): BoonClaim?
 

@@ -4,6 +4,7 @@ import com.grcarmenaty.lifegame.data.entities.ActLog
 import com.grcarmenaty.lifegame.data.entities.Boon
 import com.grcarmenaty.lifegame.data.entities.BoonClaim
 import com.grcarmenaty.lifegame.data.entities.CooldownPlay
+import com.grcarmenaty.lifegame.data.entities.CouncilRecord
 import com.grcarmenaty.lifegame.data.entities.Daemon
 import com.grcarmenaty.lifegame.data.entities.DaemonState
 import com.grcarmenaty.lifegame.data.entities.EpicChapter
@@ -11,7 +12,16 @@ import com.grcarmenaty.lifegame.data.entities.LineSeen
 import com.grcarmenaty.lifegame.data.entities.MajorQuest
 import com.grcarmenaty.lifegame.data.entities.MinorQuest
 import com.grcarmenaty.lifegame.data.entities.PersonalDate
+import com.grcarmenaty.lifegame.domain.bond.BondStage
+import com.grcarmenaty.lifegame.domain.bond.OldLevels
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.intOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.long
 
 /**
  * Backup wire format. Versioned via [formatVersion] so future schema
@@ -51,9 +61,11 @@ data class PantheonBackup(
     val actLog: List<ActLog> = emptyList(),
     // v6 addition (v0.0.20).
     val boonClaims: List<BoonClaim> = emptyList(),
+    // v7 addition (v0.1.0).
+    val councils: List<CouncilRecord> = emptyList(),
 ) {
     companion object {
-        const val CURRENT_FORMAT_VERSION = 6
+        const val CURRENT_FORMAT_VERSION = 7
         const val MIN_SUPPORTED_FORMAT_VERSION = 1
     }
 }
@@ -80,4 +92,34 @@ sealed class BackupCheck {
 sealed class ImportResult {
     data class Success(val daemonCount: Int) : ImportResult()
     data class Error(val message: String) : ImportResult()
+}
+
+/**
+ * Backups before v7 hold attention points where bonds are now. Levels
+ * map one to one onto stages, taking the highest ever celebrated, so
+ * nothing lost to the old decay stays lost. [raw] is the same file
+ * undecoded, since the current classes no longer know those fields.
+ */
+internal fun PantheonBackup.withBondsFromLevels(raw: JsonElement): PantheonBackup {
+    val old = raw.jsonObject["daemonState"]?.jsonArray.orEmpty().map { it.jsonObject }
+        .associateBy { it.getValue("daemonId").jsonPrimitive.long }
+    fun loggedCompany(daemonId: Long): Int =
+        if (formatVersion < 6) 0
+        else actLog.filter { it.daemonId == daemonId }.groupBy { it.day }.values.sumOf { day -> day.maxOf { it.company } }
+    fun JsonObject.number(key: String) = this[key]?.jsonPrimitive?.intOrNull ?: 0
+    return copy(
+        daemonState = daemons.map { d ->
+            val state = daemonState.firstOrNull { it.daemonId == d.daemon.id } ?: DaemonState(d.daemon.id)
+            val before = old[d.daemon.id]
+            val points = if (formatVersion < 3) OldLevels.pointsFrom(d.majorQuests.map { it.major })
+                else before?.number("attentionPoints") ?: 0
+            val stage = BondStage.of(maxOf(OldLevels.levelFor(points), before?.number("lastSeenLevel") ?: 0))
+            state.copy(
+                // Days already in the log are counted from there.
+                bondDaysBase = (stage.days - loggedCompany(d.daemon.id)).coerceAtLeast(0),
+                pactsBase = (stage.pacts - state.majorsClosedTotal).coerceAtLeast(0),
+                stageSeen = stage.ordinal,
+            )
+        },
+    )
 }

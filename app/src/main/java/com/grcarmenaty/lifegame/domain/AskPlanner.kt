@@ -18,11 +18,20 @@ object AskPlanner {
     const val MAX_PER_DAEMON = 3
 
     /** [available]: acts that could be done at the start of today. */
-    data class Seat(val daemonId: Long, val available: List<MinorQuest>)
+    data class Seat(
+        val daemonId: Long,
+        val available: List<MinorQuest>,
+        /** One act only today, after a return the user wanted small. */
+        val isLight: Boolean = false,
+    )
 
-    fun plan(seats: List<Seat>, day: Long, leaderId: Long? = null): Map<Long, List<Long>> {
+    /** [leader] was chosen at council: it speaks first, the others ask for one act. */
+    fun plan(seats: List<Seat>, day: Long, leader: Long? = null): Map<Long, List<Long>> {
+        // A leader that has vanished or rests leads nobody.
+        val leaderId = leader?.takeIf { id -> seats.any { it.daemonId == id && it.available.isNotEmpty() } }
         val queues = seats.associate { seat ->
-            val limit = if (leaderId != null && seat.daemonId != leaderId) 1 else MAX_PER_DAEMON
+            val hushed = leaderId != null && seat.daemonId != leaderId
+            val limit = if (hushed || seat.isLight) 1 else MAX_PER_DAEMON
             seat.daemonId to rank(seat, day).take(limit)
         }
         val asks = seats.associate { it.daemonId to mutableListOf<Long>() }

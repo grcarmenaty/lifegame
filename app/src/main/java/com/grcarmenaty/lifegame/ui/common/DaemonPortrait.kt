@@ -50,6 +50,9 @@ enum class Mood {
 
     /** Some days without company: drawn lighter and a little lower. */
     QUIET,
+
+    /** A week or more: fainter still, never gone. */
+    DISTANT,
 }
 
 /** One stroke or dot of a face, in the 48 x 48 space faces are drawn in. */
@@ -77,7 +80,9 @@ fun DaemonPortrait(
 ) {
     val vector = ImageVector.vectorResource(face)
     val marks = remember(vector) { marksOf(vector) }
-    val presence by animateFloatAsState(if (mood == Mood.QUIET) 0.55f else 1f, tween(600), label = "presence")
+    val presence by animateFloatAsState(
+        when (mood) { Mood.DISTANT -> 0.4f; Mood.QUIET -> 0.6f; else -> 1f }, tween(600), label = "presence",
+    )
     val glow by animateFloatAsState(if (mood == Mood.CONTENT) 1f else 0f, tween(700), label = "glow")
     Canvas(
         modifier.size(size).then(

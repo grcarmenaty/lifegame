@@ -39,12 +39,6 @@ internal object TricksterLines {
             LineTier.CONTEXTUAL, LineCategory.OPENER,
             stateRequirements = listOf(TimeOfDay_Night),
             cooldownGroup = "tr_greet", cooldownPicks = 3),
-        DialogueLine("tr_after_lapse", A, "New day! I've already forgotten the last one. Terrible memory, very convenient. What shall we get away with first?",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AfterLapse_1),
-            cooldownGroup = LAPSE_REACTIVE_COOLDOWN,
-            cooldownPicks = 1, crossSurfaceCooldown = true),
         DialogueLine("tr_post_apotheosis", A, "Still glowing, I see. Winning was supposed to be MY bit. Fine. Carry on, you menace.",
             LineTier.ESSENTIAL, LineCategory.OPENER,
             recencyKey = RecencyKey.TODAY,
@@ -74,39 +68,9 @@ internal object TricksterLines {
 
         // -------- OPENER · per-level transitions --------
 
-        DialogueLine("tr_level_1_reached", A, "Level one! Tiny. Adorable. A found-footage prequel. I've already spoiled the ending: you get good at this.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_1),
-            cooldownGroup = "tr_level_xform", cooldownPicks = 999),
-        DialogueLine("tr_level_2_reached", A, "Level two — we're officially a duo act. I'm invoicing you for a costume with a cape. Small cape.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_2),
-            cooldownGroup = "tr_level_xform", cooldownPicks = 999),
-        DialogueLine("tr_level_3_reached", A, "Level three? Blink twice if you're cheating. ...Ugh. You're just good.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_3),
-            cooldownGroup = "tr_level_xform", cooldownPicks = 999),
-        DialogueLine("tr_level_4_reached", A, "Top of the tree. You're insufferable now and I couldn't be prouder — don't quote me, I'll deny everything.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_4),
-            cooldownGroup = "tr_level_xform", cooldownPicks = 999),
 
         // -------- OPENER · attention loss --------
 
-        DialogueLine("tr_attention_loss_mild", A, "We've sprung a small leak in the momentum department. Nothing a petty little win won't patch. I know a guy: you.",
-            LineTier.CONTEXTUAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLost_3),
-            cooldownGroup = "tr_atten_loss", cooldownPicks = 2),
-        DialogueLine("tr_attention_loss_hard", A, "Ooh, a full redemption arc — audiences eat these up. All it needs is a comeback scene, and you're already in costume.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLost_10),
-            cooldownGroup = "tr_atten_loss", cooldownPicks = 2),
 
         // -------- OPENER · holidays --------
 
@@ -293,20 +257,6 @@ internal object TricksterLines {
             LineTier.CONTEXTUAL, LineCategory.NUDGE,
             stateRequirements = listOf(TimeOfDay_Evening, HasOpenMajors),
             cooldownGroup = "tr_nudge", cooldownPicks = 1, crossSurfaceCooldown = true),
-        DialogueLine("tr_nudge_lapse", A,
-            "I've cleared the stage and lit one small spotlight. No questions about yesterday. Come on out.",
-            LineTier.ESSENTIAL, LineCategory.NUDGE,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AfterLapse_1),
-            cooldownGroup = LAPSE_REACTIVE_COOLDOWN,
-            cooldownPicks = 1, crossSurfaceCooldown = true),
-        DialogueLine("tr_nudge_attention_loss", A,
-            "We're in a slump, which is just a comeback with bad marketing. One petty little win fixes the whole narrative.",
-            LineTier.ESSENTIAL, LineCategory.NUDGE,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLost_10),
-            cooldownGroup = "tr_loss_nudge",
-            cooldownPicks = 2, crossSurfaceCooldown = true),
 
         // -------- quest-title lines ({quest} interpolation) --------
 

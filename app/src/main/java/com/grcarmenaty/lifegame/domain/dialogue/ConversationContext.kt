@@ -20,14 +20,13 @@ data class ConversationContext(
     val daemonId: Long,
     val daemonName: String,
     val archetypeKey: String,
+    /** Ordinal of the bond stage, 0 to 4. */
     val level: Int,
     val openMajors: List<MajorQuest>,
     val recentlyClosedMajor: MajorQuest?,         // within last 24h
     val recentlyCompletedMinors: List<MinorQuest>, // within last 24h
     val minorsCompletedToday: Int,
     val minorsCompletedThisWeek: Int,
-    val dailyMinorsLapsedCount: Int,
-    val streakDays: Int,
     val totalWishesAvailable: Int,
     val recentlySpentBoonText: String?,           // within last 24h
     val conversationsHad: Int,
@@ -35,15 +34,8 @@ data class ConversationContext(
     val daysSinceFirstConversation: Int?,
     val majorsClosedTotal: Int,                   // denormalized, on daemon_state
     val wishesSpentTotal: Int,                    // denormalized, on daemon_state
-    val minutesSinceLastForeground: Int?,         // for mid-day-return guard
     val dayOfWeek: Int,
     val timeOfDay: TimeOfDay,
-    // v0.0.11 attention surface — predicates that need to react to
-    // decay loss read these. attentionLost24h is the amount taken in
-    // the most recent decay tick if that tick happened within the
-    // last 24h, else 0.
-    val attentionPoints: Int,
-    val attentionLost24h: Int,
     // v0.0.11 calendar awareness — one token at most per pick.
     // Resolution order applied by the repository: BIRTHDAY >
     // PERSONAL_DATE > cultural holidays. personalDateLabel is the
@@ -71,7 +63,5 @@ data class ConversationContext(
     /** v0.0.19: id of the minor behind [openQuestTitle]. */
     val openQuestMinorId: Long? = null,
     val hourOfDay: Int = 12,
-    /** Top level already celebrated; decay never lowers it. */
-    val highestLevelSeen: Int = 0,
     val nowMillis: Long = System.currentTimeMillis(),
 )

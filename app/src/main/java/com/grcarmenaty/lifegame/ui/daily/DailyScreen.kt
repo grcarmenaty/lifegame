@@ -2,11 +2,14 @@ package com.grcarmenaty.lifegame.ui.daily
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,6 +23,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Settings
@@ -30,6 +34,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -57,8 +62,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.grcarmenaty.lifegame.data.entities.Daemon
 import com.grcarmenaty.lifegame.domain.DaemonFaceSuggestions
 import com.grcarmenaty.lifegame.domain.PantheonRepository
+import com.grcarmenaty.lifegame.domain.VoicePreset
+import com.grcarmenaty.lifegame.domain.dialogue.VoiceBook
+import com.grcarmenaty.lifegame.domain.dialogue.VoiceBook.Slot
 import com.grcarmenaty.lifegame.domain.dialogue.VoiceMoments
 import com.grcarmenaty.lifegame.domain.notify.NotificationAccess
 import com.grcarmenaty.lifegame.domain.notify.NotificationPrefs
@@ -78,6 +87,7 @@ fun DailyScreen(
     onOpenDetail: (Long) -> Unit,
     onAudience: (Long) -> Unit,
     onNewPact: (Long) -> Unit,
+    onCouncil: (Long) -> Unit,
     onOpenSettings: () -> Unit,
     /** Set when a notification was tapped: bring this daemon into view. */
     focusDaemonId: Long? = null,
@@ -100,13 +110,15 @@ fun DailyScreen(
     val daemonIds = state.daemons.map { it.daemon.id }
     // Items above the first daemon, so seats and notifications can scroll.
     val leading = listOf(
-        daemonIds.size > 1, permissionAsk != null, state.pendingLevelUps.isNotEmpty(),
+        daemonIds.size > 1,
+        state.homecoming != null || state.council != null || permissionAsk != null,
     ).count { it } + 1
 
     LaunchedEffect(focusDaemonId, daemonIds) {
         val index = daemonIds.indexOf(focusDaemonId ?: return@LaunchedEffect)
         try {
-            if (index >= 0) listState.animateScrollToItem(leading + index)
+            // Coming back starts at the top, with the question waiting there.
+            if (index >= 0 && state.homecoming == null) listState.animateScrollToItem(leading + index)
         } finally {
             // Also when a finger interrupts the scroll.
             if (daemonIds.isNotEmpty()) onFocused()
@@ -132,7 +144,7 @@ fun DailyScreen(
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         if (state.daemons.isEmpty()) {
-            if (!state.loading) EmptyPantheon(onAddDaemon, Modifier.padding(padding))
+            if (!state.loading) EmptyPantheon(state.atRest, onAddDaemon, onOpenDetail, Modifier.padding(padding))
             return@Scaffold
         }
         // Per item rather than an arrangement, so the anchor adds no gap.
@@ -152,17 +164,17 @@ fun DailyScreen(
                     }
                 }
             }
-            if (permissionAsk != null) item(key = "ask") { Box(gap) { PermissionCard(permissionAsk) } }
-            if (state.pendingLevelUps.isNotEmpty()) item(key = "levels") { Box(gap) {
-                LevelUpBanner(
-                    pending = state.pendingLevelUps,
-                    onOpen = { id ->
-                        viewModel.acknowledgeLevelUp(id)
-                        onOpenDetail(id)
-                    },
-                    onAcknowledge = viewModel::acknowledgeLevelUp,
-                )
-            } }
+            // One request at a time: coming back, then the council, then
+            // whether they may write.
+            val home = state.homecoming
+            val sunday = state.council
+            if (home != null) item(key = "home") {
+                Box(gap) { HomecomingCard(home) { viewModel.comeBack(home, it) } }
+            } else if (sunday != null) item(key = "council") {
+                Box(gap) { CouncilCard(state.daemons, onOpen = { onCouncil(sunday) }, onSkip = { viewModel.skipCouncil(sunday) }) }
+            } else if (permissionAsk != null) item(key = "ask") {
+                Box(gap) { PermissionCard(permissionAsk) }
+            }
             items(state.daemons, key = { it.daemon.id }) { block ->
                 Column(gap, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     DaemonHeading(block, onOpen = { onOpenDetail(block.daemon.id) })
@@ -174,6 +186,7 @@ fun DailyScreen(
                     )
                 }
             }
+            if (state.atRest.isNotEmpty()) item(key = "rest") { AtRest(state.atRest, onOpenDetail) }
         }
     }
 
@@ -181,9 +194,14 @@ fun DailyScreen(
 }
 
 @Composable
-private fun EmptyPantheon(onSummon: () -> Unit, modifier: Modifier = Modifier) {
+private fun EmptyPantheon(
+    atRest: List<Daemon>,
+    onSummon: () -> Unit,
+    onOpen: (Long) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Column(
-        modifier = modifier.fillMaxSize().padding(32.dp),
+        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(32.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -197,6 +215,10 @@ private fun EmptyPantheon(onSummon: () -> Unit, modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.height(20.dp))
         Button(onClick = onSummon) { Text("Summon a daemon") }
+        if (atRest.isNotEmpty()) {
+            Spacer(Modifier.height(36.dp))
+            AtRest(atRest, onOpen)
+        }
     }
 }
 
@@ -251,7 +273,6 @@ private fun DaemonHeading(block: DaemonDailyBlock, onOpen: () -> Unit) {
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.medium)
             .clickable(onClickLabel = "Open ${block.daemon.name}", onClick = onOpen)
-            // Keeps the level bar clear of the rounded corner.
             .padding(end = 10.dp, top = 4.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -274,8 +295,11 @@ private fun DaemonHeading(block: DaemonDailyBlock, onOpen: () -> Unit) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Spacer(Modifier.height(6.dp))
-            LevelBar(block.level, block.levelProgress, accent)
+            Text(
+                text = block.bond.stage.title + if (block.leads) " · leads this week" else "",
+                style = MaterialTheme.typography.labelMedium,
+                color = accent.color,
+            )
         }
     }
 }
@@ -345,51 +369,118 @@ private fun PermissionCard(ask: PermissionAsk) {
     }
 }
 
-// ---- Levels and wishes ----
 
+private fun moodWord(mood: Mood): String = when (mood) {
+    Mood.NEAR -> "near"
+    Mood.CONTENT -> "content"
+    Mood.QUIET -> "quiet"
+    Mood.DISTANT -> "distant"
+}
+
+// ---- Moments of the whole pantheon ----
+
+/** The first visit after a while: one voice, three ways to go on. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun LevelUpBanner(
-    pending: List<PendingLevelUp>,
-    onOpen: (Long) -> Unit,
-    onAcknowledge: (Long) -> Unit,
-) {
+private fun HomecomingCard(home: Homecoming, onAnswer: (PantheonRepository.Return) -> Unit) {
+    val block = home.block
+    val accent = block.voice.accent
+    val slot = if (home.daysAway >= DailyViewModel.DISTANT_AFTER_DAYS) Slot.RETURN_DISTANT else Slot.RETURN_QUIET
     Surface(
         shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.tertiaryContainer,
-        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+        color = MaterialTheme.colorScheme.primaryContainer,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(modifier = Modifier.padding(18.dp)) {
-            Text(
-                text = if (pending.size == 1) "${pending.first().daemonName} has grown closer"
-                       else "${pending.size} daemons have grown closer",
-                style = MaterialTheme.typography.headlineSmall,
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            DaemonPortrait(
+                DaemonFaceSuggestions.faceForDaemon(block.daemon), block.voice,
+                size = 104.dp, modifier = Modifier.align(Alignment.CenterHorizontally),
             )
-            Spacer(Modifier.height(4.dp))
             Text(
-                text = "A good moment to add a boon, or to make an old one more generous.",
-                style = MaterialTheme.typography.bodyMedium,
+                spoken(VoiceBook.say(block.voice, slot, home.daysAway, "days" to home.daysAway.toString())),
+                style = SpeechStyle,
             )
-            pending.forEach { p ->
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = "${p.daemonName}, level ${p.newLevel}",
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.weight(1f),
+            Text(
+                "Nothing was lost while you were gone. How would you like to go on?",
+                style = MaterialTheme.typography.bodyLarge,
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = { onAnswer(PantheonRepository.Return.PICK_UP) },
+                    colors = ButtonDefaults.buttonColors(accent.color, accent.onColor),
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text("Pick up where we were") }
+                OutlinedButton(
+                    onClick = { onAnswer(PantheonRepository.Return.SMALLER) },
+                    border = BorderStroke(1.dp, accent.color),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = accent.color),
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text("Something small today") }
+                TextButton(
+                    onClick = { onAnswer(PantheonRepository.Return.REST) },
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text("Let ${block.daemon.name}’s pacts rest", color = accent.color) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CouncilCard(daemons: List<DaemonDailyBlock>, onOpen: () -> Unit, onSkip: () -> Unit) {
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.inverseSurface,
+        contentColor = MaterialTheme.colorScheme.inverseOnSurface,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(20.dp)) {
+            Row {
+                daemons.take(5).forEach {
+                    DaemonPortrait(
+                        DaemonFaceSuggestions.faceForDaemon(it.daemon), it.voice, size = 44.dp,
+                        tint = MaterialTheme.colorScheme.inverseOnSurface,
                     )
-                    TextButton(onClick = { onOpen(p.daemonId) }) { Text("Open", color = MaterialTheme.colorScheme.onTertiaryContainer) }
-                    TextButton(onClick = { onAcknowledge(p.daemonId) }) { Text("Later", color = MaterialTheme.colorScheme.onTertiaryContainer) }
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            Text("The council has gathered", style = MaterialTheme.typography.headlineSmall)
+            Text(
+                "A minute and a half about your week, and a choice for the days ahead.",
+                style = MaterialTheme.typography.bodyLarge,
+            )
+            Spacer(Modifier.height(14.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = onOpen,
+                    colors = ButtonDefaults.buttonColors(
+                        MaterialTheme.colorScheme.inverseOnSurface, MaterialTheme.colorScheme.inverseSurface,
+                    ),
+                ) { Text("Take your seat") }
+                TextButton(onClick = onSkip) {
+                    Text("Not this week", color = MaterialTheme.colorScheme.inverseOnSurface)
                 }
             }
         }
     }
 }
 
-private fun moodWord(mood: Mood): String = when (mood) {
-    Mood.NEAR -> "near"
-    Mood.CONTENT -> "content"
-    Mood.QUIET -> "quiet"
+/** Daemons whose work is done. Still there, asking for nothing. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AtRest(daemons: List<Daemon>, onOpen: (Long) -> Unit) {
+    Column(Modifier.fillMaxWidth()) {
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Spacer(Modifier.height(16.dp))
+        Text("At rest", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            daemons.forEach { daemon ->
+                val voice = VoicePreset.fromKey(daemon.voicePreset)
+                TextButton(onClick = { onOpen(daemon.id) }) {
+                    DaemonPortrait(DaemonFaceSuggestions.faceForDaemon(daemon), voice, size = 36.dp)
+                    Spacer(Modifier.width(8.dp))
+                    Text(daemon.name, color = voice.accent.color)
+                }
+            }
+        }
+    }
 }

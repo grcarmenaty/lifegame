@@ -20,235 +20,63 @@ decisions; this file wins for engineering conventions.
 
 ## Project status
 
-Scaffold is in place. The app builds, runs, and ships:
+The whole plan in
+[`docs/design/critica-y-plan-post-v0.0.18.md`](docs/design/critica-y-plan-post-v0.0.18.md)
+is built (v0.0.19 to v0.1.0). Older design docs describe attention, levels,
+decay and streaks; those no longer exist. Per-voice pages are in
+[`docs/design/voices.md`](docs/design/voices.md).
 
-- Guided 6-step **summoning ritual** (state preserved across rotation /
-  process death via `rememberSaveable`) that creates a daemon + its
-  major quests + minor quests + boon. Steps 3–4 pick from the **quest
-  library** (multi-select, pre-tick 3 repeating + 1 one-off per major)
-  and/or author custom quests. Single-choice steps (theme, voice)
-  auto-advance on tap (v0.0.16); the major picker shows no minor counts.
-- **Quest library** (v0.0.14, expanded v0.0.15) in `domain/catalog/`: a
-  pre-authored corpus, one file per theme under `catalog/themes/` —
-  every `LifeTheme` ships **6 major quests**, each with **12 repeating**
-  minors (sensible cadence) + **12 one-off** minors (harder, higher
-  weight). 120 majors / 2 880 minors total, globally-unique
-  `templateId`s. A daemon can be summoned with several majors at once
-  (the picker hides per-major minor counts); the detail screen's
-  **+ Library** button adds more later (theme-scoped). Picked quests
-  persist their `templateId` on `major_quests` / `minor_quests`
-  (DB v9→v10, additive). **Completion dialogue** is composed
-  (`domain/dialogue/QuestCompletion.kt`): each catalog quest carries a
-  quest-specific *fragment*; each archetype owns voiced *frames* with a
-  `{0}` slot, so every quest reads in the daemon's voice, with several
-  rotating variants for repeatables. Minor completions surface the line
-  in a **Daily snackbar**; major closures use it in the apotheosis
-  dialog. Custom quests fall back to the archetype's generic completion.
-- **Quest editing** (v0.0.15): the detail screen edits any major/minor
-  (title, cadence, weight) via pencil actions. A `fragmentOverride`
-  column on both quest tables (DB v10→v11, additive) lets the user
-  retune the **completion phrase** while the `templateId` — and thus the
-  voiced dialogue frames — is preserved; the override also gives custom
-  quests a voiced line. Summoning's reward step offers **boon
-  suggestions** (`domain/BoonSuggestions.kt`, theme-flavoured). The
-  face chooser is now an **expanded scrollable grid panel**, not a
-  one-line ribbon.
-- **Dialogue voice pass + specificity** (v0.0.18): the Daily card
-  greeting is now picked from the **dialogue engine** (`OPENER`
-  category, one pick per daemon per local day, cached in the VM) with
-  the `VoicePreset` bank as instant render + fallback — before this,
-  the entire contextual OPENER corpus only ever surfaced in
-  notifications. All 10 base archetype files got a **full rewrite**
-  for per-archetype cadence (the old corpus was uniformly staccato and
-  narrated its own trigger predicates). New `{quest}` placeholder
-  interpolates an open minor's title into lines gated on
-  `HasOpenQuest` (3 new lines per archetype: 1 opener + 2 nudges);
-  `DialogueLintTest` enforces gate ⇔ placeholder and that the
-  placeholder is always quoted (“{quest}”) so user-authored titles
-  can't break the daemon's voice — template-safe lines remain the
-  fallback pool. `QuestCompletion.fill` now capitalizes fragments at
-  sentence-start slots (was emitting lowercase sentence openers);
-  `QuestCompletionTest` guards it. `buildContext` picks the `{quest}`
-  candidate with the same `isMinorOpenNow` the Daily list uses, so the
-  greeting never names a quest the list wouldn't show.
-- **Undo for destructive deletes** (v0.0.17): deleting a minor, a major
-  (with all its minors), or a boon on the detail screen shows an Undo
-  snackbar. Repository deletes return in-memory snapshots; restores
-  re-insert with original row ids (`INSERT OR IGNORE` guards the
-  id-reuse race) and re-point `wishBoonId` FKs that the delete's
-  SET_NULL wiped. Only the latest delete is undoable; snapshots don't
-  survive process death. Vanish daemon keeps its confirm dialog.
-- **Per-major threshold configuration** (v0.0.17): add/edit major
-  dialogs expose "contributions to close" (was hardcoded 3 for added
-  majors); the major card shows `progress / threshold` plus a
-  "ready to close" marker. Closing stays a user act — the threshold is
-  guidance and the attention-migration cap, never an auto-close.
-- **Daily view** listing today's open minor quests grouped by daemon,
-  each greeted in the daemon's voice. Tap to complete. Top-bar `+`
-  re-enters the summoning ritual to add another daemon.
-- **Per-daemon level bar** in the Daily card and on the detail screen:
-  fill ratio = the most-progressed open major's `progressCount /
-  thresholdCount` (closing it = +1 level). Empty when no open majors.
-- **Daemon detail screen** (tap the tune icon on a daemon card): edit
-  name / archetype / voice preset; full quest history (all majors +
-  minors, completed and open); destructive **Vanish daemon** with
-  confirmation (cascades to quests via the existing FK).
-- **Quest CRUD** on the detail screen: add major (title; threshold
-  defaults to 3); add minor under any open major (title, cadence
-  one-off/daily, weight 1–9); delete major (confirm shows progress
-  loss); delete minor (no refund of past contributions yet).
-- **Multiple boons per daemon** via a Boons section on detail: add
-  (text + initial count) and delete (confirm). Summoning still
-  authors one boon. Each major implicitly grants +1 of the daemon's
-  first boon on completion (per-major reward configuration column
-  exists but is not exposed yet).
-- **Apotheosis** on major-quest completion: derived level-up + reward
-  deposited into the configured boon, in-voice dialog names the boon.
-- **Wish spending** via a picker dialog reached from the chip on the
-  daemon's header: lists every boon with `count > 0` and an explicit
-  Spend button per row. Transactional `count > 0` guard against
-  double-spend.
-- **Settings screen** (gear icon on the Daily top bar): **Export**
-  pantheon to a user-picked JSON file via Storage Access Framework
-  (`ACTION_CREATE_DOCUMENT`); **Import** from a JSON backup (replaces
-  current pantheon, confirm dialog up-front, `ACTION_OPEN_DOCUMENT`);
-  **Reset** wipes the database (confirm dialog). **Backup format v2**
-  (since v0.0.6) carries dialogue state (`line_seen`, `cooldown_play`,
-  `daemon_state`) so a restore preserves the user's relationship
-  history with each daemon, not just the authored content.
-- **Hades-inspired dialogue engine** in `domain/dialogue/`: flat
-  predicate-gated pool, three-tier priority (FILLER / CONTEXTUAL /
-  ESSENTIAL), `requires` / `forbids` for implicit sequencing, named
-  cooldown groups with surface scoping. Voice presets remain as the
-  fallback when the engine can't pick a line. Inline-surface (Daily
-  greeting, apotheosis dialog) wired in v0.0.6; Conversation screen
-  + multi-beat chains for Drill Sergeant / Gentle Mentor / Oracle
-  ship in v0.0.6.1. Council-iterated design lives in
-  [`docs/design/dialogue-v0.0.6.md`](docs/design/dialogue-v0.0.6.md).
-  `DialogueLintTest` (JVM unit test) enforces id uniqueness, dangling
-  references, archetype-whitelist on shame-amplifier predicates,
-  cross-surface cooldown on lapse-reactive lines, recencyKey enum
-  order, and the load-bearing 180-min foreground floor on
-  mid-day-return openers.
-- **Daemon notifications** (v0.0.7) in `domain/notify/`: WorkManager
-  periodic `NudgeWorker` (~2-hour interval, posts at most one
-  notification per run for human-friendly rate-limiting). Notification
-  text is picked from the dialogue engine via the new `NUDGE`
-  `LineCategory`, so each archetype's voice carries through into its
-  notifications — Drill Sergeant nags, Hermit barely speaks. Settings
-  has a master toggle + quiet hours (DataStore prefs). Per-daemon
-  `notificationsEnabled` lives on `daemon_state` (UI toggle added in
-  v0.0.10's Tuning section). Android 13+ POST_NOTIFICATIONS permission
-  requested in-app when the master toggle is first turned on. Tapping
-  a notification deep-links to the daemon's detail screen via
-  `MainActivity.intent` extras.
-- **Attention economy** (v0.0.10) in `domain/attention/`: the central
-  currency replacing major-count-as-level. Earned by minor
-  completions (`+= minor.weight`) and major closures (`+= 25`).
-  Tiered levels (10/25/50/75 cumulative; max level **4**; level **0**
-  displayable when decayed below threshold). Above 160, attention
-  accumulates as a decay buffer with a shimmer pip on the Daily card.
-  **Decay**: periodic `AttentionDecayWorker` (~12h) + inline first
-  step of `NudgeWorker`. Per-archetype defaults on `VoicePreset`
-  (Hermit 0/day, Drill Sergeant 5/day after 1 grace day). Pauses
-  when notifications are off for the daemon AND globally;
-  user-toggleable per-daemon kill switch (`decayDisabled` column).
-  **Boons from minors**: every N minor completions auto-credits the
-  daemon's first boon; N per-archetype default, overridable per-daemon.
-  Major closure **no longer** deposits boons.
-- **Boon level-up prompt** (v0.0.10): when a daemon's computed level
-  exceeds its `lastSeenLevel`, the Daily screen shows a persistent
-  banner ("X relationships have grown"). User opens the daemon to
-  add/grow a boon, or dismisses. Counter `lastSeenLevel` never
-  rewinds on decay so a level-down + level-back-up doesn't re-prompt.
-  Multi-level jumps fire once with the final level.
-- **Epics / Scripture** (v0.0.10) in `data/entities/EpicChapter` +
-  detail screen's Scripture section. Optional — daemon can run
-  without any. Apotheosis dialog offers "Write a chapter" (skippable);
-  text pre-fills with date + closed major title as scaffolding so
-  it's edit-mode, not blank page.
-- **Summoning step 5** voice variant: per-archetype "stay small with
-  boons" advice (`VoicePreset.staySmallBoonAdvice`) voiced by the
-  daemon being authored, not in product tone.
-- **Dialogue expansion v0.0.11** (`domain/calendar/`,
-  `domain/dialogue/`, `domain/UserPrefs.kt`): per-archetype line
-  corpus grew from ~12 to **56-62 lines each** across all 10
-  archetypes (~585 lines total — all holidays voiced per-archetype,
-  no shared ANY pool). Coverage: per-level transition openers
-  (`AtLevelExactly` × 4 with `lifeEvent = true`), per-completion-count
-  escalation (1st through 5th minor today), attention-loss reactive
-  lines (`AttentionLostAtLeast` whitelisted to harsh archetypes;
-  `AttentionLostAtLeastGentle` for soft ones), day-of-week markers
-  (Monday / Friday / Weekend), early-morning + late-night variants
-  shaped to a WFH schedule. New `HolidayCalendar` (Catalan defaults,
-  fixed dates + Gauss-Easter for Carnaval / Divendres Sant / Pasqua)
-  returns a single `HolidayToken` per pick. **All 19 holidays carry
-  per-archetype voicing** — the originally-loaded six (Sant Jordi,
-  La Mercè, Sant Joan, Diada, Nadal, Cap d'Any) plus the 13 the
-  council had originally flagged as "lesser" but the user flagged as
-  important (Reis, Carnaval, Divendres Sant, Pasqua, Festa del
-  Treball, Festa Major de Gràcia, Assumpció, Hispanitat, Castanyada,
-  Constitució, Immaculada, Sant Esteve, Cap d'Any Eve). All
-  holiday lines are **secular in framing** even where the holiday's
-  origin is religious — `Divendres Sant` reads as "a quiet day, the
-  city pauses", `Reis` as "gift day", `Nadal` as family / winter, no
-  references to deity, prayer, or scripture in any line. **Location
-  is user-selectable** via a Settings dropdown backed by
-  `SupportedRegion` enum; v0.0.11 ships with `BARCELONA` as the only
-  valid value and `HolidayCalendar.tokenFor` returns null for any
-  other region. The dropdown surface makes the extension shape
-  visible without faking unsupported coverage. Birthday is opt-in
-  via `UserPrefs` (MM-DD); personal dates via new `personal_date`
-  Room table with Settings list (add/delete). Personal-date lines
-  carry `{label}` and the repository's `renderLine` interpolates the
-  user's authored text. Backup format bumped v3 → v4 (additive —
-  older backups still load). DB schema v5 → v6 adds the table + two
-  `daemon_state` columns (`lastDecayAmount`, `lastDecayAt`) so
-  attention-loss predicates can apply a 24h freshness window.
-  `DialogueLintTest` gains three new asserts: holiday lines must use
-  `RecencyKey.TODAY`, personal-date lines must contain `{label}`,
-  each per-archetype file ≥ 30 lines. `buildContext` finally wires
-  `minorsCompletedToday`, `minorsCompletedThisWeek`, and
-  `dailyMinorsLapsedCount` from real DAO reads (the v0.0.6.1
-  deferrals).
+**The day.** `AskPlanner` picks at most five asks (three per daemon, one for
+everybody but the week's leader, one on a "small" day). It is pure and stable
+through the day. Every ask takes *done*, *smaller* or *not today*; three
+refusals in a row make the daemon ask whether the act still belongs. Anything
+else sits behind "I can do more". `DailyViewModel` + `DaemonDay` serve both
+Today and the daemon's own page.
 
-- **"Wake up" release** (v0.0.19, DB v11→v12). Supersedes anything above
-  that contradicts it. Plan and rationale:
-  `docs/design/critica-y-plan-post-v0.0.18.md`.
-  - **Dialogue engine**: `conversationsHad` is actually written (once per
-    local day); cooldowns expire by wall clock (`CooldownPlay.expiresAt`;
-    `cooldownPicks` now means *days*); once-per-relationship moments share
-    a `DialogueLine.onceKey` across base and themed lines; ordinary lines
-    rotate least-played first instead of a fixed ranking.
-  - **Greeting**: `PantheonRepository.dailyGreeting` picks one per part of
-    day and persists it on `daemon_state`.
-  - **RetiredLines**: ~2 700 themed lines that shamed, prescribed or
-    claimed facts their gate can't prove never speak. The 200 themed files
-    are **frozen**: don't add to them. New writing goes in base files or
-    `EverydayLines.kt`. Rule: *a line may state only what its gate proves.*
-  - **Notifications**: `NudgePolicy`: one a day for the whole pantheon,
-    after a chosen hour, only if a quest is open. Tapping one goes to that
-    daemon on Today. The first daemon asks for the Android 13+ permission.
-    Decay pauses whenever notifications can't arrive.
-  - **Acts**: `completeMinor` is transactional and writes `act_log` (the
-    app's only history; in backups, format v5). `undoLatestAct` reverses
-    it. Finished acts stay on Today until midnight.
-  - **Closing a major** pays its +25 once (`closureRewarded`); `closedAt`
-    drives the after-closing lines.
-  - **Import** is previewed, atomic, and keeps the previous pantheon as a
-    copy.
-  - **Design system**: `ui/theme`: parchment/ink schemes with every role
-    set, `VoicePreset.accent` per voice, Grenze for daemon speech and
-    names (`SpeechStyle`), Alegreya Sans for the app's own words.
+**Pacts.** `major_quests` rows are pacts. They ripen by `ripenDays` of
+*company* (distinct days in `act_log`; slow acts count for more, never for
+more days than have passed) or by a milestone act. `closePact` pays a wish
+only if ripe, writes a Scripture entry and opens the next round with every
+unfinished act, so leaving an audience midway loses nothing.
 
-Not yet implemented (see the plan for v0.0.20 onwards):
-- Smaller / not today answers, pacts, the audience, boon ritual (v0.0.20)
-- Crafted motion, faces with moods (v0.0.21)
-- Bond stages instead of attention/levels/decay, return scene, weekly
-  council, self-writing Scripture (v0.1.0)
-- COMPLETION and SCREEN lines, streaks and foreground time: authored but
-  nothing requests or computes them, so those lines stay silent
-- Undo for Vanish daemon
+**The bond** (`domain/bond`). Five stages, derived from company and pacts,
+never lost. `stageSeen` marks what has been celebrated; each new stage brings
+one wish. `Memories` feeds recollections, admissions, gossip, the one secret
+and the user's own line into greetings, from records only.
+
+**Coming and going.** `noteVisit` runs once per local day. After three days
+without a visit one daemon asks how to go on (`awaySince`, `answerReturn`).
+`NudgePolicy`: one message a day for the whole pantheon, none after three days
+away, one letter on day seven, then silence.
+
+**The council** (`domain/Council.kt`). Sundays, open until Tuesday. Two
+daemons talk about real acts; the user picks who leads the week.
+
+**Rest.** Pacts can rest (`pausedAt`) and be called back; daemons can be laid
+to rest (`retiredAt`) and keep their Scripture. Use `getActive()` wherever a
+daemon might be asked to speak; `getAll()` is for backups and the council.
+
+**Dialogue** has two sources. `lines/*.kt` + `DialogueEngine`: predicate-gated
+openers, nudges and closing lines. `VoiceBook` + `resources/voices/en/*.json`:
+what a voice says at moments the app creates. New writing goes to the JSON
+files, base files or `EverydayLines.kt`; the 200 files in `lines/themed/` are
+**frozen** and `RetiredLines` silences the ones that failed review. Rule: *a
+line may state only what its trigger proves.* Never shame, moralise about
+food, prescribe, or guess why someone was away.
+
+**Design system** (`ui/theme`, `ui/common`). Every colour role is set
+(`PaletteTest`); each voice owns an accent. Grenze (`SpeechStyle`, via
+`spoken()`) is for daemons, Alegreya Sans for the app. `DaemonPortrait` draws
+faces as lines so they can show a `Mood` or draw themselves. `HoldButton` times
+the hold itself, so it still works with animations turned off. One request at
+a time: return, council, permission on Today; stage, audience, boon, doubt
+within a daemon.
+
+**Data.** Room v14, backup format v7. `act_log` is the history everything else
+is derived from: never drop rows from it except through undo.
+
+Not built: undo for Vanish daemon; regions other than Barcelona; COMPLETION
+and SCREEN corpus lines (authored, never requested); translations.
 
 ## Tech stack
 
@@ -257,7 +85,7 @@ Not yet implemented (see the plan for v0.0.20 onwards):
 - **AGP 8.7.3**, **Gradle 8.11.1** (pinned in
   `gradle/wrapper/gradle-wrapper.properties`).
 - **Jetpack Compose** with Material 3, Compose BOM `2024.12.01`.
-- **Navigation Compose** for the (currently 3-route) graph.
+- **Navigation Compose** for the graph in `ui/nav`.
 - **Room 2.6.1** via **KSP** (`com.google.devtools.ksp`) — *not* kapt.
 - **kotlinx.serialization 1.7.3** for the JSON backup format. Room
   entities carry `@Serializable` directly (single source of truth);
@@ -274,39 +102,21 @@ there with a named alias and reference them via `libs.x.y` in
 ## Repository layout
 
 ```
-lifegame/
-├── app/                                 # the only module
-│   ├── build.gradle.kts
-│   └── src/main/
-│       ├── AndroidManifest.xml
-│       ├── java/com/grcarmenaty/lifegame/
-│       │   ├── LifegameApplication.kt   # owns the DB + repository
-│       │   ├── MainActivity.kt          # single activity, Compose entry
-│       │   ├── data/                    # Room entities + DAOs + DB
-│       │   ├── domain/                  # VoicePreset, PantheonRepository
-│       │   ├── domain/calendar/        # holiday token + Catalan calendar
-│       │   ├── domain/dialogue/        # predicate-pool dialogue engine
-│       │   │   ├── DialogueLine.kt     # line/choice/enum types
-│       │   │   ├── Predicate.kt        # predicate algebra + singletons
-│       │   │   ├── DialogueEngine.kt   # selector (lifeEvent → priority → exhaust)
-│       │   │   ├── DialogueStateStore.kt  # one batched DAO read per pick
-│       │   │   └── lines/              # per-archetype line files (+ AnyLines)
-│       │   └── ui/                      # theme + per-screen packages
-│       │       ├── nav/                 # navigation graph
-│       │       ├── common/              # cross-screen composables
-│       │       ├── summoning/           # onboarding ritual
-│       │       ├── daily/               # today's quests
-│       │       ├── detail/              # daemon edit + history + vanish
-│       │       └── settings/            # export / import / reset
-│       └── res/
-├── docs/design/                         # design docs (v1, v2…)
-├── gradle/
-│   ├── libs.versions.toml               # version catalog
-│   └── wrapper/                         # wrapper + JAR (committed)
-├── .github/workflows/
-│   ├── ci.yml                           # debug APK on push/PR
-│   └── release.yml                      # release APK on `v*` tag
-└── CLAUDE.md
+app/src/main/java/com/grcarmenaty/lifegame/
+├── LifegameApplication.kt, MainActivity.kt
+├── data/                 # Room entities, DAOs, migrations, Transactor
+├── domain/
+│   ├── PantheonRepository.kt, AskPlanner.kt, Council.kt, LocalDay.kt, Backup.kt
+│   ├── bond/             # stages, memories
+│   ├── calendar/         # Catalan holidays
+│   ├── catalog/          # quest library, one file per theme
+│   ├── dialogue/         # engine, predicates, VoiceBook, lines/
+│   └── notify/           # NudgePolicy, worker, prefs
+└── ui/                   # nav, theme, common, daily, daemon, audience,
+                          # council, summoning, settings
+app/src/main/resources/voices/en/   # one JSON file per voice
+app/schemas/                        # exported Room schemas
+docs/design/                        # plan, voices, older designs
 ```
 
 ## Development workflows
@@ -346,7 +156,7 @@ This is fast (~30s incremental, ~2min cold) and catches the entire
 class of "I renamed/removed a type but missed a caller" errors that
 `:app:tasks` misses. For changes touching Room entities/DAOs/migrations,
 also run `./gradlew :app:kspDebugKotlin` (Room schema validation) and
-`./gradlew :app:testDebugUnitTest` (the dialogue/attention lint tests).
+`./gradlew :app:testDebugUnitTest` (the dialogue and simulation tests).
 For changes touching Compose, prefer `:app:assembleDebug` which
 exercises resource processing too. CI and the release workflow run
 `testDebugUnitTest`, so a red test blocks a release.
@@ -486,8 +296,8 @@ still works as a fallback.
   migrations.
 - **Architecture:** single-module. Split into feature modules only when
   build time or ownership demands it.
-- **Voice presets:** new presets go in `domain/VoicePreset.kt`. Keep
-  variants per slot at 3+ to avoid repetition fatigue. Lines are
+- **Voice presets:** a new preset needs an entry in `domain/VoicePreset.kt`,
+  base lines, a JSON voice file with every `VoiceBook.Slot`, and an accent. Lines are
   template-safe by default; the only sanctioned interpolations are
   `{label}` (personal dates) and `{quest}` (open minor title, must be
   quoted “{quest}” and gated on `HasOpenQuest` — lint-enforced).

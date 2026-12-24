@@ -9,6 +9,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.grcarmenaty.lifegame.data.dao.ActLogDao
 import com.grcarmenaty.lifegame.data.dao.BoonClaimDao
 import com.grcarmenaty.lifegame.data.dao.BoonDao
+import com.grcarmenaty.lifegame.data.dao.CouncilDao
 import com.grcarmenaty.lifegame.data.dao.DaemonDao
 import com.grcarmenaty.lifegame.data.dao.DialogueDao
 import com.grcarmenaty.lifegame.data.dao.EpicChapterDao
@@ -18,6 +19,7 @@ import com.grcarmenaty.lifegame.data.entities.ActLog
 import com.grcarmenaty.lifegame.data.entities.Boon
 import com.grcarmenaty.lifegame.data.entities.BoonClaim
 import com.grcarmenaty.lifegame.data.entities.CooldownPlay
+import com.grcarmenaty.lifegame.data.entities.CouncilRecord
 import com.grcarmenaty.lifegame.data.entities.Daemon
 import com.grcarmenaty.lifegame.data.entities.DaemonState
 import com.grcarmenaty.lifegame.data.entities.EpicChapter
@@ -30,9 +32,9 @@ import com.grcarmenaty.lifegame.data.entities.PersonalDate
     entities = [
         Daemon::class, MajorQuest::class, MinorQuest::class, Boon::class,
         LineSeen::class, CooldownPlay::class, DaemonState::class,
-        EpicChapter::class, PersonalDate::class, ActLog::class, BoonClaim::class,
+        EpicChapter::class, PersonalDate::class, ActLog::class, BoonClaim::class, CouncilRecord::class,
     ],
-    version = 13,
+    version = 14,
     exportSchema = true,
 )
 abstract class LifegameDatabase : RoomDatabase() {
@@ -44,6 +46,7 @@ abstract class LifegameDatabase : RoomDatabase() {
     abstract fun personalDateDao(): PersonalDateDao
     abstract fun actLogDao(): ActLogDao
     abstract fun boonClaimDao(): BoonClaimDao
+    abstract fun councilDao(): CouncilDao
 
     companion object {
         @Volatile private var instance: LifegameDatabase? = null
@@ -201,7 +204,7 @@ internal val MIGRATION_3_4 = object : Migration(3, 4) {
  *    daemons that never had a dialogue event have no row yet, and
  *    without one the UPDATE below is a silent no-op.
  * 2. Backfill `attentionPoints` from past data via the SQL equivalent
- *    of [AttentionBackfill.compute]: closed-major bonus
+ *    of the v2 → v3 backup backfill: closed-major bonus
  *    (count × 25) + capped sum of progressCount (capped at
  *    thresholdCount per major so DAILY-overflow doesn't over-credit).
  * 3. Initialize `lastAttentionUpdateAt = now()` so the first decay
@@ -580,8 +583,79 @@ internal val MIGRATION_12_13 = object : Migration(12, 13) {
     }
 }
 
+/**
+ * v13 → v14: closeness instead of points (v0.1.0).
+ *
+ * `daemon_state` is recreated without the attention and decay columns.
+ * The old level, or the highest one ever celebrated if decay had taken
+ * some back, becomes the same-numbered bond stage: nobody loses standing.
+ * Days already in `act_log` are counted from there, so they are taken
+ * off the base.
+ */
+internal val MIGRATION_13_14 = object : Migration(13, 14) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `daemons` ADD COLUMN `retiredAt` INTEGER")
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `council` (`sunday` INTEGER NOT NULL, " +
+                "`heldOn` INTEGER NOT NULL, `leaderId` INTEGER, PRIMARY KEY(`sunday`))"
+        )
+        db.execSQL(
+            """
+            CREATE TABLE `daemon_state_new` (
+              `daemonId` INTEGER NOT NULL,
+              `lastConversationAt` INTEGER,
+              `firstConversationAt` INTEGER,
+              `conversationsHad` INTEGER NOT NULL,
+              `majorsClosedTotal` INTEGER NOT NULL,
+              `wishesSpentTotal` INTEGER NOT NULL,
+              `notificationsEnabled` INTEGER NOT NULL,
+              `lastNudgeAt` INTEGER,
+              `greetingText` TEXT,
+              `greetingKey` TEXT,
+              `greetingMinorId` INTEGER,
+              `greetingLineId` TEXT,
+              `bondDaysBase` INTEGER NOT NULL,
+              `pactsBase` INTEGER NOT NULL,
+              `stageSeen` INTEGER NOT NULL,
+              `ownLine` TEXT,
+              `lastVisitDay` INTEGER,
+              `awaySince` INTEGER,
+              `nearSince` INTEGER,
+              `lightOn` INTEGER,
+              PRIMARY KEY(`daemonId`),
+              FOREIGN KEY(`daemonId`) REFERENCES `daemons`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+            )
+            """.trimIndent()
+        )
+        db.execSQL(
+            """
+            INSERT INTO `daemon_state_new`
+            SELECT `daemonId`, `lastConversationAt`, `firstConversationAt`, `conversationsHad`,
+              `majorsClosedTotal`, `wishesSpentTotal`, `notificationsEnabled`, `lastNudgeAt`,
+              `greetingText`, `greetingKey`, `greetingMinorId`, `greetingLineId`,
+              MAX(0, (CASE `level` WHEN 0 THEN 0 WHEN 1 THEN 3 WHEN 2 THEN 12 WHEN 3 THEN 30 ELSE 60 END) - COALESCE(`logged`.`company`, 0)),
+              MAX(0, (CASE `level` WHEN 0 THEN 0 WHEN 1 THEN 0 WHEN 2 THEN 1 WHEN 3 THEN 2 ELSE 4 END) - `majorsClosedTotal`),
+              `level`, NULL, NULL, NULL, NULL, NULL
+            FROM (
+              SELECT *, MIN(4, MAX(`lastSeenLevel`,
+                CASE WHEN `attentionPoints` < 10 THEN 0 WHEN `attentionPoints` < 35 THEN 1
+                     WHEN `attentionPoints` < 85 THEN 2 WHEN `attentionPoints` < 160 THEN 3 ELSE 4 END)) AS `level`
+              FROM `daemon_state`
+            )
+            LEFT JOIN (
+              SELECT `daemonId` AS `loggedFor`, SUM(`worth`) AS `company` FROM (
+                SELECT `daemonId`, `day`, MAX(`company`) AS `worth` FROM `act_log` GROUP BY `daemonId`, `day`
+              ) GROUP BY `daemonId`
+            ) AS `logged` ON `logged`.`loggedFor` = `daemonId`
+            """.trimIndent()
+        )
+        db.execSQL("DROP TABLE `daemon_state`")
+        db.execSQL("ALTER TABLE `daemon_state_new` RENAME TO `daemon_state`")
+    }
+}
+
 internal val ALL_MIGRATIONS = arrayOf(
     MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6,
     MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11,
-    MIGRATION_11_12, MIGRATION_12_13,
+    MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14,
 )

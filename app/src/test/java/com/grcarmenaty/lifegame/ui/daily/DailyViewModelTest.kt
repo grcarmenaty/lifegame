@@ -1,13 +1,17 @@
 package com.grcarmenaty.lifegame.ui.daily
 
+import androidx.lifecycle.viewModelScope
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.grcarmenaty.lifegame.BareApplication
 import com.grcarmenaty.lifegame.TestPantheon
+import com.grcarmenaty.lifegame.ui.common.Mood
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
@@ -30,7 +34,7 @@ class DailyViewModelTest {
     @Before fun main() = Dispatchers.setMain(Dispatchers.Default)
     @After fun close() { Dispatchers.resetMain(); p.close() }
 
-    private fun screen(block: suspend (DailyViewModel, suspend ((DaemonDailyBlock) -> Boolean) -> DaemonDailyBlock) -> Unit) =
+    private fun screen(block: suspend (DailyViewModel, suspend (suspend (DaemonDailyBlock) -> Boolean) -> DaemonDailyBlock) -> Unit) =
         runBlocking {
             val vm = DailyViewModel(p.repo) { p.now }
             val watcher = CoroutineScope(Dispatchers.Default)
@@ -38,10 +42,14 @@ class DailyViewModelTest {
             try {
                 block(vm) { what ->
                     withTimeout(5_000) {
-                        vm.state.first { s -> s.daemons.singleOrNull()?.let(what) == true }.daemons.single()
+                        vm.state.first { s -> s.daemons.singleOrNull()?.let { what(it) } == true }.daemons.single()
                     }
                 }
-            } finally { watcher.cancel() }
+            } finally {
+                watcher.cancel()
+                // Nothing may still run when the next test swaps the dispatcher.
+                vm.viewModelScope.coroutineContext.job.cancelAndJoin()
+            }
         }
 
     private val DaemonDailyBlock.asks get() = pacts.flatMap { it.asks }
@@ -63,9 +71,8 @@ class DailyViewModelTest {
         // Overnight with the app still open, then back to the foreground.
         p.moveTo(1, 8)
         vm.onResume()
-        val morning = until { it.status == DayStatus.OPEN }
-        assertEquals("last night's reply must not hide the new greeting",
-            p.state(open.daemon.id).greetingText, morning.speech)
+        // Last night's reply must not hide the new greeting.
+        until { it.status == DayStatus.OPEN && it.speech == p.state(open.daemon.id).greetingText }
     }
 
     @Test fun the_day_asks_for_three_and_keeps_the_rest_within_reach() = screen { vm, until ->
@@ -112,5 +119,52 @@ class DailyViewModelTest {
         val end = until { it.status == DayStatus.DONE }
         assertEquals(false, com.grcarmenaty.lifegame.domain.dialogue.VoiceMoments.DAY_CLOSED
             .getValue(end.voice).any { it in end.speech })
+    }
+
+    @Test fun a_return_is_one_question_and_the_rest_waits() = screen { vm, until ->
+        val id = p.summon()
+        until { it.status == DayStatus.OPEN }
+        p.moveTo(8, 9)
+        vm.onResume()
+        val state = withTimeout(5_000) { vm.state.first { it.homecoming != null } }
+        assertEquals(8L, state.homecoming!!.daysAway)
+        assertEquals(null, state.council)
+        vm.comeBack(state.homecoming!!, com.grcarmenaty.lifegame.domain.PantheonRepository.Return.PICK_UP)
+        withTimeout(5_000) { vm.state.first { it.homecoming == null } }
+        assertEquals(null, p.state(id).awaySince)
+    }
+
+    @Test fun something_small_settles_the_return_and_leaves_one_ask() = screen { vm, until ->
+        p.summon(minors = List(3) { TestPantheon.daily("Act $it") })
+        until { it.asks.size == 3 }
+        p.moveTo(8, 9)
+        vm.onResume()
+        val home = withTimeout(5_000) { vm.state.first { it.homecoming != null } }.homecoming!!
+        vm.comeBack(home, com.grcarmenaty.lifegame.domain.PantheonRepository.Return.SMALLER)
+        withTimeout(5_000) { vm.state.first { it.homecoming == null && it.daemons.single().asks.size == 1 } }
+        assertEquals("asks what small means", true, withTimeout(5_000) { vm.shrinking.first { it != null } } != null)
+    }
+
+    @Test fun growing_closer_is_celebrated_once() = screen { vm, until ->
+        p.summon()
+        val act = until { it.status == DayStatus.OPEN }.asks.single().minor.id
+        repeat(3) { p.repo.completeMinor(act); p.moveTo(1, 9); p.repo.noteVisit() }
+        vm.onResume()
+        val closer = until { it.newStage != null }
+        vm.celebrate(closer)
+        until { it.newStage == null && it.wishes == 1 }
+    }
+
+    @Test fun silence_only_shows_when_something_was_asked() = screen { vm, until ->
+        val id = p.summon(minors = listOf(com.grcarmenaty.lifegame.domain.PantheonRepository.NewMinorSpec("Pay it", cadence = "MONTHLY")))
+        p.repo.completeMinor(p.minors(id).single().id)
+        repeat(8) { p.moveTo(1, 9); p.repo.noteVisit() }
+        vm.onResume()
+        assertEquals(Mood.NEAR, until { it.status == DayStatus.RESTING }.mood)
+        p.repo.setPactResting(p.majors(id).single().id, resting = true)
+        repeat(30) { p.moveTo(1, 9); p.repo.noteVisit() }
+        p.repo.setPactResting(p.majors(id).single().id, resting = false)
+        vm.onResume()
+        assertEquals(Mood.NEAR, until { it.status == DayStatus.OPEN }.mood)
     }
 }

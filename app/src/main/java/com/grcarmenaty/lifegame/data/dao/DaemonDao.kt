@@ -15,6 +15,15 @@ interface DaemonDao {
     @Query("SELECT * FROM daemons ORDER BY createdAt ASC")
     suspend fun getAll(): List<Daemon>
 
+    @Query("SELECT * FROM daemons WHERE retiredAt IS NULL ORDER BY createdAt ASC")
+    fun observeActive(): Flow<List<Daemon>>
+
+    @Query("SELECT * FROM daemons WHERE retiredAt IS NULL ORDER BY createdAt ASC")
+    suspend fun getActive(): List<Daemon>
+
+    @Query("SELECT * FROM daemons WHERE retiredAt IS NOT NULL ORDER BY retiredAt ASC")
+    fun observeRetired(): Flow<List<Daemon>>
+
     @Query("SELECT * FROM daemons WHERE id = :id")
     fun observe(id: Long): Flow<Daemon?>
 

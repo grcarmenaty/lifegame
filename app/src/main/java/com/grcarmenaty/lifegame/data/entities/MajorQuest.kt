@@ -53,10 +53,7 @@ data class MajorQuest(
     val fragmentOverride: String? = null,
     /** v0.0.19: when it was closed. Null while open, or closed before v12. */
     val closedAt: Long? = null,
-    /**
-     * v0.0.19: the closure bonus has been paid. Survives reopening, so
-     * close → reopen → close can't be farmed for attention.
-     */
+    /** Closed ripe: it paid its wish, and may be recalled as seen through. */
     val closureRewarded: Boolean = false,
     // v0.0.20 — a major is a pact. It ripens with days of company (from
     // `act_log`) or when its milestone is done; `thresholdCount` and

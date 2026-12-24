@@ -115,90 +115,12 @@ internal object DrillSergeantLines {
 
         // -------- OPENER · per-level transitions (lifeEvent) --------
 
-        DialogueLine(
-            id = "ds_level_1_reached",
-            archetype = A,
-            text = "You're on the board. Barely. It still counts — don't make me regret saying so.",
-            tier = LineTier.ESSENTIAL, category = LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_1),
-            cooldownGroup = "ds_level_xform", cooldownPicks = 999,
-        ),
-        DialogueLine(
-            id = "ds_level_2_reached",
-            archetype = A,
-            text = "Recruits quit before this point. You didn't. From here it costs real sweat.",
-            tier = LineTier.ESSENTIAL, category = LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_2),
-            cooldownGroup = "ds_level_xform", cooldownPicks = 999,
-        ),
-        DialogueLine(
-            id = "ds_level_3_reached",
-            archetype = A,
-            text = "Level three. I don't check whether you'll turn up any more. I just set out the kit.",
-            tier = LineTier.ESSENTIAL, category = LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_3),
-            cooldownGroup = "ds_level_xform", cooldownPicks = 999,
-        ),
-        DialogueLine(
-            id = "ds_level_4_reached",
-            archetype = A,
-            text = "Top of the ladder. The only job left up here is not falling off it. Hold the line.",
-            tier = LineTier.ESSENTIAL, category = LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_4),
-            cooldownGroup = "ds_level_xform", cooldownPicks = 999,
-        ),
 
         // -------- OPENER · attention loss --------
 
-        DialogueLine(
-            id = "ds_attention_loss_mild",
-            archetype = A,
-            text = "We gave back some ground. Happens to every unit worth having. One step takes some of it back.",
-            tier = LineTier.CONTEXTUAL, category = LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLost_3),
-            cooldownGroup = "ds_atten_loss", cooldownPicks = 2,
-        ),
-        DialogueLine(
-            id = "ds_attention_loss_hard",
-            archetype = A,
-            text = "Ground was lost. I've rebuilt from less, and with worse company. One small thing. I'm right here.",
-            tier = LineTier.ESSENTIAL, category = LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLost_10),
-            cooldownGroup = "ds_atten_loss", cooldownPicks = 2,
-        ),
 
         // -------- OPENER · lapse (existing, kept) --------
 
-        DialogueLine(
-            id = "ds_after_lapse",
-            archetype = A,
-            text = "Yesterday went missing in action. I don't want the story — I want today.",
-            tier = LineTier.ESSENTIAL, category = LineCategory.OPENER,
-            preferredSurface = PreferredSurface.SCREEN,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AfterLapse_1),
-            cooldownGroup = LAPSE_REACTIVE_COOLDOWN,
-            cooldownPicks = 1, crossSurfaceCooldown = true,
-            choices = listOf(DialogueChoice("Acknowledged", null)),
-        ),
-        DialogueLine(
-            id = "ds_mid_day_return",
-            archetype = A,
-            text = "Morning's gone AWOL. You haven't. Prove it.",
-            tier = LineTier.CONTEXTUAL, category = LineCategory.OPENER,
-            preferredSurface = PreferredSurface.INLINE,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(
-                TimeOfDay_Afternoon, MinorsCompletedTodayIsZero, ForegroundFloor_3h,
-            ),
-            cooldownGroup = "mid_day_return", cooldownPicks = 2,
-        ),
         DialogueLine(
             id = "ds_wishes_pending",
             archetype = A,
@@ -206,14 +128,6 @@ internal object DrillSergeantLines {
             tier = LineTier.CONTEXTUAL, category = LineCategory.OPENER,
             stateRequirements = listOf(WishesAvailable_1),
             cooldownGroup = "ds_wish_nudge", cooldownPicks = 4,
-        ),
-        DialogueLine(
-            id = "ds_mid_streak",
-            archetype = A,
-            text = "Don't look at the streak. Streaks get shy. Eyes forward.",
-            tier = LineTier.CONTEXTUAL, category = LineCategory.OPENER,
-            stateRequirements = listOf(Streak_3),
-            cooldownGroup = "ds_streak", cooldownPicks = 5,
         ),
 
         // -------- OPENER · holidays (loaded six, per-archetype voice) --------
@@ -399,11 +313,6 @@ internal object DrillSergeantLines {
             recencyKey = RecencyKey.TODAY,
             stateRequirements = listOf(MinorsToday_5),
             cooldownGroup = "ds_5_today", cooldownPicks = 1),
-        DialogueLine(id = "ds_complete_after_streak", archetype = A,
-            text = "Third day running. I'd say I'm impressed, but you'd get comfortable.",
-            tier = LineTier.CONTEXTUAL, category = LineCategory.COMPLETION,
-            stateRequirements = listOf(Streak_3),
-            cooldownGroup = "ds_streak_complete", cooldownPicks = 4),
 
         // -------- APOTHEOSIS · per-level --------
 
@@ -423,7 +332,7 @@ internal object DrillSergeantLines {
             stateRequirements = listOf(MajorsClosed_1),
             forbids = listOf("ds_apotheosis_1", "ds_apotheosis_2", "ds_apotheosis_3")),
         DialogueLine(id = "ds_apotheosis_at_level_2", archetype = A,
-            text = "Promoted. Rank means the next campaign expects more of you. So do I.",
+            text = "That's closed, and I didn't have to raise my voice once. Notice that. I did.",
             tier = LineTier.ESSENTIAL, category = LineCategory.APOTHEOSIS,
             stateRequirements = listOf(Level_2),
             cooldownGroup = "ds_apotheosis_levelband", cooldownPicks = 3),
@@ -433,7 +342,7 @@ internal object DrillSergeantLines {
             stateRequirements = listOf(Level_3),
             cooldownGroup = "ds_apotheosis_levelband", cooldownPicks = 3),
         DialogueLine(id = "ds_apotheosis_at_level_4", archetype = A,
-            text = "Top of the chart. Only moves left are sideways or down. Sideways, soldier.",
+            text = "Closed. I'd salute, but I've got something in my eye. Dust. The good jacket's full of it.",
             tier = LineTier.ESSENTIAL, category = LineCategory.APOTHEOSIS,
             stateRequirements = listOf(Level_4),
             cooldownGroup = "ds_apotheosis_levelband", cooldownPicks = 3),
@@ -455,20 +364,6 @@ internal object DrillSergeantLines {
             LineTier.CONTEXTUAL, LineCategory.NUDGE,
             stateRequirements = listOf(TimeOfDay_Evening, HasOpenMajors),
             cooldownGroup = "ds_nudge", cooldownPicks = 1, crossSurfaceCooldown = true),
-        DialogueLine("ds_nudge_lapse", A,
-            "Yesterday got away. Today's still in reach. Grab it.",
-            LineTier.ESSENTIAL, LineCategory.NUDGE,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AfterLapse_1),
-            cooldownGroup = LAPSE_REACTIVE_COOLDOWN,
-            cooldownPicks = 1, crossSurfaceCooldown = true),
-        DialogueLine("ds_nudge_attention_loss", A,
-            "Ground was lost. I don't need the after-action report — I need you back on it.",
-            LineTier.ESSENTIAL, LineCategory.NUDGE,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLost_10),
-            cooldownGroup = "ds_loss_nudge",
-            cooldownPicks = 2, crossSurfaceCooldown = true),
 
         // -------- Quest-title interpolation ({quest}) --------
 

@@ -1,11 +1,8 @@
 package com.grcarmenaty.lifegame.domain.dialogue.lines
 
-import com.grcarmenaty.lifegame.domain.dialogue.AfterLapse
-import com.grcarmenaty.lifegame.domain.dialogue.AttentionLostAtLeast
-import com.grcarmenaty.lifegame.domain.dialogue.AttentionLostAtLeastGentle
 import com.grcarmenaty.lifegame.domain.dialogue.DialogueLine
 import com.grcarmenaty.lifegame.domain.dialogue.EarlyMorning
-import com.grcarmenaty.lifegame.domain.dialogue.MinutesSinceLastForegroundAtLeast
+import com.grcarmenaty.lifegame.domain.dialogue.RetiredTrigger
 
 /**
  * Themed lines that no longer speak (v0.0.19).
@@ -22,16 +19,10 @@ internal object RetiredLines {
 
     fun isRetired(line: DialogueLine): Boolean {
         if (line.theme == null) return false
-        // Themed reactions to a lapse or a loss guess at the reason
-        // ("Yesterday was takeout."). The base voices handle these.
-        // The mid-day ones do the same with "you haven't eaten yet".
-        val reactsToAbsence = line.stateRequirements.any {
-            it is AfterLapse || it is AttentionLostAtLeast ||
-                it is AttentionLostAtLeastGentle || it is MinutesSinceLastForegroundAtLeast
-        }
         // "Before dawn" depends on the season; the base early lines don't.
         val earlySky = line.stateRequirements.any { it is EarlyMorning }
-        return reactsToAbsence || earlySky || line.id in ids
+        val hasNoTrigger = line.stateRequirements.any { it === RetiredTrigger }
+        return hasNoTrigger || earlySky || line.id in ids
     }
 
     /** `prefix: suffix suffix …` per themed pack; ids are prefix_suffix. */

@@ -64,38 +64,8 @@ internal object TherapistLines {
             recencyKey = RecencyKey.TODAY),
 
         // -------- OPENER · per-level --------
-        DialogueLine("th_level_1_reached", A, "Something started here. Small, and real. I'd like us to notice it out loud.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_1),
-            cooldownGroup = "th_level_xform", cooldownPicks = 999),
-        DialogueLine("th_level_2_reached", A, "You keep coming back. Whatever's forming here, it seems to matter to you.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_2),
-            cooldownGroup = "th_level_xform", cooldownPicks = 999),
-        DialogueLine("th_level_3_reached", A, "There's a kind of trust in the room now. You built it one small visit at a time.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_3),
-            cooldownGroup = "th_level_xform", cooldownPicks = 999),
-        DialogueLine("th_level_4_reached", A, "Look how far in we are. Whatever grew here, you grew it. Handle it gently.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_4),
-            cooldownGroup = "th_level_xform", cooldownPicks = 999),
 
         // -------- OPENER · attention loss --------
-        DialogueLine("th_attention_loss_mild", A, "Things went a little quiet here. Nothing broke. What feels small enough to pick up first?",
-            LineTier.CONTEXTUAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLostGentle_3),
-            cooldownGroup = "th_atten_loss", cooldownPicks = 2),
-        DialogueLine("th_attention_loss_hard", A, "I haven't gone anywhere. We can start with something almost too small to count.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLostGentle_10),
-            cooldownGroup = "th_atten_loss", cooldownPicks = 2),
 
         // -------- OPENER · holidays --------
         DialogueLine("th_sant_jordi", A, "Roses on every corner today, and books. If you gave yourself one kind sentence, what would it say?",
@@ -277,13 +247,6 @@ internal object TherapistLines {
             LineTier.CONTEXTUAL, LineCategory.NUDGE,
             stateRequirements = listOf(TimeOfDay_Evening, HasOpenMajors),
             cooldownGroup = "th_nudge", cooldownPicks = 1, crossSurfaceCooldown = true),
-        DialogueLine("th_nudge_attention_loss", A,
-            "No urgency from me. The door stays open.",
-            LineTier.CONTEXTUAL, LineCategory.NUDGE,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLostGentle_10),
-            cooldownGroup = "th_loss_nudge",
-            cooldownPicks = 2, crossSurfaceCooldown = true),
 
         // -------- quest-title lines ({quest} interpolation) --------
         DialogueLine("th_quest_focus_zero", A,

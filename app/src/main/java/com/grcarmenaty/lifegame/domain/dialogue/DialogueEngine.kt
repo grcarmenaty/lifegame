@@ -6,7 +6,7 @@ package com.grcarmenaty.lifegame.domain.dialogue
  *
  * Order (v0.0.19):
  *   1. Life events and today-only essentials: something is happening
- *      *now* (a holiday, a new level, a return), so say that.
+ *      *now* (a holiday, a birthday, a first closed pact), so say that.
  *   2. Everything else rotates: least played, then least recent.
  *
  * The old order ranked recency, theme and priority above play count, so
@@ -36,9 +36,6 @@ class DialogueEngine(private val corpus: List<DialogueLine>) {
         val cooldowns = state.cooldownsFor(surface)
 
         val spentOnceKeys = played.mapNotNullTo(HashSet()) { onceKeys[it] }
-        // A level skipped on the way up isn't "reached" on the way down.
-        val topLevel = (4 downTo 1).firstOrNull { "level_$it" in spentOnceKeys } ?: 0
-        for (level in 1..topLevel) spentOnceKeys += "level_$level"
 
         val pool = byPool[ctx.archetypeKey to category].orEmpty() +
             byPool["ANY" to category].orEmpty()
