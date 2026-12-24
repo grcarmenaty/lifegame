@@ -63,7 +63,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun SummoningScreen(
     repository: PantheonRepository,
-    onSummoned: () -> Unit,
+    onSummoned: (Long) -> Unit,
     /** Null when there is nowhere to go back to (first run). */
     onCancel: (() -> Unit)?,
 ) {
@@ -115,7 +115,7 @@ fun SummoningScreen(
             val resolvedFace = faceKey ?: DaemonFaceCatalog.nameForRes(
                 DaemonFaceSuggestions.faceFor(voice, themeOfStep, faceSeed(voice, themeOfStep))
             )
-            repository.summonDaemon(
+            val id = repository.summonDaemon(
                 name = name.trim(),
                 archetype = archetype.trim(),
                 voicePreset = voice,
@@ -125,7 +125,7 @@ fun SummoningScreen(
                 theme = themeOfStep?.key,
                 face = resolvedFace,
             )
-            onSummoned()
+            onSummoned(id)
         }
     }
 

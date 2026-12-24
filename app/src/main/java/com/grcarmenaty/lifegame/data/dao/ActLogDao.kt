@@ -37,6 +37,9 @@ interface ActLogDao {
     """)
     fun observeCompanyByMajor(daemonId: Long): Flow<List<MajorCompany>>
 
+    @Query("SELECT MAX(day) FROM act_log WHERE daemonId = :daemonId")
+    fun observeLastDay(daemonId: Long): Flow<Long?>
+
     @Query("SELECT COALESCE(SUM(worth), 0) FROM (SELECT MAX(company) AS worth FROM act_log WHERE majorId = :majorId GROUP BY day)")
     suspend fun companyOfMajor(majorId: Long): Int
 

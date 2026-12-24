@@ -128,7 +128,7 @@ fun DaemonScreen(
 private fun Presence(block: DaemonDailyBlock) {
     val accent = block.voice.accent
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        DaemonPortrait(DaemonFaceSuggestions.faceForDaemon(block.daemon), block.voice, size = 152.dp)
+        DaemonPortrait(DaemonFaceSuggestions.faceForDaemon(block.daemon), block.voice, size = 152.dp, mood = block.mood)
         Text(
             block.daemon.name,
             style = MaterialTheme.typography.displayMedium,
