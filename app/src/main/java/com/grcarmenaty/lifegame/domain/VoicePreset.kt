@@ -10,11 +10,6 @@ package com.grcarmenaty.lifegame.domain
 enum class VoicePreset(
     val displayName: String,
     val sample: String,
-    /** Attention decay per day, after [decayGraceDays] of inactivity. */
-    val decayPerDay: Int,
-    val decayGraceDays: Int,
-    /** Minor completions per +1 boon accrual on this daemon's first boon. */
-    val minorsPerBoonAccrual: Int,
     /**
      * Voiced in summoning step 5 — daemon advises restraint when the
      * user is authoring their first boon. Per-archetype so the advice
@@ -28,7 +23,6 @@ enum class VoicePreset(
     ORACLE(
         displayName = "Oracle",
         sample = "I have seen the path. Walk it, and you will be known.",
-        decayPerDay = 2, decayGraceDays = 3, minorsPerBoonAccrual = 4,
         staySmallBoonAdvice = "Keep the offering small. I have seen the " +
             "great rewards: they sit unclaimed, gathering dust in the ledgers.",
         greetings = listOf(
@@ -50,7 +44,6 @@ enum class VoicePreset(
     DRILL_SERGEANT(
         displayName = "Drill Sergeant",
         sample = "On your feet. The list is short. Get it done.",
-        decayPerDay = 5, decayGraceDays = 1, minorsPerBoonAccrual = 7,
         staySmallBoonAdvice = "Small rewards, soldier. Promise yourself " +
             "a coffee, not a vacation. Vacations get earned.",
         greetings = listOf(
@@ -66,13 +59,12 @@ enum class VoicePreset(
         apotheoses = listOf(
             "Outstanding. Enjoy it for a full minute. Then we raise the bar.",
             "Closed, signed, filed. Pick the next hill while the engine's hot.",
-            "That's a promotion, soldier. Wear it — don't lean on it."
+            "That's one for the wall, soldier. I'll find a nail."
         )
     ),
     GENTLE_MENTOR(
         displayName = "Gentle Mentor",
         sample = "Take your time. Small steps still count.",
-        decayPerDay = 2, decayGraceDays = 5, minorsPerBoonAccrual = 4,
         staySmallBoonAdvice = "Begin with something kind and modest — a " +
             "warm cup, a slow walk. The bigger gifts will find us in their own time.",
         greetings = listOf(
@@ -94,7 +86,6 @@ enum class VoicePreset(
     TRICKSTER(
         displayName = "Trickster",
         sample = "Oh? You came back. Bold of you.",
-        decayPerDay = 3, decayGraceDays = 2, minorsPerBoonAccrual = 5,
         staySmallBoonAdvice = "Pick a tiny prize. Then winning it " +
             "constantly becomes our little racket. Nobody audits us.",
         greetings = listOf(
@@ -116,7 +107,6 @@ enum class VoicePreset(
     STOIC(
         displayName = "Stoic",
         sample = "What matters is the action, not the praise. Begin.",
-        decayPerDay = 1, decayGraceDays = 5, minorsPerBoonAccrual = 5,
         staySmallBoonAdvice = "Choose a reward you could lose without " +
             "grief. Then it is a pleasure, not a hostage.",
         greetings = listOf(
@@ -138,7 +128,6 @@ enum class VoicePreset(
     CHEERLEADER(
         displayName = "Cheerleader",
         sample = "Look at you! Honestly — incredible. Let's GO.",
-        decayPerDay = 3, decayGraceDays = 2, minorsPerBoonAccrual = 5,
         staySmallBoonAdvice = "Start TINY. Like, smoothie tiny. The big " +
             "prizes come later and we will absolutely lose our minds over them.",
         greetings = listOf(
@@ -154,13 +143,12 @@ enum class VoicePreset(
         apotheoses = listOf(
             "THE BIG ONE. IT'S DONE. I'm crying, you're glowing, the confetti is implied.",
             "You closed it. The whole huge thing. Let me just look at you for a second. Okay: EVERYONE, LOOK.",
-            "Level UP! And between us, quietly? I never doubted it. Not once. NOW SCREAM WITH ME."
+            "DONE! And between us, quietly? I never doubted it. Not once. NOW SCREAM WITH ME."
         )
     ),
     POET(
         displayName = "Poet",
         sample = "Begin gently. The day is a draft you may revise.",
-        decayPerDay = 2, decayGraceDays = 3, minorsPerBoonAccrual = 4,
         staySmallBoonAdvice = "Let the reward be small enough for a " +
             "pocket — a coffee, a page, an hour of rain. Grand prizes make bad poems.",
         greetings = listOf(
@@ -182,7 +170,6 @@ enum class VoicePreset(
     THERAPIST(
         displayName = "Therapist",
         sample = "Notice what you notice. Begin where you can.",
-        decayPerDay = 1, decayGraceDays = 7, minorsPerBoonAccrual = 4,
         staySmallBoonAdvice = "Start with a kindness you can actually " +
             "give yourself. We'll make room for more, slowly.",
         greetings = listOf(
@@ -206,7 +193,6 @@ enum class VoicePreset(
     COACH(
         displayName = "Coach",
         sample = "Game plan. Three reps. Let's work.",
-        decayPerDay = 4, decayGraceDays = 1, minorsPerBoonAccrual = 7,
         staySmallBoonAdvice = "Don't reward yourself like a champion " +
             "before you've earned it. Small wins, small rewards. We " +
             "level up together.",
@@ -224,14 +210,13 @@ enum class VoicePreset(
         ),
         apotheoses = listOf(
             "That's a full possession scored. Bank it — we raise the bar from here.",
-            "You closed that one out like a pro. Promotion earned, no asterisk on it.",
+            "You closed that one out like a pro. It goes in the club book, in ink.",
             "Big win banked. Short team meeting: good work. Now let's scout the next one."
         )
     ),
     HERMIT(
         displayName = "Hermit",
         sample = "I have been here. I have noticed. The work is small and good.",
-        decayPerDay = 0, decayGraceDays = 14, minorsPerBoonAccrual = 3,
         staySmallBoonAdvice = "A small thing. The small things are the " +
             "real ones.",
         greetings = listOf(

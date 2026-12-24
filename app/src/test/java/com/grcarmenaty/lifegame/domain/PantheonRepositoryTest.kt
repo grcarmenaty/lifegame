@@ -6,9 +6,11 @@ import com.grcarmenaty.lifegame.TestPantheon
 import com.grcarmenaty.lifegame.TestPantheon.Companion.daily
 import com.grcarmenaty.lifegame.TestPantheon.Companion.oneOff
 import com.grcarmenaty.lifegame.data.entities.LineSeen
+import com.grcarmenaty.lifegame.domain.bond.BondStage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -52,7 +54,6 @@ class PantheonRepositoryTest {
         assertTrue(repo.undoLatestAct(minor.id))
         assertEquals(minor, p.minors(id).single())
         assertEquals(major, p.majors(id).single())
-        assertEquals(0, p.state(id).attentionPoints)
         assertTrue(p.db.actLogDao().all().isEmpty())
         assertFalse("nothing left to undo", repo.undoLatestAct(minor.id))
     }
@@ -82,7 +83,6 @@ class PantheonRepositoryTest {
             List(12) { async { repo.completeMinor(minor.id) } }.awaitAll()
         }
         assertEquals(1, results.count { it != null })
-        assertEquals(3, p.state(id).attentionPoints)
         assertEquals(3, p.majors(id).single().progressCount)
     }
 
@@ -97,7 +97,6 @@ class PantheonRepositoryTest {
 
         val closed = closeRipe(first.id)
         assertEquals(1, p.boon(id).count)
-        assertEquals(25 + 2, p.state(id).attentionPoints)
         val next = p.majors(id).single { !it.completed }
         assertEquals(closed.nextId, next.id)
         assertEquals("habits go on, finished milestones stay behind", listOf(walk.id), p.db.questDao().getMinorsForMajor(next.id).map { it.id })
@@ -152,7 +151,6 @@ class PantheonRepositoryTest {
         val closed = repo.closePact(p.majors(id).single().id)!!
         assertNull(closed.boonId)
         assertEquals(0, p.boon(id).count)
-        assertEquals(0, p.state(id).attentionPoints)
     }
 
     @Test fun unfinished_milestones_travel_to_the_next_round() = test {
@@ -229,15 +227,6 @@ class PantheonRepositoryTest {
         assertEquals(2, p.minors(id).single().declinesInRow)
     }
 
-    @Test fun an_honest_no_is_not_a_lapse() = test {
-        val id = p.summon(voice = VoicePreset.STOIC)
-        val walk = p.minors(id).single()
-        repo.completeMinor(walk.id)
-        p.moveTo(2, 9); repo.decline(walk.id)
-        p.moveTo(1, 9); repo.dailyGreeting(id); repo.pickNudgeLine(id)
-        assertTrue(p.db.dialogueDao().lineSeenForDaemon(id).none { "lapse" in it.lineId })
-    }
-
     @Test fun a_greeting_stops_naming_what_was_declined_or_made_smaller() = test {
         val id = p.summon(minors = listOf(daily("Water the fern"), daily("Walk")))
         val fern = p.minors(id).first { it.title == "Water the fern" }
@@ -248,15 +237,6 @@ class PantheonRepositoryTest {
         assertFalse("fern" in repo.dailyGreeting(id)!!)
         repo.undoDecline(fern.id); plant(); repo.chooseSmaller(fern.id, "One cup")
         assertFalse("Water the fern" in repo.dailyGreeting(id)!!)
-    }
-
-    @Test fun a_resting_daemon_loses_nothing() = test {
-        val id = p.summon(voice = VoicePreset.DRILL_SERGEANT)
-        repo.dailyGreeting(id)
-        p.db.dialogueDao().addAttention(id, 80, p.now)
-        repo.setPactResting(p.majors(id).single().id, resting = true)
-        repeat(20) { p.moveTo(1, 9); repo.runDecay() }
-        assertEquals(80, p.state(id).attentionPoints)
     }
 
     @Test fun keeping_only_the_small_version_makes_it_the_act() = test {
@@ -327,57 +307,6 @@ class PantheonRepositoryTest {
         assertEquals("nothing was used up", 1, p.db.dialogueDao().lineSeenForDaemon(id).size)
     }
 
-    @Test fun decaying_to_a_level_is_not_celebrated() = test {
-        val id = p.summon(voice = VoicePreset.CHEERLEADER)
-        repo.dailyGreeting(id)
-        p.db.dialogueDao().addAttention(id, 36, p.now) // straight past level 1
-        p.moveTo(1, 9)
-        repo.dailyGreeting(id)
-        assertTrue("ch_level_2_reached" in p.db.dialogueDao().lineSeenForDaemon(id).map { it.lineId })
-        p.db.dialogueDao().removeAttention(id, 10)
-        repeat(6) { p.moveTo(1, 9); repo.dailyGreeting(id) }
-        assertFalse("ch_level_1_reached" in p.db.dialogueDao().lineSeenForDaemon(id).map { it.lineId })
-    }
-
-    // ---- decay ----
-
-    @Test fun time_spent_paused_is_never_charged() = test {
-        val id = p.summon(voice = VoicePreset.DRILL_SERGEANT)
-        repo.dailyGreeting(id) // creates the state row
-        p.db.dialogueDao().addAttention(id, 160, p.now)
-        repo.setNotificationsEnabled(id, false)
-        p.moveTo(30, 9)
-        repo.runDecay()
-        repo.setNotificationsEnabled(id, true)
-        repo.runDecay()
-        assertEquals(160, p.state(id).attentionPoints)
-        p.moveTo(3, 9)
-        repo.runDecay()
-        assertTrue("and it resumes from there", p.state(id).attentionPoints in 145..159)
-    }
-
-    // ---- lapses ----
-
-    @Test fun a_full_yesterday_is_not_a_lapse() = test {
-        val id = p.summon(voice = VoicePreset.STOIC)
-        val minor = p.minors(id).single()
-        repeat(6) {
-            repo.completeMinor(minor.id)
-            p.moveTo(1, 9)
-            repo.dailyGreeting(id)
-            repo.pickNudgeLine(id)
-        }
-        val seen = p.db.dialogueDao().lineSeenForDaemon(id).map { it.lineId }
-        assertTrue("lapse lines after perfect days: $seen", seen.none { "lapse" in it })
-    }
-
-    @Test fun habits_at_rest_cannot_lapse() = test {
-        val id = p.summon(voice = VoicePreset.STOIC)
-        repo.completeMinor(p.minors(id).single().id)
-        repo.restAfter(repo.closePact(p.majors(id).single().id)!!.nextId)
-        assertEquals(0, p.db.questDao().countDailyMinorsLapsed(id, p.now + 10 * 86_400_000L, Long.MAX_VALUE))
-    }
-
     // ---- backup ----
 
     @Test fun a_backup_round_trip_keeps_history() = test {
@@ -385,7 +314,10 @@ class PantheonRepositoryTest {
         repo.completeMinor(p.minors(id).single().id)
         repo.dailyGreeting(id)
         repo.closePact(p.majors(id).single().id)
-        repo.addEpicChapter(id, "We began.", heading = "Closed")
+        repo.writeWords(p.db.epicChapterDao().forDaemon(id).first().id, "We began.")
+        repo.concludeCouncil(20_000, id)
+        repo.layToRest(id)
+        repo.callBack(id)
         repo.claimBoon(p.boon(id).id)
         val before = repo.exportToJson("test")
 
@@ -409,7 +341,7 @@ class PantheonRepositoryTest {
         p.summon()
         val good = repo.exportToJson("test")
         assertTrue(repo.importFromJson("{ not json") is ImportResult.Error)
-        assertTrue(repo.importFromJson(good.replace("\"formatVersion\": 6", "\"formatVersion\": 99")) is ImportResult.Error)
+        assertTrue(repo.importFromJson(good.replace("\"formatVersion\": 7", "\"formatVersion\": 99")) is ImportResult.Error)
         assertEquals(good, repo.exportToJson("test"))
     }
 
@@ -419,7 +351,7 @@ class PantheonRepositoryTest {
         p.db.dialogueDao().upsertLineSeen(LineSeen(id, "or_first_ever", p.now - 1000, 40))
         repo.closePact(p.majors(id).single().id)
         val v4 = repo.exportToJson("test")
-            .replace("\"formatVersion\": 6", "\"formatVersion\": 4")
+            .replace("\"formatVersion\": 7", "\"formatVersion\": 4")
             .replace("\"closureRewarded\": true", "\"closureRewarded\": false")
         assertEquals(ImportResult.Success(1), repo.importFromJson(v4))
         assertEquals(1, p.state(id).conversationsHad)
@@ -437,5 +369,178 @@ class PantheonRepositoryTest {
         val after = p.db.boonDao().getForDaemon(id).single()
         assertEquals("a whole slow morning", after.text)
         assertEquals(3, after.count)
+    }
+
+    // ---- the bond ----
+
+    private suspend fun live(id: Long, days: Int, act: String = "Walk") {
+        val minor = p.minors(id).first { it.title == act }
+        repeat(days) { repo.completeMinor(minor.id); p.moveTo(1, 9) }
+    }
+
+    private suspend fun stage(id: Long) = repo.observeBond(repo.getDaemon(id)!!).first().stage
+
+    @Test fun growing_closer_takes_days_and_pacts_and_pays_a_wish_once() = test {
+        val id = p.summon()
+        live(id, 2)
+        assertEquals(BondStage.STRANGER, stage(id))
+        assertNull(repo.celebrateStage(id))
+        live(id, 1)
+        assertEquals(BondStage.ACQUAINTANCE, stage(id))
+        assertEquals(1, repo.celebrateStage(id)!!.count)
+        assertNull("only once", repo.celebrateStage(id))
+        live(id, 9)
+        assertEquals("twelve days, but no pact yet", BondStage.ACQUAINTANCE, stage(id))
+        repo.closePact(p.majors(id).single().id)
+        assertEquals(BondStage.CONFIDANT, stage(id))
+        assertTrue(p.db.epicChapterDao().forDaemon(id).any { it.heading == "Became acquaintances" })
+    }
+
+    @Test fun nothing_takes_closeness_away() = test {
+        val id = p.summon()
+        live(id, 12)
+        repo.closePact(p.majors(id).single().id)
+        repo.deleteMajor(p.majors(id).first { it.completed }.id)
+        p.moveTo(400, 9)
+        repo.noteVisit()
+        assertEquals(BondStage.CONFIDANT, stage(id))
+    }
+
+    @Test fun a_slow_rhythm_reaches_kin_too() = test {
+        val id = p.summon(minors = listOf(PantheonRepository.NewMinorSpec("Walk", cadence = "WEEKLY")))
+        var weeks = 0
+        while (stage(id) != BondStage.KIN && weeks < 52) {
+            repo.completeMinor(p.minors(id).single().id)
+            val pact = p.majors(id).single { !it.completed }
+            if (repo.pactRecap(pact.id)!!.isRipe) repo.closePact(pact.id)
+            p.moveTo(7, 9); weeks++
+        }
+        assertTrue("took $weeks weeks", weeks in 12..24)
+    }
+
+    // ---- coming back ----
+
+    @Test fun a_return_is_noticed_once_and_any_answer_settles_it() = test {
+        val a = p.summon(); val b = p.summon(name = "Moss")
+        repo.noteVisit()
+        p.moveTo(2, 9); repo.noteVisit()
+        assertNull("two days is just life", p.state(a).awaySince)
+        p.moveTo(9, 9); repo.noteVisit()
+        assertEquals(LocalDay.of(p.now) - 9, p.state(a).awaySince)
+        assertNotNull(p.state(b).awaySince)
+        repo.answerReturn(a, PantheonRepository.Return.PICK_UP)
+        assertNull(p.state(a).awaySince); assertNull(p.state(b).awaySince)
+        assertTrue(p.db.epicChapterDao().forDaemon(a).any { it.heading == "Came back after 9 days" })
+        repo.noteVisit()
+        assertNull("not asked twice", p.state(a).awaySince)
+    }
+
+    @Test fun leaving_right_after_meeting_is_noticed_too() = test {
+        val id = p.summon()
+        p.moveTo(8, 9); repo.noteVisit()
+        assertNotNull(p.state(id).awaySince)
+    }
+
+    @Test fun something_small_means_one_small_act() = test {
+        val id = p.summon(minors = List(3) { daily("Act $it") })
+        p.minors(id).forEach { repo.chooseSmaller(it.id, "small ${it.title}"); repo.backToFull(it.id) }
+        repo.noteVisit(); p.moveTo(5, 9); repo.noteVisit()
+        assertEquals(3, repo.todaysAsks().getValue(id).size)
+        repo.answerReturn(id, PantheonRepository.Return.SMALLER)
+        val ask = repo.todaysAsks().getValue(id).single()
+        assertTrue(p.minors(id).first { it.id == ask }.isSmallOn(LocalDay.of(p.now)))
+        p.moveTo(1, 9)
+        assertEquals("only that day", 3, repo.todaysAsks().getValue(id).size)
+    }
+
+    @Test fun letting_it_rest_is_only_about_that_daemon() = test {
+        val a = p.summon(); val b = p.summon(name = "Moss")
+        repo.noteVisit(); p.moveTo(8, 9); repo.noteVisit()
+        repo.answerReturn(a, PantheonRepository.Return.REST)
+        assertTrue(p.majors(a).none { it.isActive })
+        assertTrue(p.majors(b).all { it.isActive })
+        assertNotNull("Moss may still ask", p.state(b).awaySince)
+        p.moveTo(8, 9); repo.noteVisit()
+        assertNull("a resting daemon doesn't miss anyone", p.state(a).awaySince)
+    }
+
+    @Test fun simply_doing_something_is_an_answer() = test {
+        val a = p.summon(); val b = p.summon(name = "Moss")
+        repo.noteVisit(); p.moveTo(8, 9); repo.noteVisit()
+        repo.completeMinor(p.minors(b).single().id)
+        assertNull(p.state(a).awaySince); assertNull(p.state(b).awaySince)
+    }
+
+    // ---- council and rest ----
+
+    @Test fun the_leader_asks_in_full_until_the_next_sunday() = test {
+        val a = p.summon(minors = List(4) { daily("A$it") })
+        val b = p.summon(name = "Moss", minors = List(4) { daily("B$it") })
+        p.moveTo(6, 20) // Monday 12 January + 6 = Sunday 18
+        val sunday = LocalDay.of(p.now)
+        assertEquals(sunday, repo.councilWaiting(emptyList(), listOf(repo.getDaemon(a)!!, repo.getDaemon(b)!!)))
+        repo.concludeCouncil(sunday, b)
+        fun sizes(m: Map<Long, List<Long>>) = m[a]!!.size to m[b]!!.size
+        assertNotEquals("not yet on Sunday itself", 1 to 3, sizes(repo.todaysAsks()))
+        repeat(7) { p.moveTo(1, 9); assertEquals(1 to 3, sizes(repo.todaysAsks())) }
+        p.moveTo(1, 9)
+        assertNotEquals(1 to 3, sizes(repo.todaysAsks()))
+        assertNull(repo.councilWaiting(p.db.councilDao().latest(), emptyList()))
+    }
+
+    @Test fun a_daemon_at_rest_asks_for_nothing_and_can_come_back() = test {
+        val id = p.summon()
+        repo.layToRest(id)
+        assertTrue(repo.todaysAsks().isEmpty())
+        assertTrue(repo.allDaemonsForNudge().isEmpty())
+        assertEquals(1, p.majors(id).size)
+        p.moveTo(40, 9)
+        repo.callBack(id); repo.noteVisit()
+        assertNull("being called isn't coming back", p.state(id).awaySince)
+        assertEquals(1, repo.todaysAsks().getValue(id).size)
+    }
+
+    // ---- old backups ----
+
+    @Test fun old_levels_become_the_same_numbered_stage() = test {
+        val id = p.summon()
+        repo.dailyGreeting(id)
+        val old = repo.exportToJson("test")
+            .replace("\"formatVersion\": 7", "\"formatVersion\": 6")
+            // Decayed to level 1, but level 3 was once reached.
+            .replace("\"stageSeen\": 0", "\"attentionPoints\": 20, \"lastSeenLevel\": 3")
+        assertEquals(ImportResult.Success(1), repo.importFromJson(old))
+        assertEquals(BondStage.COMPANION, stage(id))
+        assertNull("nothing new to celebrate", repo.celebrateStage(id))
+        repo.noteVisit()
+        assertNull("restoring is a visit", p.state(id).awaySince)
+    }
+
+    @Test fun days_in_the_log_are_not_counted_twice() = test {
+        val id = p.summon()
+        live(id, 5)
+        val old = repo.exportToJson("test")
+            .replace("\"formatVersion\": 7", "\"formatVersion\": 6")
+            .replace("\"stageSeen\": 0", "\"attentionPoints\": 12, \"lastSeenLevel\": 1")
+        repo.importFromJson(old)
+        assertEquals(5, repo.observeBond(repo.getDaemon(id)!!).first().days)
+    }
+
+    @Test fun memories_claim_only_what_the_log_can_show() = test {
+        val id = p.summon(voice = VoicePreset.HERMIT)
+        repo.closePact(p.majors(id).single().id) // on day one: not seen through
+        p.db.dialogueDao().upsertDaemonState(p.state(id).copy(bondDaysBase = 12, pactsBase = 1, stageSeen = 2))
+        repo.completeMinor(p.minors(id).single().id)
+        repeat(60) { p.moveTo(1, 9); repo.noteVisit(); repo.dailyGreeting(id) }
+        val told = p.db.dialogueDao().lineSeenForDaemon(id).map { it.lineId }.filter { it.startsWith("memory:") }
+        assertTrue("remembers something: $told", told.any { "recallDays" in it })
+        assertTrue("but not a first act or a finished pact: $told", told.none { "recallFirst" in it || "recallPact" in it })
+    }
+
+    @Test fun calling_back_twice_writes_once() = test {
+        val id = p.summon()
+        repeat(2) { repo.layToRest(id) }
+        repeat(2) { repo.callBack(id) }
+        assertEquals(2, p.db.epicChapterDao().forDaemon(id).size)
     }
 }

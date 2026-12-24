@@ -114,7 +114,12 @@ class DaemonEditViewModel(
 
     fun setMessages(on: Boolean) { edits.trySend { repository.setNotificationsEnabled(daemonId, on) } }
 
-    fun setDecayPaused(paused: Boolean) { edits.trySend { repository.setDecayDisabled(daemonId, paused) } }
+    fun layToRest(onDone: () -> Unit) {
+        viewModelScope.launch {
+            repository.layToRest(daemonId)
+            onDone()
+        }
+    }
 
     fun vanish(onDone: () -> Unit) {
         viewModelScope.launch {

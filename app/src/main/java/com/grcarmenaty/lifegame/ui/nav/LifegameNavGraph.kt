@@ -24,6 +24,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.grcarmenaty.lifegame.domain.PantheonRepository
 import com.grcarmenaty.lifegame.ui.audience.AudienceScreen
+import com.grcarmenaty.lifegame.ui.council.CouncilScreen
 import com.grcarmenaty.lifegame.ui.daemon.DaemonEditScreen
 import com.grcarmenaty.lifegame.ui.daemon.DaemonScreen
 import com.grcarmenaty.lifegame.ui.daemon.NewPactScreen
@@ -41,6 +42,7 @@ private object Routes {
     const val NEW_PACT = "daemon/{id}/pact"
     const val AUDIENCE = "audience/{id}"
     const val ARRIVAL = "arrival/{id}"
+    const val COUNCIL = "council/{id}"
     const val SETTINGS = "settings"
 
     fun daemon(id: Long) = "daemon/$id"
@@ -48,9 +50,10 @@ private object Routes {
     fun newPact(id: Long) = "daemon/$id/pact"
     fun audience(majorId: Long) = "audience/$majorId"
     fun arrival(id: Long) = "arrival/$id"
+    fun council(sunday: Long) = "council/$sunday"
 
     /** Leaving these throws away something half-made. */
-    val UNFINISHED = setOf(SUMMONING, NEW_PACT, AUDIENCE, ARRIVAL)
+    val UNFINISHED = setOf(SUMMONING, NEW_PACT, AUDIENCE, ARRIVAL, COUNCIL)
 }
 
 @Composable
@@ -119,6 +122,7 @@ fun LifegameNavGraph(
                 onOpenDetail = { id -> nav.navigate(Routes.daemon(id)) { launchSingleTop = true } },
                 onNewPact = { id -> nav.navigate(Routes.newPact(id)) { launchSingleTop = true } },
                 onAudience = { id -> nav.navigate(Routes.audience(id)) { launchSingleTop = true } },
+                onCouncil = { nav.navigate(Routes.council(it)) { launchSingleTop = true } },
                 onOpenSettings = { nav.navigate(Routes.SETTINGS) },
                 focusDaemonId = pendingDaemonId.value,
                 onFocused = { pendingDaemonId.value = null },
@@ -146,6 +150,9 @@ fun LifegameNavGraph(
         }
         withId(Routes.NEW_PACT) { id ->
             NewPactScreen(repository, id, onDone = { nav.popBackStack(Routes.NEW_PACT, inclusive = true) })
+        }
+        withId(Routes.COUNCIL) { sunday ->
+            CouncilScreen(repository, sunday, onDone = { nav.popBackStack(Routes.DAILY, inclusive = false) })
         }
         withId(Routes.ARRIVAL) { id ->
             ArrivalScreen(repository, id, onDone = { nav.popBackStack(Routes.DAILY, inclusive = false) })

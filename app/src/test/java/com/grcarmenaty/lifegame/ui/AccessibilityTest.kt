@@ -16,7 +16,10 @@ import com.grcarmenaty.lifegame.ui.audience.AudienceScreen
 import com.grcarmenaty.lifegame.ui.daemon.DaemonEditScreen
 import com.grcarmenaty.lifegame.ui.daemon.DaemonScreen
 import com.grcarmenaty.lifegame.ui.daemon.NewPactScreen
+import com.grcarmenaty.lifegame.domain.LocalDay
+import com.grcarmenaty.lifegame.ui.council.CouncilScreen
 import com.grcarmenaty.lifegame.ui.daily.DailyScreen
+import com.grcarmenaty.lifegame.ui.daily.DailyViewModel
 import com.grcarmenaty.lifegame.ui.summoning.SummoningScreen
 import com.grcarmenaty.lifegame.ui.theme.LifegameTheme
 import kotlinx.coroutines.runBlocking
@@ -76,7 +79,7 @@ class AccessibilityTest {
 
     @Test fun today() {
         summon(); summon(VoicePreset.HERMIT)
-        check("Not today") { DailyScreen(p.repo, {}, {}, {}, {}, {}) }
+        check("Not today") { DailyScreen(p.repo, {}, {}, {}, {}, {}, {}) }
     }
 
     @Test fun daemon_page() {
@@ -97,6 +100,24 @@ class AccessibilityTest {
     @Test fun audience() {
         val pact = runBlocking { p.majors(summon()).single().id }
         check("Hold to close") { AudienceScreen(p.repo, pact) {} }
+    }
+
+    @Test fun homecoming() {
+        summon()
+        runBlocking { p.repo.noteVisit(); p.moveTo(9, 9) }
+        val vm = DailyViewModel(p.repo) { p.now }
+        check("Something small today") { DailyScreen(p.repo, {}, {}, {}, {}, {}, {}, viewModel = vm) }
+    }
+
+    @Test fun council() {
+        summon(); summon(VoicePreset.HERMIT)
+        check("Who leads") { CouncilScreen(p.repo, LocalDay.of(p.now) + 6) {} }
+    }
+
+    @Test fun at_rest() {
+        val id = summon()
+        runBlocking { p.repo.layToRest(id) }
+        check("At rest since") { DaemonScreen(p.repo, id, {}, {}, {}, {}) }
     }
 
     @Test fun summoning() = check("Step 1 of 6") { SummoningScreen(p.repo, {}, null) }

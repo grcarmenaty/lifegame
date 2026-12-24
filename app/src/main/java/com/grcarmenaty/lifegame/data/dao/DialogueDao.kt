@@ -82,9 +82,6 @@ interface DialogueDao {
     @Query("UPDATE daemon_state SET wishesSpentTotal = wishesSpentTotal + 1 WHERE daemonId = :daemonId")
     suspend fun incrementWishesSpent(daemonId: Long)
 
-    @Query("UPDATE daemon_state SET screenOpenCount = screenOpenCount + 1, lastScreenOpenAt = :at WHERE daemonId = :daemonId")
-    suspend fun recordScreenOpen(daemonId: Long, at: Long)
-
     @Query("UPDATE daemon_state SET notificationsEnabled = :enabled WHERE daemonId = :daemonId")
     suspend fun setNotificationsEnabled(daemonId: Long, enabled: Boolean)
 
@@ -92,55 +89,6 @@ interface DialogueDao {
     suspend fun recordNudge(daemonId: Long, at: Long)
 
     // ---- v0.0.10 attention economy ----
-
-    @Query("""
-        UPDATE daemon_state
-        SET attentionPoints = MAX(0, attentionPoints + :delta),
-            lastAttentionUpdateAt = :at
-        WHERE daemonId = :daemonId
-    """)
-    suspend fun addAttention(daemonId: Long, delta: Int, at: Long)
-
-    @Query("""
-        UPDATE daemon_state
-        SET attentionPoints = MAX(0, attentionPoints - :amount),
-            lastAttentionUpdateAt = :at,
-            lastDecayAmount = :amount,
-            lastDecayAt = :at
-        WHERE daemonId = :daemonId
-    """)
-    suspend fun applyDecay(daemonId: Long, amount: Int, at: Long)
-
-    /** Days spent with decay paused must not be charged later. */
-    @Query("UPDATE daemon_state SET lastAttentionUpdateAt = :now WHERE daemonId = :daemonId AND lastAttentionUpdateAt IS NOT NULL")
-    suspend fun settleDecayClock(daemonId: Long, now: Long)
-
-    /** A daemon that asks for nothing can't be neglected. */
-    @Query("""
-        UPDATE daemon_state SET lastAttentionUpdateAt = :now
-        WHERE lastAttentionUpdateAt IS NOT NULL AND daemonId NOT IN
-            (SELECT daemonId FROM major_quests WHERE completed = 0 AND pausedAt IS NULL)
-    """)
-    suspend fun settleDecayOfResting(now: Long)
-
-    /** Undo of [addAttention]: leaves the decay clock alone. */
-    @Query("UPDATE daemon_state SET attentionPoints = MAX(0, attentionPoints - :amount) WHERE daemonId = :daemonId")
-    suspend fun removeAttention(daemonId: Long, amount: Int)
-
-    @Query("UPDATE daemon_state SET lastSeenLevel = :level WHERE daemonId = :daemonId AND lastSeenLevel < :level")
-    suspend fun bumpLastSeenLevel(daemonId: Long, level: Int)
-
-    @Query("UPDATE daemon_state SET minorsCompletedSinceAccrual = :value WHERE daemonId = :daemonId")
-    suspend fun setMinorsCompletedSinceAccrual(daemonId: Long, value: Int)
-
-    @Query("UPDATE daemon_state SET attentionDecayPerDay = :decay, attentionDecayGraceDays = :grace WHERE daemonId = :daemonId")
-    suspend fun setDecayOverride(daemonId: Long, decay: Int?, grace: Int?)
-
-    @Query("UPDATE daemon_state SET decayDisabled = :disabled WHERE daemonId = :daemonId")
-    suspend fun setDecayDisabled(daemonId: Long, disabled: Boolean)
-
-    @Query("UPDATE daemon_state SET minorsPerBoonAccrual = :value WHERE daemonId = :daemonId")
-    suspend fun setMinorsPerBoonOverride(daemonId: Long, value: Int?)
 
     @Query("DELETE FROM daemon_state")
     suspend fun deleteAllDaemonState()
@@ -158,4 +106,20 @@ interface DialogueDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAllDaemonState(rows: List<DaemonState>)
+
+    @Query("UPDATE daemon_state SET stageSeen = :stage WHERE daemonId = :daemonId AND stageSeen < :stage")
+    suspend fun setStageSeen(daemonId: Long, stage: Int)
+
+    @Query("UPDATE daemon_state SET ownLine = :line WHERE daemonId = :daemonId")
+    suspend fun setOwnLine(daemonId: Long, line: String?)
+
+    @Query("UPDATE daemon_state SET lastVisitDay = :day, awaySince = :awaySince WHERE daemonId = :daemonId")
+    suspend fun recordVisit(daemonId: Long, day: Long, awaySince: Long?)
+
+    @Query("UPDATE daemon_state SET nearSince = :day WHERE daemonId = :daemonId")
+    suspend fun markNear(daemonId: Long, day: Long)
+
+    /** The return is answered: the daemon is near again. */
+    @Query("UPDATE daemon_state SET awaySince = NULL, nearSince = :day, lightOn = :lightOn WHERE daemonId = :daemonId")
+    suspend fun comeNear(daemonId: Long, day: Long, lightOn: Long?)
 }

@@ -41,11 +41,6 @@ internal object GentleMentorLines {
             LineTier.CONTEXTUAL, LineCategory.OPENER,
             stateRequirements = listOf(TimeOfDay_Night),
             cooldownGroup = "gm_greet", cooldownPicks = 3),
-        DialogueLine("gm_mid_day_return", A, "There you are — I saved the smallest thing for you, in case the day has been a lot.",
-            LineTier.CONTEXTUAL, LineCategory.OPENER,
-            preferredSurface = PreferredSurface.INLINE,
-            stateRequirements = listOf(TimeOfDay_Afternoon, MinorsCompletedTodayIsZero, ForegroundFloor_3h),
-            cooldownGroup = "mid_day_return", cooldownPicks = 2),
         DialogueLine("gm_post_apotheosis", A, "You finished something real. I think we're both allowed to sit with that a moment before anything new.",
             LineTier.ESSENTIAL, LineCategory.OPENER,
             recencyKey = RecencyKey.TODAY,
@@ -54,10 +49,6 @@ internal object GentleMentorLines {
             LineTier.CONTEXTUAL, LineCategory.OPENER,
             stateRequirements = listOf(WishesAvailable_1),
             cooldownGroup = "gm_wish_nudge", cooldownPicks = 4),
-        DialogueLine("gm_streak", A, "You've come back day after day now, quietly, and I want you to know it hasn't gone unnoticed.",
-            LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(Streak_3),
-            cooldownGroup = "gm_streak", cooldownPicks = 5),
 
         // -------- OPENER · day of week --------
 
@@ -79,39 +70,9 @@ internal object GentleMentorLines {
 
         // -------- OPENER · per-level transitions --------
 
-        DialogueLine("gm_level_1_reached", A, "That was your first real step, and I'm quietly, thoroughly glad I was here to see it.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_1),
-            cooldownGroup = "gm_level_xform", cooldownPicks = 999),
-        DialogueLine("gm_level_2_reached", A, "Something has taken root between us — we don't need to name it loudly for it to be true.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_2),
-            cooldownGroup = "gm_level_xform", cooldownPicks = 999),
-        DialogueLine("gm_level_3_reached", A, "I've stopped wondering whether you'll come back. I just put two cups out now.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_3),
-            cooldownGroup = "gm_level_xform", cooldownPicks = 999),
-        DialogueLine("gm_level_4_reached", A, "Look at what we've made together — a real companionship now, and it deserves our gentleness.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_4),
-            cooldownGroup = "gm_level_xform", cooldownPicks = 999),
 
         // -------- OPENER · attention loss (gentle predicate) --------
 
-        DialogueLine("gm_attention_loss_mild", A, "Some days slip through everyone's fingers — would you like to begin again with the smallest one?",
-            LineTier.CONTEXTUAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLostGentle_3),
-            cooldownGroup = "gm_atten_loss", cooldownPicks = 2),
-        DialogueLine("gm_attention_loss_hard", A, "I haven't gone anywhere, and nothing here has spoiled. We can begin from wherever you're standing.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLostGentle_10),
-            cooldownGroup = "gm_atten_loss", cooldownPicks = 2),
 
         // -------- OPENER · holidays --------
 
@@ -298,13 +259,6 @@ internal object GentleMentorLines {
             LineTier.CONTEXTUAL, LineCategory.NUDGE,
             stateRequirements = listOf(TimeOfDay_Evening, HasOpenMajors),
             cooldownGroup = "gm_nudge", cooldownPicks = 1, crossSurfaceCooldown = true),
-        DialogueLine("gm_nudge_attention_loss", A,
-            "No urgency at all. I'll be here when you're ready to begin again.",
-            LineTier.CONTEXTUAL, LineCategory.NUDGE,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLostGentle_10),
-            cooldownGroup = "gm_loss_nudge",
-            cooldownPicks = 2, crossSurfaceCooldown = true),
 
         // -------- Quest-title interpolation ({quest}) --------
 

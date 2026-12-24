@@ -43,7 +43,7 @@ class AskPlannerTest {
     }
 
     @Test fun a_leader_speaks_in_full_and_the_others_hush() {
-        val plan = AskPlanner.plan(List(3) { Seat(it + 1L, acts(5)) }, 9, leaderId = 2)
+        val plan = AskPlanner.plan(List(3) { Seat(it + 1L, acts(5)) }, 9, leader = 2)
         assertEquals(mapOf(1L to 1, 2L to 3, 3L to 1), plan.mapValues { it.value.size })
     }
 

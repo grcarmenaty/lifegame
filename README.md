@@ -18,20 +18,23 @@ The full product thesis, entity model, and design history (post-council
 critique and revision) live in
 [`docs/design/daemons-and-quests.md`](docs/design/daemons-and-quests.md).
 
-## Status
+## What it does
 
-Android scaffold is in place. The v1 MVP loop ships:
+- **Summon** a daemon in six short steps: its theme, voice, name and face, a
+  first pact, a few small acts, and a favour it can grant you.
+- **Every day** it asks for a little. Answer *done*, *smaller* or *not today*;
+  none of them costs you anything.
+- **Pacts** ripen with the days you keep each other company. When one is
+  ready, the daemon asks for an audience to close it, and you earn a boon.
+- **The bond** grows from stranger to kin and is never lost. Daemons remember
+  what you really did, and tell you more about themselves.
+- **Come back** after a while and nothing has been taken. Pick up, make it
+  small, or let it rest.
+- **Sundays**, two daemons talk about your week and you choose who leads the
+  next one.
+- **Scripture** keeps the story. You add words when you want to.
 
-- 6-step **summoning ritual** that creates a daemon + first major quest
-  + minor quests + a boon, in under 3 minutes
-- **Daily view** of today's open minor quests, grouped by daemon,
-  greeted in the daemon's voice
-- **Apotheosis** on major-quest completion: derived level-up, wish
-  granted, in-voice dialog
-- **Wish/boon** spending from the daemon's header chip
-
-Not yet shipped: epic chapters, multi-wish economies, cross-daemon
-mechanics, tonal failure-handling. Tracked in the design doc.
+Everything stays on your phone. Backups are a file you export yourself.
 
 ## Download
 

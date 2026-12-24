@@ -65,38 +65,8 @@ internal object HermitLines {
             recencyKey = RecencyKey.TODAY),
 
         // -------- OPENER · per-level --------
-        DialogueLine("he_level_1_reached", A, "A first stone, set. It will hold.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_1),
-            cooldownGroup = "he_level_xform", cooldownPicks = 999),
-        DialogueLine("he_level_2_reached", A, "Moss takes slowly. It is taking.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_2),
-            cooldownGroup = "he_level_xform", cooldownPicks = 999),
-        DialogueLine("he_level_3_reached", A, "The path here is worn smooth now. Your feet did that.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_3),
-            cooldownGroup = "he_level_xform", cooldownPicks = 999),
-        DialogueLine("he_level_4_reached", A, "Old friends stop counting visits. Still. I counted.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_4),
-            cooldownGroup = "he_level_xform", cooldownPicks = 999),
 
         // -------- OPENER · attention loss --------
-        DialogueLine("he_attention_loss_mild", A, "Rain came and went. Your chair stayed dry.",
-            LineTier.CONTEXTUAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLostGentle_3),
-            cooldownGroup = "he_atten_loss", cooldownPicks = 2),
-        DialogueLine("he_attention_loss_hard", A, "A long while. The garden grew on without us — gardens do. Gate's unlatched.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLostGentle_10),
-            cooldownGroup = "he_atten_loss", cooldownPicks = 2),
 
         // -------- OPENER · holidays --------
         DialogueLine("he_sant_jordi", A, "Roses in the stalls, books under arms. Sant Jordi. A petal found the windowsill.",
@@ -273,13 +243,6 @@ internal object HermitLines {
             LineTier.CONTEXTUAL, LineCategory.NUDGE,
             stateRequirements = listOf(TimeOfDay_Evening, HasOpenMajors),
             cooldownGroup = "he_nudge", cooldownPicks = 1, crossSurfaceCooldown = true),
-        DialogueLine("he_nudge_attention_loss", A,
-            "Been a while. The chair keeps your shape.",
-            LineTier.CONTEXTUAL, LineCategory.NUDGE,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLostGentle_10),
-            cooldownGroup = "he_loss_nudge",
-            cooldownPicks = 2, crossSurfaceCooldown = true),
 
         // -------- quest-title lines ({quest} interpolation) --------
         DialogueLine("he_quest_focus", A,

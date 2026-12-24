@@ -6,6 +6,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.grcarmenaty.lifegame.BareApplication
+import com.grcarmenaty.lifegame.domain.bond.BondStage
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
@@ -56,9 +57,9 @@ class MigrationTest {
         .build()
 
     @Test fun every_exported_version_migrates_to_the_current_schema() {
-        for (version in 5..12) {
+        for (version in 5..13) {
             open(create(version)).use { db ->
-                assertEquals("from v$version", 13, db.openHelper.writableDatabase.version)
+                assertEquals("from v$version", 14, db.openHelper.writableDatabase.version)
             }
         }
     }
@@ -73,7 +74,8 @@ class MigrationTest {
         }
         open(name).use { db ->
             val state = db.dialogueDao().daemonState(1)!!
-            assertEquals(42, state.attentionPoints)
+            assertEquals("level 2 becomes confidant", BondStage.CONFIDANT.ordinal, state.stageSeen)
+            assertEquals(12 to 0, state.bondDaysBase to state.pactsBase)
             assertEquals("already introduced", 1, state.conversationsHad)
             assertEquals(100L, state.firstConversationAt)
             assertEquals("never spoke, still a stranger", 0, db.dialogueDao().daemonState(2)!!.conversationsHad)

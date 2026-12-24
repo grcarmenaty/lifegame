@@ -1,7 +1,7 @@
 # Crítica y plan de mejora, post-v0.0.18
 
-> Estado: aprobado. La fase 1 (v0.0.19) está implementada, junto con la
-> base del rediseño. Las decisiones de la sección 6 están tomadas.
+> Estado: implementado por completo, de la v0.0.19 a la v0.1.0. Falta
+> probarlo en teléfonos reales y con TalkBack.
 
 **Cómo se ha hecho.** Lectura del código, simulación de 90 días con el
 motor de diálogos y el corpus reales (300 partidas: 10 arquetipos × 6
@@ -200,7 +200,7 @@ Sin decisiones de producto pendientes. Una sola migración, v11 → v12.
 presentación una sola vez, ningún saludo en más del 15 % de los días, ≤ 1
 aviso al día, y 0 reproches tras un día completo.
 
-### Fase 2 · v0.0.20 — Cerrar el loop
+### Fase 2 · v0.0.20 — Cerrar el loop (hecha)
 
 1. **Lo hecho se queda visible** hasta medianoche, y el daemon cierra el día
    en su voz nombrando algo que hiciste. (M)
@@ -241,7 +241,7 @@ lista con iconos.
 - **Accesibilidad:** caras con etiqueta, selección con borde y marca,
   encabezados y filas que aguantan letra al doble.
 
-**Acabado, en v0.0.21**
+**Acabado, hecho en v0.0.21** (salvo la prueba en teléfonos reales)
 
 1. Cuatro momentos trabajados: completar, ganar un deseo, cerrar un pacto y
    la llegada de un daemon (la cara se dibuja sola). (L)
@@ -250,7 +250,7 @@ lista con iconos.
 4. Icono de la app y pantalla de arranque con el mismo lenguaje. (S)
 5. Prueba en teléfonos reales y con TalkBack. (M)
 
-### Fase 4 · v0.1 — La relación (requiere decisiones)
+### Fase 4 · v0.1 — La relación (requiere decisiones) (hecha)
 
 1. **Vínculo en vez de atención.** Etapas con nombre que no se pierden:
    desconocido, conocido, confidente, compañero, familia. Cada una abre

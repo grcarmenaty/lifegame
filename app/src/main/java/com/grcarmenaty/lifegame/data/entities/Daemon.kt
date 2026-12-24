@@ -29,4 +29,6 @@ data class Daemon(
      * resId because R values are not stable across builds/backups.
      */
     val face: String? = null,
+    /** v0.1.0: thanked and laid to rest. Keeps its Scripture; asks for nothing. */
+    val retiredAt: Long? = null,
 )

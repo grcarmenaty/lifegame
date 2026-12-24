@@ -28,6 +28,9 @@ interface EpicChapterDao {
     @Query("SELECT * FROM epic_chapter")
     suspend fun all(): List<EpicChapter>
 
+    @Query("UPDATE epic_chapter SET text = :text WHERE id = :id")
+    suspend fun updateText(id: Long, text: String)
+
     @Query("DELETE FROM epic_chapter WHERE id = :id")
     suspend fun deleteById(id: Long)
 

@@ -11,8 +11,9 @@ import androidx.work.WorkerParameters
 import com.grcarmenaty.lifegame.LifegameApplication
 import com.grcarmenaty.lifegame.MainActivity
 import com.grcarmenaty.lifegame.R
-import kotlinx.coroutines.flow.first
+import com.grcarmenaty.lifegame.domain.LocalDay
 import java.util.Calendar
+import kotlinx.coroutines.flow.first
 
 /**
  * Periodic nudge sweep, roughly every 2 hours via WorkManager. Most runs
@@ -32,33 +33,42 @@ class NudgeWorker(
         if (!NotificationAccess.isAllowed(applicationContext)) return Result.success()
 
         val repo = app.repository
-        // Decay before nudge: the line may refer to current attention.
-        runCatching { repo.runDecay() }
-
         val now = Calendar.getInstance()
         val startOfToday = (now.clone() as Calendar).apply {
             set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
             set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
         }.timeInMillis
         val (quietStart, quietEnd) = prefs.getQuietHours()
-        val candidates = NudgePolicy.candidates(
+        val today = LocalDay.of(now.timeInMillis)
+        val lastVisit = repo.lastVisitDay() ?: today
+        val decision = NudgePolicy.decide(
             daemons = repo.allDaemonsForNudge(),
             hour = now.get(Calendar.HOUR_OF_DAY),
             notBeforeHour = prefs.notBefore.first(),
             quietStart = quietStart,
             quietEnd = quietEnd,
             startOfToday = startOfToday,
+            daysAway = today - lastVisit,
+            letterSent = prefs.letterFor.first() == lastVisit,
         )
-        for (entry in candidates) {
-            val text = repo.pickNudgeLine(entry.daemonId) ?: continue
-            postNudge(entry.daemonId, entry.daemonName, text)
-            repo.recordNudgeShown(entry.daemonId)
-            break
+        when (decision) {
+            NudgePolicy.Decision.Silence -> Unit
+            is NudgePolicy.Decision.Nudge -> for (entry in decision.from) {
+                val text = repo.pickNudgeLine(entry.daemonId) ?: continue
+                post(entry.daemonId, entry.daemonName, text)
+                repo.recordNudgeShown(entry.daemonId)
+                break
+            }
+            is NudgePolicy.Decision.Letter -> repo.letterFrom(decision.from.daemonId)?.let { text ->
+                post(decision.from.daemonId, "A letter from ${decision.from.daemonName}", text)
+                repo.recordNudgeShown(decision.from.daemonId)
+                prefs.setLetterFor(lastVisit)
+            }
         }
         return Result.success()
     }
 
-    private fun postNudge(daemonId: Long, daemonName: String, text: String) {
+    private fun post(daemonId: Long, title: String, text: String) {
         val intent = Intent(applicationContext, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
             putExtra(EXTRA_DAEMON_ID, daemonId)
@@ -69,7 +79,7 @@ class NudgeWorker(
             applicationContext, daemonId.toInt(), intent, pendingFlags,
         )
         val notification = NotificationCompat.Builder(applicationContext, NotificationChannels.DAEMON_NUDGES)
-            .setContentTitle(daemonName)
+            .setContentTitle(title)
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setSmallIcon(R.drawable.ic_notification)

@@ -46,10 +46,6 @@ internal object CheerleaderLines {
             LineTier.CONTEXTUAL, LineCategory.OPENER,
             stateRequirements = listOf(WishesAvailable_1),
             cooldownGroup = "ch_wish_nudge", cooldownPicks = 4),
-        DialogueLine("ch_streak", A, "Three days in a row. THREE. I made a little chart. There's glitter on it.",
-            LineTier.CONTEXTUAL, LineCategory.OPENER,
-            stateRequirements = listOf(Streak_3),
-            cooldownGroup = "ch_streak", cooldownPicks = 5),
 
         // -------- OPENER · day of week --------
 
@@ -71,39 +67,9 @@ internal object CheerleaderLines {
 
         // -------- OPENER · per-level transitions --------
 
-        DialogueLine("ch_level_1_reached", A, "LEVEL ONE!! A real level with your name on it. I'm framing this exact moment.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_1),
-            cooldownGroup = "ch_level_xform", cooldownPicks = 999),
-        DialogueLine("ch_level_2_reached", A, "Two levels deep and you're still showing up. That's not luck. That's you.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_2),
-            cooldownGroup = "ch_level_xform", cooldownPicks = 999),
-        DialogueLine("ch_level_3_reached", A, "LEVEL THREE. I keep saying it out loud. Level. Three. Us.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_3),
-            cooldownGroup = "ch_level_xform", cooldownPicks = 999),
-        DialogueLine("ch_level_4_reached", A, "You broke the CEILING. There's sky up here. I'm drafting the statue petition tonight.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_4),
-            cooldownGroup = "ch_level_xform", cooldownPicks = 999),
 
         // -------- OPENER · attention loss --------
 
-        DialogueLine("ch_attention_loss_mild", A, "Hey you. Weird stretch, huh. Come here — one teeny thing, and that's the whole plan.",
-            LineTier.CONTEXTUAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLostGentle_3),
-            cooldownGroup = "ch_atten_loss", cooldownPicks = 2),
-        DialogueLine("ch_attention_loss_hard", A, "I missed you. That's it, that's the message. Smallest thing on the list, together, whenever you're ready.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLostGentle_10),
-            cooldownGroup = "ch_atten_loss", cooldownPicks = 2),
 
         // -------- OPENER · holidays --------
 
@@ -268,7 +234,7 @@ internal object CheerleaderLines {
             LineTier.ESSENTIAL, LineCategory.APOTHEOSIS,
             stateRequirements = listOf(Level_3),
             cooldownGroup = "ch_apotheosis_levelband", cooldownPicks = 3),
-        DialogueLine("ch_apotheosis_at_level_4", A, "Max level. You and me at the very top. They'll write about this — I'll make sure of it.",
+        DialogueLine("ch_apotheosis_at_level_4", A, "Look at us!! You did the thing and I lost my voice and I'd do it ALL again!",
             LineTier.ESSENTIAL, LineCategory.APOTHEOSIS,
             stateRequirements = listOf(Level_4),
             cooldownGroup = "ch_apotheosis_levelband", cooldownPicks = 3),
@@ -290,13 +256,6 @@ internal object CheerleaderLines {
             LineTier.CONTEXTUAL, LineCategory.NUDGE,
             stateRequirements = listOf(TimeOfDay_Evening, HasOpenMajors),
             cooldownGroup = "ch_nudge", cooldownPicks = 1, crossSurfaceCooldown = true),
-        DialogueLine("ch_nudge_attention_loss", A,
-            "Still here. Still yours. One teeny thing whenever you're ready — I'll handle the cheering.",
-            LineTier.CONTEXTUAL, LineCategory.NUDGE,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLostGentle_10),
-            cooldownGroup = "ch_loss_nudge",
-            cooldownPicks = 2, crossSurfaceCooldown = true),
 
         // -------- quest-title lines ({quest} interpolation) --------
 

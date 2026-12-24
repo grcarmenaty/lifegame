@@ -38,12 +38,6 @@ internal object StoicLines {
             LineTier.CONTEXTUAL, LineCategory.OPENER,
             stateRequirements = listOf(TimeOfDay_Night),
             cooldownGroup = "st_greet", cooldownPicks = 3),
-        DialogueLine("st_after_lapse", A, "You will not get yesterday back. Fortunately, you do not need it.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AfterLapse_1),
-            cooldownGroup = LAPSE_REACTIVE_COOLDOWN,
-            cooldownPicks = 1, crossSurfaceCooldown = true),
         DialogueLine("st_post_apotheosis", A, "What you set out to do is done. Notice how little fanfare it required.",
             LineTier.ESSENTIAL, LineCategory.OPENER,
             recencyKey = RecencyKey.TODAY,
@@ -73,39 +67,9 @@ internal object StoicLines {
 
         // -------- OPENER · per-level transitions --------
 
-        DialogueLine("st_level_1_reached", A, "Beginning is the steepest part of any road. It is behind you now.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_1),
-            cooldownGroup = "st_level_xform", cooldownPicks = 999),
-        DialogueLine("st_level_2_reached", A, "Most who start have stopped by now. You are still walking. Noted.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_2),
-            cooldownGroup = "st_level_xform", cooldownPicks = 999),
-        DialogueLine("st_level_3_reached", A, "The current runs deeper here. You waded in with your eyes open.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_3),
-            cooldownGroup = "st_level_xform", cooldownPicks = 999),
-        DialogueLine("st_level_4_reached", A, "The practice no longer needs your enthusiasm. It has your habits instead. Better.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_4),
-            cooldownGroup = "st_level_xform", cooldownPicks = 999),
 
         // -------- OPENER · attention loss --------
 
-        DialogueLine("st_attention_loss_mild", A, "Some ground slipped while you looked away. It is still where you left it.",
-            LineTier.CONTEXTUAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLost_3),
-            cooldownGroup = "st_atten_loss", cooldownPicks = 2),
-        DialogueLine("st_attention_loss_hard", A, "Much has slipped. Mourning it is one more delay. One small act reclaims more than regret ever has.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLost_10),
-            cooldownGroup = "st_atten_loss", cooldownPicks = 2),
 
         // -------- OPENER · holidays --------
 
@@ -292,20 +256,6 @@ internal object StoicLines {
             LineTier.CONTEXTUAL, LineCategory.NUDGE,
             stateRequirements = listOf(TimeOfDay_Evening, HasOpenMajors),
             cooldownGroup = "st_nudge", cooldownPicks = 1, crossSurfaceCooldown = true),
-        DialogueLine("st_nudge_lapse", A,
-            "The gap is real. It is also over, unless you extend it.",
-            LineTier.ESSENTIAL, LineCategory.NUDGE,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AfterLapse_1),
-            cooldownGroup = LAPSE_REACTIVE_COOLDOWN,
-            cooldownPicks = 1, crossSurfaceCooldown = true),
-        DialogueLine("st_nudge_attention_loss", A,
-            "What was lost was not confiscated. It waits at the distance you left it.",
-            LineTier.ESSENTIAL, LineCategory.NUDGE,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLost_10),
-            cooldownGroup = "st_loss_nudge",
-            cooldownPicks = 2, crossSurfaceCooldown = true),
 
         // -------- quest-title lines ({quest} interpolation) --------
 

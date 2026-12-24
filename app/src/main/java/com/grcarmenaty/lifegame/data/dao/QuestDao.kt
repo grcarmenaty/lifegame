@@ -43,23 +43,6 @@ interface QuestDao {
     )
     suspend fun countMinorsCompletedSince(daemonId: Long, sinceMillis: Long): Int
 
-    /**
-     * Daily minors of open majors that went undone for all of
-     * yesterday. "Not done yet today" is not a lapse, and habits under
-     * a closed or resting major can't lapse, and "not today" is an answer. Drives `AfterLapse`.
-     */
-    @Query(
-        """
-        SELECT COUNT(*) FROM minor_quests
-        WHERE majorQuestId IN (SELECT id FROM major_quests WHERE daemonId = :daemonId AND completed = 0 AND pausedAt IS NULL)
-          AND cadence = 'DAILY'
-          AND lastCompletedAt IS NOT NULL
-          AND lastCompletedAt < :startOfYesterdayMillis
-          AND (declinedOn IS NULL OR declinedOn < :yesterday)
-        """
-    )
-    suspend fun countDailyMinorsLapsed(daemonId: Long, startOfYesterdayMillis: Long, yesterday: Long): Int
-
     @Query("SELECT COUNT(*) FROM minor_quests WHERE majorQuestId = :majorId")
     suspend fun countMinorsForMajor(majorId: Long): Int
 

@@ -56,9 +56,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -67,8 +65,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -82,6 +78,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.grcarmenaty.lifegame.data.entities.BoonClaim
 import com.grcarmenaty.lifegame.data.entities.MinorQuest
 import com.grcarmenaty.lifegame.domain.DaemonFaceSuggestions
+import com.grcarmenaty.lifegame.domain.bond.BondStage
 import com.grcarmenaty.lifegame.domain.dialogue.VoiceBook
 import com.grcarmenaty.lifegame.domain.dialogue.VoiceBook.Slot
 import com.grcarmenaty.lifegame.ui.common.ActionCard
@@ -120,10 +117,12 @@ fun DaemonDay(
             )
         }
 
-        // One matter at a time: the pact first, then the boon, then doubts.
-        val ripe = block.pacts.firstOrNull { it.isRipe }
-        val claim = block.askAbout.takeIf { ripe == null }
-        val doubt = block.inDoubt.takeIf { ripe == null && claim == null }
+        // One matter at a time: the bond first, then a pact, a boon, doubts.
+        val stage = block.newStage
+        val ripe = block.pacts.firstOrNull { it.isRipe }.takeIf { stage == null }
+        val claim = block.askAbout.takeIf { stage == null && ripe == null }
+        val doubt = block.inDoubt.takeIf { stage == null && ripe == null && claim == null }
+        if (stage != null) StageCard(stage, block, onAcknowledge = { viewModel.celebrate(block) })
         if (ripe != null) AudienceCard(ripe, block, onAudience)
         if (claim != null) {
             QuestionCard(
@@ -246,6 +245,37 @@ private fun PactTitle(pact: PactGroup, showDays: Boolean = true) {
 
 internal fun ripeness(pact: PactGroup): String =
     if (pact.isRipe) "ripe" else "${pact.company} of ${pact.major.ripenDays} days"
+
+/** The two of you grew closer. Seen once, and it comes with a wish. */
+@Composable
+private fun StageCard(stage: BondStage, block: DaemonDailyBlock, onAcknowledge: () -> Unit) {
+    val accent = block.voice.accent
+    val slot = when (stage) {
+        BondStage.STRANGER, BondStage.ACQUAINTANCE -> Slot.STAGE_ACQUAINTANCE
+        BondStage.CONFIDANT -> Slot.STAGE_CONFIDANT
+        BondStage.COMPANION -> Slot.STAGE_COMPANION
+        BondStage.KIN -> Slot.STAGE_KIN
+    }
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = accent.color,
+        contentColor = accent.onColor,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(spoken(VoiceBook.say(block.voice, slot, block.daemon.id)), style = SpeechStyle)
+            Text(
+                "You and ${block.daemon.name} are ${stage.together} now.",
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(stage.brings, style = MaterialTheme.typography.bodyLarge)
+            Button(
+                onClick = onAcknowledge,
+                colors = ButtonDefaults.buttonColors(accent.onColor, accent.color),
+            ) { Text("Take the wish it brings") }
+        }
+    }
+}
 
 /** The daemon asks to be seen: the way into closing a ripe pact. */
 @Composable
@@ -409,32 +439,6 @@ internal fun Speech(text: String?, centered: Boolean = false) {
             }
         } else {
             Spacer(Modifier.height(54.dp))
-        }
-    }
-}
-
-@Composable
-internal fun LevelBar(level: Int, progress: Float, accent: DaemonAccent) {
-    val shown by animateFloatAsState(progress, label = "level")
-    val track = MaterialTheme.colorScheme.outlineVariant
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.clearAndSetSemantics {
-            contentDescription = "Level $level, ${(progress * 100).toInt()}% of the way on"
-        },
-    ) {
-        Text(
-            "Level $level",
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.width(10.dp))
-        Canvas(Modifier.weight(1f).height(5.dp)) {
-            val r = CornerRadius(size.height / 2)
-            drawRoundRect(track, cornerRadius = r)
-            if (shown > 0f) drawRoundRect(
-                accent.color, size = Size((size.width * shown).coerceAtLeast(size.height), size.height), cornerRadius = r,
-            )
         }
     }
 }

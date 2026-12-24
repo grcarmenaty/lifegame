@@ -64,38 +64,8 @@ internal object PoetLines {
             recencyKey = RecencyKey.TODAY),
 
         // -------- OPENER · per-level --------
-        DialogueLine("pt_level_1_reached", A, "The first mark on a page changes everything after it. There — no longer blank, and neither are we.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_1),
-            cooldownGroup = "pt_level_xform", cooldownPicks = 999),
-        DialogueLine("pt_level_2_reached", A, "A second line under the first. Now they speak to each other — which is when a poem starts being a poem.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_2),
-            cooldownGroup = "pt_level_xform", cooldownPicks = 999),
-        DialogueLine("pt_level_3_reached", A, "The middle of anything is the hardest to write, and here you are writing it — the voice unmistakably yours.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_3),
-            cooldownGroup = "pt_level_xform", cooldownPicks = 999),
-        DialogueLine("pt_level_4_reached", A, "The closing image was waiting in the early drafts all along. It was you. It was always going to be you.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            lifeEvent = true, recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(LevelExactly_4),
-            cooldownGroup = "pt_level_xform", cooldownPicks = 999),
 
         // -------- OPENER · attention loss --------
-        DialogueLine("pt_attention_loss_mild", A, "A smudge on the page, nothing more. Every draft I've loved has carried one.",
-            LineTier.CONTEXTUAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLostGentle_3),
-            cooldownGroup = "pt_atten_loss", cooldownPicks = 2),
-        DialogueLine("pt_attention_loss_hard", A, "The pen has been quiet a long while. The page didn't leave — it only gathered a little dust, the way pages do.",
-            LineTier.ESSENTIAL, LineCategory.OPENER,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLostGentle_10),
-            cooldownGroup = "pt_atten_loss", cooldownPicks = 2),
 
         // -------- OPENER · holidays --------
         DialogueLine("pt_sant_jordi", A, "Roses on every corner today, and books changing hands like secrets. The city remembers what it loves.",
@@ -277,13 +247,6 @@ internal object PoetLines {
             LineTier.CONTEXTUAL, LineCategory.NUDGE,
             stateRequirements = listOf(TimeOfDay_Evening, HasOpenMajors),
             cooldownGroup = "pt_nudge", cooldownPicks = 1, crossSurfaceCooldown = true),
-        DialogueLine("pt_nudge_attention_loss", A,
-            "The poem has been keeping your chair warm. It doesn't want a grand return — one quiet line would do.",
-            LineTier.CONTEXTUAL, LineCategory.NUDGE,
-            recencyKey = RecencyKey.TODAY,
-            stateRequirements = listOf(AttentionLostGentle_10),
-            cooldownGroup = "pt_loss_nudge",
-            cooldownPicks = 2, crossSurfaceCooldown = true),
 
         // -------- quest-title lines ({quest} interpolation) --------
         DialogueLine("pt_quest_focus", A,

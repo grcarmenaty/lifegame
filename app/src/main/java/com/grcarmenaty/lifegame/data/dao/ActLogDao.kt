@@ -40,14 +40,24 @@ interface ActLogDao {
     @Query("SELECT MAX(day) FROM act_log WHERE daemonId = :daemonId")
     fun observeLastDay(daemonId: Long): Flow<Long?>
 
+    /** Company across all of a daemon's pacts, past ones included. */
+    @Query("SELECT COALESCE(SUM(worth), 0) FROM (SELECT MAX(company) AS worth FROM act_log WHERE daemonId = :daemonId GROUP BY day)")
+    fun observeCompanyOfDaemon(daemonId: Long): Flow<Int>
+
+    @Query("SELECT COALESCE(SUM(worth), 0) FROM (SELECT MAX(company) AS worth FROM act_log WHERE daemonId = :daemonId GROUP BY day)")
+    suspend fun companyOfDaemon(daemonId: Long): Int
+
+    @Query("SELECT * FROM act_log WHERE daemonId = :daemonId ORDER BY id ASC LIMIT 1")
+    suspend fun first(daemonId: Long): ActLog?
+
+    @Query("SELECT * FROM act_log WHERE day BETWEEN :from AND :to ORDER BY id ASC")
+    suspend fun between(from: Long, to: Long): List<ActLog>
+
     @Query("SELECT COALESCE(SUM(worth), 0) FROM (SELECT MAX(company) AS worth FROM act_log WHERE majorId = :majorId GROUP BY day)")
     suspend fun companyOfMajor(majorId: Long): Int
 
     @Query("SELECT * FROM act_log WHERE majorId = :majorId ORDER BY id ASC")
     suspend fun forMajor(majorId: Long): List<ActLog>
-
-    @Query("SELECT * FROM act_log WHERE day = :day")
-    suspend fun onDay(day: Long): List<ActLog>
 
     @Query("DELETE FROM act_log WHERE id = :id")
     suspend fun deleteById(id: Long)

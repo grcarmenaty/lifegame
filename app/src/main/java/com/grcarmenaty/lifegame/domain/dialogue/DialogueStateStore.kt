@@ -42,17 +42,15 @@ class DialogueStateStore(
         return DialogueState(played, playCounts, lastPlayedAt, inline, screen, both)
     }
 
+    /** Counts a line by id; also used for memories, which have no [DialogueLine]. */
+    suspend fun markSeen(daemonId: Long, id: String) {
+        val prior = dao.lineSeen(daemonId, id)
+        dao.upsertLineSeen(LineSeen(daemonId, id, lastPlayedAt = clock(), playCount = (prior?.playCount ?: 0) + 1))
+    }
+
     suspend fun markPlayed(daemonId: Long, line: DialogueLine, surface: Surface) {
         val now = clock()
-        val prior = dao.lineSeen(daemonId, line.id)
-        dao.upsertLineSeen(
-            LineSeen(
-                daemonId = daemonId,
-                lineId = line.id,
-                lastPlayedAt = now,
-                playCount = (prior?.playCount ?: 0) + 1,
-            )
-        )
+        markSeen(daemonId, line.id)
         if (line.onceKey != null) return // spent for good via line_seen
         val (group, days) = line.rest ?: return
         val surfaceTag = when {
