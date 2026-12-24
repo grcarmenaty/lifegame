@@ -1,0 +1,613 @@
+{
+ "dynamic": "Two people who each think they are in charge of the same room. The Sergeant can't stand that Coach writes nothing down; Coach can't stand being counted. Each has caught the other being soft and holds it over them. Running bits: the twelfth cone, the whistle, and the paperwork the Sergeant hides behind.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You've got eleven cones."
+    },
+    {
+     "by": "B",
+     "text": "Twelve."
+    },
+    {
+     "by": "A",
+     "text": "Counted them on the way in. Twice."
+    },
+    {
+     "by": "B",
+     "text": "Who asked you to count my cones?"
+    },
+    {
+     "by": "A",
+     "text": "They were there. I count what's there."
+    },
+    {
+     "by": "B",
+     "text": "Count the bibs, then."
+    },
+    {
+     "by": "A",
+     "text": "Nine. And a tea towel."
+    },
+    {
+     "by": "B",
+     "text": "That's number ten."
+    },
+    {
+     "by": "A",
+     "text": "It's got a lighthouse on it."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I wear the tea towel?",
+     "by": "A",
+     "reply": "Sign here. It's to come back folded."
+    },
+    {
+     "say": "So where's the other cone?",
+     "by": "B",
+     "reply": "There is no other cone. Drop it, the pair of you."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Put it down."
+    },
+    {
+     "by": "A",
+     "text": "I was inspecting it."
+    },
+    {
+     "by": "B",
+     "text": "You were about to blow it."
+    },
+    {
+     "by": "A",
+     "text": "There's no pea in this whistle."
+    },
+    {
+     "by": "B",
+     "text": "There's never been a pea in it. I do the noise myself."
+    },
+    {
+     "by": "A",
+     "text": "...With your mouth."
+    },
+    {
+     "by": "B",
+     "text": "Years, I've done it. There's a short one and a long one."
+    },
+    {
+     "by": "A",
+     "text": "I'll have the long one."
+    },
+    {
+     "by": "B",
+     "text": "Face the wall, then. I can't do it with you looking."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'm not looking either.",
+     "by": "B",
+     "reply": "Phweeeeet. There. Never speak of it."
+    },
+    {
+     "say": "Teach me that.",
+     "by": "A",
+     "reply": "Get in the queue. Behind me."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "How d'you do that?"
+    },
+    {
+     "by": "B",
+     "text": "What, feet?"
+    },
+    {
+     "by": "A",
+     "text": "Up. And leave them there."
+    },
+    {
+     "by": "B",
+     "text": "You just stop holding on to them."
+    },
+    {
+     "by": "A",
+     "text": "I get the boots as far as the table and then something needs sweeping."
+    },
+    {
+     "by": "B",
+     "text": "Lean back. No. Back. You're standing to attention sitting down."
+    },
+    {
+     "by": "A",
+     "text": "This is as far as it goes."
+    },
+    {
+     "by": "B",
+     "text": "You came in whistling. I thought you were halfway there."
+    },
+    {
+     "by": "A",
+     "text": "That was the door."
+    }
+   ],
+   "you": [
+    {
+     "say": "Looks comfortable.",
+     "by": "A",
+     "reply": "It isn't. I'm told that comes later."
+    },
+    {
+     "say": "I'll put my feet up too.",
+     "by": "B",
+     "reply": "See that? No drill, no paperwork. They just went up."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've drawn up an agenda."
+    },
+    {
+     "by": "B",
+     "text": "I've drawn an arrow."
+    },
+    {
+     "by": "A",
+     "text": "Item one. Chairs."
+    },
+    {
+     "by": "B",
+     "text": "We're sat on them."
+    },
+    {
+     "by": "A",
+     "text": "Chairs, done. Item two. “{actA}”."
+    },
+    {
+     "by": "B",
+     "text": "What's there to discuss?"
+    },
+    {
+     "by": "A",
+     "text": "Nothing. I like reading it out."
+    },
+    {
+     "by": "B",
+     "text": "Stick mine on as well, then."
+    },
+    {
+     "by": "A",
+     "text": "It's item three. I wrote it in before you sat down."
+    }
+   ],
+   "you": [
+    {
+     "say": "What's item four?",
+     "by": "A",
+     "reply": "Biscuits. We'd be on it by now if nobody had interrupted."
+    },
+    {
+     "say": "Where does the arrow go?",
+     "by": "B",
+     "reply": "To the biscuits. It's been ahead of the agenda all along."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've alphabetised the nails."
+    },
+    {
+     "by": "B",
+     "text": "You can't alphabetise nails."
+    },
+    {
+     "by": "A",
+     "text": "Bent. Long. Short."
+    },
+    {
+     "by": "B",
+     "text": "That's not... Hang on. Say it again."
+    },
+    {
+     "by": "A",
+     "text": "Bent. Long. Short."
+    },
+    {
+     "by": "B",
+     "text": "Well, I'm blowed. Do my board. It says “{actB}” and there's an arrow."
+    },
+    {
+     "by": "A",
+     "text": "Arrow goes first. It's an A."
+    }
+   ],
+   "you": [
+    {
+     "say": "Where do rusty ones go?",
+     "by": "A",
+     "reply": "After Long. Before Short. Glad somebody's following."
+    },
+    {
+     "say": "Can you do my kitchen?",
+     "by": "A",
+     "reply": "Say when. I own a label maker and I've been very lonely with it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I heard you through the wall this morning. Saying “well done” to a coat."
+    },
+    {
+     "by": "A",
+     "text": "That was a draft."
+    },
+    {
+     "by": "B",
+     "text": "You got as far as “well” and coughed."
+    },
+    {
+     "by": "A",
+     "text": "You gave a team talk to a row of pegs. I've got ears."
+    },
+    {
+     "by": "B",
+     "text": "Did you get the bit about the spring?"
+    },
+    {
+     "by": "A",
+     "text": "I did. I put my broom down for it."
+    },
+    {
+     "by": "B",
+     "text": "It never comes out in company. I open my mouth and it's “Right, then.”"
+    },
+    {
+     "by": "A",
+     "text": "I get “mind the step.”"
+    },
+    {
+     "by": "B",
+     "text": "That's not bad, that. Can I borrow it?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Let's hear the draft.",
+     "by": "A",
+     "reply": "Well. ...Mind the step."
+    },
+    {
+     "say": "“Right, then” works for me.",
+     "by": "B",
+     "reply": "It's all in the “then”."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "We're off duty, then."
+    },
+    {
+     "by": "B",
+     "text": "Suits me. What do you do, off duty?"
+    },
+    {
+     "by": "A",
+     "text": "Stand somewhere else."
+    },
+    {
+     "by": "B",
+     "text": "Stand over here. View's rubbish."
+    },
+    {
+     "by": "A",
+     "text": "...That's a bin."
+    },
+    {
+     "by": "B",
+     "text": "I did say."
+    },
+    {
+     "by": "A",
+     "text": "Lid's on straight. I'll give it that."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll stand there too.",
+     "by": "A",
+     "reply": "Three abreast. No, leave it crooked."
+    },
+    {
+     "say": "You could try sitting.",
+     "by": "B",
+     "reply": "Don't rush it. They only stopped saluting the door last month."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I need your match report. For the file."
+    },
+    {
+     "by": "B",
+     "text": "There isn't one. I forgot to write it down."
+    },
+    {
+     "by": "A",
+     "text": "You forgot."
+    },
+    {
+     "by": "B",
+     "text": "I was watching."
+    },
+    {
+     "by": "A",
+     "text": "I've logged every time that gate's opened. Couldn't tell you what the weather was doing."
+    },
+    {
+     "by": "B",
+     "text": "So put the pencil down for a bit."
+    },
+    {
+     "by": "A",
+     "text": "I'm only holding it."
+    },
+    {
+     "by": "B",
+     "text": "Give it here. Good grief, it's warm."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll mind the pencil.",
+     "by": "A",
+     "reply": "Point upwards. Thank you."
+    },
+    {
+     "say": "What's the weather doing now?",
+     "by": "A",
+     "reply": "It's... Well, look at that. It's got a sky and everything."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I need a signature. Missing cone."
+    },
+    {
+     "by": "B",
+     "text": "I never reported a missing cone."
+    },
+    {
+     "by": "A",
+     "text": "I did it for you. What do I put under “last seen”?"
+    },
+    {
+     "by": "B",
+     "text": "Put “mind your own business”."
+    },
+    {
+     "by": "A",
+     "text": "Won't fit. It's a small box."
+    },
+    {
+     "by": "B",
+     "text": "Who draws a box that small?"
+    },
+    {
+     "by": "A",
+     "text": "I do. With a ruler."
+    },
+    {
+     "by": "B",
+     "text": "...What's this at the bottom? “Was it a good cone?”"
+    },
+    {
+     "by": "A",
+     "text": "Standard question."
+    }
+   ],
+   "you": [
+    {
+     "say": "Which of you is softer?",
+     "by": "A",
+     "reply": "The cone."
+    },
+    {
+     "say": "Was it a good cone?",
+     "by": "B",
+     "reply": "Still is. It's not missing, it's out."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I want a witness for this. Line in the log. “{actA}”."
+    },
+    {
+     "by": "B",
+     "text": "Is that a frame round it?"
+    },
+    {
+     "by": "A",
+     "text": "That's a ruled border. Regulation."
+    },
+    {
+     "by": "B",
+     "text": "It's got curly corners."
+    },
+    {
+     "by": "A",
+     "text": "Pen slipped."
+    },
+    {
+     "by": "B",
+     "text": "Four times?"
+    },
+    {
+     "by": "A",
+     "text": "It's a bad pen. What have you put on your board?"
+    },
+    {
+     "by": "B",
+     "text": "A horse."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I see the horse?",
+     "by": "B",
+     "reply": "It's more of a table with ears. Here."
+    },
+    {
+     "say": "Nice corners.",
+     "by": "A",
+     "reply": "Regulation corners. ...The top left one's my favourite."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Draughts? Some of these are buttons, mind."
+    },
+    {
+     "by": "A",
+     "text": "I'll take the buttons."
+    },
+    {
+     "by": "B",
+     "text": "...You've been looking at that one for ten minutes."
+    },
+    {
+     "by": "A",
+     "text": "If I send it over there, it doesn't come back."
+    },
+    {
+     "by": "B",
+     "text": "It's a button."
+    },
+    {
+     "by": "A",
+     "text": "It's got four holes in it already."
+    },
+    {
+     "by": "B",
+     "text": "...Shall we call it a draw? Everybody home?"
+    },
+    {
+     "by": "A",
+     "text": "Everybody home. Pass the tin."
+    }
+   ],
+   "you": [
+    {
+     "say": "Who was winning?",
+     "by": "B",
+     "reply": "The buttons, I think."
+    },
+    {
+     "say": "Can I keep that one?",
+     "by": "A",
+     "reply": "Top pocket. It likes to see out."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "That's my mug."
+    },
+    {
+     "by": "A",
+     "text": "It's on my shelf."
+    },
+    {
+     "by": "B",
+     "text": "It says COACH on it. How many mugs have you got over there?"
+    },
+    {
+     "by": "A",
+     "text": "Classified. One for me. One for you. One for them."
+    },
+    {
+     "by": "B",
+     "text": "They've got a mug?"
+    },
+    {
+     "by": "A",
+     "text": "After “{actA}”? What was I going to do, hand them a bucket?"
+    },
+    {
+     "by": "B",
+     "text": "I gave them a bib."
+    },
+    {
+     "by": "A",
+     "text": "A bib."
+    },
+    {
+     "by": "B",
+     "text": "I didn't know we were doing mugs!"
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll take the mug.",
+     "by": "A",
+     "reply": "Third hook. It's been dusted. That's all I'll say about it."
+    },
+    {
+     "say": "I like the bib.",
+     "by": "B",
+     "reply": "Don't be kind. You could camp in it."
+    }
+   ]
+  }
+ ]
+}

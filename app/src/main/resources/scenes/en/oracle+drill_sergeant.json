@@ -1,0 +1,613 @@
+{
+ "dynamic": "The Oracle claims to have known; the Sergeant wants it in writing, dated. The Sergeant can't stand a forecast nobody signs for, and likes having someone about who is so pleased to be wrong. The Oracle finds the log hopelessly literal and reads it over the Sergeant's shoulder. Running bits: the pencil that never goes back to stores, the Sergeant's lamp and mugs, predictions that come true by accident.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I saw this week coming."
+    },
+    {
+     "by": "B",
+     "text": "You say that every week."
+    },
+    {
+     "by": "A",
+     "text": "I was right, though. Down to the spelling."
+    },
+    {
+     "by": "B",
+     "text": "You got that off my board."
+    },
+    {
+     "by": "A",
+     "text": "I may have glanced at your board."
+    },
+    {
+     "by": "B",
+     "text": "You had your nose on it. There's a smudge."
+    },
+    {
+     "by": "A",
+     "text": "The smudge I foresaw."
+    },
+    {
+     "by": "B",
+     "text": "Wipe it off, then. Not the writing. Just the smudge."
+    }
+   ],
+   "you": [
+    {
+     "say": "So who actually knew?",
+     "by": "B",
+     "reply": "The board. The board gets filled in afterwards."
+    },
+    {
+     "say": "I didn't see it coming.",
+     "by": "A",
+     "reply": "Oh, thank goodness. Nor did I."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's in the envelope."
+    },
+    {
+     "by": "A",
+     "text": "My prediction for the week. Sealed in advance."
+    },
+    {
+     "by": "B",
+     "text": "Open it."
+    },
+    {
+     "by": "A",
+     "text": "There's no call to be hasty."
+    },
+    {
+     "by": "B",
+     "text": "It's blank, isn't it."
+    },
+    {
+     "by": "A",
+     "text": "It's open to interpretation."
+    },
+    {
+     "by": "B",
+     "text": "Show me where it says “{actB}”."
+    },
+    {
+     "by": "A",
+     "text": "...Lend me your pencil."
+    },
+    {
+     "by": "B",
+     "text": "You've still got the last one."
+    }
+   ],
+   "you": [
+    {
+     "say": "Oh, lend them the pencil.",
+     "by": "B",
+     "reply": "Fine. It's signed out to you, though."
+    },
+    {
+     "say": "Can I see the envelope?",
+     "by": "A",
+     "reply": "You can keep it. It's very good paper."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Stores are one pencil short."
+    },
+    {
+     "by": "A",
+     "text": "How mysterious."
+    },
+    {
+     "by": "B",
+     "text": "It's behind your ear."
+    },
+    {
+     "by": "A",
+     "text": "I needed it. I had to write something down before I decided I'd always known."
+    },
+    {
+     "by": "B",
+     "text": "That's what the log's for."
+    },
+    {
+     "by": "A",
+     "text": "This isn't a log. It's a note. Made afterwards. With the date on."
+    },
+    {
+     "by": "B",
+     "text": "That's what a log is."
+    },
+    {
+     "by": "A",
+     "text": "...Is it?"
+    },
+    {
+     "by": "B",
+     "text": "Welcome aboard. Give me the pencil."
+    }
+   ],
+   "you": [
+    {
+     "say": "That's definitely a log.",
+     "by": "A",
+     "reply": "I'd hoped you'd be on the side of mystery."
+    },
+    {
+     "say": "Let them keep the pencil.",
+     "by": "B",
+     "reply": "There's a form for that. ...I'll fill it in."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Don't rinse that mug. I haven't read it."
+    },
+    {
+     "by": "B",
+     "text": "It's a mug."
+    },
+    {
+     "by": "A",
+     "text": "There's you in the leaves. There's me. And there's a third, sitting down."
+    },
+    {
+     "by": "B",
+     "text": "I could've told you that. It's on the roll."
+    },
+    {
+     "by": "A",
+     "text": "Is the little one at the edge on the roll? The one with a bucket?"
+    },
+    {
+     "by": "B",
+     "text": "...Where."
+    },
+    {
+     "by": "A",
+     "text": "So you do want to know."
+    },
+    {
+     "by": "B",
+     "text": "I want to know who's got my bucket."
+    }
+   ],
+   "you": [
+    {
+     "say": "Which one's me?",
+     "by": "A",
+     "reply": "The one sitting down. You've got the only chair in the mug."
+    },
+    {
+     "say": "It's just tea.",
+     "by": "B",
+     "reply": "Thank you. Strong tea. Nothing the matter with it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You've not predicted anything tonight."
+    },
+    {
+     "by": "A",
+     "text": "No. I got it wrong again and I'm enjoying it."
+    },
+    {
+     "by": "B",
+     "text": "Wrong how."
+    },
+    {
+     "by": "A",
+     "text": "I'd seen a boat. Quite a big one."
+    },
+    {
+     "by": "B",
+     "text": "No boats on my side. I'd have had to find it a hook."
+    },
+    {
+     "by": "A",
+     "text": "Don't you ever look ahead?"
+    },
+    {
+     "by": "B",
+     "text": "I leave the lamp on."
+    },
+    {
+     "by": "A",
+     "text": "And what is that, if it isn't foresight?"
+    },
+    {
+     "by": "B",
+     "text": "Paraffin, mostly."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'd have liked the boat.",
+     "by": "A",
+     "reply": "I'll leave it in. It had a little flag."
+    },
+    {
+     "say": "You leave the lamp on?",
+     "by": "B",
+     "reply": "For the moths. As you were."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "My voice has gone. You read the roll."
+    },
+    {
+     "by": "A",
+     "text": "With pleasure. A figure approaches, out of the mist..."
+    },
+    {
+     "by": "B",
+     "text": "Just what it says. No mist."
+    },
+    {
+     "by": "A",
+     "text": "“{actA}”. And under it there's an entry with a ring round it."
+    },
+    {
+     "by": "B",
+     "text": "That's one of mine. Keep going."
+    },
+    {
+     "by": "A",
+     "text": "Why the ring?"
+    },
+    {
+     "by": "B",
+     "text": "Mug."
+    },
+    {
+     "by": "A",
+     "text": "It's a very careful ring, for a mug."
+    },
+    {
+     "by": "B",
+     "text": "Turn the page, {a}."
+    }
+   ],
+   "you": [
+    {
+     "say": "I saw the ring.",
+     "by": "B",
+     "reply": "It's from a mug. A square-on sort of mug."
+    },
+    {
+     "say": "Do the mist again.",
+     "by": "A",
+     "reply": "A figure approaches! You see? There's demand."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You may as well sit. Nobody's inspecting you."
+    },
+    {
+     "by": "B",
+     "text": "I'll stand. Give me one of your visions. Just the facts."
+    },
+    {
+     "by": "A",
+     "text": "There was a hush. A page turned."
+    },
+    {
+     "by": "B",
+     "text": "By itself?"
+    },
+    {
+     "by": "A",
+     "text": "It may have been the draught."
+    },
+    {
+     "by": "B",
+     "text": "You're a terrible witness. What about boots? Any boots?"
+    },
+    {
+     "by": "A",
+     "text": "I was looking at the page."
+    },
+    {
+     "by": "B",
+     "text": "Nobody ever looks at the boots."
+    }
+   ],
+   "you": [
+    {
+     "say": "Ask me about the boots.",
+     "by": "B",
+     "reply": "Later. Properly. I'll bring a chart."
+    },
+    {
+     "say": "You really could sit down.",
+     "by": "B",
+     "reply": "I'll lean. That's as far as I go."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's that card you've got out?"
+    },
+    {
+     "by": "A",
+     "text": "The Lantern. It's the one I drew for “{actA}”."
+    },
+    {
+     "by": "B",
+     "text": "It's upside down."
+    },
+    {
+     "by": "A",
+     "text": "That's how it fell. Reversed, it means something else entirely."
+    },
+    {
+     "by": "B",
+     "text": "Means you're sat on the wrong side of the table. Good lantern, though. Proper handle."
+    },
+    {
+     "by": "A",
+     "text": "Have it for your gate."
+    },
+    {
+     "by": "B",
+     "text": "Gate's got a lamp."
+    },
+    {
+     "by": "A",
+     "text": "Then the lamp can have company."
+    },
+    {
+     "by": "B",
+     "text": "...Put it where the rain won't get in."
+    }
+   ],
+   "you": [
+    {
+     "say": "It's a lovely lantern.",
+     "by": "B",
+     "reply": "Bit fancy. The lamp'll get used to it."
+    },
+    {
+     "say": "What does reversed mean?",
+     "by": "A",
+     "reply": "That I dropped it. Don't let on."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Have you anything I could read? I've finished all my own pages."
+    },
+    {
+     "by": "B",
+     "text": "There's the log. Could lend you a line."
+    },
+    {
+     "by": "A",
+     "text": "You can't lend somebody a line."
+    },
+    {
+     "by": "B",
+     "text": "Says who. Here. “{actB}”."
+    },
+    {
+     "by": "A",
+     "text": "It's rather good. Who's the little person at the bottom, waving?"
+    },
+    {
+     "by": "B",
+     "text": "That's my signature."
+    },
+    {
+     "by": "A",
+     "text": "Oh. Well, it looks very pleased."
+    },
+    {
+     "by": "B",
+     "text": "Give it back."
+    }
+   ],
+   "you": [
+    {
+     "say": "It does look like waving.",
+     "by": "B",
+     "reply": "It's a signature. It's got a tall letter in it."
+    },
+    {
+     "say": "Read us one of yours.",
+     "by": "A",
+     "reply": "I'd rather have the one with the waving in it."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I foretold a quiet table, and I got one. I'm unbearable."
+    },
+    {
+     "by": "B",
+     "text": "That's one. You also told me to expect a heron."
+    },
+    {
+     "by": "A",
+     "text": "And did you get one?"
+    },
+    {
+     "by": "B",
+     "text": "...There was a heron."
+    },
+    {
+     "by": "A",
+     "text": "Was there? Really?"
+    },
+    {
+     "by": "B",
+     "text": "On the wall. It's on the roll. Wouldn't give a name."
+    }
+   ],
+   "you": [
+    {
+     "say": "What did the heron want?",
+     "by": "B",
+     "reply": "Didn't say. I've left the gate on the latch."
+    },
+    {
+     "say": "You're both making this up.",
+     "by": "A",
+     "reply": "Only me. {b} doesn't know how."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Nothing on the board."
+    },
+    {
+     "by": "A",
+     "text": "Nothing in the cards either. Just the two of cups, over and over."
+    },
+    {
+     "by": "B",
+     "text": "What's that mean?"
+    },
+    {
+     "by": "A",
+     "text": "I generally take it to mean tea."
+    },
+    {
+     "by": "B",
+     "text": "Fine. You'll have to share a mug."
+    },
+    {
+     "by": "A",
+     "text": "You've a whole shelf of mugs."
+    },
+    {
+     "by": "B",
+     "text": "Those are for guests."
+    },
+    {
+     "by": "A",
+     "text": "What am I, then?"
+    },
+    {
+     "by": "B",
+     "text": "...Take the blue one."
+    }
+   ],
+   "you": [
+    {
+     "say": "Which one's mine?",
+     "by": "B",
+     "reply": "The one next to mine. Nobody's to read anything into that."
+    },
+    {
+     "say": "I'll have tea too.",
+     "by": "A",
+     "reply": "Three cups. Now that wasn't in the cards."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Ask me something. I'm out of practice."
+    },
+    {
+     "by": "B",
+     "text": "Is it going to rain?"
+    },
+    {
+     "by": "A",
+     "text": "Yes."
+    },
+    {
+     "by": "B",
+     "text": "When?"
+    },
+    {
+     "by": "A",
+     "text": "You're meant to look impressed before we get to when."
+    },
+    {
+     "by": "B",
+     "text": "I've got washing out."
+    },
+    {
+     "by": "A",
+     "text": "Oh. Then no. Not a drop."
+    },
+    {
+     "by": "B",
+     "text": "You'd change the weather for my washing?"
+    },
+    {
+     "by": "A",
+     "text": "I'd change the forecast. The weather won't talk to me."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is it going to rain, though?",
+     "by": "A",
+     "reply": "I'll do what I always do. Is there a window?"
+    },
+    {
+     "say": "Just bring the washing in.",
+     "by": "B",
+     "reply": "Sound. Nobody foresee anything till I'm back."
+    }
+   ]
+  }
+ ]
+}

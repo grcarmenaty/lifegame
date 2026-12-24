@@ -6,6 +6,8 @@ import com.grcarmenaty.lifegame.data.entities.MajorQuest
 import com.grcarmenaty.lifegame.domain.Council
 import com.grcarmenaty.lifegame.domain.LocalDay
 import com.grcarmenaty.lifegame.domain.VoicePreset
+import com.grcarmenaty.lifegame.domain.dialogue.Scenes
+import com.grcarmenaty.lifegame.domain.dialogue.Scenes.Situation
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -96,23 +98,40 @@ class BondTest {
     private fun seat(id: Long, voice: VoicePreset, vararg titles: String) =
         Council.Seat(id, "D$id", voice, titles.mapIndexed { i, t -> act(sunday - i, t) })
 
-    @Test fun they_talk_about_what_was_done() {
-        val talk = Council.talk(listOf(seat(1, VoicePreset.POET, "Read"), seat(2, VoicePreset.COACH, "Jog", "Jog", "Swim")), emptyList(), sunday)
-        assertEquals(listOf(2L, 1L, 1L, 2L), talk.map { it.daemonId })
-        assertTrue("“Jog”" in talk[0].text)
-        assertTrue(talk[1].text, "D2" in talk[1].text && "“Swim”" in talk[1].text)
-        assertTrue(talk.none { "{" in it.text })
+    private fun meet(vararg seats: Council.Seat, rest: List<Council.Seat> = emptyList(), week: Int = 0, heard: Map<String, Int> = emptyMap()) =
+        Council.meet(seats.toList(), rest, sunday + 7 * week, heard)
+
+    private fun situation(m: Council.Meeting): Situation =
+        Scenes.between(m.left.voice, m.right.voice)[m.sceneId.substringAfterLast(':').toInt()].situation
+
+    @Test fun the_scene_fits_what_was_done() {
+        val poet = seat(1, VoicePreset.POET, "Read"); val coach = seat(2, VoicePreset.COACH, "Jog", "Jog", "Swim")
+        val idlePoet = seat(1, VoicePreset.POET); val idleCoach = seat(2, VoicePreset.COACH)
+        assertEquals(Situation.BOTH, situation(meet(poet, coach)!!))
+        assertEquals(Situation.ONLY_A, situation(meet(poet, idleCoach)!!))
+        assertEquals(Situation.ONLY_B, situation(meet(idlePoet, coach)!!))
+        assertEquals(Situation.NONE, situation(meet(idlePoet, idleCoach)!!))
+        assertNull("it takes two", meet(poet))
     }
 
-    @Test fun an_empty_week_is_told_without_praise_or_blame() {
-        val seats = listOf(seat(1, VoicePreset.POET), seat(2, VoicePreset.COACH))
-        assertEquals(2, Council.talk(seats, listOf(seat(3, VoicePreset.STOIC)), sunday).size)
-        assertTrue(Council.talk(seats.take(1), emptyList(), sunday).isEmpty())
+    @Test fun of_two_alike_the_one_with_company_takes_the_first_part() {
+        val m = meet(seat(1, VoicePreset.HERMIT), seat(2, VoicePreset.HERMIT, "Sit"))!!
+        assertEquals(Situation.ONLY_A, situation(m))
+        assertEquals(2L, m.left.daemonId)
+    }
+
+    @Test fun a_pair_says_everything_before_repeating_itself() {
+        val heard = mutableMapOf<String, Int>()
+        val seats = arrayOf(seat(1, VoicePreset.POET, "Read"), seat(2, VoicePreset.COACH, "Jog"))
+        val scenes = Scenes.between(VoicePreset.POET, VoicePreset.COACH).count { it.situation == Situation.BOTH }
+        repeat(scenes) { heard.merge(meet(*seats, week = it, heard = heard)!!.sceneId, 1, Int::plus) }
+        assertEquals(scenes, heard.size)
     }
 
     @Test fun one_at_rest_looks_in_every_third_week() {
-        val seats = listOf(seat(1, VoicePreset.POET, "Read"), seat(2, VoicePreset.COACH))
-        val visits = (0L until 6L).count { w -> Council.talk(seats, listOf(seat(3, VoicePreset.STOIC)), sunday + 7 * w).any { it.daemonId == 3L } }
+        val seats = arrayOf(seat(1, VoicePreset.POET, "Read"), seat(2, VoicePreset.COACH))
+        val visits = (0 until 6).count { meet(*seats, rest = listOf(seat(3, VoicePreset.STOIC)), week = it)!!.right.daemonId == 3L ||
+            meet(*seats, rest = listOf(seat(3, VoicePreset.STOIC)), week = it)!!.left.daemonId == 3L }
         assertEquals(2, visits)
     }
 }

@@ -1,0 +1,597 @@
+{
+ "dynamic": "Two show people with one stage. The Cheerleader ruins every trick by shouting the ending, and is the only audience the Trickster has never had to win. The Trickster borrows props, steals signs and claims to vanish after the show, but the Cheerleader hates the sweeping up alone, so the vanishing keeps getting postponed. When either stops performing, the other gets nervous first and then kind. Running bits: spoiled reveals, the recycled sign, glitter everywhere, the donkey.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "And now, from behind this perfectly ordinary curtain..."
+    },
+    {
+     "by": "B",
+     "text": "IT'S A HAT! IT'S GOING TO BE A HAT!"
+    },
+    {
+     "by": "A",
+     "text": "A hat. Thank you."
+    },
+    {
+     "by": "B",
+     "text": "I could see the brim!"
+    },
+    {
+     "by": "A",
+     "text": "You gasp AFTER. After!"
+    },
+    {
+     "by": "B",
+     "text": "I had the gasp all ready and it WENT!"
+    },
+    {
+     "by": "A",
+     "text": "Now the hat's embarrassed. Look at it."
+    },
+    {
+     "by": "B",
+     "text": "do it again. i'll be surprised this time."
+    }
+   ],
+   "you": [
+    {
+     "say": "What hat?",
+     "by": "A",
+     "reply": "THANK you. One professional in the building."
+    },
+    {
+     "say": "I saw the brim too.",
+     "by": "B",
+     "reply": "It's SUCH a brimmy hat!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Where did you get this confetti?"
+    },
+    {
+     "by": "A",
+     "text": "Imported! Terribly expensive! Why?"
+    },
+    {
+     "by": "B",
+     "text": "It's got my handwriting on it."
+    },
+    {
+     "by": "A",
+     "text": "Has it? How exotic."
+    },
+    {
+     "by": "B",
+     "text": "This bit says 'WO'. This bit says 'OO'. You cut up my SIGN!"
+    },
+    {
+     "by": "A",
+     "text": "It was behind a door! Face to the wall!"
+    },
+    {
+     "by": "B",
+     "text": "It was DRYING! I used the big marker!"
+    },
+    {
+     "by": "A",
+     "text": "Hold that end. If we shuffle along, I can still get you a 'WOO'."
+    }
+   ],
+   "you": [
+    {
+     "say": "I can read it from here.",
+     "by": "B",
+     "reply": "Then it WORKS! It's a sign AND a puzzle!"
+    },
+    {
+     "say": "Is there a spare O?",
+     "by": "A",
+     "reply": "Four. And a hyphen. I don't know whose the hyphen is."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What rhymes with “{actB}”?"
+    },
+    {
+     "by": "A",
+     "text": "Nothing. Nothing in the world."
+    },
+    {
+     "by": "B",
+     "text": "That's okay! I've put claps where the rhyme goes! Clap, clap, clap-clap!"
+    },
+    {
+     "by": "A",
+     "text": "That's not a rhyme. That's a man falling downstairs."
+    },
+    {
+     "by": "B",
+     "text": "But RHYTHMICALLY!"
+    },
+    {
+     "by": "A",
+     "text": "Do I get a chant? I only ask. I'm not bothered."
+    },
+    {
+     "by": "B",
+     "text": "You're in this one! You do the bit where I breathe!"
+    },
+    {
+     "by": "A",
+     "text": "Oh. That's quite a good part."
+    }
+   ],
+   "you": [
+    {
+     "say": "Just shout it.",
+     "by": "B",
+     "reply": "That's what I do when I'm stuck! That's ALL my chants!"
+    },
+    {
+     "say": "I like the falling man.",
+     "by": "A",
+     "reply": "From the top, then! Of the stairs!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I'd like to confess. This week was all me."
+    },
+    {
+     "by": "B",
+     "text": "You did the WEEK?"
+    },
+    {
+     "by": "A",
+     "text": "Wires. Mirrors. Two men in a horse."
+    },
+    {
+     "by": "B",
+     "text": "Even when I sat in the glitter?"
+    },
+    {
+     "by": "A",
+     "text": "Especially that. Months of planning."
+    },
+    {
+     "by": "B",
+     "text": "But nobody told me to SIT there!"
+    },
+    {
+     "by": "A",
+     "text": "That's why it looked so natural."
+    },
+    {
+     "by": "B",
+     "text": "i was really good, wasn't i."
+    }
+   ],
+   "you": [
+    {
+     "say": "I want some of the credit.",
+     "by": "A",
+     "reply": "Take it! It weighs a ton! I was walking in circles!"
+    },
+    {
+     "say": "Who's in the horse?",
+     "by": "B",
+     "reply": "They're both really nice! The back half's called Colin!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Are you staying after?"
+    },
+    {
+     "by": "A",
+     "text": "After what?"
+    },
+    {
+     "by": "B",
+     "text": "After this! Everyone goes, and then there's the sweeping."
+    },
+    {
+     "by": "A",
+     "text": "I vanish. It's rather my thing. Puff!"
+    },
+    {
+     "by": "B",
+     "text": "oh. okay."
+    },
+    {
+     "by": "A",
+     "text": "I could vanish a bit later on."
+    },
+    {
+     "by": "B",
+     "text": "You'd have to hold the dustpan! I used all the glitter!"
+    },
+    {
+     "by": "A",
+     "text": "Then the dustpan and I will vanish together. Around ten."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll bring the broom.",
+     "by": "A",
+     "reply": "Gently! That's my understudy!"
+    },
+    {
+     "say": "All the glitter?",
+     "by": "B",
+     "reply": "ALL of it! There's some in the teapot! i don't know how."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Introduce me. Make it grand."
+    },
+    {
+     "by": "B",
+     "text": "LADIES AND GENTLEMEN! {a}! Who is standing JUST THERE!"
+    },
+    {
+     "by": "A",
+     "text": "Not that! Mystery! Danger!"
+    },
+    {
+     "by": "B",
+     "text": "Who thought nobody was looking and did a LITTLE JUMP!"
+    },
+    {
+     "by": "A",
+     "text": "That was cramp."
+    },
+    {
+     "by": "B",
+     "text": "In the CORRIDOR! I SAW IT!"
+    },
+    {
+     "by": "A",
+     "text": "Do yourself, go on."
+    },
+    {
+     "by": "B",
+     "text": "me? oh. hi. i'm the one with the pompoms."
+    },
+    {
+     "by": "A",
+     "text": "THE POMPOMS! THE LUNGS! THE ONE, THE ONLY! There. Like that."
+    }
+   ],
+   "you": [
+    {
+     "say": "Do me next.",
+     "by": "B",
+     "reply": "I've had yours ready for AGES! It's got four verses!"
+    },
+    {
+     "say": "Show us the little jump.",
+     "by": "A",
+     "reply": "The cramp's cleared up. Tragic, really."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've never been cheered on purpose. What do I do?"
+    },
+    {
+     "by": "B",
+     "text": "You stand there and I do ALL of it! I've cleared my evening!"
+    },
+    {
+     "by": "A",
+     "text": "I usually leave by the window at this point."
+    },
+    {
+     "by": "B",
+     "text": "Feet still! Ready?"
+    },
+    {
+     "by": "A",
+     "text": "How long does it last?"
+    },
+    {
+     "by": "B",
+     "text": "WOOOOOO!"
+    },
+    {
+     "by": "A",
+     "text": "Is that it? Is it over?"
+    },
+    {
+     "by": "B",
+     "text": "that was the small one."
+    },
+    {
+     "by": "A",
+     "text": "Then I'll stay for the big one. Leave the window open, though."
+    }
+   ],
+   "you": [
+    {
+     "say": "Should I join in?",
+     "by": "B",
+     "reply": "YES! You're the left side! ALL of the left side!"
+    },
+    {
+     "say": "That window's painted on.",
+     "by": "A",
+     "reply": "I know. I've run into it twice."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I've got a spare WOO! Have you got anything I can put it on?"
+    },
+    {
+     "by": "A",
+     "text": "Shh! “{actA}”. That's between us."
+    },
+    {
+     "by": "B",
+     "text": "WOOOO! A SECRET!"
+    },
+    {
+     "by": "A",
+     "text": "Quieter! People think I do nothing but fall off things!"
+    },
+    {
+     "by": "B",
+     "text": "psst. woo."
+    },
+    {
+     "by": "A",
+     "text": "Better. A bit more on the 'oo'."
+    },
+    {
+     "by": "B",
+     "text": "wooooo."
+    },
+    {
+     "by": "A",
+     "text": "Oh, that's lovely. That's gone right down my neck."
+    }
+   ],
+   "you": [
+    {
+     "say": "I heard nothing.",
+     "by": "A",
+     "reply": "Splendid. Accomplice material. Did you see that, {b}? That's how it's done."
+    },
+    {
+     "say": "woo.",
+     "by": "B",
+     "reply": "YES! sorry. yes."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I've got a REALLY big shout and I'm holding it in! To be polite!"
+    },
+    {
+     "by": "A",
+     "text": "Polite? In here? Let it go! I've nailed my hat on!"
+    },
+    {
+     "by": "B",
+     "text": "No, no, you first! What have YOU been up to?"
+    },
+    {
+     "by": "A",
+     "text": "Teaching the donkey to bow."
+    },
+    {
+     "by": "B",
+     "text": "Can he do it?"
+    },
+    {
+     "by": "A",
+     "text": "He can sit on my foot."
+    },
+    {
+     "by": "B",
+     "text": "That's NEARLY a bow!"
+    },
+    {
+     "by": "A",
+     "text": "That's what I told him. You've gone purple, by the way."
+    },
+    {
+     "by": "B",
+     "text": "i'm fine. tell me more about the donkey."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I meet the donkey?",
+     "by": "A",
+     "reply": "He'll see you at four. Wear stout shoes."
+    },
+    {
+     "say": "Let it out!",
+     "by": "B",
+     "reply": "WOOOO! okay. that was it. i feel much better."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Why have you brought a blank sign?"
+    },
+    {
+     "by": "B",
+     "text": "It's yours! I did “{actB}” on mine and the marker RAN OUT!"
+    },
+    {
+     "by": "A",
+     "text": "You made me a sign of nothing?"
+    },
+    {
+     "by": "B",
+     "text": "With glitter round the edges!"
+    },
+    {
+     "by": "A",
+     "text": "I prefer it. It could be anything. It could be a door."
+    },
+    {
+     "by": "B",
+     "text": "it could be a door."
+    },
+    {
+     "by": "A",
+     "text": "Hold it up. Higher. I'm going through."
+    }
+   ],
+   "you": [
+    {
+     "say": "Mind your head.",
+     "by": "A",
+     "reply": "Ow. It's an extremely realistic sign."
+    },
+    {
+     "say": "Can I have a blank one?",
+     "by": "B",
+     "reply": "I've got TONS! I always buy too many!"
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "No show tonight. Not yours, not mine."
+    },
+    {
+     "by": "B",
+     "text": "So what do we do with our arms?"
+    },
+    {
+     "by": "A",
+     "text": "Put them down, I believe."
+    },
+    {
+     "by": "B",
+     "text": "They feel really long."
+    },
+    {
+     "by": "A",
+     "text": "Mine too. Is this what people have? All day? Arms?"
+    },
+    {
+     "by": "B",
+     "text": "The chair's got bits for them! Look!"
+    },
+    {
+     "by": "A",
+     "text": "Arm rests! I always took that for an instruction."
+    }
+   ],
+   "you": [
+    {
+     "say": "Try folding them.",
+     "by": "A",
+     "reply": "I did. A dove came out."
+    },
+    {
+     "say": "Want something to hold?",
+     "by": "B",
+     "reply": "yes please. anything. a cup. a shoe."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Do you ever do tricks with nobody there?"
+    },
+    {
+     "by": "A",
+     "text": "Constantly. I'm flawless. It's infuriating."
+    },
+    {
+     "by": "B",
+     "text": "I did a wave in my kitchen once! It's mostly standing up."
+    },
+    {
+     "by": "A",
+     "text": "And then sitting down?"
+    },
+    {
+     "by": "B",
+     "text": "That's the second half!"
+    },
+    {
+     "by": "A",
+     "text": "Well, there's two of us now. You start, I'll be the far end."
+    },
+    {
+     "by": "B",
+     "text": "You'll have to run round the back and be the middle as well!"
+    },
+    {
+     "by": "A",
+     "text": "In this cape? Fine. Go!"
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll be the middle.",
+     "by": "B",
+     "reply": "THREE PEOPLE! That's a STADIUM!"
+    },
+    {
+     "say": "I'll watch from here.",
+     "by": "A",
+     "reply": "Good. When I fall over, that's part of it."
+    }
+   ]
+  }
+ ]
+}

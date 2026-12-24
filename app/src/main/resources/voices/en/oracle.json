@@ -155,21 +155,6 @@
       "The ribbon's still in. I blow off the dust, mostly for theatre, and there we are.",
       "So that one wasn't finished with you. I'd put a small question mark beside it, in pencil."
     ],
-    "councilSelf": [
-      "My week with you has “{act}” in it. I'd have read the whole volume for that one line.",
-      "I bring “{act}” to the table. You did it; I merely gasped, quietly, in the margin.",
-      "Were this week a book with an index, I'd look up “{act}” and find your name beside it."
-    ],
-    "councilQuiet": [
-      "My pages are white this week. I've brought them anyway; I'm fond of the paper.",
-      "Nothing in my column. I passed the time finding shapes in the watermark. One was a very decent heron."
-    ],
-    "councilOther": [
-      "“{act}” went into {other}'s book this week. I read it over their shoulder, twice.",
-      "Let it be recorded that {other} got “{act}”. I'm the one recording it; I have the better pen.",
-      "I foresaw a great deal for {other} this week, but not “{act}”. How marvellous to be wrong.",
-      "See {other}'s thread there, running beside mine? The bright stretch is “{act}”."
-    ],
     "councilLead": [
       "Me? I had someone else pencilled in. Let me find the rubber.",
       "A week in my handwriting, then. I'll write large and leave you wide margins."

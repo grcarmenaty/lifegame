@@ -1,0 +1,601 @@
+{
+ "dynamic": "The Sergeant counts everything and the Trickster makes things vanish, so they have never had a dull week. The Sergeant finds the Trickster impossible to file and has privately made room for them on every list; the Trickster has discovered that being missed from a headcount is the nicest thing that ever happened to them. Running bits: the stolen whistle (which the Sergeant finally leaves out with a bow on it), the mugs nobody may count, and Colonel Moustache, who signs things.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Stores are one whistle short."
+    },
+    {
+     "by": "B",
+     "text": "Shocking! Have you looked behind your ear?"
+    },
+    {
+     "by": "A",
+     "text": "I'm not looking behind my ear."
+    },
+    {
+     "by": "B",
+     "text": "Then we'll never know."
+    },
+    {
+     "by": "A",
+     "text": "...On the table. Not the dove. The whistle."
+    },
+    {
+     "by": "B",
+     "text": "But I'm thrilled! You can't be thrilled without a whistle!"
+    },
+    {
+     "by": "A",
+     "text": "I manage."
+    },
+    {
+     "by": "B",
+     "text": "Is that why you've polished the gate?"
+    },
+    {
+     "by": "A",
+     "text": "Gate was due."
+    }
+   ],
+   "you": [
+    {
+     "say": "The gate does look good.",
+     "by": "A",
+     "reply": "It's regulation. Regulation and a bit."
+    },
+    {
+     "say": "Blow the whistle, then.",
+     "by": "B",
+     "reply": "Nobody's ever said yes before. Now I'm shy."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Roll. {b}."
+    },
+    {
+     "by": "B",
+     "text": "Present!"
+    },
+    {
+     "by": "A",
+     "text": "Colonel Moustache."
+    },
+    {
+     "by": "B",
+     "text": "...Also present!"
+    },
+    {
+     "by": "A",
+     "text": "You've signed my sheet twice."
+    },
+    {
+     "by": "B",
+     "text": "The Colonel likes to be on paper. How many times did you sign?"
+    },
+    {
+     "by": "A",
+     "text": "Once. One's enough."
+    },
+    {
+     "by": "B",
+     "text": "Let's see. You've gone over it in pen. And underlined it!"
+    },
+    {
+     "by": "A",
+     "text": "Pen was leaking."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is the Colonel staying?",
+     "by": "A",
+     "reply": "He's on the roll now. He'll need a mug."
+    },
+    {
+     "say": "Can I sign too?",
+     "by": "B",
+     "reply": "Of course! You'll have to wear the moustache. It's the law."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I've put something up on your board. With the proper ones."
+    },
+    {
+     "by": "A",
+     "text": "“{actB}”. Board's for kit."
+    },
+    {
+     "by": "B",
+     "text": "I know. I'll take it down."
+    },
+    {
+     "by": "A",
+     "text": "Did I say take it down."
+    },
+    {
+     "by": "B",
+     "text": "You said the board's for kit!"
+    },
+    {
+     "by": "A",
+     "text": "It's crooked. Pass me the ruler."
+    },
+    {
+     "by": "B",
+     "text": "Hang on. Yours has got a frame round it."
+    },
+    {
+     "by": "A",
+     "text": "That's a safety edge."
+    }
+   ],
+   "you": [
+    {
+     "say": "Leave them both up.",
+     "by": "A",
+     "reply": "Four nails each. They're not going anywhere."
+    },
+    {
+     "say": "It looked better crooked.",
+     "by": "B",
+     "reply": "Thank you! Somebody here has an eye!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Hold this ladder a minute."
+    },
+    {
+     "by": "A",
+     "text": "What's at the top?"
+    },
+    {
+     "by": "B",
+     "text": "Never ask what's at the top! Just hold it!"
+    },
+    {
+     "by": "A",
+     "text": "What's it leaning on?"
+    },
+    {
+     "by": "B",
+     "text": "The curtain."
+    },
+    {
+     "by": "A",
+     "text": "Get down. A curtain's not a wall."
+    },
+    {
+     "by": "B",
+     "text": "I was hanging you some bunting. You'd never ask for bunting."
+    },
+    {
+     "by": "A",
+     "text": "...What colour."
+    },
+    {
+     "by": "B",
+     "text": "Khaki."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll hold the other side.",
+     "by": "A",
+     "reply": "Good. Both hands. If anybody asks, it's a drill."
+    },
+    {
+     "say": "Where did you find khaki bunting?",
+     "by": "A",
+     "reply": "That's my other coat. ...As you were."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've prepared a joke."
+    },
+    {
+     "by": "B",
+     "text": "You have? For me?"
+    },
+    {
+     "by": "A",
+     "text": "For the meeting. Man walks into a depot."
+    },
+    {
+     "by": "B",
+     "text": "Yes?"
+    },
+    {
+     "by": "A",
+     "text": "He signs for a bucket."
+    },
+    {
+     "by": "B",
+     "text": "And?"
+    },
+    {
+     "by": "A",
+     "text": "It's the right bucket."
+    },
+    {
+     "by": "B",
+     "text": "...Is that the end?"
+    },
+    {
+     "by": "A",
+     "text": "There's a longer version. He checks the handle."
+    }
+   ],
+   "you": [
+    {
+     "say": "I liked it.",
+     "by": "A",
+     "reply": "There's another. It's about a bracket."
+    },
+    {
+     "say": "Was it really the right bucket?",
+     "by": "B",
+     "reply": "Don't ask! That's how it gets you!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Your whistle's on the table. Just lying there."
+    },
+    {
+     "by": "A",
+     "text": "So it is."
+    },
+    {
+     "by": "B",
+     "text": "With string round it."
+    },
+    {
+     "by": "A",
+     "text": "Stores are in a state. People get careless."
+    },
+    {
+     "by": "B",
+     "text": "That's a bow. You've tied a bow on it!"
+    },
+    {
+     "by": "A",
+     "text": "It's a knot."
+    },
+    {
+     "by": "B",
+     "text": "I can't steal it now! You've left it out for me!"
+    },
+    {
+     "by": "A",
+     "text": "Not my problem."
+    }
+   ],
+   "you": [
+    {
+     "say": "Go on, take it.",
+     "by": "B",
+     "reply": "I'll steal the string. It's the principle of the thing."
+    },
+    {
+     "say": "That's definitely a bow.",
+     "by": "A",
+     "reply": "It's a reef knot. It relaxed."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Somebody's drawn a cat in my log."
+    },
+    {
+     "by": "B",
+     "text": "Page nine! Do you like it?"
+    },
+    {
+     "by": "A",
+     "text": "Log's for entries."
+    },
+    {
+     "by": "B",
+     "text": "There's an entry next to it in green ink! You never use green!"
+    },
+    {
+     "by": "A",
+     "text": "Black's gone missing."
+    },
+    {
+     "by": "B",
+     "text": "It's in your top pocket. That's party ink, that is!"
+    },
+    {
+     "by": "A",
+     "text": "...The cat's got a bunk number. Subject closed."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can we see the cat?",
+     "by": "A",
+     "reply": "Page nine. Don't smudge it. Whiskers are still wet."
+    },
+    {
+     "say": "Green suits you.",
+     "by": "A",
+     "reply": "It's ink. ...It does, though."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Settle something for me. “{actA}”. Where would you keep it?"
+    },
+    {
+     "by": "B",
+     "text": "You're asking me?"
+    },
+    {
+     "by": "A",
+     "text": "Shelf's full. You're good at finding room in things."
+    },
+    {
+     "by": "B",
+     "text": "False bottom in a drawer. Nobody'd ever find it!"
+    },
+    {
+     "by": "A",
+     "text": "I'd want to find it."
+    },
+    {
+     "by": "B",
+     "text": "Then a real bottom. Radical, but I've seen it done."
+    },
+    {
+     "by": "A",
+     "text": "It'll rattle. Needs something soft in with it."
+    },
+    {
+     "by": "B",
+     "text": "Take my scarf! Keep pulling. There's more. Keep pulling."
+    }
+   ],
+   "you": [
+    {
+     "say": "How many scarves?",
+     "by": "B",
+     "reply": "One. It just keeps coming."
+    },
+    {
+     "say": "Put it on the door.",
+     "by": "A",
+     "reply": "Eye height. Can't miss it. ...Sound thinking. Hammer."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Ask me why I'm bouncing!"
+    },
+    {
+     "by": "A",
+     "text": "No."
+    },
+    {
+     "by": "B",
+     "text": "Then I'll ask you one! What's new on the board?"
+    },
+    {
+     "by": "A",
+     "text": "Took the kit lists off it."
+    },
+    {
+     "by": "B",
+     "text": "What for?"
+    },
+    {
+     "by": "A",
+     "text": "It's oak under there. I'd forgotten it was oak."
+    },
+    {
+     "by": "B",
+     "text": "...Do you want a minute alone with it?"
+    },
+    {
+     "by": "A",
+     "text": "I've had one."
+    }
+   ],
+   "you": [
+    {
+     "say": "It's a lovely board.",
+     "by": "A",
+     "reply": "It's a board. Mind the varnish. Second coat."
+    },
+    {
+     "say": "All right, I'll ask.",
+     "by": "B",
+     "reply": "Too late, I've gone coy! ...Ask again."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Hats off, please! I'm having an unveiling!"
+    },
+    {
+     "by": "A",
+     "text": "That cloth's moving."
+    },
+    {
+     "by": "B",
+     "text": "That's the wind."
+    },
+    {
+     "by": "A",
+     "text": "We're indoors. Is that one of my mugs?"
+    },
+    {
+     "by": "B",
+     "text": "It was. Now it's a mouse in a mug. He's been rehearsing all day."
+    },
+    {
+     "by": "A",
+     "text": "He'll want a smaller mug."
+    },
+    {
+     "by": "B",
+     "text": "You've got a smaller mug?"
+    },
+    {
+     "by": "A",
+     "text": "I've got every size. We don't discuss it."
+    }
+   ],
+   "you": [
+    {
+     "say": "What's the mouse's name?",
+     "by": "A",
+     "reply": "He'll give it at roll call. When he's ready."
+    },
+    {
+     "say": "How many mugs is that?",
+     "by": "B",
+     "reply": "Don't start the count! We'll never get home!"
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Nothing to report. You?"
+    },
+    {
+     "by": "B",
+     "text": "Nothing. Want to see a trick?"
+    },
+    {
+     "by": "A",
+     "text": "Does it involve my keys?"
+    },
+    {
+     "by": "B",
+     "text": "It did. It's over."
+    },
+    {
+     "by": "A",
+     "text": "When was it?"
+    },
+    {
+     "by": "B",
+     "text": "During 'nothing to report'."
+    },
+    {
+     "by": "A",
+     "text": "...Do it again. Slower."
+    }
+   ],
+   "you": [
+    {
+     "say": "I didn't see it either.",
+     "by": "B",
+     "reply": "Perfect! Both of you, watching the wrong hand!"
+    },
+    {
+     "say": "Check your left pocket.",
+     "by": "A",
+     "reply": "There's an egg in it. That's not my egg."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Why do you always sit facing the door?"
+    },
+    {
+     "by": "A",
+     "text": "To see who comes in."
+    },
+    {
+     "by": "B",
+     "text": "I face the window. To see who climbs in."
+    },
+    {
+     "by": "A",
+     "text": "Nobody climbs in."
+    },
+    {
+     "by": "B",
+     "text": "I do!"
+    },
+    {
+     "by": "A",
+     "text": "...True. I could put a hook by that window."
+    },
+    {
+     "by": "B",
+     "text": "What for?"
+    },
+    {
+     "by": "A",
+     "text": "Your coat. You leave it in the flower bed."
+    }
+   ],
+   "you": [
+    {
+     "say": "Just use the door.",
+     "by": "B",
+     "reply": "And disappoint the flower bed? Never!"
+    },
+    {
+     "say": "Is there a hook for me?",
+     "by": "A",
+     "reply": "By the door. It's got your name on. Chalk. I can do it in paint."
+    }
+   ]
+  }
+ ]
+}

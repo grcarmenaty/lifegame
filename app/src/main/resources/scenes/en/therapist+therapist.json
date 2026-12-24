@@ -1,0 +1,499 @@
+{
+ "dynamic": "Two listeners and nobody talking. A is drier and rehearses; B is slightly more honest and slightly less tidy. Each is mortified to be on the receiving end of their own methods, and rather enjoys it. Running bits: answering questions with questions, rehearsed pauses, the jar, who gets the listening chair.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Shall I start, or would you like to?"
+    },
+    {
+     "by": "B",
+     "text": "What would you prefer?"
+    },
+    {
+     "by": "A",
+     "text": "I'm wondering what you'd prefer."
+    },
+    {
+     "by": "B",
+     "text": "I notice we're both holding the door."
+    },
+    {
+     "by": "A",
+     "text": "And what's it like, holding the door?"
+    },
+    {
+     "by": "B",
+     "text": "Cold. One of us is going to have to say something."
+    },
+    {
+     "by": "A",
+     "text": "...I like your coat. There. I feel I'm out here on my own."
+    },
+    {
+     "by": "B",
+     "text": "I like yours too. Move over."
+    }
+   ],
+   "you": [
+    {
+     "say": "Don't look at me.",
+     "by": "B",
+     "reply": "We were both about to. It's a reflex."
+    },
+    {
+     "say": "That wasn't so hard.",
+     "by": "A",
+     "reply": "Wasn't it? ...Sorry. No. It wasn't. Full stop."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "That was a lovely pause just now."
+    },
+    {
+     "by": "B",
+     "text": "I'd lost my place. Yours are better."
+    },
+    {
+     "by": "A",
+     "text": "I do them in the hall mirror."
+    },
+    {
+     "by": "B",
+     "text": "I count the ceiling tiles."
+    },
+    {
+     "by": "A",
+     "text": "How many for a serious one?"
+    },
+    {
+     "by": "B",
+     "text": "Seven. Nine, if somebody coughs."
+    },
+    {
+     "by": "A",
+     "text": "I wanted one for after “{actA}”. Could I borrow your nine?"
+    },
+    {
+     "by": "B",
+     "text": "Have them. I'll do the cough."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll do the cough.",
+     "by": "B",
+     "reply": "Thank you. Somewhere around the sixth tile."
+    },
+    {
+     "say": "I can hear you planning it.",
+     "by": "A",
+     "reply": "Can you? It's always so convincing in the hall."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You're writing."
+    },
+    {
+     "by": "A",
+     "text": "So are you."
+    },
+    {
+     "by": "B",
+     "text": "I'm writing that you're writing. What have you got?"
+    },
+    {
+     "by": "A",
+     "text": "The date. And that you're wearing odd socks."
+    },
+    {
+     "by": "B",
+     "text": "I am not. ...Oh."
+    },
+    {
+     "by": "A",
+     "text": "I wasn't going to bring it up."
+    },
+    {
+     "by": "B",
+     "text": "You wrote it down. What did you think it meant?"
+    },
+    {
+     "by": "A",
+     "text": "That it's dark where you keep your socks."
+    }
+   ],
+   "you": [
+    {
+     "say": "One of them's got ducks.",
+     "by": "B",
+     "reply": "I'd hoped the ducks were on the inside."
+    },
+    {
+     "say": "What did you put about me?",
+     "by": "A",
+     "reply": "Your name. Then the socks came in, and I lost my thread."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've brought a jar. We put a button in for every question."
+    },
+    {
+     "by": "B",
+     "text": "Whose idea was that?"
+    },
+    {
+     "by": "A",
+     "text": "That's one."
+    },
+    {
+     "by": "B",
+     "text": "Already?"
+    },
+    {
+     "by": "A",
+     "text": "Two."
+    },
+    {
+     "by": "B",
+     "text": "I see. A statement, then. “{actB}” made me happy."
+    },
+    {
+     "by": "A",
+     "text": "What was that like?"
+    },
+    {
+     "by": "B",
+     "text": "Button."
+    },
+    {
+     "by": "A",
+     "text": "...I only brought enough for you. It'll have to be the one off my cuff."
+    }
+   ],
+   "you": [
+    {
+     "say": "How many is that now?",
+     "by": "A",
+     "reply": "Three. Four, with yours. I've another cuff, I'll cover you."
+    },
+    {
+     "say": "You were good at that.",
+     "by": "B",
+     "reply": "It was very exposed. I may do another one later."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Somebody ought to ask how you are."
+    },
+    {
+     "by": "A",
+     "text": "What makes you say that?"
+    },
+    {
+     "by": "B",
+     "text": "That. How are you?"
+    },
+    {
+     "by": "A",
+     "text": "I'm... very well, actually. It started when they sat down."
+    },
+    {
+     "by": "B",
+     "text": "You've gone pink."
+    },
+    {
+     "by": "A",
+     "text": "It's the lamp. How are you?"
+    },
+    {
+     "by": "B",
+     "text": "Oh, we're not doing me."
+    },
+    {
+     "by": "A",
+     "text": "We are. I went pink for this."
+    }
+   ],
+   "you": [
+    {
+     "say": "Go on, your turn.",
+     "by": "B",
+     "reply": "I'm very well too. Is it warm in here? Don't answer that."
+    },
+    {
+     "say": "It is quite a pink lamp.",
+     "by": "A",
+     "reply": "Thank you. I bought it for exactly this."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Well. I think we might leave it there."
+    },
+    {
+     "by": "B",
+     "text": "I was about to say that."
+    },
+    {
+     "by": "A",
+     "text": "I know. You looked at the clock."
+    },
+    {
+     "by": "B",
+     "text": "You looked at the plant. You always look at the plant."
+    },
+    {
+     "by": "A",
+     "text": "It's a kinder way of looking at the clock."
+    },
+    {
+     "by": "B",
+     "text": "We could not leave it there. There's half a packet of biscuits."
+    },
+    {
+     "by": "A",
+     "text": "You mean run over?"
+    },
+    {
+     "by": "B",
+     "text": "I've never done it. I believe you just stay in the chair."
+    }
+   ],
+   "you": [
+    {
+     "say": "Ten more minutes.",
+     "by": "B",
+     "reply": "Ten. I won't look at the clock. I'll look at the plant."
+    },
+    {
+     "say": "I think we might stop there.",
+     "by": "A",
+     "reply": "Oh, that's very good. The \"might\" was beautiful."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've hung my coat on your peg. I'm checking that's all right."
+    },
+    {
+     "by": "B",
+     "text": "Are you checking for my sake or yours?"
+    },
+    {
+     "by": "A",
+     "text": "That's annoyingly good."
+    },
+    {
+     "by": "B",
+     "text": "Thank you. And it's all right. Really."
+    },
+    {
+     "by": "A",
+     "text": "Your pen stopped."
+    },
+    {
+     "by": "B",
+     "text": "It ran out."
+    },
+    {
+     "by": "A",
+     "text": "Oh. I'd got my soft voice ready."
+    },
+    {
+     "by": "B",
+     "text": "Use it about the pen, if you like."
+    },
+    {
+     "by": "A",
+     "text": "...Had you had it long?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Want to borrow a pen?",
+     "by": "B",
+     "reply": "Please. I've been miming since we sat down."
+    },
+    {
+     "say": "Is that the soft voice?",
+     "by": "A",
+     "reply": "That was it. It's this one with a cushion under it."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I'll listen, for once. Go ahead."
+    },
+    {
+     "by": "A",
+     "text": "You're leaning forward."
+    },
+    {
+     "by": "B",
+     "text": "It's how I listen."
+    },
+    {
+     "by": "A",
+     "text": "It's how I listen. I've never been on this end of it. Is it always so close?"
+    },
+    {
+     "by": "B",
+     "text": "I can lean back."
+    },
+    {
+     "by": "A",
+     "text": "No, stay. “{actA}”. That's all I wanted to say."
+    },
+    {
+     "by": "B",
+     "text": "Mm."
+    },
+    {
+     "by": "A",
+     "text": "Don't tilt your head. If you tilt your head I'll tell you about my aunt."
+    }
+   ],
+   "you": [
+    {
+     "say": "Tilt it.",
+     "by": "A",
+     "reply": "She had eleven clocks, and not one of them... oh, you two are good."
+    },
+    {
+     "say": "Lean back a bit.",
+     "by": "B",
+     "reply": "Here? I can still see the aunt from here."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I brought a crossword."
+    },
+    {
+     "by": "A",
+     "text": "Oh, thank goodness. Somebody else has asked all the questions."
+    },
+    {
+     "by": "B",
+     "text": "\"Way in.\" Four letters."
+    },
+    {
+     "by": "A",
+     "text": "What comes up for you?"
+    },
+    {
+     "by": "B",
+     "text": "You're doing it to the crossword."
+    },
+    {
+     "by": "A",
+     "text": "Sorry. How do you feel about \"door\"?"
+    },
+    {
+     "by": "B",
+     "text": "I feel it fits."
+    }
+   ],
+   "you": [
+    {
+     "say": "Could be \"gate\".",
+     "by": "A",
+     "reply": "It could. Let's stay with that. ...No, it's \"door\", there's an R."
+    },
+    {
+     "say": "What's the next one?",
+     "by": "B",
+     "reply": "\"Piece of furniture.\" Five letters. We're both trying not to say couch."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Which of us has the listening chair?"
+    },
+    {
+     "by": "B",
+     "text": "You have. I'm in the other one."
+    },
+    {
+     "by": "A",
+     "text": "What's it like?"
+    },
+    {
+     "by": "B",
+     "text": "Low. And there's a box of tissues aimed at me."
+    },
+    {
+     "by": "A",
+     "text": "I put those there. I've never seen them from your side."
+    },
+    {
+     "by": "B",
+     "text": "They're quite insistent."
+    },
+    {
+     "by": "A",
+     "text": "Shall we turn both chairs to the window?"
+    },
+    {
+     "by": "B",
+     "text": "Yes. Bring the tissues, they can look at the tree."
+    }
+   ],
+   "you": [
+    {
+     "say": "What's out there?",
+     "by": "A",
+     "reply": "A tree, and a pigeon with something on its mind. I'm not going to ask."
+    },
+    {
+     "say": "I'll have the low chair.",
+     "by": "B",
+     "reply": "You're welcome to it. Mind the tissues. They start on you straight away."
+    }
+   ]
+  }
+ ]
+}

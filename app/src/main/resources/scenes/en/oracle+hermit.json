@@ -1,0 +1,601 @@
+{
+ "dynamic": "The Oracle finds omens everywhere; the Hermit owns most of them and knows what they eat. The Oracle can't bear being answered literally and adores that nothing up there is impressed. The Hermit thinks it is all damp nonsense and likes to be read to. Running bits: the crow, the candle wax, the stranger who will arrive by water, the Hermit's better-informed knee.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "A crow followed me the whole way here. I took it for an omen."
+    },
+    {
+     "by": "B",
+     "text": "Have you got bread on you?"
+    },
+    {
+     "by": "A",
+     "text": "...I've a bun."
+    },
+    {
+     "by": "B",
+     "text": "There you are, then."
+    },
+    {
+     "by": "A",
+     "text": "It gave me such a look. I was braced for tidings."
+    },
+    {
+     "by": "B",
+     "text": "It had some. I sent it. It was meant to say come early."
+    },
+    {
+     "by": "A",
+     "text": "It only asked about the bun."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can't you send a letter?",
+     "by": "B",
+     "reply": "Tried that. The crow ate it."
+    },
+    {
+     "say": "Is anyone eating that bun?",
+     "by": "A",
+     "reply": "Not until I've interpreted it. Oh, go on, then. Half."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You're dripping."
+    },
+    {
+     "by": "A",
+     "text": "It's a candle. It's atmosphere."
+    },
+    {
+     "by": "B",
+     "text": "It's on my table."
+    },
+    {
+     "by": "A",
+     "text": "Look, though. The wax has made a ship."
+    },
+    {
+     "by": "B",
+     "text": "That's a spill with a point on it."
+    },
+    {
+     "by": "A",
+     "text": "A ship, with someone aboard, making straight for your door."
+    },
+    {
+     "by": "B",
+     "text": "I'm up a hill."
+    },
+    {
+     "by": "A",
+     "text": "I know you're up a hill."
+    },
+    {
+     "by": "B",
+     "text": "You said ship."
+    }
+   ],
+   "you": [
+    {
+     "say": "I could try a ship.",
+     "by": "A",
+     "reply": "Would you? I've been promising people one for years."
+    },
+    {
+     "say": "I'll fetch a cloth.",
+     "by": "B",
+     "reply": "Leave it. I've got used to the ship."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Read this out for me, would you? My eyes."
+    },
+    {
+     "by": "B",
+     "text": "“{actB}”. That's one of mine."
+    },
+    {
+     "by": "A",
+     "text": "I know. I wanted your voice. Now again, as if from the bottom of a well."
+    },
+    {
+     "by": "B",
+     "text": "I've got a well. It doesn't sound like that."
+    },
+    {
+     "by": "A",
+     "text": "What does it sound like?"
+    },
+    {
+     "by": "B",
+     "text": "Wet."
+    },
+    {
+     "by": "A",
+     "text": "Then I shan't be asking you to read any of mine."
+    },
+    {
+     "by": "B",
+     "text": "I could do it wet."
+    }
+   ],
+   "you": [
+    {
+     "say": "Go on, do it wet.",
+     "by": "B",
+     "reply": "I'd need to be further down."
+    },
+    {
+     "say": "What does the well know?",
+     "by": "A",
+     "reply": "I asked it once. It asked me the same thing back."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Has your stranger come yet?"
+    },
+    {
+     "by": "B",
+     "text": "What stranger?"
+    },
+    {
+     "by": "A",
+     "text": "The one I foretold. Tall, arriving by water."
+    },
+    {
+     "by": "B",
+     "text": "A frog came."
+    },
+    {
+     "by": "A",
+     "text": "Was it tall?"
+    },
+    {
+     "by": "B",
+     "text": "For a frog."
+    },
+    {
+     "by": "A",
+     "text": "I'm counting it. I only had that and a draught."
+    },
+    {
+     "by": "B",
+     "text": "Got the draught. Shut the door on it."
+    },
+    {
+     "by": "A",
+     "text": "That was my draught."
+    }
+   ],
+   "you": [
+    {
+     "say": "How tall was this frog?",
+     "by": "B",
+     "reply": "Hard to say. He sat the whole time."
+    },
+    {
+     "say": "Could the stranger be me?",
+     "by": "A",
+     "reply": "I left it vague on purpose. Do you own a boat?"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Do that thing. With the book."
+    },
+    {
+     "by": "A",
+     "text": "You said the book was nonsense."
+    },
+    {
+     "by": "B",
+     "text": "I said it was damp."
+    },
+    {
+     "by": "A",
+     "text": "You want me to read to you."
+    },
+    {
+     "by": "B",
+     "text": "I want something to chop kindling to."
+    },
+    {
+     "by": "A",
+     "text": "\"There was a chair by a fire, and beside it a second chair.\""
+    },
+    {
+     "by": "B",
+     "text": "That's just my house."
+    },
+    {
+     "by": "A",
+     "text": "I'm getting there. \"And out of the storm there rode a prince...\""
+    },
+    {
+     "by": "B",
+     "text": "...Go back to the chairs. I liked the chairs."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is there a third chair?",
+     "by": "B",
+     "reply": "There's a log. I put a cushion on it. We needn't discuss it."
+    },
+    {
+     "say": "What happens next?",
+     "by": "A",
+     "reply": "I can't tell. The page is stuck. It really is very damp."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Rain by supper."
+    },
+    {
+     "by": "A",
+     "text": "Who told you that?"
+    },
+    {
+     "by": "B",
+     "text": "My knee."
+    },
+    {
+     "by": "A",
+     "text": "I've a lamp, a shawl and two books, and you do it with a knee."
+    },
+    {
+     "by": "B",
+     "text": "It's a good knee."
+    },
+    {
+     "by": "A",
+     "text": "Is it never wrong?"
+    },
+    {
+     "by": "B",
+     "text": "Said snow once. I was kneeling on a spoon."
+    },
+    {
+     "by": "A",
+     "text": "I've published on less."
+    },
+    {
+     "by": "B",
+     "text": "Sit down, then. Not on that side. That's the knee."
+    }
+   ],
+   "you": [
+    {
+     "say": "What does the other knee say?",
+     "by": "B",
+     "reply": "Nothing. Not since the ladder."
+    },
+    {
+     "say": "Should I bring a coat?",
+     "by": "A",
+     "reply": "Ask the knee. I'm having the evening off."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Have I taught you the incantation?"
+    },
+    {
+     "by": "B",
+     "text": "It's about a goose."
+    },
+    {
+     "by": "A",
+     "text": "It's very old."
+    },
+    {
+     "by": "B",
+     "text": "You've been at it all week. I can hear it from mine."
+    },
+    {
+     "by": "A",
+     "text": "I could sing it more quietly."
+    },
+    {
+     "by": "B",
+     "text": "Couldn't make out the words as it was."
+    },
+    {
+     "by": "A",
+     "text": "...You're tapping your foot."
+    },
+    {
+     "by": "B",
+     "text": "It's cold."
+    }
+   ],
+   "you": [
+    {
+     "say": "How does the goose one go?",
+     "by": "B",
+     "reply": "Don't. There are eleven verses, and it's the same goose."
+    },
+    {
+     "say": "I can hear tapping.",
+     "by": "A",
+     "reply": "So can I. Look the other way or it'll stop."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Look, I've pressed a leaf next to “{actA}”."
+    },
+    {
+     "by": "B",
+     "text": "That's off my tree."
+    },
+    {
+     "by": "A",
+     "text": "It fell."
+    },
+    {
+     "by": "B",
+     "text": "It had help."
+    },
+    {
+     "by": "A",
+     "text": "I asked the tree first."
+    },
+    {
+     "by": "B",
+     "text": "What did it say?"
+    },
+    {
+     "by": "A",
+     "text": "You know perfectly well it's a tree."
+    },
+    {
+     "by": "B",
+     "text": "It's shy with visitors. Take a few more. They only go in the gutter."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I see the leaf?",
+     "by": "A",
+     "reply": "Page forty. Mind the beetle, they came as a set."
+    },
+    {
+     "say": "What sort of tree is it?",
+     "by": "B",
+     "reply": "Big one. We've never gone into it."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Don't tell me. I'll read it in your face."
+    },
+    {
+     "by": "B",
+     "text": "All right."
+    },
+    {
+     "by": "A",
+     "text": "...A long journey."
+    },
+    {
+     "by": "B",
+     "text": "No."
+    },
+    {
+     "by": "A",
+     "text": "A letter, then. {b}, there's nothing there. It's like reading a gate."
+    },
+    {
+     "by": "B",
+     "text": "Look again."
+    },
+    {
+     "by": "A",
+     "text": "Are you cross?"
+    },
+    {
+     "by": "B",
+     "text": "I've been beaming since I sat down."
+    }
+   ],
+   "you": [
+    {
+     "say": "I thought I saw something.",
+     "by": "B",
+     "reply": "You'd have caught the eyebrow. It does most of the work."
+    },
+    {
+     "say": "Do the beaming again.",
+     "by": "A",
+     "reply": "It's still going. Look near the left ear."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Brought you something."
+    },
+    {
+     "by": "A",
+     "text": "It's a jar. What's in it?"
+    },
+    {
+     "by": "B",
+     "text": "Nothing. You like looking into things."
+    },
+    {
+     "by": "A",
+     "text": "That's either very kind or very rude."
+    },
+    {
+     "by": "B",
+     "text": "It's a good jar."
+    },
+    {
+     "by": "A",
+     "text": "Can you spare it?"
+    },
+    {
+     "by": "B",
+     "text": "Needed the shelf. Wanted somewhere to put “{actB}”."
+    },
+    {
+     "by": "A",
+     "text": "...It's got a lid and everything."
+    }
+   ],
+   "you": [
+    {
+     "say": "So is it kind or rude?",
+     "by": "B",
+     "reply": "It's a jar."
+    },
+    {
+     "say": "What will you keep in it?",
+     "by": "A",
+     "reply": "I'll hold it up to the lamp and tell people I can see things."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I could predict something."
+    },
+    {
+     "by": "B",
+     "text": "You could."
+    },
+    {
+     "by": "A",
+     "text": "I've plenty of foresight going spare."
+    },
+    {
+     "by": "B",
+     "text": "A small one, then."
+    },
+    {
+     "by": "A",
+     "text": "I see... somebody putting the kettle on."
+    },
+    {
+     "by": "B",
+     "text": "You're looking at me."
+    },
+    {
+     "by": "A",
+     "text": "The mists are looking at you."
+    },
+    {
+     "by": "B",
+     "text": "Tell the mists where the cups are."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll put it on.",
+     "by": "A",
+     "reply": "You see? 'Somebody.' I never said who."
+    },
+    {
+     "say": "Three cups, please.",
+     "by": "B",
+     "reply": "The blue one's clean. It generally is."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "There's a cat in your book."
+    },
+    {
+     "by": "A",
+     "text": "It came with the shawl."
+    },
+    {
+     "by": "B",
+     "text": "It's asleep on this week."
+    },
+    {
+     "by": "A",
+     "text": "Is it? I'd wondered where this week had got to."
+    },
+    {
+     "by": "B",
+     "text": "Looks comfortable."
+    },
+    {
+     "by": "A",
+     "text": "I ought to turn the page."
+    },
+    {
+     "by": "B",
+     "text": "Don't you dare."
+    }
+   ],
+   "you": [
+    {
+     "say": "What's the cat called?",
+     "by": "A",
+     "reply": "Chapter Six. It wouldn't get off."
+    },
+    {
+     "say": "Can we stay like this?",
+     "by": "B",
+     "reply": "Have to. It's got my sleeve as well."
+    }
+   ]
+  }
+ ]
+}

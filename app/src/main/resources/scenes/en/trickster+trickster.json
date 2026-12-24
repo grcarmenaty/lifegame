@@ -1,0 +1,527 @@
+{
+ "dynamic": "Two con artists who can't stop robbing each other and are each delighted to have met the only person who gets the joke. Each wants an accomplice and keeps hiring the other as the audience. A plans big and gets stuck up ladders; B steals small and panics when sincere. Running bits: joint custody of the rabbit (or cushion), the donkey, the hat, being caught out by something real.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Is this your watch?"
+    },
+    {
+     "by": "B",
+     "text": "Is this your wallet?"
+    },
+    {
+     "by": "A",
+     "text": "No."
+    },
+    {
+     "by": "B",
+     "text": "No, it's mine. I was checking you hadn't got it."
+    },
+    {
+     "by": "A",
+     "text": "I had. I put it back."
+    },
+    {
+     "by": "B",
+     "text": "You put it back? What's got into you?"
+    },
+    {
+     "by": "A",
+     "text": "I don't know! I've come over all honest!"
+    },
+    {
+     "by": "B",
+     "text": "It must be going round. I went and paid for these gloves."
+    },
+    {
+     "by": "A",
+     "text": "With whose wallet?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Should I check my pockets?",
+     "by": "B",
+     "reply": "Do! There's a toffee in there now. I don't know what came over me."
+    },
+    {
+     "say": "They're nice gloves.",
+     "by": "A",
+     "reply": "Aren't they? I've got a pair just like... {b}. Those are my gloves."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "It's my turn with the rabbit."
+    },
+    {
+     "by": "A",
+     "text": "You had the rabbit last weekend!"
+    },
+    {
+     "by": "B",
+     "text": "That was a cushion."
+    },
+    {
+     "by": "A",
+     "text": "...When did you notice?"
+    },
+    {
+     "by": "B",
+     "text": "Sunday. I thought it was being very good."
+    },
+    {
+     "by": "A",
+     "text": "Well, you can't have it now. It's in rehearsals. There's a big number called “{actA}”."
+    },
+    {
+     "by": "B",
+     "text": "With dancing? Where's MY number?"
+    },
+    {
+     "by": "A",
+     "text": "The cushion's doing yours."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'd watch the cushion.",
+     "by": "B",
+     "reply": "Good, because it's a long show and it hardly moves."
+    },
+    {
+     "say": "What's the rabbit called?",
+     "by": "A",
+     "reply": "Depends who's asking. If it's the landlord, that's a hat lining."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Are you holding the ladder?"
+    },
+    {
+     "by": "B",
+     "text": "I thought you were holding the ladder."
+    },
+    {
+     "by": "A",
+     "text": "I'm up the ladder!"
+    },
+    {
+     "by": "B",
+     "text": "What are you doing up there?"
+    },
+    {
+     "by": "A",
+     "text": "Hanging a banner. I got carried away with the letters."
+    },
+    {
+     "by": "B",
+     "text": "It says \"HOORAY FOR THE\"."
+    },
+    {
+     "by": "A",
+     "text": "I ran out of wall."
+    },
+    {
+     "by": "B",
+     "text": "We could move the wall."
+    },
+    {
+     "by": "A",
+     "text": "Could you hold the ladder first?"
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll hold the ladder.",
+     "by": "A",
+     "reply": "Would you? Really? ...Right. Good. Somebody say something silly."
+    },
+    {
+     "say": "Hooray for the what?",
+     "by": "B",
+     "reply": "Don't ask it that! It's doing its best!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I've got to tell you something, and you mustn't laugh."
+    },
+    {
+     "by": "A",
+     "text": "I won't laugh."
+    },
+    {
+     "by": "B",
+     "text": "You've got the red nose on."
+    },
+    {
+     "by": "A",
+     "text": "It's my formal one. Go on."
+    },
+    {
+     "by": "B",
+     "text": "The baker said thank you, and I didn't do a bit. I just stood there."
+    },
+    {
+     "by": "A",
+     "text": "No music?"
+    },
+    {
+     "by": "B",
+     "text": "Not even the kazoo."
+    },
+    {
+     "by": "A",
+     "text": "...A dog wagged at me, and I took my hat off. There was nothing in it. I just took it off."
+    },
+    {
+     "by": "B",
+     "text": "We tell nobody."
+    }
+   ],
+   "you": [
+    {
+     "say": "I won't say a word.",
+     "by": "A",
+     "reply": "Thank you. Now tell us a lie, quick, this is unbearable."
+    },
+    {
+     "say": "I'm telling everyone.",
+     "by": "B",
+     "reply": "Tell them! They'll never believe you. They never believed me."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Pick a card."
+    },
+    {
+     "by": "B",
+     "text": "You pick a card."
+    },
+    {
+     "by": "A",
+     "text": "I asked first!"
+    },
+    {
+     "by": "B",
+     "text": "Fine. This one."
+    },
+    {
+     "by": "A",
+     "text": "And is it... the seven of hearts?"
+    },
+    {
+     "by": "B",
+     "text": "No. It says “{actB}”."
+    },
+    {
+     "by": "A",
+     "text": "That's not from my deck."
+    },
+    {
+     "by": "B",
+     "text": "It's from my sleeve. I've been carrying it about. Sorry. Do yours."
+    },
+    {
+     "by": "A",
+     "text": "I can't now! It was all building up to the seven!"
+    }
+   ],
+   "you": [
+    {
+     "say": "Is this your card?",
+     "by": "A",
+     "reply": "That's the seven. {b}. They've got the seven. Nobody move."
+    },
+    {
+     "say": "Can we skip to the end?",
+     "by": "B",
+     "reply": "You'd miss the doves! There aren't any. That's what you'd miss."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Which of us is the audience?"
+    },
+    {
+     "by": "A",
+     "text": "You are. I'm on."
+    },
+    {
+     "by": "B",
+     "text": "I'm on!"
+    },
+    {
+     "by": "A",
+     "text": "Then it's them."
+    },
+    {
+     "by": "B",
+     "text": "Can't be. They're top of the poster."
+    },
+    {
+     "by": "A",
+     "text": "Are they? Then who's... oh no."
+    },
+    {
+     "by": "B",
+     "text": "What?"
+    },
+    {
+     "by": "A",
+     "text": "It's us. We're the audience."
+    },
+    {
+     "by": "B",
+     "text": "Budge up, then. Got any sweets?"
+    }
+   ],
+   "you": [
+    {
+     "say": "I haven't learnt my lines.",
+     "by": "B",
+     "reply": "Nobody ever has! Stand near the vase and look as if you know something."
+    },
+    {
+     "say": "Do I get a costume?",
+     "by": "A",
+     "reply": "You get the cape. It's a curtain, but it's the best curtain."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Ask me what's in the hat."
+    },
+    {
+     "by": "B",
+     "text": "Last time it was a smaller hat."
+    },
+    {
+     "by": "A",
+     "text": "It isn't a hat."
+    },
+    {
+     "by": "B",
+     "text": "Is it the hat you said wasn't a hat?"
+    },
+    {
+     "by": "A",
+     "text": "Just ask me!"
+    },
+    {
+     "by": "B",
+     "text": "...What's in the hat?"
+    },
+    {
+     "by": "A",
+     "text": "“{actA}”! Ta-da!"
+    },
+    {
+     "by": "B",
+     "text": "That's just a bit of paper with writing on."
+    },
+    {
+     "by": "A",
+     "text": "I know! It's real, and I didn't know where you're supposed to put them!"
+    }
+   ],
+   "you": [
+    {
+     "say": "What's under the paper?",
+     "by": "A",
+     "reply": "...A smaller hat. I'd hoped you'd be too polite."
+    },
+    {
+     "say": "The hat's a good place.",
+     "by": "B",
+     "reply": "It's where I'd put it. Mine's only got a sandwich in. Good sandwich."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I got away!"
+    },
+    {
+     "by": "A",
+     "text": "From what?"
+    },
+    {
+     "by": "B",
+     "text": "The whole week! Clean as a whistle!"
+    },
+    {
+     "by": "A",
+     "text": "Was anybody after you?"
+    },
+    {
+     "by": "B",
+     "text": "That's how clean it was. What did you do?"
+    },
+    {
+     "by": "A",
+     "text": "I clapped. Really clapped. Both hands."
+    },
+    {
+     "by": "B",
+     "text": "That's nice."
+    },
+    {
+     "by": "A",
+     "text": "I was holding a custard pie."
+    },
+    {
+     "by": "B",
+     "text": "Ah. I did wonder about the eyebrows."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is there any pie left?",
+     "by": "A",
+     "reply": "Behind this ear. Help yourself, partner."
+    },
+    {
+     "say": "Where did you escape to?",
+     "by": "B",
+     "reply": "Here! I didn't plan that far. Nice chairs, though."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Psst. We could rob a bank."
+    },
+    {
+     "by": "B",
+     "text": "We'd need a getaway donkey."
+    },
+    {
+     "by": "A",
+     "text": "We've got a donkey."
+    },
+    {
+     "by": "B",
+     "text": "It doesn't get away. It just goes home."
+    },
+    {
+     "by": "A",
+     "text": "Then we rob the bank and go home."
+    },
+    {
+     "by": "B",
+     "text": "What would we do with a bank?"
+    },
+    {
+     "by": "A",
+     "text": "...Slide down the banisters?"
+    },
+    {
+     "by": "B",
+     "text": "I'll get my cape."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll drive the donkey.",
+     "by": "B",
+     "reply": "Nobody drives it. You make a suggestion and then you wait."
+    },
+    {
+     "say": "Banks don't have banisters.",
+     "by": "A",
+     "reply": "Then we'll bring some and leave them there! They'll never work it out."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Ta-da!"
+    },
+    {
+     "by": "A",
+     "text": "What was it?"
+    },
+    {
+     "by": "B",
+     "text": "Nothing. I skipped to the end."
+    },
+    {
+     "by": "A",
+     "text": "Do it again, I wasn't looking."
+    },
+    {
+     "by": "B",
+     "text": "Ta-da!"
+    },
+    {
+     "by": "A",
+     "text": "You're dropping your wrist."
+    },
+    {
+     "by": "B",
+     "text": "I am not dropping my wrist!"
+    },
+    {
+     "by": "A",
+     "text": "From the shoulder. Ta-daaa."
+    },
+    {
+     "by": "B",
+     "text": "Oh, that's lovely. Wait. Is that mine?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Ta-da.",
+     "by": "A",
+     "reply": "No arms at all! Did you see that? Who taught them that?"
+    },
+    {
+     "say": "Do you two do weddings?",
+     "by": "B",
+     "reply": "One. We're not to go near cake again. It's in writing."
+    }
+   ]
+  }
+ ]
+}

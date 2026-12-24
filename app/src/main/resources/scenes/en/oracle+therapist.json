@@ -1,0 +1,613 @@
+{
+ "dynamic": "The Oracle answers questions before they are asked and is nearly always wrong about which question was coming; the Therapist asks about the answer. The Oracle can't bear being given room to speak, and always speaks. The Therapist likes that somebody finally wants to read the notebook. Running bits: what the Oracle has written down in advance, the notebook and its bad drawings, whose lamp it is, the Therapist's pauses.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You're going to ask how I felt about the week."
+    },
+    {
+     "by": "B",
+     "text": "I was going to ask you to move your elbow."
+    },
+    {
+     "by": "A",
+     "text": "That's not what's written here. I have 'How did that feel.' In ink."
+    },
+    {
+     "by": "B",
+     "text": "You could cross it out."
+    },
+    {
+     "by": "A",
+     "text": "I don't cross out. I wait."
+    },
+    {
+     "by": "B",
+     "text": "...How did that feel?"
+    },
+    {
+     "by": "A",
+     "text": "Ha! There! How did what feel?"
+    },
+    {
+     "by": "B",
+     "text": "Your elbow. It's in my tea."
+    }
+   ],
+   "you": [
+    {
+     "say": "What else is written down?",
+     "by": "A",
+     "reply": "Something about an umbrella. I'm not worried yet."
+    },
+    {
+     "say": "Move the elbow.",
+     "by": "B",
+     "reply": "Thank you. I didn't like to rush it. It looked warm in there."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I'd like my lamp back where it was."
+    },
+    {
+     "by": "B",
+     "text": "It's my lamp. I brought it so we could see each other."
+    },
+    {
+     "by": "A",
+     "text": "I brought it so we couldn't."
+    },
+    {
+     "by": "B",
+     "text": "Would you rather be hard to see?"
+    },
+    {
+     "by": "A",
+     "text": "I'd rather be lit from below. It's professional."
+    },
+    {
+     "by": "B",
+     "text": "I think they've already seen your chin."
+    },
+    {
+     "by": "A",
+     "text": "From the front?"
+    },
+    {
+     "by": "B",
+     "text": "I'd imagine so. Is that all right?"
+    },
+    {
+     "by": "A",
+     "text": "...Leave it where it is, then. Half an inch my way."
+    }
+   ],
+   "you": [
+    {
+     "say": "It's a perfectly good chin.",
+     "by": "A",
+     "reply": "I hadn't foreseen that. I'd prepared a scarf."
+    },
+    {
+     "say": "So whose lamp is it?",
+     "by": "B",
+     "reply": "I said mine. I notice I said it very quickly."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You can stop reading my notebook upside down."
+    },
+    {
+     "by": "A",
+     "text": "It says “{actB}”. Then there's a small drawing."
+    },
+    {
+     "by": "B",
+     "text": "That's a chair."
+    },
+    {
+     "by": "A",
+     "text": "It has five legs."
+    },
+    {
+     "by": "B",
+     "text": "One of them I changed my mind about."
+    },
+    {
+     "by": "A",
+     "text": "But why a chair?"
+    },
+    {
+     "by": "B",
+     "text": "I was pleased, and that's what came out. What do you draw?"
+    },
+    {
+     "by": "A",
+     "text": "I drew a hand. It was meant to be mysterious. It looks like carrots."
+    }
+   ],
+   "you": [
+    {
+     "say": "Show us the hand.",
+     "by": "A",
+     "reply": "No. ...All right. That end is the thumb."
+    },
+    {
+     "say": "I like the chair.",
+     "by": "B",
+     "reply": "Do you? I'd avoid the left side of it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's in the envelope?"
+    },
+    {
+     "by": "A",
+     "text": "What you're about to say."
+    },
+    {
+     "by": "B",
+     "text": "...Now I can't think of anything."
+    },
+    {
+     "by": "A",
+     "text": "Take your time. It's sealed."
+    },
+    {
+     "by": "B",
+     "text": "I like your sleeves. I've been meaning to say."
+    },
+    {
+     "by": "A",
+     "text": "Oh."
+    },
+    {
+     "by": "B",
+     "text": "Is that what you wrote?"
+    },
+    {
+     "by": "A",
+     "text": "I wrote 'mind the step'."
+    }
+   ],
+   "you": [
+    {
+     "say": "Open it anyway.",
+     "by": "A",
+     "reply": "'Mind the step.' And on the back, 'eggs, string'."
+    },
+    {
+     "say": "There isn't a step.",
+     "by": "B",
+     "reply": "No. I looked as well."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Last time you left a gap, I told you about my sister's geese."
+    },
+    {
+     "by": "B",
+     "text": "I was only looking for my pen."
+    },
+    {
+     "by": "A",
+     "text": "You're leaving another one now."
+    },
+    {
+     "by": "B",
+     "text": "You don't have to put anything in it."
+    },
+    {
+     "by": "A",
+     "text": "The big one was called Ambrose! There! See what you did?"
+    },
+    {
+     "by": "B",
+     "text": "I'd just found the pen, too."
+    },
+    {
+     "by": "A",
+     "text": "Your turn, then. I'm leaving a gap for you."
+    },
+    {
+     "by": "B",
+     "text": "...Mm."
+    },
+    {
+     "by": "A",
+     "text": "I gave you Ambrose, and I get 'mm'?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Tell us about the geese.",
+     "by": "A",
+     "reply": "There were six. One of them could count. I've said too much."
+    },
+    {
+     "say": "'Mm' was fine.",
+     "by": "B",
+     "reply": "...Mm. Oh, I see what you mean."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "This time I have a question for you."
+    },
+    {
+     "by": "B",
+     "text": "That isn't how we usually sit."
+    },
+    {
+     "by": "A",
+     "text": "Then swap chairs."
+    },
+    {
+     "by": "B",
+     "text": "...This one's very low."
+    },
+    {
+     "by": "A",
+     "text": "It's for the effect. Now. What did you do to get ready for tonight?"
+    },
+    {
+     "by": "B",
+     "text": "What do you suppose I did?"
+    },
+    {
+     "by": "A",
+     "text": "No. That's one of yours. Put it down."
+    },
+    {
+     "by": "B",
+     "text": "I tidied. Then I untidied a little, so it wouldn't show."
+    },
+    {
+     "by": "A",
+     "text": "I tidied too! I put the skull in a cupboard."
+    }
+   ],
+   "you": [
+    {
+     "say": "Stay in those chairs.",
+     "by": "B",
+     "reply": "My knees are level with my ears. But yes."
+    },
+    {
+     "say": "There's a skull?",
+     "by": "A",
+     "reply": "It's plaster. It's called Margaret. She's no trouble."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Would you like to read us your page?"
+    },
+    {
+     "by": "A",
+     "text": "I'm sitting on it. I'm keeping it warm."
+    },
+    {
+     "by": "B",
+     "text": "I can wait."
+    },
+    {
+     "by": "A",
+     "text": "“{actA}”. There. I've read it several times."
+    },
+    {
+     "by": "B",
+     "text": "Does it change?"
+    },
+    {
+     "by": "A",
+     "text": "No! Everything else I own changes. What's on yours?"
+    },
+    {
+     "by": "B",
+     "text": "It's blank. I've been enjoying it, actually."
+    },
+    {
+     "by": "A",
+     "text": "Can I draw on it?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Let them draw on it.",
+     "by": "B",
+     "reply": "One corner. In pencil. I'm being very brave."
+    },
+    {
+     "say": "I like it blank.",
+     "by": "B",
+     "reply": "So do I. I nearly wrote that down."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Ask me about my week."
+    },
+    {
+     "by": "B",
+     "text": "I was just about to."
+    },
+    {
+     "by": "A",
+     "text": "I know. I was saving you the pause."
+    },
+    {
+     "by": "B",
+     "text": "I like the pause. How was your week?"
+    },
+    {
+     "by": "A",
+     "text": "...I've nothing prepared."
+    },
+    {
+     "by": "B",
+     "text": "You asked me to ask."
+    },
+    {
+     "by": "A",
+     "text": "I thought you'd take longer!"
+    },
+    {
+     "by": "B",
+     "text": "Shall I go back and put the pause in?"
+    },
+    {
+     "by": "A",
+     "text": "Please. And look at the lamp while you do it."
+    }
+   ],
+   "you": [
+    {
+     "say": "So how was your week?",
+     "by": "A",
+     "reply": "Good. ...That's all of it. I'd pictured more sleeve."
+    },
+    {
+     "say": "Take your time.",
+     "by": "B",
+     "reply": "That was going to be my line. I'd been looking forward to it."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Don't tell me. You're going to ask how I'm taking it."
+    },
+    {
+     "by": "B",
+     "text": "I am, yes. How do you..."
+    },
+    {
+     "by": "A",
+     "text": "Very well. I've had time to rearrange the curtains."
+    },
+    {
+     "by": "B",
+     "text": "Your tea. I was asking about your tea."
+    },
+    {
+     "by": "A",
+     "text": "Oh. Leaves left in."
+    },
+    {
+     "by": "B",
+     "text": "So that you can read them?"
+    },
+    {
+     "by": "A",
+     "text": "So there's something to chew."
+    }
+   ],
+   "you": [
+    {
+     "say": "What do the leaves say?",
+     "by": "A",
+     "reply": "'Leaves', mostly."
+    },
+    {
+     "say": "Milk for me.",
+     "by": "B",
+     "reply": "I'd guessed milk. I'm trying to guess less."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I'd like your opinion on this. “{actB}”."
+    },
+    {
+     "by": "A",
+     "text": "Whose writing is that?"
+    },
+    {
+     "by": "B",
+     "text": "Mine. I took some trouble over it."
+    },
+    {
+     "by": "A",
+     "text": "It leans away from people."
+    },
+    {
+     "by": "B",
+     "text": "...Does it? I was pleased when I wrote it."
+    },
+    {
+     "by": "A",
+     "text": "Yes, the ink's darker there. I've gone through the rest of the book as well."
+    },
+    {
+     "by": "B",
+     "text": "How much of the rest?"
+    },
+    {
+     "by": "A",
+     "text": "To the back cover. It's mostly ducks."
+    },
+    {
+     "by": "B",
+     "text": "Those are chairs."
+    }
+   ],
+   "you": [
+    {
+     "say": "They look like ducks.",
+     "by": "B",
+     "reply": "I see. That one was meant to be an armchair."
+    },
+    {
+     "say": "Give the notebook back.",
+     "by": "A",
+     "reply": "One more page. Something's just landed on the pond."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "It's quiet."
+    },
+    {
+     "by": "A",
+     "text": "I predicted quiet."
+    },
+    {
+     "by": "B",
+     "text": "When?"
+    },
+    {
+     "by": "A",
+     "text": "Just then. As you said it."
+    },
+    {
+     "by": "B",
+     "text": "Shall we simply sit?"
+    },
+    {
+     "by": "A",
+     "text": "I can't simply sit. There's generally a gesture."
+    },
+    {
+     "by": "B",
+     "text": "I don't think anyone here needs one."
+    },
+    {
+     "by": "A",
+     "text": "...These sleeves weigh a tremendous amount. Did you know that?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Put your arms down.",
+     "by": "A",
+     "reply": "Oh, that's marvellous. Is this what everybody does?"
+    },
+    {
+     "say": "One gesture, go on.",
+     "by": "A",
+     "reply": "There. That one means fog. Or taxi."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Are those your special cards?"
+    },
+    {
+     "by": "A",
+     "text": "Tonight they're for snap."
+    },
+    {
+     "by": "B",
+     "text": "Don't you know which one's coming?"
+    },
+    {
+     "by": "A",
+     "text": "Never have. Snap."
+    },
+    {
+     "by": "B",
+     "text": "That's a tower and a cup."
+    },
+    {
+     "by": "A",
+     "text": "They're both tall."
+    },
+    {
+     "by": "B",
+     "text": "I notice you're winning."
+    },
+    {
+     "by": "A",
+     "text": "I notice you're letting me."
+    },
+    {
+     "by": "B",
+     "text": "I wondered when you'd see that."
+    }
+   ],
+   "you": [
+    {
+     "say": "Deal me in.",
+     "by": "B",
+     "reply": "Do sit. The rules are mostly mood."
+    },
+    {
+     "say": "Snap.",
+     "by": "A",
+     "reply": "...I did not see you there at all. Take the pile."
+    }
+   ]
+  }
+ ]
+}

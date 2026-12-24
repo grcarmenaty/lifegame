@@ -1,0 +1,633 @@
+{
+ "dynamic": "The Cheerleader keeps coming up to the hut to be loud at someone who came there for the quiet. The Hermit complains about the lamp, the rug and the crow, and never once asks them to leave. The Cheerleader is studying how anyone can be pleased without equipment. Running bits: the crow that learned a chant, the pompom on the teapot, signs that run out of room.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "HOORAY! Hooray! Hang on, I've got one more! HOORAY!"
+    },
+    {
+     "by": "B",
+     "text": "Mind the lamp."
+    },
+    {
+     "by": "A",
+     "text": "Sorry! How are you just SITTING there?"
+    },
+    {
+     "by": "B",
+     "text": "It's a chair."
+    },
+    {
+     "by": "A",
+     "text": "But aren't you pleased?"
+    },
+    {
+     "by": "B",
+     "text": "I put a log on."
+    },
+    {
+     "by": "A",
+     "text": "Is that... is that a lot, for you?"
+    },
+    {
+     "by": "B",
+     "text": "It's a big log."
+    }
+   ],
+   "you": [
+    {
+     "say": "How big?",
+     "by": "B",
+     "reply": "Took both hands."
+    },
+    {
+     "say": "Hooray for the log!",
+     "by": "A",
+     "reply": "YES! Somebody GETS it! BIG LOG!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You taught the crow something."
+    },
+    {
+     "by": "A",
+     "text": "I did not!"
+    },
+    {
+     "by": "B",
+     "text": "It says “Go, team.” Six in the morning."
+    },
+    {
+     "by": "A",
+     "text": "...It was just sitting there! It looked like it wanted to join in!"
+    },
+    {
+     "by": "B",
+     "text": "On my roof."
+    },
+    {
+     "by": "A",
+     "text": "Is it any good?"
+    },
+    {
+     "by": "B",
+     "text": "Leans on the “go”."
+    },
+    {
+     "by": "A",
+     "text": "That's how I do it! Can it come and stand on my left?"
+    },
+    {
+     "by": "B",
+     "text": "You'd have to ask it. It's busy mornings."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'd like to hear it.",
+     "by": "B",
+     "reply": "Stand on the step. Bring crumbs. It has terms."
+    },
+    {
+     "say": "Go, team.",
+     "by": "B",
+     "reply": "Not you as well."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I did a jigsaw!"
+    },
+    {
+     "by": "B",
+     "text": "All of it?"
+    },
+    {
+     "by": "A",
+     "text": "The edge! Then I cheered for the edge and it went on the floor."
+    },
+    {
+     "by": "B",
+     "text": "Hm. I've been practising something."
+    },
+    {
+     "by": "A",
+     "text": "Ooh! What? Show me!"
+    },
+    {
+     "by": "B",
+     "text": "Hello."
+    },
+    {
+     "by": "A",
+     "text": "Hello! ...Oh! Was that IT?"
+    },
+    {
+     "by": "B",
+     "text": "That was it."
+    },
+    {
+     "by": "A",
+     "text": "it worked, though. i said it back and everything."
+    }
+   ],
+   "you": [
+    {
+     "say": "Say it again?",
+     "by": "B",
+     "reply": "Hello. ...Second one's never as good."
+    },
+    {
+     "say": "What was the jigsaw of?",
+     "by": "A",
+     "reply": "A lighthouse! Or a cow! It was very early days!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "hey. hey. i'm doing it quietly. for you."
+    },
+    {
+     "by": "B",
+     "text": "I can hear that."
+    },
+    {
+     "by": "A",
+     "text": "“{actB}”. hooray."
+    },
+    {
+     "by": "B",
+     "text": "You're talking into the wrong end of the megaphone."
+    },
+    {
+     "by": "A",
+     "text": "it's so it comes out small."
+    },
+    {
+     "by": "B",
+     "text": "...Hm. What have you done with the loud one?"
+    },
+    {
+     "by": "A",
+     "text": "let it out last night. by the bins."
+    },
+    {
+     "by": "B",
+     "text": "That was you. I thought it was foxes."
+    }
+   ],
+   "you": [
+    {
+     "say": "That was very quiet.",
+     "by": "A",
+     "reply": "i know! my throat's gone all strange."
+    },
+    {
+     "say": "Foxes?",
+     "by": "B",
+     "reply": "Cheerful ones. I left the window open."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I'm going to be really normal today."
+    },
+    {
+     "by": "B",
+     "text": "Go on."
+    },
+    {
+     "by": "A",
+     "text": "I'm pleased. That's all. A normal amount of pleased."
+    },
+    {
+     "by": "B",
+     "text": "The cups are rattling."
+    },
+    {
+     "by": "A",
+     "text": "I'm being NORMAL!"
+    },
+    {
+     "by": "B",
+     "text": "Go outside and do it."
+    },
+    {
+     "by": "A",
+     "text": "Will you come and watch?"
+    },
+    {
+     "by": "B",
+     "text": "I'll open the window."
+    },
+    {
+     "by": "A",
+     "text": "that's the front row. that's basically the front row."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll come outside.",
+     "by": "A",
+     "reply": "BRING A COAT! This could be a BIG one!"
+    },
+    {
+     "say": "Open it wide.",
+     "by": "B",
+     "reply": "That's as far as it goes. Somebody painted it. Me."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "It's so quiet up here."
+    },
+    {
+     "by": "B",
+     "text": "Thanks."
+    },
+    {
+     "by": "A",
+     "text": "Is it always like this?"
+    },
+    {
+     "by": "B",
+     "text": "Not lately."
+    },
+    {
+     "by": "A",
+     "text": "But where do you put your ARMS?"
+    },
+    {
+     "by": "B",
+     "text": "In the sleeves. You're sitting on the log basket."
+    },
+    {
+     "by": "A",
+     "text": "Is that what's creaking? Ooh. Hang on. Creak, creak-creak."
+    },
+    {
+     "by": "B",
+     "text": "That's a tune."
+    },
+    {
+     "by": "A",
+     "text": "it's nearly a tune."
+    }
+   ],
+   "you": [
+    {
+     "say": "Keep the beat going.",
+     "by": "B",
+     "reply": "Don't encourage it. ...Bit slower."
+    },
+    {
+     "say": "I quite like the quiet.",
+     "by": "A",
+     "reply": "yeah? okay. i'll get off the basket."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Is that my pompom?"
+    },
+    {
+     "by": "B",
+     "text": "No."
+    },
+    {
+     "by": "A",
+     "text": "It's on your TEAPOT!"
+    },
+    {
+     "by": "B",
+     "text": "Keeps it warm."
+    },
+    {
+     "by": "A",
+     "text": "I've had one arm all week! I've been cheering in HALVES!"
+    },
+    {
+     "by": "B",
+     "text": "Take it, then."
+    },
+    {
+     "by": "A",
+     "text": "...does it look good, though? on the pot?"
+    },
+    {
+     "by": "B",
+     "text": "Pot's never looked better."
+    },
+    {
+     "by": "A",
+     "text": "no. leave it. it's got a job."
+    }
+   ],
+   "you": [
+    {
+     "say": "It suits the teapot.",
+     "by": "B",
+     "reply": "Don't tell the kettle. It's bare."
+    },
+    {
+     "say": "Which half did you cheer?",
+     "by": "A",
+     "reply": "The LEFT half! It's the half with all the ideas!"
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's the noise for?"
+    },
+    {
+     "by": "A",
+     "text": "“{actA}”! I'm doing a lap!"
+    },
+    {
+     "by": "B",
+     "text": "Of my woodpile."
+    },
+    {
+     "by": "A",
+     "text": "It's the only thing up here you can go round!"
+    },
+    {
+     "by": "B",
+     "text": "I stacked that this week. Had the time. You're kicking the end."
+    },
+    {
+     "by": "A",
+     "text": "oh no. sorry. it's a really nice one, too."
+    },
+    {
+     "by": "B",
+     "text": "Go round the hut."
+    },
+    {
+     "by": "A",
+     "text": "Are you sure? You'll see me EVERY time I pass the window!"
+    },
+    {
+     "by": "B",
+     "text": "I moved the chair."
+    }
+   ],
+   "you": [
+    {
+     "say": "Wait for me!",
+     "by": "A",
+     "reply": "COME ON, THEN! Go wide at the woodpile!"
+    },
+    {
+     "say": "That's a handsome woodpile.",
+     "by": "B",
+     "reply": "It was straighter this morning."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Teach me how you do it."
+    },
+    {
+     "by": "B",
+     "text": "Do what?"
+    },
+    {
+     "by": "A",
+     "text": "Be pleased. With no equipment."
+    },
+    {
+     "by": "B",
+     "text": "I moved a chair."
+    },
+    {
+     "by": "A",
+     "text": "Where to?"
+    },
+    {
+     "by": "B",
+     "text": "Nearer."
+    },
+    {
+     "by": "A",
+     "text": "And that's it? People can tell?"
+    },
+    {
+     "by": "B",
+     "text": "Couldn't say. Never asked."
+    },
+    {
+     "by": "A",
+     "text": "They're right THERE! Ask them!"
+    }
+   ],
+   "you": [
+    {
+     "say": "I could tell.",
+     "by": "B",
+     "reply": "Hm. ...I'll leave it there, then."
+    },
+    {
+     "say": "What chair?",
+     "by": "A",
+     "reply": "THIS chair! You're in it! Oh, this is so much harder than confetti!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You're still here."
+    },
+    {
+     "by": "A",
+     "text": "I'm going! I've just got to get the glitter out of your rug."
+    },
+    {
+     "by": "B",
+     "text": "Leave it."
+    },
+    {
+     "by": "A",
+     "text": "It doesn't come out by itself, you know! It's there for LIFE!"
+    },
+    {
+     "by": "B",
+     "text": "The lamp caught it last night. I didn't mind."
+    },
+    {
+     "by": "A",
+     "text": "oh. only i've finished, really. that's all the yelling i had."
+    },
+    {
+     "by": "B",
+     "text": "There's the other chair."
+    },
+    {
+     "by": "A",
+     "text": "it wobbles."
+    },
+    {
+     "by": "B",
+     "text": "So do you. Sit down."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll take the rug.",
+     "by": "B",
+     "reply": "You'll shine for a week. You were warned."
+    },
+    {
+     "say": "Let's all sit a bit.",
+     "by": "A",
+     "reply": "okay. i don't know what i do with my hands, but okay."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Hold this."
+    },
+    {
+     "by": "A",
+     "text": "What is it?"
+    },
+    {
+     "by": "B",
+     "text": "Wool. I'm winding. Arms out."
+    },
+    {
+     "by": "A",
+     "text": "I'm not very good at still!"
+    },
+    {
+     "by": "B",
+     "text": "Wool doesn't know that. Higher."
+    },
+    {
+     "by": "A",
+     "text": "This is the WAVE! I'm stuck halfway up the WAVE!"
+    },
+    {
+     "by": "B",
+     "text": "Don't finish it."
+    },
+    {
+     "by": "A",
+     "text": "my nose itches."
+    },
+    {
+     "by": "B",
+     "text": "It will do that."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll scratch it.",
+     "by": "A",
+     "reply": "left a bit. LEFT A BIT. oh, you're a hero."
+    },
+    {
+     "say": "What are you making?",
+     "by": "B",
+     "reply": "A ball."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Here."
+    },
+    {
+     "by": "A",
+     "text": "It's a bit of bark!"
+    },
+    {
+     "by": "B",
+     "text": "Other side."
+    },
+    {
+     "by": "A",
+     "text": "“{actA}”. And then “Hoo”. You carved it? You made me a SIGN?"
+    },
+    {
+     "by": "B",
+     "text": "Meant to say hooray. Ran out of bark."
+    },
+    {
+     "by": "A",
+     "text": "I ALWAYS run out! That's how you know it's a real one! Where's yours?"
+    },
+    {
+     "by": "B",
+     "text": "Mine what?"
+    },
+    {
+     "by": "A",
+     "text": "YOUR sign! i'll do it. have you got any more bark?"
+    },
+    {
+     "by": "B",
+     "text": "Been saving a bit. Wide one."
+    }
+   ],
+   "you": [
+    {
+     "say": "Hoo.",
+     "by": "A",
+     "reply": "HOO! THAT'S THE CHANT! THAT'S THE WHOLE CHANT!"
+    },
+    {
+     "say": "That's good carving.",
+     "by": "B",
+     "reply": "The second “o” got away from me."
+    }
+   ]
+  }
+ ]
+}

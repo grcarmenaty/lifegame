@@ -1,0 +1,605 @@
+{
+ "dynamic": "The Poet crosses out nineteen words and the Coach walks in with the right one and mud on their boots. This is unbearable, and the Poet has started writing down everything the Coach says near doors. The Coach thinks four pages about a quiet is a lot of pages, and has begun looking at the net at dusk because the Poet mentioned it. Running bits: stolen phrases, the clipboard that is really doodles, the dented cone, reading aloud to stairs and tunnels.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've been trying to find the word for this week."
+    },
+    {
+     "by": "B",
+     "text": "Good."
+    },
+    {
+     "by": "A",
+     "text": "Good what?"
+    },
+    {
+     "by": "B",
+     "text": "That's the word. Good."
+    },
+    {
+     "by": "A",
+     "text": "One can't simply say 'good'."
+    },
+    {
+     "by": "B",
+     "text": "Just did. Twice."
+    },
+    {
+     "by": "A",
+     "text": "I've crossed out nineteen words, and you walk in covered in mud and say 'good'."
+    },
+    {
+     "by": "B",
+     "text": "I wiped my feet."
+    }
+   ],
+   "you": [
+    {
+     "say": "What were the nineteen?",
+     "by": "A",
+     "reply": "I'd rather not. One of them was 'ample'."
+    },
+    {
+     "say": "Good's fine by me.",
+     "by": "A",
+     "reply": "Outvoted. I'll write it very small."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You're not writing this down, are you?"
+    },
+    {
+     "by": "A",
+     "text": "Something you said on the way in. 'Mind that, it sticks.'"
+    },
+    {
+     "by": "B",
+     "text": "That was about the door."
+    },
+    {
+     "by": "A",
+     "text": "I know. It's better than anything I've got."
+    },
+    {
+     "by": "B",
+     "text": "Thought you were writing up the week."
+    },
+    {
+     "by": "A",
+     "text": "I tried. It keeps coming out about the door. Say it again?"
+    },
+    {
+     "by": "B",
+     "text": "Mind that. It sticks."
+    },
+    {
+     "by": "A",
+     "text": "No, now you're acting."
+    }
+   ],
+   "you": [
+    {
+     "say": "It does stick.",
+     "by": "A",
+     "reply": "Yes! Like that! {b}, did you hear how that was done?"
+    },
+    {
+     "say": "Put me in it.",
+     "by": "A",
+     "reply": "You're in it. Who did you think was coming through the door?"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Read me one of yours off the list."
+    },
+    {
+     "by": "B",
+     "text": "“{actB}”."
+    },
+    {
+     "by": "A",
+     "text": "You've left no pause after it."
+    },
+    {
+     "by": "B",
+     "text": "It's a team sheet. You get to the bottom and put the kettle on. That's your pause."
+    },
+    {
+     "by": "A",
+     "text": "And where on the sheet would you put me?"
+    },
+    {
+     "by": "B",
+     "text": "Top."
+    },
+    {
+     "by": "A",
+     "text": "Oh. Above everybody?"
+    },
+    {
+     "by": "B",
+     "text": "You talk if you're left till last."
+    }
+   ],
+   "you": [
+    {
+     "say": "Read it with the pause.",
+     "by": "B",
+     "reply": "Tried it. Felt like I'd dropped something."
+    },
+    {
+     "say": "Kettle first.",
+     "by": "B",
+     "reply": "Captain's armband for that one."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I turn round for one second and the ball goes straight past you."
+    },
+    {
+     "by": "A",
+     "text": "I was looking at the net."
+    },
+    {
+     "by": "B",
+     "text": "You're in goal. You look at the ball."
+    },
+    {
+     "by": "A",
+     "text": "The light comes through it in little squares. You never told me about that."
+    },
+    {
+     "by": "B",
+     "text": "I've been hanging that net for twenty years."
+    },
+    {
+     "by": "A",
+     "text": "And?"
+    },
+    {
+     "by": "B",
+     "text": "Squares, you say."
+    },
+    {
+     "by": "A",
+     "text": "Only until the lamp comes on by the gate."
+    },
+    {
+     "by": "B",
+     "text": "Lamp can wait."
+    }
+   ],
+   "you": [
+    {
+     "say": "Put me in goal.",
+     "by": "A",
+     "reply": "Stand a little to the left. That's where the light is."
+    },
+    {
+     "say": "Who were you playing?",
+     "by": "B",
+     "reply": "The groundsman's dog. Useful player. No respect for the lines."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've written you something. 'A cone on the wet grass, keeping nobody's place.'"
+    },
+    {
+     "by": "B",
+     "text": "Which cone?"
+    },
+    {
+     "by": "A",
+     "text": "Any cone."
+    },
+    {
+     "by": "B",
+     "text": "Third one's got a dent. You'd want the dent in."
+    },
+    {
+     "by": "A",
+     "text": "I would want the dent in."
+    },
+    {
+     "by": "B",
+     "text": "What's it for? Not my birthday."
+    },
+    {
+     "by": "A",
+     "text": "I was in a good mood and had some left over."
+    },
+    {
+     "by": "B",
+     "text": "I get that. I mowed the verge. Not even our verge."
+    },
+    {
+     "by": "A",
+     "text": "Oh, I'd want the verge in too."
+    }
+   ],
+   "you": [
+    {
+     "say": "Read it again.",
+     "by": "A",
+     "reply": "With the dent, this time. Let me find where it goes."
+    },
+    {
+     "say": "Whose verge was it?",
+     "by": "B",
+     "reply": "Bowls club. They've sent a very suspicious card."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Somebody's been at my whiteboard."
+    },
+    {
+     "by": "A",
+     "text": "I shortened an arrow."
+    },
+    {
+     "by": "B",
+     "text": "That was the whole plan!"
+    },
+    {
+     "by": "A",
+     "text": "I thought it might stop just before it got to us. Leave a little white."
+    },
+    {
+     "by": "B",
+     "text": "Then it doesn't get there. It's an arrow. Getting there's all it does."
+    },
+    {
+     "by": "A",
+     "text": "Yes. All right. Put it back."
+    },
+    {
+     "by": "B",
+     "text": "You rubbed it out, you draw it."
+    },
+    {
+     "by": "A",
+     "text": "I've never done an arrow. Which end has the point?"
+    }
+   ],
+   "you": [
+    {
+     "say": "The other end.",
+     "by": "A",
+     "reply": "Ah. Then this one's on its way back to you."
+    },
+    {
+     "say": "I liked the white bit.",
+     "by": "B",
+     "reply": "Don't encourage {a}. I had a full board in March."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Heard you talking out there. Who was it?"
+    },
+    {
+     "by": "A",
+     "text": "The stairs. I was reading them “{actA}”."
+    },
+    {
+     "by": "B",
+     "text": "What did the stairs make of it?"
+    },
+    {
+     "by": "A",
+     "text": "They felt I rushed the ending."
+    },
+    {
+     "by": "B",
+     "text": "Try the tunnel. Proper echo. I do the team sheet down there when it's empty."
+    },
+    {
+     "by": "A",
+     "text": "You read aloud? To nobody?"
+    },
+    {
+     "by": "B",
+     "text": "It's a team sheet. It's not reading."
+    },
+    {
+     "by": "A",
+     "text": "Do you do voices?"
+    },
+    {
+     "by": "B",
+     "text": "One. For the goalkeeper."
+    }
+   ],
+   "you": [
+    {
+     "say": "Let's all go.",
+     "by": "B",
+     "reply": "Keep left. There's a bucket."
+    },
+    {
+     "say": "Do the goalkeeper.",
+     "by": "B",
+     "reply": "'Mine!' That's all he says. It's all in the timing."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I should like to be unbearable about my week."
+    },
+    {
+     "by": "B",
+     "text": "Go on. I'm free."
+    },
+    {
+     "by": "A",
+     "text": "You'd sit through it?"
+    },
+    {
+     "by": "B",
+     "text": "I've sat through a goalless draw in sleet."
+    },
+    {
+     "by": "A",
+     "text": "I'd begin with how quiet my desk was beforehand."
+    },
+    {
+     "by": "B",
+     "text": "How long's the quiet?"
+    },
+    {
+     "by": "A",
+     "text": "Four pages."
+    },
+    {
+     "by": "B",
+     "text": "I'll fetch the sleet coat."
+    }
+   ],
+   "you": [
+    {
+     "say": "Start at page three.",
+     "by": "A",
+     "reply": "Three's the only good one. Who told you?"
+    },
+    {
+     "say": "Is there a spare coat?",
+     "by": "B",
+     "reply": "There's a bib. Fold it double."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "How's the desk?"
+    },
+    {
+     "by": "A",
+     "text": "There's a blank page on it. It's very good paper."
+    },
+    {
+     "by": "B",
+     "text": "You going to write on it?"
+    },
+    {
+     "by": "A",
+     "text": "I've been moving it round. It looks well by the window."
+    },
+    {
+     "by": "B",
+     "text": "I'm like that with the pitch, first thing. Don't want to step on it."
+    },
+    {
+     "by": "A",
+     "text": "But you do?"
+    },
+    {
+     "by": "B",
+     "text": "Someone's got to put the flags out."
+    },
+    {
+     "by": "A",
+     "text": "'Someone's got to put the flags out.' Don't move. Where's my pencil?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Behind your ear.",
+     "by": "A",
+     "reply": "So it is. And now I've lost the page."
+    },
+    {
+     "say": "Leave the page alone.",
+     "by": "A",
+     "reply": "You're right. We're very happy as we are, the page and I."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "What's that on your clipboard?"
+    },
+    {
+     "by": "B",
+     "text": "Tactics."
+    },
+    {
+     "by": "A",
+     "text": "It's a duck."
+    },
+    {
+     "by": "B",
+     "text": "I sat down to write something nice. That's what came out."
+    },
+    {
+     "by": "A",
+     "text": "I've had that. I went on for nine verses."
+    },
+    {
+     "by": "B",
+     "text": "Duck's quicker."
+    },
+    {
+     "by": "A",
+     "text": "May I try one?"
+    },
+    {
+     "by": "B",
+     "text": "Start with the beak. Everyone starts with the beak."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is it a happy duck?",
+     "by": "B",
+     "reply": "It's a defensive duck. Sits deep."
+    },
+    {
+     "say": "Draw me one.",
+     "by": "A",
+     "reply": "Mine has come out as a kettle. You may have the kettle."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Fancy a kickabout?"
+    },
+    {
+     "by": "A",
+     "text": "I have a scarf and the wrong shoes."
+    },
+    {
+     "by": "B",
+     "text": "Scarf's a goalpost."
+    },
+    {
+     "by": "A",
+     "text": "What's the other goalpost?"
+    },
+    {
+     "by": "B",
+     "text": "That book of yours."
+    },
+    {
+     "by": "A",
+     "text": "That's my collected poems."
+    },
+    {
+     "by": "B",
+     "text": "Good. Won't blow away, then."
+    },
+    {
+     "by": "A",
+     "text": "That's the kindest thing anyone's said about it."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll go in goal.",
+     "by": "B",
+     "reply": "Please. {a} just stands there admiring it."
+    },
+    {
+     "say": "Can I borrow the book?",
+     "by": "A",
+     "reply": "After the match. It'll have been useful by then."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Explain offside to me. Slowly. I've sharpened a pencil."
+    },
+    {
+     "by": "B",
+     "text": "Right. Say the salt's the last defender, and the pepper's gone early."
+    },
+    {
+     "by": "A",
+     "text": "Gone where?"
+    },
+    {
+     "by": "B",
+     "text": "Past the salt. Before the ball's been played."
+    },
+    {
+     "by": "A",
+     "text": "So there he is, out beyond everybody, waiting for it."
+    },
+    {
+     "by": "B",
+     "text": "Yeah. And the flag goes up."
+    },
+    {
+     "by": "A",
+     "text": "But he only wanted to be ready."
+    },
+    {
+     "by": "B",
+     "text": "Don't do that. I've got to referee on Thursday."
+    }
+   ],
+   "you": [
+    {
+     "say": "Poor pepper.",
+     "by": "B",
+     "reply": "He was a yard off. He was a yard off and he knew it."
+    },
+    {
+     "say": "What's the mustard doing?",
+     "by": "B",
+     "reply": "Mustard's the linesman. Keep up."
+    }
+   ]
+  }
+ ]
+}

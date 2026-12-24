@@ -1,0 +1,593 @@
+{
+ "dynamic": "The Coach has a board, a flask and a word for every occasion. The Stoic thinks most of it could be left out and says so in very few words, then goes round the cone anyway. The Coach is unnerved by how little the Stoic needs and keeps leaving things on the Stoic's chair. The Stoic examines each kindness as if it were weather and quietly keeps it. Running bits: the arrow on the board, the pebble on loan, a private quarrel with rain, the cushion on the bench.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Right, I've drawn it up. That's them, that's you, that's me."
+    },
+    {
+     "by": "A",
+     "text": "Which one is me?"
+    },
+    {
+     "by": "B",
+     "text": "The cross."
+    },
+    {
+     "by": "A",
+     "text": "I'd taken that for a mistake."
+    },
+    {
+     "by": "B",
+     "text": "Arrow goes to you, arrow comes on to me. Clear?"
+    },
+    {
+     "by": "A",
+     "text": "It was clear before the board."
+    },
+    {
+     "by": "B",
+     "text": "Board helps."
+    },
+    {
+     "by": "A",
+     "text": "Whom?"
+    },
+    {
+     "by": "B",
+     "text": "Me, mostly."
+    }
+   ],
+   "you": [
+    {
+     "say": "Which one's me?",
+     "by": "B",
+     "reply": "The one the arrow starts from. Did your head twice."
+    },
+    {
+     "say": "It's a good arrow.",
+     "by": "A",
+     "reply": "It is a good arrow. I withdraw the remark."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Your whistle is on my chair."
+    },
+    {
+     "by": "B",
+     "text": "Saving your place. Could've been a scramble."
+    },
+    {
+     "by": "A",
+     "text": "There are three of us, and three chairs."
+    },
+    {
+     "by": "B",
+     "text": "You never know. You're on the sheet, any road."
+    },
+    {
+     "by": "A",
+     "text": "In pencil. You told me the sheet is always in pencil."
+    },
+    {
+     "by": "B",
+     "text": "Mostly pencil."
+    },
+    {
+     "by": "A",
+     "text": "Which am I?"
+    },
+    {
+     "by": "B",
+     "text": "Pen. Years ago. Don't go on about it."
+    },
+    {
+     "by": "A",
+     "text": "I was about to say nothing."
+    }
+   ],
+   "you": [
+    {
+     "say": "And which am I?",
+     "by": "B",
+     "reply": "Pen. Pressed hard, too. It's gone through to next month."
+    },
+    {
+     "say": "What about the whistle?",
+     "by": "A",
+     "reply": "I seem to have custody of it. I don't intend to blow it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I have something to report. “{actA}”."
+    },
+    {
+     "by": "B",
+     "text": "And?"
+    },
+    {
+     "by": "A",
+     "text": "That is the report."
+    },
+    {
+     "by": "B",
+     "text": "No build-up? I got ten minutes out of mine."
+    },
+    {
+     "by": "A",
+     "text": "To whom?"
+    },
+    {
+     "by": "B",
+     "text": "The pegs."
+    },
+    {
+     "by": "A",
+     "text": "How did the pegs take it?"
+    },
+    {
+     "by": "B",
+     "text": "Quiet bunch. You'd get on."
+    }
+   ],
+   "you": [
+    {
+     "say": "I want the ten minutes.",
+     "by": "B",
+     "reply": "Sit down. Right. It opens in the car park."
+    },
+    {
+     "say": "That covers it.",
+     "by": "A",
+     "reply": "Thank you. I nearly added a second sentence."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You're scowling at my pitch."
+    },
+    {
+     "by": "A",
+     "text": "I'm observing the rain on it."
+    },
+    {
+     "by": "B",
+     "text": "You're observing it like it owes you money."
+    },
+    {
+     "by": "A",
+     "text": "It isn't in my power. It is in my collar. I was content as far as the gate."
+    },
+    {
+     "by": "B",
+     "text": "Here, have the big coat. Says 'Manager' on the back."
+    },
+    {
+     "by": "A",
+     "text": "I'm not the manager."
+    },
+    {
+     "by": "B",
+     "text": "Rain doesn't know that."
+    }
+   ],
+   "you": [
+    {
+     "say": "It suits you.",
+     "by": "A",
+     "reply": "Someone has already asked me about parking."
+    },
+    {
+     "say": "It's only rain.",
+     "by": "A",
+     "reply": "That is what I tell people. I've never once meant it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You do the team talk this time."
+    },
+    {
+     "by": "A",
+     "text": "Very well."
+    },
+    {
+     "by": "B",
+     "text": "Go on, then."
+    },
+    {
+     "by": "A",
+     "text": "I've begun."
+    },
+    {
+     "by": "B",
+     "text": "You're just looking at us."
+    },
+    {
+     "by": "A",
+     "text": "I looked at each of you in turn. What's missing?"
+    },
+    {
+     "by": "B",
+     "text": "There's normally a bit with a marker."
+    },
+    {
+     "by": "A",
+     "text": "Did it need the marker?"
+    },
+    {
+     "by": "B",
+     "text": "No. I'll be up all night with that."
+    }
+   ],
+   "you": [
+    {
+     "say": "Good talk.",
+     "by": "A",
+     "reply": "It was longer this morning. I cut the nod."
+    },
+    {
+     "say": "I missed the marker.",
+     "by": "B",
+     "reply": "There you go. The stands have spoken."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Need something small for the board. To stand for them."
+    },
+    {
+     "by": "A",
+     "text": "I have a pebble. It's for nothing. I've looked into it."
+    },
+    {
+     "by": "B",
+     "text": "That'll do. Hand it over."
+    },
+    {
+     "by": "A",
+     "text": "You would give it a position."
+    },
+    {
+     "by": "B",
+     "text": "Bit of space on the left. Nice view."
+    },
+    {
+     "by": "A",
+     "text": "I'd want it back."
+    },
+    {
+     "by": "B",
+     "text": "On loan, then. Does it have a name?"
+    },
+    {
+     "by": "A",
+     "text": "No. Be careful with it."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is it a good pebble?",
+     "by": "A",
+     "reply": "It's rounder on one side. I try not to dwell on it."
+    },
+    {
+     "say": "Play me up front.",
+     "by": "B",
+     "reply": "Bold. The pebble's never asked for that."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I'm only here as a spectator. Brought a flask."
+    },
+    {
+     "by": "A",
+     "text": "There's little to see. It's done."
+    },
+    {
+     "by": "B",
+     "text": "Where do I sit?"
+    },
+    {
+     "by": "A",
+     "text": "You aren't needed for this."
+    },
+    {
+     "by": "B",
+     "text": "Didn't say I was needed. Said I brought a flask."
+    },
+    {
+     "by": "A",
+     "text": "There's room on the step."
+    },
+    {
+     "by": "B",
+     "text": "Funny thing, it's got two lids."
+    },
+    {
+     "by": "A",
+     "text": "I counted them when you came in."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is there a third lid?",
+     "by": "B",
+     "reply": "There's a mug in my coat. There's always a mug in my coat."
+    },
+    {
+     "say": "What are we watching?",
+     "by": "A",
+     "reply": "The gate. It's better than you'd think."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "“{actA}”. And what did you do about it?"
+    },
+    {
+     "by": "A",
+     "text": "I was present."
+    },
+    {
+     "by": "B",
+     "text": "That's it? I'd have had bunting."
+    },
+    {
+     "by": "A",
+     "text": "You have bunting for the bunting."
+    },
+    {
+     "by": "B",
+     "text": "It gets lonely in the box. Did you at least nod?"
+    },
+    {
+     "by": "A",
+     "text": "Slightly."
+    },
+    {
+     "by": "B",
+     "text": "Get in."
+    }
+   ],
+   "you": [
+    {
+     "say": "How slightly?",
+     "by": "B",
+     "reply": "For {a}? That's an open-top bus."
+    },
+    {
+     "say": "A nod's plenty.",
+     "by": "A",
+     "reply": "I thought so. I did it again on the stairs."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Want swapping? You've had the bench."
+    },
+    {
+     "by": "A",
+     "text": "I like the bench."
+    },
+    {
+     "by": "B",
+     "text": "Nobody likes the bench."
+    },
+    {
+     "by": "A",
+     "text": "It's in the shade, and nobody passes to you. And there is a cushion."
+    },
+    {
+     "by": "B",
+     "text": "I know there's a cushion. Who d'you think put it there?"
+    },
+    {
+     "by": "A",
+     "text": "I'd put it down to chance."
+    },
+    {
+     "by": "B",
+     "text": "Chance doesn't do piping round the edges."
+    },
+    {
+     "by": "A",
+     "text": "No. I did wonder about the piping."
+    }
+   ],
+   "you": [
+    {
+     "say": "Budge up.",
+     "by": "A",
+     "reply": "There's room. Mind the cushion, it was a gift."
+    },
+    {
+     "say": "You sewed that yourself?",
+     "by": "B",
+     "reply": "Long winter. Don't tell the pegs."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Is this whistling bothering you?"
+    },
+    {
+     "by": "A",
+     "text": "It stops after four notes."
+    },
+    {
+     "by": "B",
+     "text": "That's all I've got. Won't shift, though."
+    },
+    {
+     "by": "A",
+     "text": "I've been waiting for the fifth."
+    },
+    {
+     "by": "B",
+     "text": "What, like that?"
+    },
+    {
+     "by": "A",
+     "text": "Lower. No. Lower than that."
+    },
+    {
+     "by": "B",
+     "text": "Hang on. You know this one?"
+    },
+    {
+     "by": "A",
+     "text": "I know of it."
+    }
+   ],
+   "you": [
+    {
+     "say": "Sing it, then.",
+     "by": "A",
+     "reply": "I'll hum. Once. Face the wall, both of you."
+    },
+    {
+     "say": "What's the song?",
+     "by": "B",
+     "reply": "Club anthem. We've lost the words twice."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What have you been doing with yourself?"
+    },
+    {
+     "by": "A",
+     "text": "I sat."
+    },
+    {
+     "by": "B",
+     "text": "And before that?"
+    },
+    {
+     "by": "A",
+     "text": "I was getting ready to sit."
+    },
+    {
+     "by": "B",
+     "text": "I painted the goalposts. White. They were white already."
+    },
+    {
+     "by": "A",
+     "text": "Are they whiter?"
+    },
+    {
+     "by": "B",
+     "text": "Can't tell. It's bothering me."
+    },
+    {
+     "by": "A",
+     "text": "I'll come and look. I've time to be thorough."
+    }
+   ],
+   "you": [
+    {
+     "say": "What shade of white?",
+     "by": "B",
+     "reply": "Don't. There's eleven. I've got the card here."
+    },
+    {
+     "say": "Should've left a bit.",
+     "by": "A",
+     "reply": "To compare. Yes. That's sound."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Why is there a cone in my doorway?"
+    },
+    {
+     "by": "B",
+     "text": "Training. You go round it."
+    },
+    {
+     "by": "A",
+     "text": "I could move it."
+    },
+    {
+     "by": "B",
+     "text": "You could. Nobody's ever said that before."
+    },
+    {
+     "by": "A",
+     "text": "I've gone round it."
+    },
+    {
+     "by": "B",
+     "text": "How was it?"
+    },
+    {
+     "by": "A",
+     "text": "Unnecessary. I'll go back the other way."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'd have stepped over it.",
+     "by": "B",
+     "reply": "Flair player. Every club gets one."
+    },
+    {
+     "say": "Is the cone staying?",
+     "by": "A",
+     "reply": "It may stay. It's no trouble. It's quite cheerful, for a cone."
+    }
+   ]
+  }
+ ]
+}

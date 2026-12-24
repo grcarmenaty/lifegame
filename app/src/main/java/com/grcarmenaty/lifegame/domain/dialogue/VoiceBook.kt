@@ -8,7 +8,7 @@ import kotlinx.serialization.json.jsonPrimitive
 
 /**
  * What each voice says at the moments the app itself creates: answers in
- * a negotiation, audiences, boons, councils. One JSON file per voice
+ * a negotiation, audiences, boons. Whole conversations are in [Scenes]. One JSON file per voice
  * under `resources/voices/en/`, so writing can be edited or translated
  * without touching code.
  *
@@ -35,8 +35,7 @@ object VoiceBook {
         RETURN_QUIET("returnQuiet", "days"), RETURN_DISTANT("returnDistant", "days"),
         RETURN_PICK_UP("returnPickUp"), RETURN_SMALLER("returnSmaller"),
         RETURN_REST("returnRest"), RESUME("resume"),
-        COUNCIL_SELF("councilSelf", "act"), COUNCIL_QUIET("councilQuiet"),
-        COUNCIL_OTHER("councilOther", "other", "act"), COUNCIL_LEAD("councilLead"),
+        COUNCIL_LEAD("councilLead"),
         COUNCIL_YIELD("councilYield", "other"),
         LETTER("letter"), FAREWELL("farewell"), CALL_BACK("callBack"), NUDGE("nudge"),
     }

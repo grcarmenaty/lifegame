@@ -1,0 +1,605 @@
+{
+ "dynamic": "The Oracle reads everything ahead, other people's sentences and notebooks included. The Mentor cannot bear being hurried to the end of a thought, and quietly loves that someone bothers to guess. The Oracle finds it impossible that the Mentor strains the tea, leaving nothing to read, and is most at ease in the one house where its bluffs are met with honey. Running bits: the strainer, the borrowed napkin, visions that turn out to be a heron or a duck, who does the washing up.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You've used a strainer again."
+    },
+    {
+     "by": "B",
+     "text": "I always use a strainer."
+    },
+    {
+     "by": "A",
+     "text": "I've nothing to read. This cup is perfectly blank."
+    },
+    {
+     "by": "B",
+     "text": "It's tea, {a}. It's meant to be drunk."
+    },
+    {
+     "by": "A",
+     "text": "So I have to ask. Aloud. Like a person."
+    },
+    {
+     "by": "B",
+     "text": "Go on, then."
+    },
+    {
+     "by": "A",
+     "text": "Is there cake?"
+    },
+    {
+     "by": "B",
+     "text": "There is, on the sill, which I expect you knew."
+    },
+    {
+     "by": "A",
+     "text": "I'd pencilled in a heron."
+    }
+   ],
+   "you": [
+    {
+     "say": "What heron?",
+     "by": "A",
+     "reply": "Exactly. No heron. I couldn't be more pleased."
+    },
+    {
+     "say": "Shall I hide the strainer?",
+     "by": "B",
+     "reply": "Please don't, I've only just got it back from the last time."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I was going to say..."
+    },
+    {
+     "by": "A",
+     "text": "That I'm in your chair."
+    },
+    {
+     "by": "B",
+     "text": "I was going to say the window's open."
+    },
+    {
+     "by": "A",
+     "text": "Ah."
+    },
+    {
+     "by": "B",
+     "text": "You do that, you know. You get to the end of me before I've arrived."
+    },
+    {
+     "by": "A",
+     "text": "It's the trade. What came after the window?"
+    },
+    {
+     "by": "B",
+     "text": "That you're in my chair."
+    },
+    {
+     "by": "A",
+     "text": "So I was right."
+    },
+    {
+     "by": "B",
+     "text": "You were early. Would you shut the window?"
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll get the window.",
+     "by": "B",
+     "reply": "Thank you. {a} foresees draughts and then sits in them."
+    },
+    {
+     "say": "Do you do that to everyone?",
+     "by": "A",
+     "reply": "Not to you. I never get yours right, and I've stopped wanting to."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Is that one of my good napkins in your book?"
+    },
+    {
+     "by": "A",
+     "text": "It's a bookmark."
+    },
+    {
+     "by": "B",
+     "text": "It has a hem, {a}."
+    },
+    {
+     "by": "A",
+     "text": "It's keeping a page. Look. “{actA}”."
+    },
+    {
+     "by": "B",
+     "text": "And is that a prophecy, or did it happen?"
+    },
+    {
+     "by": "A",
+     "text": "It happened. I was as surprised as the napkin."
+    },
+    {
+     "by": "B",
+     "text": "I had to mark my own page with a teaspoon, and now the book won't shut."
+    },
+    {
+     "by": "A",
+     "text": "You could do with a napkin."
+    },
+    {
+     "by": "B",
+     "text": "I had six."
+    }
+   ],
+   "you": [
+    {
+     "say": "How many are left?",
+     "by": "B",
+     "reply": "One. It's under the teapot, and I'd be glad if nobody looked at it."
+    },
+    {
+     "say": "Let me see that page.",
+     "by": "A",
+     "reply": "Carefully. There's jam on it. The jam came with the napkin."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You're going to buy a new kettle. I've seen it."
+    },
+    {
+     "by": "B",
+     "text": "In a vision?"
+    },
+    {
+     "by": "A",
+     "text": "In your notebook. You were pouring."
+    },
+    {
+     "by": "B",
+     "text": "That's private, my dear."
+    },
+    {
+     "by": "A",
+     "text": "Your sevens look like ones."
+    },
+    {
+     "by": "B",
+     "text": "What else did you read?"
+    },
+    {
+     "by": "A",
+     "text": "There's a page about me. I shut it. Mostly."
+    },
+    {
+     "by": "B",
+     "text": "I'd have thought you knew what it said."
+    },
+    {
+     "by": "A",
+     "text": "I'd hoped. It isn't the same."
+    }
+   ],
+   "you": [
+    {
+     "say": "What does it say?",
+     "by": "B",
+     "reply": "That {a} always takes the chipped cup, and thinks I haven't noticed why."
+    },
+    {
+     "say": "You read the notebook?",
+     "by": "A",
+     "reply": "It was open. It was open once I'd opened it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "May I try one?"
+    },
+    {
+     "by": "A",
+     "text": "One what?"
+    },
+    {
+     "by": "B",
+     "text": "A vision. I've been watching how you do it. I see a person, in a room."
+    },
+    {
+     "by": "A",
+     "text": "Slower. And look past them, not at them."
+    },
+    {
+     "by": "B",
+     "text": "They have company. One of the company is wearing slippers."
+    },
+    {
+     "by": "A",
+     "text": "Those are your slippers. This is now."
+    },
+    {
+     "by": "B",
+     "text": "I know. I wanted to get my first one right."
+    },
+    {
+     "by": "A",
+     "text": "That's cheating. It's also how I started."
+    }
+   ],
+   "you": [
+    {
+     "say": "I was convinced.",
+     "by": "B",
+     "reply": "Oh good, I was rather worried about the pause."
+    },
+    {
+     "say": "Do another one.",
+     "by": "B",
+     "reply": "I see biscuits. Nobody look behind the teapot."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I owe you a correction. I'd written this week out in advance."
+    },
+    {
+     "by": "B",
+     "text": "Was I in it?"
+    },
+    {
+     "by": "A",
+     "text": "Under 'dozing'."
+    },
+    {
+     "by": "B",
+     "text": "I was, on and off."
+    },
+    {
+     "by": "A",
+     "text": "Not nearly enough. I've had to squeeze you in up the margin, sideways."
+    },
+    {
+     "by": "B",
+     "text": "Let me see. Oh, that's rather a nice drawing of me."
+    },
+    {
+     "by": "A",
+     "text": "That's a blot."
+    },
+    {
+     "by": "B",
+     "text": "It has my slippers."
+    }
+   ],
+   "you": [
+    {
+     "say": "It does look like you.",
+     "by": "B",
+     "reply": "It's the shoulders, I think. {a} has caught the shoulders."
+    },
+    {
+     "say": "Read me the whole page.",
+     "by": "A",
+     "reply": "It says 'dozing', crossed out, and then the blot. I stand by the blot."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You may have half of mine, if you like."
+    },
+    {
+     "by": "B",
+     "text": "Half of what?"
+    },
+    {
+     "by": "A",
+     "text": "My page. I could tear it along the crease."
+    },
+    {
+     "by": "B",
+     "text": "Keep it whole. I've been quite happy with my book."
+    },
+    {
+     "by": "A",
+     "text": "The one you only pretend to read?"
+    },
+    {
+     "by": "B",
+     "text": "I'm on page nine."
+    },
+    {
+     "by": "A",
+     "text": "What happens on page nine?"
+    },
+    {
+     "by": "B",
+     "text": "A man looks for his hat."
+    },
+    {
+     "by": "A",
+     "text": "Does he find it? Don't tell me. No, do tell me."
+    }
+   ],
+   "you": [
+    {
+     "say": "It's on his head.",
+     "by": "A",
+     "reply": "I never saw it coming. Give me a moment."
+    },
+    {
+     "say": "What's on page ten?",
+     "by": "B",
+     "reply": "I couldn't say. I've grown rather attached to nine."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "This one, “{actA}”. I didn't see it coming."
+    },
+    {
+     "by": "B",
+     "text": "You told me you see everything coming."
+    },
+    {
+     "by": "A",
+     "text": "I tell everybody that. You're supposed to nod."
+    },
+    {
+     "by": "B",
+     "text": "I did nod. I nodded all through the comet."
+    },
+    {
+     "by": "A",
+     "text": "There was very nearly a comet."
+    },
+    {
+     "by": "B",
+     "text": "I put my coat on for it."
+    },
+    {
+     "by": "A",
+     "text": "You went out? You never said."
+    },
+    {
+     "by": "B",
+     "text": "I stood there with a flask until quite late, and it was a lovely evening for one."
+    }
+   ],
+   "you": [
+    {
+     "say": "There was a comet?",
+     "by": "B",
+     "reply": "There was a flask."
+    },
+    {
+     "say": "Tell me about the next one.",
+     "by": "A",
+     "reply": "I will. Bring a coat, and don't get your hopes up. {b} brings soup."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Come and look at this. A lovely clean leaf."
+    },
+    {
+     "by": "B",
+     "text": "You don't mind it?"
+    },
+    {
+     "by": "A",
+     "text": "I've had nothing to be wrong about. I've slept."
+    },
+    {
+     "by": "B",
+     "text": "You do look well."
+    },
+    {
+     "by": "A",
+     "text": "I spent an evening reading the marmalade."
+    },
+    {
+     "by": "B",
+     "text": "And what did it foretell?"
+    },
+    {
+     "by": "A",
+     "text": "Marmalade. And there it was, under the lid. I was quite shaken."
+    }
+   ],
+   "you": [
+    {
+     "say": "Thick cut or thin?",
+     "by": "A",
+     "reply": "Thick. It was there in black and white, for those with eyes."
+    },
+    {
+     "say": "Your best prophecy yet.",
+     "by": "B",
+     "reply": "We had it on toast, and it came true twice."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Don't tell me. The good cups have been out."
+    },
+    {
+     "by": "B",
+     "text": "You saw them on your way in."
+    },
+    {
+     "by": "A",
+     "text": "I had a vision of the draining board."
+    },
+    {
+     "by": "B",
+     "text": "You might have dried something, while you were having it."
+    },
+    {
+     "by": "A",
+     "text": "I don't do plates. It's a condition of the gift."
+    },
+    {
+     "by": "B",
+     "text": "They're cups."
+    },
+    {
+     "by": "A",
+     "text": "The small print says crockery."
+    },
+    {
+     "by": "B",
+     "text": "You wrote the small print."
+    },
+    {
+     "by": "A",
+     "text": "In pencil. Pass me the cloth."
+    }
+   ],
+   "you": [
+    {
+     "say": "Don't drop it.",
+     "by": "A",
+     "reply": "I've foreseen that I won't. Stand back, though."
+    },
+    {
+     "say": "I'd like to see this small print.",
+     "by": "B",
+     "reply": "It's on the back of my shopping list, I found it on Monday."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Shall I do the voice?"
+    },
+    {
+     "by": "B",
+     "text": "You needn't, for us."
+    },
+    {
+     "by": "A",
+     "text": "Thank goodness. It makes me cough."
+    },
+    {
+     "by": "B",
+     "text": "I know. I've been putting honey in your tea for it."
+    },
+    {
+     "by": "A",
+     "text": "That was you? I'd taken it for an omen."
+    },
+    {
+     "by": "B",
+     "text": "An omen of what?"
+    },
+    {
+     "by": "A",
+     "text": "Bees."
+    }
+   ],
+   "you": [
+    {
+     "say": "Do the voice anyway.",
+     "by": "A",
+     "reply": "Beware the... no. There, you see? The cough."
+    },
+    {
+     "say": "Is there any honey left?",
+     "by": "B",
+     "reply": "Behind the flour, where {a} hasn't foreseen it."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I thought we might just sit, if that suits you."
+    },
+    {
+     "by": "A",
+     "text": "I'd prepared a speech about silence."
+    },
+    {
+     "by": "B",
+     "text": "Is it long?"
+    },
+    {
+     "by": "A",
+     "text": "Very. There are gestures."
+    },
+    {
+     "by": "B",
+     "text": "Would you do me only the gestures?"
+    },
+    {
+     "by": "A",
+     "text": "There. And that was the end. Did you feel the end?"
+    },
+    {
+     "by": "B",
+     "text": "I did. I thought it was about a duck."
+    }
+   ],
+   "you": [
+    {
+     "say": "I thought it was a goose.",
+     "by": "A",
+     "reply": "It was the passage of time. But I see the goose."
+    },
+    {
+     "say": "Again, from the start.",
+     "by": "A",
+     "reply": "Finally, somebody with stamina. {b}, move the lamp."
+    }
+   ]
+  }
+ ]
+}

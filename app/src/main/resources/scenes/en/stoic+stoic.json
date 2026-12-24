@@ -1,0 +1,523 @@
+{
+ "dynamic": "Two people who are above minding things, each checking whether the other minds less. Neither can stand how calm the other looks; each is enormously relieved whenever it slips. Running bits: competitive calm, matching useless pebbles, grievances against weather, household faults both have silently endured for years.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You have my expression on."
+    },
+    {
+     "by": "B",
+     "text": "It's mine. I had it first."
+    },
+    {
+     "by": "A",
+     "text": "I don't mind."
+    },
+    {
+     "by": "B",
+     "text": "Nor do I."
+    },
+    {
+     "by": "A",
+     "text": "I said it first."
+    },
+    {
+     "by": "B",
+     "text": "That wasn't very calm."
+    },
+    {
+     "by": "A",
+     "text": "I'm extremely calm. I put the kettle on this morning."
+    },
+    {
+     "by": "B",
+     "text": "What's calm about that?"
+    },
+    {
+     "by": "A",
+     "text": "There was no water in it."
+    }
+   ],
+   "you": [
+    {
+     "say": "That's very calm.",
+     "by": "B",
+     "reply": "I put my hat in the bread bin. I didn't like to say."
+    },
+    {
+     "say": "Is the kettle all right?",
+     "by": "A",
+     "reply": "It's a new colour. I've examined it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's in your hand?"
+    },
+    {
+     "by": "A",
+     "text": "A pebble. It has no use."
+    },
+    {
+     "by": "B",
+     "text": "May I see?"
+    },
+    {
+     "by": "A",
+     "text": "You have your own. It's in your left pocket."
+    },
+    {
+     "by": "B",
+     "text": "...Mine is smoother."
+    },
+    {
+     "by": "A",
+     "text": "That's from handling. You've been at it all week."
+    },
+    {
+     "by": "B",
+     "text": "It steadies me. What does yours do?"
+    },
+    {
+     "by": "A",
+     "text": "It fell on my foot."
+    },
+    {
+     "by": "B",
+     "text": "I know. I heard you being calm about it."
+    }
+   ],
+   "you": [
+    {
+     "say": "Swap pebbles.",
+     "by": "A",
+     "reply": "...This one's warm. I'd like it back in a minute."
+    },
+    {
+     "say": "Which foot?",
+     "by": "B",
+     "reply": "The right. I saw the limp. I was saving it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Where the list says “{actA}”, I'd like to add that I was very glad."
+    },
+    {
+     "by": "B",
+     "text": "You could lose 'very'."
+    },
+    {
+     "by": "A",
+     "text": "That I was glad."
+    },
+    {
+     "by": "B",
+     "text": "You could leave the list as it is."
+    },
+    {
+     "by": "A",
+     "text": "No."
+    },
+    {
+     "by": "B",
+     "text": "No?"
+    },
+    {
+     "by": "A",
+     "text": "I'd like to keep the glad."
+    },
+    {
+     "by": "B",
+     "text": "...If you've finished with the 'very', I'll have it."
+    }
+   ],
+   "you": [
+    {
+     "say": "Take the 'very'.",
+     "by": "B",
+     "reply": "Thank you. I'll try it on at home."
+    },
+    {
+     "say": "I'd keep it short.",
+     "by": "A",
+     "reply": "Glad, then. But I'm saying it slowly."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I have a complaint. I'd risen above it until now."
+    },
+    {
+     "by": "A",
+     "text": "The chair."
+    },
+    {
+     "by": "B",
+     "text": "It rocks. You might have mentioned it."
+    },
+    {
+     "by": "A",
+     "text": "I assumed you'd noticed."
+    },
+    {
+     "by": "B",
+     "text": "I had. It took most of the evening. Yours isn't rocking."
+    },
+    {
+     "by": "A",
+     "text": "I folded some paper under it."
+    },
+    {
+     "by": "B",
+     "text": "That was tonight's agenda."
+    },
+    {
+     "by": "A",
+     "text": "It's holding up very well."
+    }
+   ],
+   "you": [
+    {
+     "say": "Fold one for me.",
+     "by": "A",
+     "reply": "Here. That's only the part about the weather."
+    },
+    {
+     "say": "What was on the agenda?",
+     "by": "B",
+     "reply": "Everyone lift on three. This may be undignified."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "It rained on my coat."
+    },
+    {
+     "by": "B",
+     "text": "Rain isn't in our power."
+    },
+    {
+     "by": "A",
+     "text": "No. I only mention it."
+    },
+    {
+     "by": "B",
+     "text": "You're mentioning it with your jaw."
+    },
+    {
+     "by": "A",
+     "text": "I've thought it over. I believe it was personal."
+    },
+    {
+     "by": "B",
+     "text": "...There was a wind once. It took my hat. I never think of it."
+    },
+    {
+     "by": "A",
+     "text": "How often do you never think of it?"
+    },
+    {
+     "by": "B",
+     "text": "Most evenings."
+    }
+   ],
+   "you": [
+    {
+     "say": "Tell us about the hat.",
+     "by": "B",
+     "reply": "Grey. There's nothing to add. It had a small feather."
+    },
+    {
+     "say": "Rain does that.",
+     "by": "A",
+     "reply": "It does. And it never looks sorry."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "A question. You may decline it."
+    },
+    {
+     "by": "A",
+     "text": "Ask."
+    },
+    {
+     "by": "B",
+     "text": "When you're pleased, do you show anything?"
+    },
+    {
+     "by": "A",
+     "text": "I nod."
+    },
+    {
+     "by": "B",
+     "text": "So do I. Then I wonder whether it can be seen from there."
+    },
+    {
+     "by": "A",
+     "text": "...How large is your nod?"
+    },
+    {
+     "by": "B",
+     "text": "Like this."
+    },
+    {
+     "by": "A",
+     "text": "Have you done it yet?"
+    },
+    {
+     "by": "B",
+     "text": "Twice."
+    }
+   ],
+   "you": [
+    {
+     "say": "Do it bigger.",
+     "by": "B",
+     "reply": "There. ...Something clicked. It was worth it."
+    },
+    {
+     "say": "I'll nod back.",
+     "by": "A",
+     "reply": "That was very clear. We should be taking notes."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You've put out a third cup."
+    },
+    {
+     "by": "A",
+     "text": "It was at the front of the shelf."
+    },
+    {
+     "by": "B",
+     "text": "You moved it to the front."
+    },
+    {
+     "by": "A",
+     "text": "It deserved a better position."
+    },
+    {
+     "by": "B",
+     "text": "So it's for somebody."
+    },
+    {
+     "by": "A",
+     "text": "The cup is on the table. I go no further than that. How was your week?"
+    },
+    {
+     "by": "B",
+     "text": "Uneventful. I sharpened a knife that was sharp."
+    },
+    {
+     "by": "A",
+     "text": "Is it sharper?"
+    },
+    {
+     "by": "B",
+     "text": "No. I had a nice time."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is that my cup?",
+     "by": "A",
+     "reply": "There's no name on it. ...Yes."
+    },
+    {
+     "say": "What did you cut?",
+     "by": "B",
+     "reply": "A pear. It was over before it knew."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "How do I look?"
+    },
+    {
+     "by": "B",
+     "text": "Buttoned one out. All the way up."
+    },
+    {
+     "by": "A",
+     "text": "I'm perfectly composed."
+    },
+    {
+     "by": "B",
+     "text": "From the collar, yes."
+    },
+    {
+     "by": "A",
+     "text": "...So it is. And yours is perfect."
+    },
+    {
+     "by": "B",
+     "text": "I had the time. I did it four times."
+    },
+    {
+     "by": "A",
+     "text": "Would you do mine?"
+    },
+    {
+     "by": "B",
+     "text": "Stand still. You're smiling, and it moves the holes."
+    }
+   ],
+   "you": [
+    {
+     "say": "Leave it like that.",
+     "by": "A",
+     "reply": "I will. There's a pleasant breeze."
+    },
+    {
+     "say": "Four times?",
+     "by": "B",
+     "reply": "The second was the best. I should have stopped there."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've nothing to report. There's a fly on your collar."
+    },
+    {
+     "by": "B",
+     "text": "Nothing here either. I know about the fly."
+    },
+    {
+     "by": "A",
+     "text": "It doesn't trouble you."
+    },
+    {
+     "by": "B",
+     "text": "It's a fly."
+    },
+    {
+     "by": "A",
+     "text": "It's walking up."
+    },
+    {
+     "by": "B",
+     "text": "That's its own affair."
+    },
+    {
+     "by": "A",
+     "text": "You've stopped blinking."
+    },
+    {
+     "by": "B",
+     "text": "...Where is it now?"
+    },
+    {
+     "by": "A",
+     "text": "Behind the ear. It looks very settled."
+    }
+   ],
+   "you": [
+    {
+     "say": "Shall I shoo it?",
+     "by": "B",
+     "reply": "No. ...Yes. Plainly, yes."
+    },
+    {
+     "say": "Leave it be.",
+     "by": "A",
+     "reply": "That was my view. It's looking at me now."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Does your tap drip?"
+    },
+    {
+     "by": "A",
+     "text": "It does. I've made my peace with it."
+    },
+    {
+     "by": "B",
+     "text": "Mine too. How long?"
+    },
+    {
+     "by": "A",
+     "text": "Three years. I bought a washer in the first week."
+    },
+    {
+     "by": "B",
+     "text": "And you never fitted it?"
+    },
+    {
+     "by": "A",
+     "text": "I don't own a spanner."
+    },
+    {
+     "by": "B",
+     "text": "I own a spanner."
+    },
+    {
+     "by": "A",
+     "text": "You never mentioned a spanner."
+    },
+    {
+     "by": "B",
+     "text": "You never mentioned a drip. We were being calm."
+    },
+    {
+     "by": "A",
+     "text": "...Are you busy afterwards?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Go and fix the taps.",
+     "by": "B",
+     "reply": "Theirs first. I'd like to see it stop."
+    },
+    {
+     "say": "I quite like a drip.",
+     "by": "A",
+     "reply": "So did I, the first year."
+    }
+   ]
+  }
+ ]
+}

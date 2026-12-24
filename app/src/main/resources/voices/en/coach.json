@@ -155,21 +155,6 @@
       "Back in the squad. Light session first, just to remember each other's names.",
       "I never took it off the team sheet, only went over it in pencil. Pass me the pen."
     ],
-    "councilSelf": [
-      "My week in one line: you did “{act}”. I'd name the same side again.",
-      "Clip of the week from my end is “{act}”. Short clip. I've watched it more than I'll admit.",
-      "On my side, “{act}” got done. One week's only a dot on the chart, but I do like that dot."
-    ],
-    "councilQuiet": [
-      "No fixtures played on my side this week. The pitch got a rest, and any groundsman will thank you.",
-      "Blank week on my page. I've known good seasons with a few of those in. Pass the biscuits."
-    ],
-    "councilOther": [
-      "Credit across the pitch: “{act}”, done for {other} this week. I'd have that in my side any day.",
-      "{other}, on your feet a second. “{act}”, this week, for you. That's the player I keep telling everyone about.",
-      "I've asked {other} how they got “{act}” out of you this week. Professional interest. Pen's ready.",
-      "You ran “{act}” for {other} this week. Different dugout, same club. It goes on the big board."
-    ],
     "councilLead": [
       "I'll take the armband, then. One-page plan, and the loud whistle stays at home.",
       "My week to pick the team. First job, keep it simple. Second job, see first job."

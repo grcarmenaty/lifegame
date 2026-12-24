@@ -1,0 +1,613 @@
+{
+ "dynamic": "The Cheerleader thinks the Stoic is the hardest crowd in the world and performs to them more than to anyone. The Stoic objects to the noise, item by item, and has begun collecting what it leaves behind. Running bits: getting the Stoic to join in, the sign, confetti turning up in the wrong places, and what happens when the cheering stops.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Get up! It's the wave! It's coming round!"
+    },
+    {
+     "by": "A",
+     "text": "From where?"
+    },
+    {
+     "by": "B",
+     "text": "From ME! And it doesn't work with somebody sitting!"
+    },
+    {
+     "by": "A",
+     "text": "What does it require?"
+    },
+    {
+     "by": "B",
+     "text": "Arms. Both. Up."
+    },
+    {
+     "by": "A",
+     "text": "For how long?"
+    },
+    {
+     "by": "B",
+     "text": "Until you feel silly!"
+    },
+    {
+     "by": "A",
+     "text": "Then I have finished."
+    },
+    {
+     "by": "B",
+     "text": "...you put one up. i saw it."
+    }
+   ],
+   "you": [
+    {
+     "say": "I saw it too.",
+     "by": "A",
+     "reply": "I was examining the ceiling."
+    },
+    {
+     "say": "Go on, I'll do it.",
+     "by": "B",
+     "reply": "THREE of us! That's basically a stadium!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I made you a sign!"
+    },
+    {
+     "by": "A",
+     "text": "It says “FINE”."
+    },
+    {
+     "by": "B",
+     "text": "Because I asked how you were and that's what you said!"
+    },
+    {
+     "by": "A",
+     "text": "It is accurate. The F is large."
+    },
+    {
+     "by": "B",
+     "text": "I got excited! I ran all the way here with it and hit a DOOR!"
+    },
+    {
+     "by": "A",
+     "text": "Are you hurt?"
+    },
+    {
+     "by": "B",
+     "text": "No! A bit."
+    },
+    {
+     "by": "A",
+     "text": "Sit. Hold the sign against it. The board is cool."
+    },
+    {
+     "by": "B",
+     "text": "...oh. that's actually really nice."
+    }
+   ],
+   "you": [
+    {
+     "say": "How's the door?",
+     "by": "A",
+     "reply": "Unharmed. I looked."
+    },
+    {
+     "say": "Can I have a sign?",
+     "by": "B",
+     "reply": "I've got the big marker RIGHT HERE! What do I put? Do not say fine!"
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You have writing on your arm."
+    },
+    {
+     "by": "B",
+     "text": "It's a banner! “{actB}”! I ran out of banner, so it carries on!"
+    },
+    {
+     "by": "A",
+     "text": "Turn round."
+    },
+    {
+     "by": "B",
+     "text": "Why?"
+    },
+    {
+     "by": "A",
+     "text": "I would like to finish reading."
+    },
+    {
+     "by": "B",
+     "text": "Oh! Here. Is it good?"
+    },
+    {
+     "by": "A",
+     "text": "The letters lean."
+    },
+    {
+     "by": "B",
+     "text": "They're RUNNING!"
+    },
+    {
+     "by": "A",
+     "text": "They have run up your sleeve."
+    }
+   ],
+   "you": [
+    {
+     "say": "Roll your sleeve up.",
+     "by": "B",
+     "reply": "I can't! It's still WET! I have to stand like this now!"
+    },
+    {
+     "say": "Are the letters winning?",
+     "by": "A",
+     "reply": "They are ahead of the banner."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Mine's got a chant already. Yours is HARD. What rhymes with “{actA}”?"
+    },
+    {
+     "by": "A",
+     "text": "Must something?"
+    },
+    {
+     "by": "B",
+     "text": "I've got two, four, six, eight, and then I'm stuck!"
+    },
+    {
+     "by": "A",
+     "text": "Then stop at eight."
+    },
+    {
+     "by": "B",
+     "text": "You can't just STOP. It goes quiet and everyone's standing there."
+    },
+    {
+     "by": "A",
+     "text": "I would be standing there."
+    },
+    {
+     "by": "B",
+     "text": "...okay. two, four, six, eight."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'd be there too.",
+     "by": "B",
+     "reply": "okay. nobody move for a second."
+    },
+    {
+     "say": "What does rhyme with eight?",
+     "by": "A",
+     "reply": "Gate. Plate. Hesitate. I did not like to interrupt."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Okay! So! Everybody ready?"
+    },
+    {
+     "by": "A",
+     "text": "We could also not begin."
+    },
+    {
+     "by": "B",
+     "text": "Right! Yes! Not beginning!"
+    },
+    {
+     "by": "A",
+     "text": "You are still holding up the megaphone."
+    },
+    {
+     "by": "B",
+     "text": "I don't know where it goes when I'm not using it."
+    },
+    {
+     "by": "A",
+     "text": "On the floor."
+    },
+    {
+     "by": "B",
+     "text": "Huh. It just stands there."
+    },
+    {
+     "by": "A",
+     "text": "It appears comfortable."
+    },
+    {
+     "by": "B",
+     "text": "can i try?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Sit with us, megaphone and all.",
+     "by": "A",
+     "reply": "There is room. I moved the pebble."
+    },
+    {
+     "say": "Hooray for not beginning!",
+     "by": "B",
+     "reply": "HOORAY! Oh, good, I wasn't sure we were allowed!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Has anyone seen my confetti? It was the GOOD confetti!"
+    },
+    {
+     "by": "A",
+     "text": "Where did you leave it?"
+    },
+    {
+     "by": "B",
+     "text": "In your other cup!"
+    },
+    {
+     "by": "A",
+     "text": "That cup is for a guest."
+    },
+    {
+     "by": "B",
+     "text": "I KNOW! So I thought, party cup!"
+    },
+    {
+     "by": "A",
+     "text": "I poured tea on it. It went pink."
+    },
+    {
+     "by": "B",
+     "text": "Oh no. Did you throw it out?"
+    },
+    {
+     "by": "A",
+     "text": "I drank it. It was already poured."
+    }
+   ],
+   "you": [
+    {
+     "say": "How did it taste?",
+     "by": "A",
+     "reply": "Of paper. But festive paper."
+    },
+    {
+     "say": "I'll bring my own cup.",
+     "by": "B",
+     "reply": "Ooh, leave it with me overnight!"
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "That's YOU, up on that list! And you're just SITTING there?"
+    },
+    {
+     "by": "A",
+     "text": "Where should I be?"
+    },
+    {
+     "by": "B",
+     "text": "On the TABLE! I've cheered a KETTLE for less!"
+    },
+    {
+     "by": "A",
+     "text": "Did it boil?"
+    },
+    {
+     "by": "B",
+     "text": "It DID boil!"
+    },
+    {
+     "by": "A",
+     "text": "Then there may be something in it. You may do mine."
+    },
+    {
+     "by": "B",
+     "text": "really?"
+    },
+    {
+     "by": "A",
+     "text": "Once. I'll hold on to the table."
+    }
+   ],
+   "you": [
+    {
+     "say": "Try it quietly.",
+     "by": "B",
+     "reply": "yay. ...oh. that one went in."
+    },
+    {
+     "say": "Do it properly.",
+     "by": "B",
+     "reply": "FRONT ROW, ON YOUR FEET! {a}, THAT'S YOU! YOU'RE THE FRONT ROW!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Can I borrow your broom? I got a bit carried away earlier!"
+    },
+    {
+     "by": "A",
+     "text": "You dislike the sweeping."
+    },
+    {
+     "by": "B",
+     "text": "it's just, a minute ago it was confetti."
+    },
+    {
+     "by": "A",
+     "text": "Where do you put it?"
+    },
+    {
+     "by": "B",
+     "text": "In the bin!"
+    },
+    {
+     "by": "A",
+     "text": "Give it to me. I have a jar."
+    },
+    {
+     "by": "B",
+     "text": "You've got a JAR? Since when have you got a jar?"
+    },
+    {
+     "by": "A",
+     "text": "It's half full. I thought you knew."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I see the jar?",
+     "by": "A",
+     "reply": "Behind the pebble. Hold it to the window. I do."
+    },
+    {
+     "say": "I'll help you sweep.",
+     "by": "B",
+     "reply": "bring the little dustpan. it goes slower with two."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "“{actA}”. I wrote it on a card, in case you wished to see it."
+    },
+    {
+     "by": "B",
+     "text": "Ooh! Can I put a sticker on?"
+    },
+    {
+     "by": "A",
+     "text": "What kind?"
+    },
+    {
+     "by": "B",
+     "text": "It's a frog!"
+    },
+    {
+     "by": "A",
+     "text": "What has a frog to do with it?"
+    },
+    {
+     "by": "B",
+     "text": "Nothing! It's my last one! All the others are on the megaphone!"
+    },
+    {
+     "by": "A",
+     "text": "Then keep the last one for yourself."
+    },
+    {
+     "by": "B",
+     "text": "i want it on yours, though."
+    },
+    {
+     "by": "A",
+     "text": "...In the corner. Straight."
+    }
+   ],
+   "you": [
+    {
+     "say": "The frog's a bit crooked.",
+     "by": "A",
+     "reply": "I saw. I have decided to live with it."
+    },
+    {
+     "say": "Excellent frog.",
+     "by": "B",
+     "reply": "RIGHT? I was saving him and I didn't know what for!"
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You blinked."
+    },
+    {
+     "by": "B",
+     "text": "I did NOT! We're not even playing!"
+    },
+    {
+     "by": "A",
+     "text": "I was."
+    },
+    {
+     "by": "B",
+     "text": "Since when?"
+    },
+    {
+     "by": "A",
+     "text": "Since you sat down. You were doing well."
+    },
+    {
+     "by": "B",
+     "text": "That's cheating! You're basically a WALL!"
+    },
+    {
+     "by": "A",
+     "text": "Thank you."
+    },
+    {
+     "by": "B",
+     "text": "Again! Properly! And you can't do the eyebrow!"
+    },
+    {
+     "by": "A",
+     "text": "What eyebrow?"
+    }
+   ],
+   "you": [
+    {
+     "say": "There. That eyebrow.",
+     "by": "B",
+     "reply": "A WITNESS! I have a WITNESS!"
+    },
+    {
+     "say": "I'm playing too.",
+     "by": "A",
+     "reply": "You have blinked. Begin again."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Tell me a thing you did! ANY thing! I've got the pompoms ready!"
+    },
+    {
+     "by": "A",
+     "text": "I oiled a hinge."
+    },
+    {
+     "by": "B",
+     "text": "YES! Was it a good hinge?"
+    },
+    {
+     "by": "A",
+     "text": "It used to squeak when I came home. Now I come home and nothing says anything."
+    },
+    {
+     "by": "B",
+     "text": "...do you want the squeak back?"
+    },
+    {
+     "by": "A",
+     "text": "I have considered it."
+    },
+    {
+     "by": "B",
+     "text": "I'll do it! I'll be the hinge! Eeeeek!"
+    }
+   ],
+   "you": [
+    {
+     "say": "That's a very good hinge.",
+     "by": "B",
+     "reply": "i've met a lot of doors."
+    },
+    {
+     "say": "Do one for me, too.",
+     "by": "A",
+     "reply": "No. That one is mine."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Hold these. I have prepared something."
+    },
+    {
+     "by": "B",
+     "text": "These are MY pompoms!"
+    },
+    {
+     "by": "A",
+     "text": "I borrowed them. They are louder than they look."
+    },
+    {
+     "by": "B",
+     "text": "You USED them? What for?"
+    },
+    {
+     "by": "A",
+     "text": "“{actA}”. I made certain the room was empty."
+    },
+    {
+     "by": "B",
+     "text": "I'd have COME! I was only next door, doing a lap for mine!"
+    },
+    {
+     "by": "A",
+     "text": "I know. That is why I'm doing it again."
+    },
+    {
+     "by": "B",
+     "text": "oh. okay. go on."
+    },
+    {
+     "by": "A",
+     "text": "Hooray."
+    }
+   ],
+   "you": [
+    {
+     "say": "Once more, please.",
+     "by": "A",
+     "reply": "Hooray. I find the second is easier."
+    },
+    {
+     "say": "Louder!",
+     "by": "B",
+     "reply": "NO! No no no, that was perfect, nobody touch it!"
+    }
+   ]
+  }
+ ]
+}

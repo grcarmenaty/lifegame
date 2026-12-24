@@ -155,21 +155,6 @@
       "It's been asleep with its boots on. Up you get, pact. We're wanted.",
       "Recalled to duty. I kept it dry, I kept it oiled, and I only talked to it twice."
     ],
-    "councilSelf": [
-      "My report. “{act}”: done. There were three more paragraphs, but I got something in my eye.",
-      "From my post, this week has “{act}” in it. I'd stand up in front of anyone and say so.",
-      "Item one, “{act}”. Item two, see item one. That's my week with you, and I'm content with it."
-    ],
-    "councilQuiet": [
-      "Nothing from my post this week. Shortest report I've ever given. I brought the chairs, so the trip wasn't wasted.",
-      "Quiet watch on my side. Saw a fox. Good fox. Next speaker."
-    ],
-    "councilOther": [
-      "Credit where it's due: “{act}”, for {other}. I'd have had that on my own board and dusted it daily.",
-      "If {other} won't make a speech about “{act}”, I will. It was good. Speech over.",
-      "I saw “{act}” go up on {other}'s side. I looked for something to bark at and came up empty.",
-      "Let the record show “{act}”, done for {other}. Let it also show I clapped. Once. Loudly."
-    ],
     "councilLead": [
       "I'll take point, then. At a pace where nobody gets dropped. It's the only pace I know.",
       "Understood. My voice goes first this time. I'll use the indoor one."

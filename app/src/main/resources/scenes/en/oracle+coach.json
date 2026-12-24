@@ -1,0 +1,621 @@
+{
+ "dynamic": "The Oracle treats Coach's whiteboard as an omen; Coach treats the Oracle as a faulty weather forecast. Coach can't stand the dramatic pauses and keeps asking for one more prediction. The Oracle can't bear how little Coach worries about what comes next, and envies it. Running bits: the arrow that points the wrong way, the forecast for Saturday, and the blank pages each of them is hiding.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You've drawn an arrow."
+    },
+    {
+     "by": "B",
+     "text": "I always draw an arrow."
+    },
+    {
+     "by": "A",
+     "text": "It points at the door. In my trade that means a stranger."
+    },
+    {
+     "by": "B",
+     "text": "In mine it means down the left. Who's been moving my board?"
+    },
+    {
+     "by": "A",
+     "text": "Nobody. You're holding it sideways."
+    },
+    {
+     "by": "B",
+     "text": "...Right. So now it's the ceiling. What's your book say about ceilings?"
+    },
+    {
+     "by": "A",
+     "text": "I couldn't tell you. I've been in the wrong chapter all week."
+    },
+    {
+     "by": "B",
+     "text": "And that doesn't bother you?"
+    },
+    {
+     "by": "A",
+     "text": "I've been thrilled."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I see the arrow?",
+     "by": "B",
+     "reply": "Course you can. Tilt your head. Other way."
+    },
+    {
+     "say": "Which chapter was I in?",
+     "by": "A",
+     "reply": "One I'd skipped. I've put a ribbon in it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Go on, then. Will it rain on Saturday?"
+    },
+    {
+     "by": "A",
+     "text": "I read books, not gutters."
+    },
+    {
+     "by": "B",
+     "text": "You've got a lamp and a tablecloth and you can't do Saturday?"
+    },
+    {
+     "by": "A",
+     "text": "...It will be dry."
+    },
+    {
+     "by": "B",
+     "text": "You guessed that."
+    },
+    {
+     "by": "A",
+     "text": "I paused first. That's the skilled part."
+    },
+    {
+     "by": "B",
+     "text": "And “{actA}”? Did you do the pause for that one?"
+    },
+    {
+     "by": "A",
+     "text": "No. I had that in pencil, and very faint."
+    },
+    {
+     "by": "B",
+     "text": "So Saturday's in pencil and all. I'm bringing a hat."
+    }
+   ],
+   "you": [
+    {
+     "say": "You could have asked me.",
+     "by": "A",
+     "reply": "And spoil it? Don't you dare."
+    },
+    {
+     "say": "What about Sunday?",
+     "by": "B",
+     "reply": "Don't. They'll pause again and we'll be here all night."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Right. Read my board."
+    },
+    {
+     "by": "A",
+     "text": "It's blank."
+    },
+    {
+     "by": "B",
+     "text": "Thought you could read anything."
+    },
+    {
+     "by": "A",
+     "text": "...You wiped it in circles. That's someone with a great deal on their mind."
+    },
+    {
+     "by": "B",
+     "text": "That's someone with one clean sleeve. What are you grinning at?"
+    },
+    {
+     "by": "A",
+     "text": "I could tell you about it."
+    },
+    {
+     "by": "B",
+     "text": "Quick version."
+    },
+    {
+     "by": "A",
+     "text": "There isn't one. There are footnotes."
+    },
+    {
+     "by": "B",
+     "text": "Course there are. Hang on, I'll get a proper chair."
+    }
+   ],
+   "you": [
+    {
+     "say": "Skip to the good bit.",
+     "by": "A",
+     "reply": "The door opened. There, I've ruined it. I had a build-up."
+    },
+    {
+     "say": "Nice clean board, though.",
+     "by": "B",
+     "reply": "Thank you. First compliment it's ever had."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "It rained on Saturday, I gather."
+    },
+    {
+     "by": "B",
+     "text": "On me. I'd left my umbrella at home because of you."
+    },
+    {
+     "by": "A",
+     "text": "I did say dry."
+    },
+    {
+     "by": "B",
+     "text": "You did. With the pause and everything. Those are my socks on your lamp."
+    },
+    {
+     "by": "A",
+     "text": "So that's the smell. I've been calling it incense."
+    },
+    {
+     "by": "B",
+     "text": "They're nearly done."
+    },
+    {
+     "by": "A",
+     "text": "They were steaming earlier. I took it for a vision."
+    },
+    {
+     "by": "B",
+     "text": "What did you see?"
+    },
+    {
+     "by": "A",
+     "text": "Feet."
+    }
+   ],
+   "you": [
+    {
+     "say": "I won't mention the socks.",
+     "by": "A",
+     "reply": "Please don't. That lamp has a reputation."
+    },
+    {
+     "say": "Buy a second umbrella.",
+     "by": "B",
+     "reply": "I've got two. They're both at home. Because of them."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Cards?"
+    },
+    {
+     "by": "A",
+     "text": "I don't play cards with you."
+    },
+    {
+     "by": "B",
+     "text": "Because you'd know my hand."
+    },
+    {
+     "by": "A",
+     "text": "Because you hold them facing outwards."
+    },
+    {
+     "by": "B",
+     "text": "...Since when?"
+    },
+    {
+     "by": "A",
+     "text": "Since we met. I've been losing on purpose."
+    }
+   ],
+   "you": [
+    {
+     "say": "Deal me in.",
+     "by": "B",
+     "reply": "Sit that side. No. Nobody sits that side any more."
+    },
+    {
+     "say": "I saw your cards too.",
+     "by": "B",
+     "reply": "The whole room? Right. We're playing dominoes."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "What's on the clipboard?"
+    },
+    {
+     "by": "B",
+     "text": "Tactics."
+    },
+    {
+     "by": "A",
+     "text": "That's a duck."
+    },
+    {
+     "by": "B",
+     "text": "It's a tactical duck. Show me a page of yours, then. Any page."
+    },
+    {
+     "by": "A",
+     "text": "...This one's blank."
+    },
+    {
+     "by": "B",
+     "text": "And that one?"
+    },
+    {
+     "by": "A",
+     "text": "That one is also, at present, blank."
+    },
+    {
+     "by": "B",
+     "text": "Well, that's no good. Here, have a lend of my pen."
+    },
+    {
+     "by": "A",
+     "text": "May I trace the duck?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Draw me a duck.",
+     "by": "B",
+     "reply": "Hat or no hat? It affects the formation."
+    },
+    {
+     "say": "Two blank pages?",
+     "by": "A",
+     "reply": "More than two. I do wish I'd bought a dimmer lamp."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've been reading a seed catalogue."
+    },
+    {
+     "by": "B",
+     "text": "Any good?"
+    },
+    {
+     "by": "A",
+     "text": "Gripping. The radishes come up. I never guessed."
+    },
+    {
+     "by": "B",
+     "text": "I never guessed “{actB}”, mind."
+    },
+    {
+     "by": "A",
+     "text": "But you were ready. You had the cones out."
+    },
+    {
+     "by": "B",
+     "text": "I always have the cones out."
+    },
+    {
+     "by": "A",
+     "text": "Without knowing whether anyone's coming?"
+    },
+    {
+     "by": "B",
+     "text": "How would I know that?"
+    },
+    {
+     "by": "A",
+     "text": "That is the most frightening thing I've ever heard. Do you sleep?"
+    }
+   ],
+   "you": [
+    {
+     "say": "I'd read a seed catalogue.",
+     "by": "A",
+     "reply": "Borrow it. Don't tell me about the marrows, I'm not there yet."
+    },
+    {
+     "say": "What are the cones for?",
+     "by": "B",
+     "reply": "Honestly? Something to carry."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Do you ever read the last page first?"
+    },
+    {
+     "by": "A",
+     "text": "Constantly. It's a dreadful habit. Why?"
+    },
+    {
+     "by": "B",
+     "text": "No reason."
+    },
+    {
+     "by": "A",
+     "text": "You've stopped fiddling with the whistle."
+    },
+    {
+     "by": "B",
+     "text": "I've a plan for every week bar the one after the last fixture. Thought it might be in there."
+    },
+    {
+     "by": "A",
+     "text": "I looked. Somebody's spilled tea on it."
+    },
+    {
+     "by": "B",
+     "text": "You're making that up."
+    },
+    {
+     "by": "A",
+     "text": "Yes. I can't see that far. Most days I can't see the teapot."
+    },
+    {
+     "by": "B",
+     "text": "Huh. It's by your elbow. Pour us one, then."
+    }
+   ],
+   "you": [
+    {
+     "say": "Let's spill some more.",
+     "by": "A",
+     "reply": "Gladly. Mind the ribbon."
+    },
+    {
+     "say": "Plan for that week: biscuits.",
+     "by": "B",
+     "reply": "Biscuits. Why's that not on the whiteboard? Give me the pen."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You look rested. It's unsettling."
+    },
+    {
+     "by": "B",
+     "text": "I oiled the gate, folded the bibs and sat on a crate."
+    },
+    {
+     "by": "A",
+     "text": "For a week?"
+    },
+    {
+     "by": "B",
+     "text": "It's a good crate. Why are you hovering?"
+    },
+    {
+     "by": "A",
+     "text": "I wrote “{actA}” in the book. In ink."
+    },
+    {
+     "by": "B",
+     "text": "You do everything in pencil."
+    },
+    {
+     "by": "A",
+     "text": "I know. I've been too nervous to sit down since."
+    },
+    {
+     "by": "B",
+     "text": "You want a go on the crate?"
+    },
+    {
+     "by": "A",
+     "text": "...Is there room?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Room for one more?",
+     "by": "B",
+     "reply": "If somebody breathes in. {a}, you're mostly cloak, go first."
+    },
+    {
+     "say": "Enjoy the crate, you two.",
+     "by": "A",
+     "reply": "It's creaking in threes. I refuse to interpret it."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've had the tablecloth washed."
+    },
+    {
+     "by": "B",
+     "text": "It was purple."
+    },
+    {
+     "by": "A",
+     "text": "It was. It went in with your bibs."
+    },
+    {
+     "by": "B",
+     "text": "...So that's where the red one got to."
+    },
+    {
+     "by": "A",
+     "text": "I looked up pink. It's an omen of nothing whatsoever."
+    },
+    {
+     "by": "B",
+     "text": "Suits you. Cheers the lamp up."
+    },
+    {
+     "by": "A",
+     "text": "Do you think so?"
+    },
+    {
+     "by": "B",
+     "text": "I'm not saying it twice."
+    }
+   ],
+   "you": [
+    {
+     "say": "I like it pink.",
+     "by": "A",
+     "reply": "Then I meant to do it. No. I didn't. But thank you."
+    },
+    {
+     "say": "Who did the washing?",
+     "by": "B",
+     "reply": "Me. Don't let it get round the league."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Shh. Listen to that."
+    },
+    {
+     "by": "B",
+     "text": "That's the floodlight. It hums."
+    },
+    {
+     "by": "A",
+     "text": "Is it? I thought that was me."
+    },
+    {
+     "by": "B",
+     "text": "Do you usually hum?"
+    },
+    {
+     "by": "A",
+     "text": "When I'm about to see something."
+    },
+    {
+     "by": "B",
+     "text": "Go on, then. What?"
+    },
+    {
+     "by": "A",
+     "text": "You. Getting up to fetch a second chair, for your feet."
+    },
+    {
+     "by": "B",
+     "text": "I wasn't going to. ...Now I want to."
+    }
+   ],
+   "you": [
+    {
+     "say": "Fetch me one too.",
+     "by": "B",
+     "reply": "Three chairs. Bet they never saw that."
+    },
+    {
+     "say": "Do one for me.",
+     "by": "A",
+     "reply": "You will say something, and I'll answer it. There. Uncanny."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've tried it your way. I made a team sheet."
+    },
+    {
+     "by": "B",
+     "text": "Let's see. ...There's one name on it."
+    },
+    {
+     "by": "A",
+     "text": "Should there be more?"
+    },
+    {
+     "by": "B",
+     "text": "Eleven, as a rule. Who's on the bench?"
+    },
+    {
+     "by": "A",
+     "text": "You. I've brought you an orange."
+    },
+    {
+     "by": "B",
+     "text": "I'm never on the bench. What's this in the margin? “{actB}”?"
+    },
+    {
+     "by": "A",
+     "text": "I copied it off your board."
+    },
+    {
+     "by": "B",
+     "text": "You've copied the smudge and all."
+    },
+    {
+     "by": "A",
+     "text": "I took it for tactics."
+    }
+   ],
+   "you": [
+    {
+     "say": "Is that my name?",
+     "by": "A",
+     "reply": "It is. I pressed rather hard. You're on the next three pages as well."
+    },
+    {
+     "say": "Who's in goal?",
+     "by": "A",
+     "reply": "I'd better be. I'll dive the wrong way, but very knowingly."
+    }
+   ]
+  }
+ ]
+}

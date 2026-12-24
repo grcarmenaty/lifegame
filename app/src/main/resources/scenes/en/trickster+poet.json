@@ -1,0 +1,597 @@
+{
+ "dynamic": "The Trickster can't leave a solemn moment alone and the Poet can't leave a plain one alone, so each spends the evening spoiling the other's work and improving it. The Poet hates how often the Trickster's stupid answer is the right word; the Trickster hates being quietly understood, and keeps coming back for it. Running bits: names and words for things (toast, Gerald, the spare 'gossamer'), the pencil behind the Trickster's ear, and the bottom drawer, where a poem of the Trickster's finally ends up.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Nobody asked, but I've written an ode!"
+    },
+    {
+     "by": "B",
+     "text": "To what?"
+    },
+    {
+     "by": "A",
+     "text": "To us! All three of us! Nobody else was going to do it!"
+    },
+    {
+     "by": "B",
+     "text": "Let me hear the first line."
+    },
+    {
+     "by": "A",
+     "text": "'O.'"
+    },
+    {
+     "by": "B",
+     "text": "That's quite strong. What's the second?"
+    },
+    {
+     "by": "A",
+     "text": "I was hoping you'd have it."
+    },
+    {
+     "by": "B",
+     "text": "...Give me the pencil."
+    }
+   ],
+   "you": [
+    {
+     "say": "Stop at 'O'.",
+     "by": "B",
+     "reply": "I've been trying to stop that early for years."
+    },
+    {
+     "say": "What rhymes with O?",
+     "by": "A",
+     "reply": "Nearly everything! Why do you think I picked it?"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I need the word for something that's finished and still warm."
+    },
+    {
+     "by": "A",
+     "text": "Toast."
+    },
+    {
+     "by": "B",
+     "text": "I'm being serious."
+    },
+    {
+     "by": "A",
+     "text": "So's toast!"
+    },
+    {
+     "by": "B",
+     "text": "I had 'ember'. I crossed it out."
+    },
+    {
+     "by": "A",
+     "text": "Call it Gerald!"
+    },
+    {
+     "by": "B",
+     "text": "You can't call it Gerald."
+    },
+    {
+     "by": "A",
+     "text": "Why not? Have you ever met a cold Gerald?"
+    },
+    {
+     "by": "B",
+     "text": "...Toast is closer than ember. I hate that."
+    }
+   ],
+   "you": [
+    {
+     "say": "I vote Gerald.",
+     "by": "B",
+     "reply": "It scans. That's the worst of it."
+    },
+    {
+     "say": "Write down 'toast'.",
+     "by": "B",
+     "reply": "I have. Small, in pencil, where {a} can't see it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Read me yours. And don't do a voice."
+    },
+    {
+     "by": "A",
+     "text": "I wasn't going to do a voice!"
+    },
+    {
+     "by": "B",
+     "text": "You've got the moustache half on."
+    },
+    {
+     "by": "A",
+     "text": "It's my line! I'll read it how I like!"
+    },
+    {
+     "by": "B",
+     "text": "Once, plain. Then you can have your moustache."
+    },
+    {
+     "by": "A",
+     "text": "Fine! “{actA}”. ...Oh."
+    },
+    {
+     "by": "B",
+     "text": "Yes. I thought so too."
+    },
+    {
+     "by": "A",
+     "text": "I don't care for it. Moustache, please."
+    }
+   ],
+   "you": [
+    {
+     "say": "Do the voice.",
+     "by": "A",
+     "reply": "Thank you! Stand back, it's an admiral!"
+    },
+    {
+     "say": "It was better plain.",
+     "by": "A",
+     "reply": "I know. Keep it down, I've a reputation."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "What's that on your sleeve? It's got a tail."
+    },
+    {
+     "by": "B",
+     "text": "A semicolon. Leave it, it's tired."
+    },
+    {
+     "by": "A",
+     "text": "What does it do?"
+    },
+    {
+     "by": "B",
+     "text": "It puts two things side by side and won't say which one matters."
+    },
+    {
+     "by": "A",
+     "text": "Like us! You sulk, semicolon, I juggle!"
+    },
+    {
+     "by": "B",
+     "text": "That's... yes. That's exactly how you'd use it."
+    },
+    {
+     "by": "A",
+     "text": "I used it right? Me? I've never used anything right!"
+    },
+    {
+     "by": "B",
+     "text": "I know. Sit down a moment."
+    }
+   ],
+   "you": [
+    {
+     "say": "Which one mattered?",
+     "by": "B",
+     "reply": "I'm going to hold up my sleeve, and you're going to look at it."
+    },
+    {
+     "say": "Can I hold it?",
+     "by": "A",
+     "reply": "Mind the tail! It's just done a very long sentence!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Have you seen my pencil?"
+    },
+    {
+     "by": "A",
+     "text": "Which pencil?"
+    },
+    {
+     "by": "B",
+     "text": "The one behind your ear."
+    },
+    {
+     "by": "A",
+     "text": "That's a splint. The ear's been unwell."
+    },
+    {
+     "by": "B",
+     "text": "I want to get this evening down before I start improving it."
+    },
+    {
+     "by": "A",
+     "text": "You do improve things. You put a heron in my kitchen!"
+    },
+    {
+     "by": "B",
+     "text": "The heron was true in spirit."
+    },
+    {
+     "by": "A",
+     "text": "It was a mop!"
+    },
+    {
+     "by": "B",
+     "text": "Give me the splint."
+    }
+   ],
+   "you": [
+    {
+     "say": "Keep the heron.",
+     "by": "B",
+     "reply": "Thank you. It's been standing on one leg, waiting to hear."
+    },
+    {
+     "say": "Just write what happened.",
+     "by": "B",
+     "reply": "That's the hard kind. ...All right. No birds."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Read this, and don't ask who wrote it."
+    },
+    {
+     "by": "B",
+     "text": "It's got glitter on it."
+    },
+    {
+     "by": "A",
+     "text": "Anonymous glitter!"
+    },
+    {
+     "by": "B",
+     "text": "'I came in by the window, I went out by the door, I took a bow to no one, and then I took one more.'"
+    },
+    {
+     "by": "A",
+     "text": "It's rubbish. It rhymes! Give it here, I'll make it into a hat."
+    },
+    {
+     "by": "B",
+     "text": "No."
+    },
+    {
+     "by": "A",
+     "text": "What do you mean, no?"
+    },
+    {
+     "by": "B",
+     "text": "It's going in the bottom drawer. With mine."
+    },
+    {
+     "by": "A",
+     "text": "...Has the drawer got a trapdoor?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Who wrote it?",
+     "by": "A",
+     "reply": "A duke. He was passing. Look, over there, a different subject!"
+    },
+    {
+     "say": "Read it again.",
+     "by": "B",
+     "reply": "Slowly, this time. They've got their fingers in their ears. There's a gap."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Describe my week! One line! Go on!"
+    },
+    {
+     "by": "B",
+     "text": "You'd only want a cape on it."
+    },
+    {
+     "by": "A",
+     "text": "One cape! A short one!"
+    },
+    {
+     "by": "B",
+     "text": "I'd have to lift it up to see what was underneath."
+    },
+    {
+     "by": "A",
+     "text": "Fine! No cape! What have you got?"
+    },
+    {
+     "by": "B",
+     "text": "That you were so pleased you forgot to bow."
+    },
+    {
+     "by": "A",
+     "text": "...I did forget. Who told you?"
+    }
+   ],
+   "you": [
+    {
+     "say": "I'd have liked the cape.",
+     "by": "A",
+     "reply": "See? Public demand! Hem it at the knee!"
+    },
+    {
+     "say": "You could bow now.",
+     "by": "A",
+     "reply": "No, no. It'd look planned."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What are you doing with your eyebrows?"
+    },
+    {
+     "by": "A",
+     "text": "Rehearsing my modest face! In case anybody asks about my week."
+    },
+    {
+     "by": "B",
+     "text": "How was your week?"
+    },
+    {
+     "by": "A",
+     "text": "Drat! Too soon! How was the face?"
+    },
+    {
+     "by": "B",
+     "text": "It wasn't that one. Another one got there first."
+    },
+    {
+     "by": "A",
+     "text": "What did it look like?"
+    },
+    {
+     "by": "B",
+     "text": "I've written down the top half. I'm stuck on the chin."
+    }
+   ],
+   "you": [
+    {
+     "say": "Try 'wobbly'.",
+     "by": "A",
+     "reply": "That chin has never wobbled in its life! It was the lighting!"
+    },
+    {
+     "say": "Do the rehearsed one.",
+     "by": "A",
+     "reply": "Ta-da! ...No. It's gone off."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Your drawer's open a crack."
+    },
+    {
+     "by": "B",
+     "text": "It needs the air. “{actB}” is in there."
+    },
+    {
+     "by": "A",
+     "text": "Let's have a look! I'll only use one eye!"
+    },
+    {
+     "by": "B",
+     "text": "I haven't found the line to go with it. You'll say something funny."
+    },
+    {
+     "by": "A",
+     "text": "Not me! I'm the usher tonight. Ushers don't say anything."
+    },
+    {
+     "by": "B",
+     "text": "...One eye, then."
+    },
+    {
+     "by": "A",
+     "text": "Huh."
+    },
+    {
+     "by": "B",
+     "text": "Is that all?"
+    },
+    {
+     "by": "A",
+     "text": "I'm the usher."
+    }
+   ],
+   "you": [
+    {
+     "say": "Say what you really thought.",
+     "by": "A",
+     "reply": "It's good. Programmes! Get your programmes! Ices!"
+    },
+    {
+     "say": "Shut it, there's a draught.",
+     "by": "B",
+     "reply": "An inch, then. I like to know it's in there."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I've written four words about this week."
+    },
+    {
+     "by": "A",
+     "text": "Four! You must be exhausted!"
+    },
+    {
+     "by": "B",
+     "text": "I had five. One of them was showing off."
+    },
+    {
+     "by": "A",
+     "text": "Can I have the spare?"
+    },
+    {
+     "by": "B",
+     "text": "What would you do with it?"
+    },
+    {
+     "by": "A",
+     "text": "Take it to parties! I could use a guest star!"
+    },
+    {
+     "by": "B",
+     "text": "It's 'gossamer'."
+    },
+    {
+     "by": "A",
+     "text": "Oh. No. No, you hang on to that."
+    }
+   ],
+   "you": [
+    {
+     "say": "What are the other four?",
+     "by": "B",
+     "reply": "Ask me when I'm down to three."
+    },
+    {
+     "say": "I like 'gossamer'.",
+     "by": "A",
+     "reply": "You have it, then! Quick, before it settles on something!"
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "What do you do with a blank page?"
+    },
+    {
+     "by": "B",
+     "text": "Look at it. Get frightened. Sharpen something."
+    },
+    {
+     "by": "A",
+     "text": "I fold it!"
+    },
+    {
+     "by": "B",
+     "text": "Into what?"
+    },
+    {
+     "by": "A",
+     "text": "Boat. Hat. Worse boat. Pass me yours!"
+    },
+    {
+     "by": "B",
+     "text": "I can't just fold it."
+    },
+    {
+     "by": "A",
+     "text": "Why, is somebody using it?"
+    },
+    {
+     "by": "B",
+     "text": "...Show me the hat."
+    }
+   ],
+   "you": [
+    {
+     "say": "Make me a boat.",
+     "by": "A",
+     "reply": "Coming up! It won't float. It'll have a lovely flag, though!"
+    },
+    {
+     "say": "The hat suits you.",
+     "by": "B",
+     "reply": "Does it? It's the first thing I've finished in months."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Listen to that."
+    },
+    {
+     "by": "A",
+     "text": "I can't hear anything."
+    },
+    {
+     "by": "B",
+     "text": "No. It's a wide one, that quiet. There's a step down in the middle."
+    },
+    {
+     "by": "A",
+     "text": "Is this what you do all day?"
+    },
+    {
+     "by": "B",
+     "text": "On the good ones. Keep still."
+    },
+    {
+     "by": "A",
+     "text": "I am! That was my knee!"
+    },
+    {
+     "by": "B",
+     "text": "Oh. I liked that. I'm leaving it in."
+    }
+   ],
+   "you": [
+    {
+     "say": "I can hear it too.",
+     "by": "B",
+     "reply": "The step? Mind it on your way out."
+    },
+    {
+     "say": "That was my stomach.",
+     "by": "A",
+     "reply": "Encore!"
+    }
+   ]
+  }
+ ]
+}

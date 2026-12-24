@@ -155,21 +155,6 @@
       "It has waited without complaint. I can say the same of myself, very nearly.",
       "Up it comes again. You put it down freely and you take it up freely. I ask no more of anyone."
     ],
-    "councilSelf": [
-      "“{act}” was done this week. I could decorate that sentence. It doesn't need it.",
-      "From my side, one thing worth the breath: you did “{act}”, and I was better company for it.",
-      "I weighed the week and kept “{act}”. It was yours to do or to leave, and you did it."
-    ],
-    "councilQuiet": [
-      "I've nothing to report, and shall therefore be brief. It's good to be at the table.",
-      "My part of the week was quiet. I am on good terms with quiet, and this is a comfortable chair."
-    ],
-    "councilOther": [
-      "{other} had “{act}” from you this week. I would have thought to ask for something else, and been the poorer for it.",
-      "Let {other} speak first about “{act}”. I'm in no hurry, and it's a good piece of news.",
-      "I felt a small envy on hearing that {other} had “{act}” from you. I examined it. It was admiration.",
-      "“{act}” fell to {other} this week and not to me. The table is steadier for it, and I lean on the same table."
-    ],
     "councilLead": [
       "I accept. I'll ask for little, and mean it.",
       "The week is mine to order, then, and yours to live. I'll try to remember which is which."

@@ -1,0 +1,613 @@
+{
+ "dynamic": "One has hundreds of exclamation marks, the other has a single one, saved. The Cheerleader keeps saying by accident what the Poet has spent years looking for, which the Poet finds upsetting. The Poet hears the lower-case voice before anyone else does. Both talk to keep the quiet out, and each has begun to suspect the other of it. Running bits: edited signs, the one exclamation mark, the bottom drawer, rhymes the Poet denies.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I made signs for both of us! Look! LOOK!"
+    },
+    {
+     "by": "B",
+     "text": "Yours says 'YAY'."
+    },
+    {
+     "by": "A",
+     "text": "And yours says 'YAY', brackets, 'POETRY'!"
+    },
+    {
+     "by": "B",
+     "text": "So this is how I find out I'm in brackets."
+    },
+    {
+     "by": "A",
+     "text": "They're my BEST brackets! Shall I take them off?"
+    },
+    {
+     "by": "B",
+     "text": "Then it just says 'yay poetry'."
+    },
+    {
+     "by": "A",
+     "text": "YAY POETRY!"
+    },
+    {
+     "by": "B",
+     "text": "No. No, put them back."
+    }
+   ],
+   "you": [
+    {
+     "say": "I like the brackets.",
+     "by": "B",
+     "reply": "They do look a bit like hands. Fine. I'll be held."
+    },
+    {
+     "say": "Where's my sign?",
+     "by": "A",
+     "reply": "You're the one the signs are FOR! ...hang on, where's my marker."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Can I borrow your exclamation mark?"
+    },
+    {
+     "by": "B",
+     "text": "You've got hundreds."
+    },
+    {
+     "by": "A",
+     "text": "I ran out! It's been that sort of week!"
+    },
+    {
+     "by": "B",
+     "text": "I've only the one. I'm saving it. For a fire, possibly."
+    },
+    {
+     "by": "A",
+     "text": "Just for tonight! I'll bring it straight back!"
+    },
+    {
+     "by": "B",
+     "text": "You'd put it in with the others and it would pick things up."
+    },
+    {
+     "by": "A",
+     "text": "what if i only looked at it."
+    },
+    {
+     "by": "B",
+     "text": "...Sit down. Here. Don't breathe on it."
+    }
+   ],
+   "you": [
+    {
+     "say": "Use it now.",
+     "by": "B",
+     "reply": "Oh! ...There. It's gone off. It was only little."
+    },
+    {
+     "say": "It's quite small.",
+     "by": "A",
+     "reply": "it's the best one i've ever seen. don't tell mine."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You've put “{actA}” in capitals."
+    },
+    {
+     "by": "A",
+     "text": "It's a big deal!"
+    },
+    {
+     "by": "B",
+     "text": "Say it quietly. I want to hear what's in it."
+    },
+    {
+     "by": "A",
+     "text": "okay. i said it. in my head."
+    },
+    {
+     "by": "B",
+     "text": "And?"
+    },
+    {
+     "by": "A",
+     "text": "still a big deal."
+    },
+    {
+     "by": "B",
+     "text": "Hm. I've one over here that I'm not mentioning."
+    },
+    {
+     "by": "A",
+     "text": "You should have SAID! I've got a whole other marker!"
+    },
+    {
+     "by": "B",
+     "text": "That's why I'm not mentioning it."
+    }
+   ],
+   "you": [
+    {
+     "say": "Mention it now.",
+     "by": "B",
+     "reply": "In pencil, then. Lower case. ...Hm. It holds up."
+    },
+    {
+     "say": "Capitals, please.",
+     "by": "A",
+     "reply": "CAPITALS! The people have spoken! In capitals!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I found a poem in your drawer!"
+    },
+    {
+     "by": "B",
+     "text": "Which drawer?"
+    },
+    {
+     "by": "A",
+     "text": "The bottom one! It's got a DOOR in it!"
+    },
+    {
+     "by": "B",
+     "text": "Please don't use the megaphone."
+    },
+    {
+     "by": "A",
+     "text": "i wasn't going to. i read it on the stairs."
+    },
+    {
+     "by": "B",
+     "text": "All of it?"
+    },
+    {
+     "by": "A",
+     "text": "twice. it stops at 'and'. i thought i'd dropped a page."
+    },
+    {
+     "by": "B",
+     "text": "You looked for it?"
+    },
+    {
+     "by": "A",
+     "text": "i went all the way back down."
+    }
+   ],
+   "you": [
+    {
+     "say": "Did you like it?",
+     "by": "A",
+     "reply": "yeah. i'd have clapped, but i was holding it."
+    },
+    {
+     "say": "What's the door for?",
+     "by": "B",
+     "reply": "It was a cupboard in the first draft. I lost my nerve."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Quick! What rhymes with 'them'?"
+    },
+    {
+     "by": "B",
+     "text": "I don't rhyme."
+    },
+    {
+     "by": "A",
+     "text": "You did earlier! You said 'cup', and then you said 'up'!"
+    },
+    {
+     "by": "B",
+     "text": "That was an accident. I was leaving."
+    },
+    {
+     "by": "A",
+     "text": "But I've got 'Three cheers for them', and then NOTHING!"
+    },
+    {
+     "by": "B",
+     "text": "Hem. Phlegm."
+    },
+    {
+     "by": "A",
+     "text": "PHLEGM! Oh, it's so good to SHOUT!"
+    },
+    {
+     "by": "B",
+     "text": "Don't. ...What does the third line do?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Stem?",
+     "by": "B",
+     "reply": "Stem. That's lovely. We'll never get them off phlegm now."
+    },
+    {
+     "say": "Go with phlegm.",
+     "by": "A",
+     "reply": "THREE CHEERS FOR THEM! Something something PHLEGM!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You can go, you know! I'm only taking the bunting down!"
+    },
+    {
+     "by": "B",
+     "text": "After you. I'm only sharpening my pencil."
+    },
+    {
+     "by": "A",
+     "text": "That's a pen."
+    },
+    {
+     "by": "B",
+     "text": "So it is."
+    },
+    {
+     "by": "A",
+     "text": "Well, there's LOADS of bunting! It'll take AGES!"
+    },
+    {
+     "by": "B",
+     "text": "That's four flags."
+    },
+    {
+     "by": "A",
+     "text": "they're big flags."
+    },
+    {
+     "by": "B",
+     "text": "Do that one again. The fold looked rushed."
+    },
+    {
+     "by": "A",
+     "text": "okay. your pen still looks pretty blunt."
+    }
+   ],
+   "you": [
+    {
+     "say": "Give me a flag.",
+     "by": "A",
+     "reply": "YES! Here! really slowly, though. there's only four."
+    },
+    {
+     "say": "Shall I get the lights?",
+     "by": "B",
+     "reply": "Not yet. I'm at a delicate stage with this pen."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've got a speech! Help me with my speech!"
+    },
+    {
+     "by": "B",
+     "text": "How does it go?"
+    },
+    {
+     "by": "A",
+     "text": "'Hello to everyone at the back!' Then 'THANK YOU!' Then I cry!"
+    },
+    {
+     "by": "B",
+     "text": "There isn't a back."
+    },
+    {
+     "by": "A",
+     "text": "there's always a back. i wave at it."
+    },
+    {
+     "by": "B",
+     "text": "Fine. Cut the crying."
+    },
+    {
+     "by": "A",
+     "text": "I can't cut it, it just HAPPENS!"
+    },
+    {
+     "by": "B",
+     "text": "Then put it first and get it over with. I'll go and stand at the back."
+    },
+    {
+     "by": "A",
+     "text": "would you?"
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll stand there too.",
+     "by": "A",
+     "reply": "TWO at the back! Oh no, that's me off already!"
+    },
+    {
+     "say": "Keep the crying.",
+     "by": "B",
+     "reply": "Kept. It's the only part that scans."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's that on your face?"
+    },
+    {
+     "by": "A",
+     "text": "“{actA}”! In face paint! It goes right round to the EAR!"
+    },
+    {
+     "by": "B",
+     "text": "It's backwards."
+    },
+    {
+     "by": "A",
+     "text": "I used a mirror!"
+    },
+    {
+     "by": "B",
+     "text": "No, leave it. You have to stop and work it out. I like that."
+    },
+    {
+     "by": "A",
+     "text": "Do you want something on yours? There's loads left!"
+    },
+    {
+     "by": "B",
+     "text": "No. ...What colours are there?"
+    },
+    {
+     "by": "A",
+     "text": "Gold! And other gold!"
+    },
+    {
+     "by": "B",
+     "text": "A comma, then. Small. Near the eye."
+    }
+   ],
+   "you": [
+    {
+     "say": "Suits you.",
+     "by": "B",
+     "reply": "It itches. I'm told that's how you know it's working."
+    },
+    {
+     "say": "Do me next.",
+     "by": "A",
+     "reply": "HOLD STILL! Gold or other gold?"
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I'm going to tell you something, and I'd like you not to do anything."
+    },
+    {
+     "by": "A",
+     "text": "okay."
+    },
+    {
+     "by": "B",
+     "text": "I've finished a line. I don't hate it."
+    },
+    {
+     "by": "A",
+     "text": "okay."
+    },
+    {
+     "by": "B",
+     "text": "You're shaking."
+    },
+    {
+     "by": "A",
+     "text": "it's the pompoms. there's a draught."
+    },
+    {
+     "by": "B",
+     "text": "One, then. A short one."
+    },
+    {
+     "by": "A",
+     "text": "i don't know any short ones."
+    }
+   ],
+   "you": [
+    {
+     "say": "Let it out.",
+     "by": "A",
+     "reply": "YAAAAAAY! oh, that's better. sorry about the curtains."
+    },
+    {
+     "say": "Read us the line.",
+     "by": "B",
+     "reply": "'The latch was up.' ...Look, now I'm shaking."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I'm spelling you out! Give me a P!"
+    },
+    {
+     "by": "B",
+     "text": "Couldn't I give you the whole word at once?"
+    },
+    {
+     "by": "A",
+     "text": "That's not how it WORKS! You've got to want each letter!"
+    },
+    {
+     "by": "B",
+     "text": "...Say that again."
+    },
+    {
+     "by": "A",
+     "text": "you've got to want each letter?"
+    },
+    {
+     "by": "B",
+     "text": "Years, I've been doing this. Nobody said."
+    },
+    {
+     "by": "A",
+     "text": "so can i have the P?"
+    },
+    {
+     "by": "B",
+     "text": "Take the P. Take the O. Take the E as well."
+    }
+   ],
+   "you": [
+    {
+     "say": "Give me an M!",
+     "by": "A",
+     "reply": "M! M! WE DID IT! What does it spell? ...what does it spell?"
+    },
+    {
+     "say": "Years?",
+     "by": "B",
+     "reply": "There's one very good 'the', from about the middle of them."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I've got all these seats and nobody's playing!"
+    },
+    {
+     "by": "B",
+     "text": "I've got a page with nothing on it. Same thing, less sweeping."
+    },
+    {
+     "by": "A",
+     "text": "I do a lap of mine!"
+    },
+    {
+     "by": "B",
+     "text": "With no one there?"
+    },
+    {
+     "by": "A",
+     "text": "there might be. you don't know till you've gone round."
+    },
+    {
+     "by": "B",
+     "text": "How far is it?"
+    },
+    {
+     "by": "A",
+     "text": "not very. there's a good bit by the bins."
+    },
+    {
+     "by": "B",
+     "text": "...I'll get my coat."
+    }
+   ],
+   "you": [
+    {
+     "say": "Wait for me.",
+     "by": "A",
+     "reply": "COME ON, then! Bins are this way!"
+    },
+    {
+     "say": "What's good about the bins?",
+     "by": "B",
+     "reply": "I have to know. That's the only reason I'm wearing this coat."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What's the opposite of confetti?"
+    },
+    {
+     "by": "A",
+     "text": "Picking up confetti!"
+    },
+    {
+     "by": "B",
+     "text": "No, I meant as a... actually, yes."
+    },
+    {
+     "by": "A",
+     "text": "Do another one!"
+    },
+    {
+     "by": "B",
+     "text": "Opposite of a door."
+    },
+    {
+     "by": "A",
+     "text": "A door that's stuck!"
+    },
+    {
+     "by": "B",
+     "text": "You're very good at this, and it's upsetting."
+    },
+    {
+     "by": "A",
+     "text": "opposite of upsetting. go on. your turn."
+    }
+   ],
+   "you": [
+    {
+     "say": "Downsetting.",
+     "by": "B",
+     "reply": "Downsetting. I'll be hearing that one in bed."
+    },
+    {
+     "say": "Opposite of a poet?",
+     "by": "A",
+     "reply": "Me! ...no. wait. is it?"
+    }
+   ]
+  }
+ ]
+}

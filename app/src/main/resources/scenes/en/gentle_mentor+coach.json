@@ -1,0 +1,613 @@
+{
+ "dynamic": "The Mentor needs three clauses to pass the milk; the Coach wants it on one arrow. The Coach can't bear the pace and has never once left early. The Mentor can't bear the whistle and keeps everything the Coach leaves behind. Running bits: the whistle in the napkin drawer, cones used for gardening, 'five minutes', the shortbread notebook.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Right. One arrow. Here to here."
+    },
+    {
+     "by": "A",
+     "text": "And what's the round thing?"
+    },
+    {
+     "by": "B",
+     "text": "You."
+    },
+    {
+     "by": "A",
+     "text": "I see. And the smaller round thing beside me?"
+    },
+    {
+     "by": "B",
+     "text": "Teapot. You won't go anywhere without it."
+    },
+    {
+     "by": "A",
+     "text": "That's rather thoughtful. And where are they?"
+    },
+    {
+     "by": "B",
+     "text": "They're the arrow."
+    },
+    {
+     "by": "A",
+     "text": "Oh, I'd taken that for the spout."
+    }
+   ],
+   "you": [
+    {
+     "say": "I make a good arrow.",
+     "by": "B",
+     "reply": "Only thing on there I can draw."
+    },
+    {
+     "say": "Where's the milk?",
+     "by": "A",
+     "reply": "Off the edge of the board, I'm afraid. I'll fetch it."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "I'd like to say something about the week, and I wondered about beginning with the window."
+    },
+    {
+     "by": "B",
+     "text": "Begin with the week."
+    },
+    {
+     "by": "A",
+     "text": "Well, it comes in by way of the window, you see."
+    },
+    {
+     "by": "B",
+     "text": "I've got a stopwatch here."
+    },
+    {
+     "by": "A",
+     "text": "Is it going?"
+    },
+    {
+     "by": "B",
+     "text": "Since 'window'."
+    },
+    {
+     "by": "A",
+     "text": "Then I'll be quick. I'm fond of everybody at this table."
+    },
+    {
+     "by": "B",
+     "text": "Same. Fond, everybody, done. Four seconds."
+    },
+    {
+     "by": "A",
+     "text": "Lovely. So now there's ever so much time for the window."
+    }
+   ],
+   "you": [
+    {
+     "say": "Tell us about the window.",
+     "by": "A",
+     "reply": "There's a smear on it shaped like Portugal, and I can't bring myself to wipe it."
+    },
+    {
+     "say": "Stop the watch.",
+     "by": "B",
+     "reply": "Never pressed it, to be honest."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Team sheet. “{actB}”."
+    },
+    {
+     "by": "A",
+     "text": "Is that somebody's name?"
+    },
+    {
+     "by": "B",
+     "text": "No. That's the whole sheet."
+    },
+    {
+     "by": "A",
+     "text": "Oh, I see. I was about to ask whether it took sugar."
+    },
+    {
+     "by": "B",
+     "text": "Where do you keep yours?"
+    },
+    {
+     "by": "A",
+     "text": "In my notebook, underneath the shortbread."
+    },
+    {
+     "by": "B",
+     "text": "Why under the shortbread?"
+    },
+    {
+     "by": "A",
+     "text": "So that I'd keep coming across it."
+    },
+    {
+     "by": "B",
+     "text": "...Any room under there?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Is there any shortbread?",
+     "by": "B",
+     "reply": "There was. Don't look at the bib."
+    },
+    {
+     "say": "Squeeze it in.",
+     "by": "A",
+     "reply": "Here, beside the butter stain. It's the nicest part of the page."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Have you seen my whistle?"
+    },
+    {
+     "by": "A",
+     "text": "It's in the drawer with the good napkins."
+    },
+    {
+     "by": "B",
+     "text": "Since when?"
+    },
+    {
+     "by": "A",
+     "text": "Since you blew it at the kettle."
+    },
+    {
+     "by": "B",
+     "text": "Kettle started it."
+    },
+    {
+     "by": "A",
+     "text": "It did, and I spoke to the kettle as well."
+    },
+    {
+     "by": "B",
+     "text": "I need it. I've had to say 'peep' out loud all week."
+    },
+    {
+     "by": "A",
+     "text": "Then you may have it, if you'll face the garden."
+    }
+   ],
+   "you": [
+    {
+     "say": "Blow it.",
+     "by": "B",
+     "reply": "Hands over your ears. Someone do the pot's."
+    },
+    {
+     "say": "Let the kettle do it.",
+     "by": "A",
+     "reply": "Oh, it's been hoping somebody would ask."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "That's my cone."
+    },
+    {
+     "by": "A",
+     "text": "It's a pot now. It has a geranium in it."
+    },
+    {
+     "by": "B",
+     "text": "There's a hole in the bottom."
+    },
+    {
+     "by": "A",
+     "text": "For the drainage, yes. They're terribly well designed."
+    },
+    {
+     "by": "B",
+     "text": "They're for running round."
+    },
+    {
+     "by": "A",
+     "text": "Well, I'm not going to stop anybody. I think it would like the company."
+    },
+    {
+     "by": "B",
+     "text": "I've got a gap in my row."
+    },
+    {
+     "by": "A",
+     "text": "Would you like it back?"
+    },
+    {
+     "by": "B",
+     "text": "...It's got a bud on it."
+    }
+   ],
+   "you": [
+    {
+     "say": "Leave it there.",
+     "by": "B",
+     "reply": "Yeah. I'll jog round it there."
+    },
+    {
+     "say": "Orange suits it.",
+     "by": "A",
+     "reply": "Doesn't it? I've been eyeing the one by the gate."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Haven't you somewhere to be?"
+    },
+    {
+     "by": "B",
+     "text": "Loads of places. Five minutes."
+    },
+    {
+     "by": "A",
+     "text": "You said five minutes before the second pot."
+    },
+    {
+     "by": "B",
+     "text": "It was a good pot."
+    },
+    {
+     "by": "A",
+     "text": "And you've not looked at your clipboard once."
+    },
+    {
+     "by": "B",
+     "text": "Can't. There's a biscuit under the clip."
+    },
+    {
+     "by": "A",
+     "text": "I'd wondered where that went."
+    },
+    {
+     "by": "B",
+     "text": "...What are the chances of a third pot?"
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll have a cup too.",
+     "by": "A",
+     "reply": "Yours is the one by the window. It's been out a little while."
+    },
+    {
+     "say": "Five more minutes.",
+     "by": "B",
+     "reply": "You heard. Out of my hands."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Would you read something for me? I can't make out my own hand."
+    },
+    {
+     "by": "B",
+     "text": "“{actA}”."
+    },
+    {
+     "by": "A",
+     "text": "Ah, yes. So it is."
+    },
+    {
+     "by": "B",
+     "text": "That's perfectly clear writing."
+    },
+    {
+     "by": "A",
+     "text": "It is, rather. I wanted to hear somebody else say it."
+    },
+    {
+     "by": "B",
+     "text": "Oh. Want it in the touchline voice?"
+    },
+    {
+     "by": "A",
+     "text": "Would it frighten the plants?"
+    },
+    {
+     "by": "B",
+     "text": "Only the first time."
+    }
+   ],
+   "you": [
+    {
+     "say": "Do the touchline voice.",
+     "by": "A",
+     "reply": "Wait, wait, let me put a hand on the geranium."
+    },
+    {
+     "say": "You read it nicely.",
+     "by": "B",
+     "reply": "Did I? ...Usually it's just surnames."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Repainted the touchline."
+    },
+    {
+     "by": "A",
+     "text": "Was it wearing out?"
+    },
+    {
+     "by": "B",
+     "text": "Bit. Had to go round a hedgehog."
+    },
+    {
+     "by": "A",
+     "text": "You painted round it?"
+    },
+    {
+     "by": "B",
+     "text": "It was asleep. There's a bulge."
+    },
+    {
+     "by": "A",
+     "text": "I had a little speech ready, and now I only want to hear about the hedgehog."
+    },
+    {
+     "by": "B",
+     "text": "No, no. Speech first."
+    },
+    {
+     "by": "A",
+     "text": "It was mostly thank-yous, and they'll keep. Was it a large hedgehog?"
+    }
+   ],
+   "you": [
+    {
+     "say": "Yes, how large?",
+     "by": "B",
+     "reply": "About a teapot. Smaller when it saw the brush."
+    },
+    {
+     "say": "Keep the bulge.",
+     "by": "B",
+     "reply": "Course. I've put it on the plans."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Good week. Next item."
+    },
+    {
+     "by": "A",
+     "text": "Wait, I'll put the kettle on, and then you can tell me properly."
+    },
+    {
+     "by": "B",
+     "text": "That was properly."
+    },
+    {
+     "by": "A",
+     "text": "But you've gone quite pink."
+    },
+    {
+     "by": "B",
+     "text": "It's the bib. Reflects."
+    },
+    {
+     "by": "A",
+     "text": "You may have all my attention, I've nowhere else to put it."
+    },
+    {
+     "by": "B",
+     "text": "Don't do that."
+    },
+    {
+     "by": "A",
+     "text": "I've turned my chair round."
+    },
+    {
+     "by": "B",
+     "text": "...I'd put the good cones out. That's all you're getting."
+    }
+   ],
+   "you": [
+    {
+     "say": "There are good cones?",
+     "by": "B",
+     "reply": "Everyone has a good set. Don't they?"
+    },
+    {
+     "say": "You are quite pink.",
+     "by": "A",
+     "reply": "There, you see. And the bib is blue."
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "May I borrow your clipboard? I've a leaf that wants pressing."
+    },
+    {
+     "by": "B",
+     "text": "Not on that page."
+    },
+    {
+     "by": "A",
+     "text": "Why, what's on it?"
+    },
+    {
+     "by": "B",
+     "text": "“{actB}”. That page stays flat."
+    },
+    {
+     "by": "A",
+     "text": "A leaf would keep it very flat indeed."
+    },
+    {
+     "by": "B",
+     "text": "...What sort of leaf?"
+    },
+    {
+     "by": "A",
+     "text": "Pear, I believe. It blew in at the window and stayed to tea."
+    },
+    {
+     "by": "B",
+     "text": "Go on. Not over the writing."
+    }
+   ],
+   "you": [
+    {
+     "say": "Put it in the corner.",
+     "by": "B",
+     "reply": "There. Looks like a club badge."
+    },
+    {
+     "say": "Is there one for me?",
+     "by": "A",
+     "reply": "In my other pocket. I was rather hoping you'd ask."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Mind the grass. Pitch is resting."
+    },
+    {
+     "by": "A",
+     "text": "Does a pitch need to?"
+    },
+    {
+     "by": "B",
+     "text": "Gives the worms a go."
+    },
+    {
+     "by": "A",
+     "text": "Do you know, I'd never thought of the worms."
+    },
+    {
+     "by": "B",
+     "text": "Nobody does. I leave them a card, end of the season."
+    },
+    {
+     "by": "A",
+     "text": "And what do you put in it?"
+    },
+    {
+     "by": "B",
+     "text": "'Cheers.'"
+    },
+    {
+     "by": "A",
+     "text": "Oh, I'd have liked to sign that."
+    },
+    {
+     "by": "B",
+     "text": "...There's room under 'Cheers'."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I sign it too?",
+     "by": "B",
+     "reply": "Go on. Write big. It's dark down there."
+    },
+    {
+     "say": "Do the worms reply?",
+     "by": "B",
+     "reply": "Card's always gone. I take that as a yes."
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Would you hold this wool for me?"
+    },
+    {
+     "by": "B",
+     "text": "How long for?"
+    },
+    {
+     "by": "A",
+     "text": "Until it's a ball."
+    },
+    {
+     "by": "B",
+     "text": "Give me a time."
+    },
+    {
+     "by": "A",
+     "text": "It hasn't one. Hands apart, like so."
+    },
+    {
+     "by": "B",
+     "text": "...Feels like I'm about to catch something."
+    },
+    {
+     "by": "A",
+     "text": "You're very good at it. You haven't moved."
+    },
+    {
+     "by": "B",
+     "text": "Played in goal once. Nobody shot."
+    }
+   ],
+   "you": [
+    {
+     "say": "What's the wool for?",
+     "by": "A",
+     "reply": "I've been telling people a scarf, but I just like the winding."
+    },
+    {
+     "say": "Swap, I'll hold it.",
+     "by": "B",
+     "reply": "Ta. Watch your left. It's all in the left."
+    }
+   ]
+  }
+ ]
+}

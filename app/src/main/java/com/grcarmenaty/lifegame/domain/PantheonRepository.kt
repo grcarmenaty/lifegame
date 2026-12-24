@@ -631,7 +631,7 @@ class PantheonRepository(
     data class CouncilSession(
         val sunday: Long,
         val seats: List<Council.Seat>,
-        val talk: List<Council.Said>,
+        val meeting: Council.Meeting?,
         /** Everyone who may speak, daemons at rest included. */
         val daemons: Map<Long, Daemon>,
     )
@@ -644,13 +644,20 @@ class PantheonRepository(
             .map { d -> d to Council.Seat(d.id, d.name, VoicePreset.fromKey(d.voicePreset), acts[d.id].orEmpty()) }
             .partition { it.first.retiredAt != null }
         val seats = active.map { it.second }
+        val heard = dialogueDao.allLineSeen().filter { it.lineId.startsWith("scene:") }
+            .groupBy { it.lineId }.mapValues { (_, rows) -> rows.maxOf { it.playCount } }
         return CouncilSession(
-            sunday, seats, Council.talk(seats, resting.map { it.second }, sunday), everyone.associateBy { it.id },
+            sunday, seats, Council.meet(seats, resting.map { it.second }, sunday, heard), everyone.associateBy { it.id },
         )
     }
 
-    /** [leaderId] leads until the next council; null skips this one. */
-    suspend fun concludeCouncil(sunday: Long, leaderId: Long?) = transactor.run {
+    /**
+     * [leaderId] leads until the next council; null skips this one. The
+     * conversation counts as [heard] only now, so leaving midway and
+     * coming back finds the same one.
+     */
+    suspend fun concludeCouncil(sunday: Long, leaderId: Long?, heard: Council.Meeting? = null) = transactor.run {
+        heard?.let { dialogueStateStore.markSeen(it.left.daemonId, it.sceneId) }
         councilDao.insert(CouncilRecord(sunday, heldOn = LocalDay.of(clock()), leaderId = leaderId))
         if (leaderId != null) writeChapter(
             leaderId, "Led the week of ${LocalDay.date(sunday + 1).format(CHAPTER_DAY)}",

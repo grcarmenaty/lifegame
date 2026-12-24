@@ -155,21 +155,6 @@
       "It lives! I told everyone it was only playing dead. I taught it that.",
       "The comeback tour! I ironed the banner and burnt a hole in it, so it now says COME BAC."
     ],
-    "councilSelf": [
-      "My evidence for the council: “{act}”, this week, by this very person. I also brought a pie chart. It was a pie.",
-      "I'd like “{act}” entered into the record in glitter. You did it this week, and glitter never comes out.",
-      "This week you did “{act}” for me, and I did a magic trick for you. Only one of those worked."
-    ],
-    "councilQuiet": [
-      "My act didn't go on this week, so I'll use my time to show the council a shadow puppet. This is a dog.",
-      "Nothing to report from my corner, which makes me the least suspicious one here. It's a first. I'm having it framed."
-    ],
-    "councilOther": [
-      "I move that we all turn and look at {other}, who got “{act}” from you this week. Slowly. With opera glasses.",
-      "“{act}”? This week? For {other}? I've dropped my popcorn. In fairness, it was {other}'s popcorn.",
-      "For the minutes: you did “{act}” for {other} this week, and I'd like it known that I gasped.",
-      "I searched {other}'s corner and found “{act}”, done by you this week. Completely genuine! I usually have to plant things."
-    ],
     "councilLead": [
       "Power! At last! My first decree is that the others whisper. My second is a lower chair, my feet don't reach the floor.",
       "You're putting me in charge of a whole week? On purpose? I'll go first, then, before somebody checks my papers."

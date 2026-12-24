@@ -50,7 +50,11 @@ without a visit one daemon asks how to go on (`awaySince`, `answerReturn`).
 away, one letter on day seven, then silence.
 
 **The council** (`domain/Council.kt`). Sundays, open until Tuesday. Two
-daemons talk about real acts; the user picks who leads the week.
+daemons have a conversation, the user may put a word in and picks who leads.
+Conversations are written whole, per pair of voices, in
+`resources/scenes/en/<a>+<b>.json` (`Scenes`): never assemble one from
+separate lines. A scene knows only who had something done for them (`when`);
+the screen lists the acts, so nobody in it announces them.
 
 **Rest.** Pacts can rest (`pausedAt`) and be called back; daemons can be laid
 to rest (`retiredAt`) and keep their Scripture. Use `getActive()` wherever a
@@ -115,6 +119,7 @@ app/src/main/java/com/grcarmenaty/lifegame/
 └── ui/                   # nav, theme, common, daily, daemon, audience,
                           # council, summoning, settings
 app/src/main/resources/voices/en/   # one JSON file per voice
+app/src/main/resources/scenes/en/   # one JSON file per pair of voices
 app/schemas/                        # exported Room schemas
 docs/design/                        # plan, voices, older designs
 ```
@@ -297,7 +302,8 @@ still works as a fallback.
 - **Architecture:** single-module. Split into feature modules only when
   build time or ownership demands it.
 - **Voice presets:** a new preset needs an entry in `domain/VoicePreset.kt`,
-  base lines, a JSON voice file with every `VoiceBook.Slot`, and an accent. Lines are
+  base lines, a JSON voice file with every `VoiceBook.Slot`, scenes with every
+  other voice, and an accent. Lines are
   template-safe by default; the only sanctioned interpolations are
   `{label}` (personal dates) and `{quest}` (open minor title, must be
   quoted “{quest}” and gated on `HasOpenQuest` — lint-enforced).

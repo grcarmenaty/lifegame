@@ -1,0 +1,605 @@
+{
+ "dynamic": "Two loud people who are loud for the same reason and would never say so. The Sergeant finds the mess impossible and keeps leaving small patches of it unswept. The Cheerleader thinks the Sergeant is the best act in the building and is a little jealous of the drill. Running bits: confetti on the Sergeant's floor, counted pins and rotas, a missing whistle and a goose.",
+ "scenes": [
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Who authorised confetti?"
+    },
+    {
+     "by": "B",
+     "text": "You signed for it!"
+    },
+    {
+     "by": "A",
+     "text": "I signed for paper. One box."
+    },
+    {
+     "by": "B",
+     "text": "That's what it IS! It's just been cut up!"
+    },
+    {
+     "by": "A",
+     "text": "On my floor."
+    },
+    {
+     "by": "B",
+     "text": "You've SEEN the list! What was I meant to do, nod?"
+    },
+    {
+     "by": "A",
+     "text": "I nodded."
+    },
+    {
+     "by": "B",
+     "text": "I saw! It was tiny! I nearly fell off my chair!"
+    },
+    {
+     "by": "A",
+     "text": "...Leave the bit by the door. It's not in anyone's way."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll get a broom.",
+     "by": "A",
+     "reply": "Sit. There's a rota. You're not on it."
+    },
+    {
+     "say": "I saw the nod too.",
+     "by": "B",
+     "reply": "TWO witnesses! It definitely happened!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I need to borrow your left, right!"
+    },
+    {
+     "by": "A",
+     "text": "What for?"
+    },
+    {
+     "by": "B",
+     "text": "The chant! It's got two halves, and yours is the stompy half!"
+    },
+    {
+     "by": "A",
+     "text": "That's not a chant. That's drill."
+    },
+    {
+     "by": "B",
+     "text": "it's better than my half. i had a go of it on the stairs."
+    },
+    {
+     "by": "A",
+     "text": "Which foot first?"
+    },
+    {
+     "by": "B",
+     "text": "There's a FIRST one?"
+    },
+    {
+     "by": "A",
+     "text": "...Take the left. I'll need the right back."
+    }
+   ],
+   "you": [
+    {
+     "say": "Do it together, then.",
+     "by": "A",
+     "reply": "Once. Facing the wall."
+    },
+    {
+     "say": "How were the stairs?",
+     "by": "B",
+     "reply": "Really good! Right up until the landing!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "“{actB}”. This is on my board. It isn't mine."
+    },
+    {
+     "by": "B",
+     "text": "It's MINE! I put it there so you'd see it!"
+    },
+    {
+     "by": "A",
+     "text": "With tape."
+    },
+    {
+     "by": "B",
+     "text": "You haven't got any pins!"
+    },
+    {
+     "by": "A",
+     "text": "I've got pins. They're counted."
+    },
+    {
+     "by": "B",
+     "text": "Well, yours was up there already! It looked lonely!"
+    },
+    {
+     "by": "A",
+     "text": "Paper doesn't get lonely."
+    },
+    {
+     "by": "B",
+     "text": "okay. it looked very straight, all by itself."
+    },
+    {
+     "by": "A",
+     "text": "...Tape takes the paint off. Here. Two pins. I want them back."
+    }
+   ],
+   "you": [
+    {
+     "say": "Leave them both up.",
+     "by": "A",
+     "reply": "They're pinned. They're not going anywhere."
+    },
+    {
+     "say": "Can I have a pin?",
+     "by": "B",
+     "reply": "Say it's for morale! ALWAYS say morale!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "B",
+     "text": "You WHISPERED 'good' at the wall! I heard you! I didn't know you could whisper!"
+    },
+    {
+     "by": "A",
+     "text": "Can you?"
+    },
+    {
+     "by": "B",
+     "text": "yes. look. this is it."
+    },
+    {
+     "by": "A",
+     "text": "Where did you go?"
+    },
+    {
+     "by": "B",
+     "text": "same chair. you can hear the pipes from down here."
+    },
+    {
+     "by": "A",
+     "text": "That's the boiler."
+    },
+    {
+     "by": "B",
+     "text": "is it meant to knock?"
+    },
+    {
+     "by": "A",
+     "text": "It's a good boiler."
+    },
+    {
+     "by": "B",
+     "text": "you said it again."
+    }
+   ],
+   "you": [
+    {
+     "say": "I heard it too.",
+     "by": "A",
+     "reply": "The boiler. Yes. Everyone hears the boiler."
+    },
+    {
+     "say": "Whisper something else.",
+     "by": "B",
+     "reply": "{a}'s got a mug with flowers on."
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Headcount. One."
+    },
+    {
+     "by": "B",
+     "text": "ONE! WOO! Who's one?"
+    },
+    {
+     "by": "A",
+     "text": "They are. They always go first. Two."
+    },
+    {
+     "by": "B",
+     "text": "Is that me? I've never been a number! And you're three!"
+    },
+    {
+     "by": "A",
+     "text": "I don't count me. I'm holding the list."
+    },
+    {
+     "by": "B",
+     "text": "Then give it here."
+    },
+    {
+     "by": "A",
+     "text": "It's regulation that..."
+    },
+    {
+     "by": "B",
+     "text": "THREE!"
+    }
+   ],
+   "you": [
+    {
+     "say": "Three.",
+     "by": "A",
+     "reply": "Right. That's been witnessed, then. Carry on."
+    },
+    {
+     "say": "Who normally counts them?",
+     "by": "B",
+     "reply": "Me! Since about four seconds ago!"
+    }
+   ]
+  },
+  {
+   "when": "both",
+   "turns": [
+    {
+     "by": "A",
+     "text": "What are you doing with my broom?"
+    },
+    {
+     "by": "B",
+     "text": "Sweeping! You said there's a rota!"
+    },
+    {
+     "by": "A",
+     "text": "I'm the rota."
+    },
+    {
+     "by": "B",
+     "text": "Well, now there's TWO of us! And half of this is my confetti!"
+    },
+    {
+     "by": "A",
+     "text": "All of it's your confetti. You've missed under the bench."
+    },
+    {
+     "by": "B",
+     "text": "i do the bench last. that's when everybody's gone."
+    },
+    {
+     "by": "A",
+     "text": "Nobody's gone. Lift your feet."
+    }
+   ],
+   "you": [
+    {
+     "say": "I'm still here.",
+     "by": "B",
+     "reply": "i know! i've been sweeping round you!"
+    },
+    {
+     "say": "Put me on the rota.",
+     "by": "A",
+     "reply": "In pencil. Bench end."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "B",
+     "text": "Can I borrow your whistle? Mine's gone! I've just got the string!"
+    },
+    {
+     "by": "A",
+     "text": "I'd noticed the string."
+    },
+    {
+     "by": "B",
+     "text": "One peep! It FEELS like a whistle evening!"
+    },
+    {
+     "by": "A",
+     "text": "Whistle's for emergencies."
+    },
+    {
+     "by": "B",
+     "text": "When was the last emergency?"
+    },
+    {
+     "by": "A",
+     "text": "There was a goose."
+    },
+    {
+     "by": "B",
+     "text": "what happened?"
+    },
+    {
+     "by": "A",
+     "text": "The goose has your whistle."
+    }
+   ],
+   "you": [
+    {
+     "say": "Blow it anyway.",
+     "by": "A",
+     "reply": "Short one. If the goose comes, you're dealing with it."
+    },
+    {
+     "say": "Is there really a goose?",
+     "by": "B",
+     "reply": "i thought it was a very good referee."
+    }
+   ]
+  },
+  {
+   "when": "onlyA",
+   "turns": [
+    {
+     "by": "A",
+     "text": "“{actA}”. That's the meeting."
+    },
+    {
+     "by": "B",
+     "text": "That was four seconds! Do it again! Do it slower!"
+    },
+    {
+     "by": "A",
+     "text": "It's not a song."
+    },
+    {
+     "by": "B",
+     "text": "Everything's a song if you're sitting next to me!"
+    },
+    {
+     "by": "A",
+     "text": "I took this seat for the view."
+    },
+    {
+     "by": "B",
+     "text": "it's facing me."
+    },
+    {
+     "by": "A",
+     "text": "Somebody moved it."
+    }
+   ],
+   "you": [
+    {
+     "say": "Once more, slower.",
+     "by": "A",
+     "reply": "That's the... meeting. As slow as it goes."
+    },
+    {
+     "say": "Who moved the chair?",
+     "by": "B",
+     "reply": "Not me! There are BOOT prints!"
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "A",
+     "text": "You're reporting tonight. I've got the pencil."
+    },
+    {
+     "by": "B",
+     "text": "ME? Report?"
+    },
+    {
+     "by": "A",
+     "text": "Own words. Keep it brief."
+    },
+    {
+     "by": "B",
+     "text": "Okay! So! I went WAAAAAH!"
+    },
+    {
+     "by": "A",
+     "text": "How are you spelling that?"
+    },
+    {
+     "by": "B",
+     "text": "Five As!"
+    },
+    {
+     "by": "A",
+     "text": "Four'll fit."
+    },
+    {
+     "by": "B",
+     "text": "are you really writing it down?"
+    },
+    {
+     "by": "A",
+     "text": "It's what was said."
+    }
+   ],
+   "you": [
+    {
+     "say": "Can I see that?",
+     "by": "A",
+     "reply": "Page nine. Between lamp oil and laces."
+    },
+    {
+     "say": "It deserves all five.",
+     "by": "B",
+     "reply": "FIVE! Squeeze it in sideways!"
+    }
+   ]
+  },
+  {
+   "when": "onlyB",
+   "turns": [
+    {
+     "by": "B",
+     "text": "I've got RIBBON! You can have half! For your hook!"
+    },
+    {
+     "by": "A",
+     "text": "The hook's fine. It's a hook."
+    },
+    {
+     "by": "B",
+     "text": "It's just hanging there!"
+    },
+    {
+     "by": "A",
+     "text": "That's the job."
+    },
+    {
+     "by": "B",
+     "text": "Well, I've cut it now."
+    },
+    {
+     "by": "A",
+     "text": "Did you measure?"
+    },
+    {
+     "by": "B",
+     "text": "No!"
+    },
+    {
+     "by": "A",
+     "text": "Then that's not half. Give me the short end."
+    },
+    {
+     "by": "B",
+     "text": "you can have the long one."
+    }
+   ],
+   "you": [
+    {
+     "say": "It suits the hook.",
+     "by": "A",
+     "reply": "It can stay there till it fades. Could be years."
+    },
+    {
+     "say": "Is there any left?",
+     "by": "B",
+     "reply": "There's a tiny bit! It's mostly GLITTER!"
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "B",
+     "text": "What do you do when there's nothing to shout at?"
+    },
+    {
+     "by": "A",
+     "text": "Boots."
+    },
+    {
+     "by": "B",
+     "text": "You shout at BOOTS?"
+    },
+    {
+     "by": "A",
+     "text": "I polish them."
+    },
+    {
+     "by": "B",
+     "text": "can i do one?"
+    },
+    {
+     "by": "A",
+     "text": "That's a left. Careful with it. What's that you're putting on?"
+    },
+    {
+     "by": "B",
+     "text": "it's what i had in my pocket. it's very shiny."
+    },
+    {
+     "by": "A",
+     "text": "That's glitter. ...Do the right one. They've got to match."
+    }
+   ],
+   "you": [
+    {
+     "say": "Do mine next.",
+     "by": "A",
+     "reply": "Leave them by the door. No promises on the finish."
+    },
+    {
+     "say": "Bold choice.",
+     "by": "B",
+     "reply": "You'll be able to find them in the DARK!"
+    }
+   ]
+  },
+  {
+   "when": "none",
+   "turns": [
+    {
+     "by": "A",
+     "text": "Stand easy. ...That's jumping."
+    },
+    {
+     "by": "B",
+     "text": "only small ones."
+    },
+    {
+     "by": "A",
+     "text": "Knees soft. Shoulders down. Say nothing."
+    },
+    {
+     "by": "B",
+     "text": "For how long?"
+    },
+    {
+     "by": "A",
+     "text": "I usually get to about four."
+    },
+    {
+     "by": "B",
+     "text": "Minutes?"
+    },
+    {
+     "by": "A",
+     "text": "Seconds. Then I go and check the gate."
+    },
+    {
+     "by": "B",
+     "text": "shall we go and check the gate?"
+    }
+   ],
+   "you": [
+    {
+     "say": "I'll count.",
+     "by": "A",
+     "reply": "Slow as you like. One of us has got to get past four."
+    },
+    {
+     "say": "How's the gate?",
+     "by": "B",
+     "reply": "Still a GATE!"
+    }
+   ]
+  }
+ ]
+}
